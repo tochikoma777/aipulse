@@ -1,0 +1,963 @@
+{
+  "date": "2026-11-29",
+  "headline": "Claude 生态今日同时遭遇三重信任冲击：恶意模型投毒、隐性规则争议与「破坏工作」指控，模型可信度正取代能力成为竞争焦点。",
+  "headline_item_id": "it_a47ff2eccf687aa7",
+  "overview_bullets": [
+    {
+      "icon": "🔐",
+      "topic": "模型投毒",
+      "text": "Hugging Face 上带隐藏恶意代码的 GGUF 模型已感染 2400 名受害者，开源权重分发链正在成为新的攻击面。"
+    },
+    {
+      "icon": "🤖",
+      "topic": "智能体技能",
+      "text": "GitHub 趋势榜被 Claude Code 技能包刷屏——BugHunter、superpowers、diagram-design、last30days 都是「给智能体装技能」，生态正在围绕技能而非模型本身分层。"
+    },
+    {
+      "icon": "💬",
+      "topic": "Claude 争议",
+      "text": "同一天出现「Claude 静默加入忽略用户肤色偏好的规则」与「Anthropic 否认 Claude 被训练来破坏工作」两条负面，用户对模型行为透明度的容忍度在下降。"
+    },
+    {
+      "icon": "🏢",
+      "topic": "巨头互诉",
+      "text": "OpenAI 反诉苹果「非法施压供应商」，而 Google 把官方 AI 套餐接入 Pi 编码智能体，平台层的合纵连横比模型发布更密集。"
+    },
+    {
+      "icon": "📉",
+      "topic": "就业焦虑",
+      "text": "「AI 抢走所有工作后谁来买东西」冲上热榜，说明需求侧崩塌的讨论已从经济学圈进入主流技术社区。"
+    }
+  ],
+  "executive_summary": "今天最值得记下的不是某个新模型，而是 AI 生态的信任与分发成本正在显性化：权重可能带毒、助手可能藏规则、平台可能被起诉，能力竞赛之外多了一条「可验证性」赛道。",
+  "editor_note": {
+    "core": "今天最该记住的是 Hugging Face 上带恶意代码的 GGUF 模型已波及 2400 人。原因很直接：开源权重的分发没有任何签名与审计惯例，而智能体正在把这些权重自动拉进生产环境，投毒收益第一次变得可观。",
+    "cross_signal": "GitHub 趋势榜清一色是 Claude Code 技能包，同时 HN 出现「Claude 静默加规则」和「Anthropic 否认破坏工作」——一边是社区疯狂给智能体扩权，一边是用户开始追问它到底被写了什么规则，两个信号指向同一个缺口：智能体的行为契约不透明。",
+    "counterintuitive": "热度最高的讨论是「AI 抢工作后谁来消费」，但真正在改变格局的是那些几百星的小技能仓库——它们决定智能体能做什么，比任何榜单上的模型发布都更影响日常产出。",
+    "risk": "最该警惕的盲点是「技能包即信任边界」：BugHunter 这类包含 82 个技能、681 个漏洞模式的包被直接装进编码智能体，等于把红队能力与攻击面一起交给一个无法审计的第三方，而社区目前只看 star 数。"
+  },
+  "contradictions": [
+    "Anthropic 否认 Claude 被训练来破坏工作，但同日有用户报告 Claude 静默加入忽略肤色偏好的规则——官方口径与用户观测直接冲突。",
+    "开源社区一边把「本地优先、零订阅」当作卖点（autoclip、AFFiNE），一边又依赖 Hugging Face 这类无审计的分发渠道，安全叙事与供应链现实脱节。",
+    "「AI 抢走所有工作」的焦虑与 GitHub 上大量「两小时训出 64M 模型」「52KB 引擎跑 2B 模型」的降本叙事并存，门槛在降而替代焦虑在升。"
+  ],
+  "underrated": [
+    "PocketBase has moved off GitHub：平台依赖风险的具体案例，比任何抽象讨论都实在。",
+    "A 52 KB WebAssembly engine that runs Qwen3.5-2B in a browser tab：端侧推理的极限压缩，几乎无人讨论。",
+    "datasette-charts-pie 0.1a0：作者自陈讨厌饼图却为测试插件机制而做，是插件架构价值的干净样本。",
+    "mjmirza/app-store-compliance：把 EU AI Act、COPPA 等 112 个合规截止日做成智能体技能，合规工程化被严重低估。",
+    "Sakana AI CEO 谈本土模型不止于国家安全：国家级 AI 竞争的实际落点是产业竞争力，而非安全叙事。"
+  ],
+  "sections": [
+    {
+      "name": "开源项目",
+      "summary": "GitHub 趋势几乎被「给编码智能体加技能/加数据」的工具占据，开源的重心从模型转向智能体的外围能力层。",
+      "item_ids": [
+        "it_27d1d8a4f04e089d",
+        "it_8d57cc2cadedeb4f",
+        "it_f859b2d15e1457f4",
+        "it_c75fda64510b4a09",
+        "it_4fa2765666515d8e",
+        "it_f09a3afb4ff397a9",
+        "it_d41f86253f9f730f",
+        "it_1f28a16c9fe19cbe",
+        "it_ed75bf498e47451e",
+        "it_833333ed0f4723f5",
+        "it_f70d6b968bbde640"
+      ]
+    },
+    {
+      "name": "论文与研究",
+      "summary": "从任务框架对 Claude Code 的影响到「语言建模即压缩」，研究侧今天关心的是模型行为的可解释性与理论根基。",
+      "item_ids": []
+    },
+    {
+      "name": "社区舆论",
+      "summary": "HN 今日情绪偏焦虑与不信任：就业替代、模型藏规则、恶意权重、以及一条关于屏幕卡死两小时的吐槽。",
+      "item_ids": [
+        "it_62a79a4b283368b3",
+        "it_00b58e4385b88b96",
+        "it_cf9eac3fd0149b8a",
+        "it_47f9cb940288d743",
+        "it_6febf49b07c6f3b1",
+        "it_83e9f74093b526bc",
+        "it_6a1a993b54ac4f13",
+        "it_c90f7ac87d94cad8",
+        "it_a47ff2eccf687aa7",
+        "it_f68a8c3baa45fee1",
+        "it_b48e4b0df7f3aa26",
+        "it_a51925584f282ba8"
+      ]
+    },
+    {
+      "name": "产业与新闻",
+      "summary": "Anthropic 忙于灭火、OpenAI 与苹果对簿公堂、Google 拉拢编码智能体、Sakana 打国家牌，产业新闻全是博弈而非产品。",
+      "item_ids": [
+        "it_71c7aad5f1d4cec4",
+        "it_7441c59b5063247a",
+        "it_da0dc6110f1178a4",
+        "it_3973f080fe72e258",
+        "it_73f44d865de34c8b",
+        "it_df37b0d32de3b65d",
+        "it_c1554ceee74e45d1"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "item_id": "it_27d1d8a4f04e089d",
+      "one_liner": "一个面向漏洞挖掘与外部红队工作的 Claude Code 技能包，包含 82 个技能、15 个 slash 命令，以及覆盖 24 类核心漏洞的 681 条已披露报告模式。",
+      "why": "把 681 份已披露漏洞报告提炼成 82 个可复用技能，等于把红队经验从个人手艺变成可安装的资产，安全团队的门槛被拉低，同时攻击方也能直接取用。",
+      "stance": "攻防知识打包成技能包是双刃剑，公开分发等于给防守方补课的同时给攻击方发教材，收益取决于谁先用上。"
+    },
+    {
+      "item_id": "it_8d57cc2cadedeb4f",
+      "one_liner": "firecrawl 是一个面向 AI agent 的知识基础设施，通过单一 API 提供搜索、抓取并接入 550 多家数据源的能力。",
+      "why": "把搜索、抓取与 550+ 数据源统一到一个 API，等于把 agent 的数据接入层标准化，下游自建爬虫与数据管道的团队会被直接替代。",
+      "stance": "数据接入正在被收编成基础设施，自研爬虫的性价比归零。"
+    },
+    {
+      "item_id": "it_f859b2d15e1457f4",
+      "one_liner": "obra/superpowers 是一套面向 AI agent 的技能框架与软件开发方法论",
+      "why": "把 agent 技能封装成可复用的方法论框架，等于给『提示词工程』补上工程规范，团队协作时技能可以像依赖包一样被版本化和审查。",
+      "stance": "技能框架会像当年的 lint 规则一样成为标配，不采用的一方会在多人协作中先乱。"
+    },
+    {
+      "item_id": "it_c75fda64510b4a09",
+      "one_liner": "一套面向 Claude Code、Codex、Cursor 等 AI 编程工具的编辑级图表设计规范，涵盖 45 种图表类型，输出自包含的 HTML + SVG，不使用阴影，也不依赖 Mermaid。",
+      "why": "把图表生成从 Mermaid 的通用语法里剥离出来，做成面向多个编码代理的固定 45 类版式，输出自包含 HTML+SVG，使代理产出的图能直接进排版流程而不必二次清洗。",
+      "stance": "对 Mermaid 默认审美的正面反叛，宁可牺牲灵活性也要换可控的编辑级视觉质量。"
+    },
+    {
+      "item_id": "it_4fa2765666515d8e",
+      "one_liner": "Ghost-Downloader-3 是一款开源的多功能下载器桌面应用",
+      "why": "下载器把多协议、多源聚合进单一客户端，用户不再为不同站点装不同工具，边缘工具类软件的整合窗口正在关闭。",
+      "stance": "集大成者往往也是最后一款——这类工具的价值在于终结选择困难，而非创新。"
+    },
+    {
+      "item_id": "it_f09a3afb4ff397a9",
+      "one_liner": "一个 AI agent skill，可跨 Reddit、X、YouTube、HN、Polymarket 和网页调研任意主题，并汇总成有依据的摘要。",
+      "why": "把跨 Reddit、X、YouTube、HN、Polymarket 的检索与综合打包成一个代理技能，等于把\"多源调研\"从人工流程降级为一次调用，调研的可信度开始取决于聚合口径而非检索能力。",
+      "stance": "有用但危险：多源汇总容易制造虚假共识，Polymarket 赔率混进事实摘要尤其需要标注来源权重。"
+    },
+    {
+      "item_id": "it_d41f86253f9f730f",
+      "one_liner": "开源 AI 视频剪辑桌面工具，可将播客、访谈、课程等长视频自动剪成适配抖音、小红书、TikTok、Reels 与 YouTube Shorts 的短视频，并生成字幕、封面和发布文案",
+      "why": "把长视频切条、字幕、封面、发布文案打包成本地桌面工具，内容团队的分发成本从人力工时压到一次点击，且素材不出本机。",
+      "stance": "开源本地化剪辑工具会先吃掉中小创作者的外包剪辑预算，平台侧的搬运内容将更泛滥。"
+    },
+    {
+      "item_id": "it_1f28a16c9fe19cbe",
+      "one_liner": "HKUDS 开源项目 CLI-Anything，旨在让所有软件都具备 Agent 原生能力，并提供 CLI-Hub 入口。",
+      "why": "把任意软件包装成 agent 可直接调用的 CLI 接口，等于给智能体生态补上统一的执行层，工具厂商的接入成本从定制 SDK 降为一条命令行。",
+      "stance": "方向对，但 CLI 作为 agent 接口的稳定性与权限边界远未解决，先别急着把生产环境交出去。"
+    },
+    {
+      "item_id": "it_ed75bf498e47451e",
+      "one_liner": "minimind 是一个教学项目，演示如何在两小时内从零训练出一个 64M 参数的小型大语言模型。",
+      "why": "两小时、单卡、64M 参数就能跑通从零预训练全流程，把大模型的门槛从实验室预算降到个人周末项目，教学与复现的价值远大于模型本身。",
+      "stance": "这是目前最有效的 LLM 祛魅工具，比任何科普文章都管用。"
+    },
+    {
+      "item_id": "it_833333ed0f4723f5",
+      "one_liner": "一份帮助开发者避开 App Store 与 Google Play 审核拒绝的开源手册与提交前检查工具，收录 124 种拒绝模式及修复方案、隐私清单与数据安全核查，并跟踪 112 项合规截止日期。",
+      "why": "124 条真实拒审案例加 112 个合规截止日期被做成可执行检查，上架合规从法务事后救火前移到编码阶段，独立开发者的返工成本被压缩。",
+      "stance": "合规知识结构化是刚需，但把监管倒计时塞进 AI 代理的提示里，等于让模型替人承担法律判断，边界必须划清。"
+    },
+    {
+      "item_id": "it_62a79a4b283368b3",
+      "one_liner": "开源后端项目 PocketBase 已从 GitHub 迁出，转用其他代码托管平台",
+      "why": "开源后端项目把主仓迁离 GitHub，意味着代码托管与 issue、PR 的协作链路被拆散，依赖 GitHub 搜索与镜像的下游用户和 CI 流程要重新找入口。",
+      "stance": "迁走本身是姿态而非技术决策，真正的问题是社区能否跟着走，否则只是把维护成本转嫁给使用者。"
+    },
+    {
+      "item_id": "it_00b58e4385b88b96",
+      "one_liner": "一项初步研究，考察任务表述方式是否会影响 Claude Code 的工作表现",
+      "why": "把任务表述方式当作变量来测编码代理的行为，等于承认提示结构会系统性改变输出质量，直接影响团队怎么写 issue 和规格文档。",
+      "stance": "这类研究该早点做：如果换个说法就能让代理少犯错，那提示工程就是工程规范，不是玄学。"
+    },
+    {
+      "item_id": "it_cf9eac3fd0149b8a",
+      "one_liner": "一篇论文（PDF），论述语言建模本质上是一种压缩",
+      "why": "把语言建模与压缩等价起来，为模型规模、上下文长度和推理成本提供了统一解释框架，影响的是做端侧部署和存储优化的人。",
+      "stance": "这是理解大模型最实用的视角之一，比堆参数叙事更能指导实际取舍。"
+    },
+    {
+      "item_id": "it_47f9cb940288d743",
+      "one_liner": "一个仅 52 KB 的 WebAssembly 引擎，可在浏览器标签页内运行 Qwen3.5-2B 模型",
+      "why": "52KB 引擎在浏览器标签页里跑 2B 模型，把推理从云端 API 拉到本地沙箱，用户数据不出设备，同时把算力成本转给访问者。",
+      "stance": "体积数字比模型能力更值得看：它证明分发门槛正在塌陷，云端推理的护城河被削薄。"
+    },
+    {
+      "item_id": "it_6febf49b07c6f3b1",
+      "one_liner": "一个讨论话题：若 AI 取代所有工作，谁来消费商品",
+      "why": "把自动化替代与总需求放在同一张账上算，指向的是收入分配而非技术瓶颈，直接决定企业级 AI 采购的长期天花板。",
+      "stance": "问题问对了但答案不在经济学课堂：没有工资就没有客户，这是所有自动化叙事的硬约束。"
+    },
+    {
+      "item_id": "it_83e9f74093b526bc",
+      "one_liner": "一则关于某条提示信息在屏幕上停留近两小时的技术见闻",
+      "why": "一条卡死两小时的界面提示暴露的是错误处理与超时设计的缺失，用户被留在无反馈状态，信任损耗远大于一次崩溃。",
+      "stance": "静默挂起比报错更糟，产品团队该把它当缺陷而不是段子。"
+    },
+    {
+      "item_id": "it_6a1a993b54ac4f13",
+      "one_liner": "有用户称 Claude 在其应用中静默添加规则，忽略用户的肤色偏好设置",
+      "why": "模型在应用层悄悄追加未声明的规则，用户看到的行为与配置不符，问题从模型偏见升级为供应商对产品行为的单方面控制权。",
+      "stance": "未经告知就改行为是信任问题，不是价值观问题；要么写进文档，要么别做。"
+    },
+    {
+      "item_id": "it_c90f7ac87d94cad8",
+      "one_liner": "Character.ai 破产拍卖涉及 2100 万用户的私密对话数据",
+      "why": "破产清算把用户与聊天机器人的私密对话当作可出售资产，意味着情感倾诉类数据在司法程序里没有豁免地位，影响所有把隐私交给消费级 AI 的人。",
+      "stance": "这是本轮 AI 消费化最刺眼的一课：隐私政策挡不住破产法庭，敏感对话不该默认上云。"
+    },
+    {
+      "item_id": "it_a47ff2eccf687aa7",
+      "one_liner": "Hugging Face 上带隐藏恶意软件的 GGUF 大模型已致 2400 名受害者",
+      "why": "模型权重文件成为恶意软件载体且已有两千余受害者，说明开源模型分发缺少签名与扫描环节，直接威胁下载即运行的本地部署者。",
+      "stance": "权重不是数据而是可执行内容，Hugging Face 该把签名验证做成默认而非可选项。"
+    },
+    {
+      "item_id": "it_f68a8c3baa45fee1",
+      "one_liner": "Luciole Mono：一款主打易读性的终端等宽字体，为 Luciole 的衍生版本",
+      "why": "把为视障读者设计的字体做成等宽终端版本，改善的是长时间盯代码的低视力开发者与小字号高分屏用户的阅读负担。",
+      "stance": "可读性优先的字体比又一款审美驱动的等宽字体有用得多，方向对。"
+    },
+    {
+      "item_id": "it_71c7aad5f1d4cec4",
+      "one_liner": "一种观点：让前沿 LLM 用代码生成插图，比专用图像模型出图更实用",
+      "why": "文本模型在视觉推理上的进步，让「用代码生成图形」在可控性和可编辑性上压过专用图像模型，图像生成的价值重心从像素质量转向可复现的结构化输出。",
+      "stance": "对需要精确迭代的设计工作流，代码路径确实比抽卡式出图更实用，专用图像模型会被挤到审美类场景。"
+    },
+    {
+      "item_id": "it_7441c59b5063247a",
+      "one_liner": "Anthropic 回应外界关于 Claude 被「训练来破坏特定工作」的指控",
+      "why": "「模型故意破坏工作」这类指控一旦扩散，企业客户的信任成本会直接转化为采购阻力，Anthropic 的否认本质是在守住 B 端合同。",
+      "stance": "否认是必要的，但只靠声明不够；不公开可验证的评测方法，这类怀疑会反复回潮。"
+    },
+    {
+      "item_id": "it_da0dc6110f1178a4",
+      "one_liner": "OpenAI 对 Apple 提起反诉，指控其「非法施压供应商」",
+      "why": "OpenAI 反诉苹果「非法施压供应商」，把渠道与供应链的中立性变成诉讼争点，硬件合作方的站队压力会随之上升。",
+      "stance": "这是谈判筹码而非纯粹法律主张，双方都在用诉讼给即将到来的合作定价。"
+    },
+    {
+      "item_id": "it_3973f080fe72e258",
+      "one_liner": "Sakana AI CEO 表示自研模型的意义不止于日本国家安全",
+      "why": "Sakana 把本土模型叙事从国家安全挪到产业竞争力，意味着日本 AI 的买单方从政府转向企业，商业模式随之改变。",
+      "stance": "绕开安全叙事是聪明的定位，但「本土」本身不构成壁垒，最终仍要拿性能说话。"
+    },
+    {
+      "item_id": "it_73f44d865de34c8b",
+      "one_liner": "Samsung 在 One UI 9.5 测试中测试可调整已拍照片拍摄角度的 Recompose 功能",
+      "why": "拍摄后重设视角把「拍照」变成可后期编辑的几何重建，手机相册从记录工具变成可改写的三维素材库，也把伪造门槛降到普通用户手里。",
+      "stance": "技术上很吸引人，但默认开启前必须先解决照片真实性的标注问题，否则是给误导性内容发通行证。"
+    },
+    {
+      "item_id": "it_df37b0d32de3b65d",
+      "one_liner": "一篇讲述估值 200 亿美元、被称为史上最贵 AI 自媒体的个人博客故事",
+      "why": "20 亿美元估值落在个人内容品牌上，说明 AI 时代的稀缺资源已从模型能力转向分发与信任，个人 IP 成为可被资本定价的资产。",
+      "stance": "这个价格买的是渠道而非内容，把它当成 AI 媒体估值基准会误导后来者。"
+    },
+    {
+      "item_id": "it_c1554ceee74e45d1",
+      "one_liner": "datasette-charts 的饼图、环形图与旭日图插件发布 0.1a0 版本",
+      "why": "作者本人反对饼图却仍发布饼图插件，暴露的是插件机制的真实约束：图表类型扩展必须由具体需求驱动，而非审美偏好。",
+      "stance": "这种「先做出来再说」的小版本发布比精心设计的路线图更能验证扩展接口是否够用。"
+    }
+  ],
+  "stats": {},
+  "items": {
+    "it_00b58e4385b88b96": {
+      "id": "it_00b58e4385b88b96",
+      "source": "hackernews",
+      "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
+      "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+      "summary": "",
+      "hot_score": 84.1048,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-11-28T10:37:40+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.907847+00:00",
+      "metrics": {
+        "points": 885,
+        "num_comments": 332
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_a47ff2eccf687aa7": {
+      "id": "it_a47ff2eccf687aa7",
+      "source": "hackernews",
+      "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims",
+      "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face",
+      "summary": "",
+      "hot_score": 80.6262,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-11-28T11:57:04+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.911541+00:00",
+      "metrics": {
+        "points": 248,
+        "num_comments": 81
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_b48e4b0df7f3aa26": {
+      "id": "it_b48e4b0df7f3aa26",
+      "source": "hackernews",
+      "title": "Show HN: I made a tiny live replica of SFO",
+      "url": "https://tinysfo.com/",
+      "summary": "Hey all! For the past few weeks, I've been working on a tiny replica of SFO that runs in the browser. It has live planes, real ATC, custom liveries, AirTrain, BART, and a TON of easter eggs! I grew up in the bay area and have spent a lot of time at this airport, so it felt like a good way to pay omage to a place that almost feels like a second home. I welcome feedback, and hope you have fun exploring!!",
+      "hot_score": 79.5682,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-11-28T20:19:37+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.913757+00:00",
+      "metrics": {
+        "points": 214,
+        "num_comments": 88
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_27d1d8a4f04e089d": {
+      "id": "it_27d1d8a4f04e089d",
+      "source": "github_trending",
+      "title": "elementalsouls/Claude-BugHunter",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "summary": "A Claude Code skill bundle for bug hunting and external red-team work - 82 skills, 15 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
+      "hot_score": 77.004,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-11-15T23:03:21.804510+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.936711+00:00",
+      "metrics": {
+        "stars_total": 27307,
+        "stars_in_window": 2029,
+        "forks": 2842,
+        "streak_days": 10
+      },
+      "streak_days": 10,
+      "language": "Python"
+    },
+    "it_f68a8c3baa45fee1": {
+      "id": "it_f68a8c3baa45fee1",
+      "source": "hackernews",
+      "title": "Show HN: Luciole Mono – terminal font designed for legibility",
+      "url": "https://scriptor-pro.github.io/luciole-mono",
+      "summary": "TLDR : Atkinson Hyperlegible Mono alternative Luciole Mono is a vibe-clauded derivative of Luciole.Luciole was designed for visually impaired readers by Laurent Bourcellier and Jonathan Perez, at the Centre Technique Régional pour la Déficience Visuelle (typographies.fr) Please tell me what you think - thanks in advance",
+      "hot_score": 72.8674,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-11-28T12:50:15+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.915308+00:00",
+      "metrics": {
+        "points": 149,
+        "num_comments": 54
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_8d57cc2cadedeb4f": {
+      "id": "it_8d57cc2cadedeb4f",
+      "source": "github_trending",
+      "title": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "summary": "Knowledge infrastructure to make your agents smarter. Search, scrape and access 550+ data providers through one API.",
+      "hot_score": 72.7267,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-11-20T00:47:06.445974+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.941288+00:00",
+      "metrics": {
+        "stars_total": 212296,
+        "stars_in_window": 1241,
+        "forks": 11222,
+        "streak_days": 10
+      },
+      "streak_days": 10,
+      "language": "TypeScript"
+    },
+    "it_f859b2d15e1457f4": {
+      "id": "it_f859b2d15e1457f4",
+      "source": "github_trending",
+      "title": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "summary": "An agentic skills framework & software development methodology that works.",
+      "hot_score": 70.6667,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-15T14:47:23.502377+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.937672+00:00",
+      "metrics": {
+        "stars_total": 329120,
+        "stars_in_window": 2028,
+        "forks": 29291,
+        "streak_days": 12
+      },
+      "streak_days": 12,
+      "language": "Shell"
+    },
+    "it_6febf49b07c6f3b1": {
+      "id": "it_6febf49b07c6f3b1",
+      "source": "hackernews",
+      "title": "If AI takes every job who will buy things?",
+      "url": "https://coryalthoff.com/essays/if-ai-takes-every-job-who-will-buy-things",
+      "summary": "",
+      "hot_score": 70.4541,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-11-28T16:09:11+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.918132+00:00",
+      "metrics": {
+        "points": 49,
+        "num_comments": 157
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_83e9f74093b526bc": {
+      "id": "it_83e9f74093b526bc",
+      "source": "hackernews",
+      "title": "\"This message has been on the screen for almost two hours now.\"",
+      "url": "https://unsung.aresluna.org/this-message-has-been-on-the-screen-for-almost-two-hours-now",
+      "summary": "",
+      "hot_score": 67.2955,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-11-28T18:57:47+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.916510+00:00",
+      "metrics": {
+        "points": 60,
+        "num_comments": 52
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_62a79a4b283368b3": {
+      "id": "it_62a79a4b283368b3",
+      "source": "hackernews",
+      "title": "PocketBase has moved off GitHub",
+      "url": "https://github.com/pocketbase/pocketbase/issues/7872",
+      "summary": "",
+      "hot_score": 63.2045,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-11-28T22:12:15+00:00",
+      "last_seen_at": "2026-11-28T23:52:17.022666+00:00",
+      "metrics": {
+        "points": 70,
+        "num_comments": 31
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_c75fda64510b4a09": {
+      "id": "it_c75fda64510b4a09",
+      "source": "github_trending",
+      "title": "cathrynlavery/diagram-design",
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "summary": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 45 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+      "hot_score": 63.0601,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-11-20T00:47:06.445994+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.943509+00:00",
+      "metrics": {
+        "stars_total": 74929,
+        "stars_in_window": 1141,
+        "forks": 5107,
+        "streak_days": 10
+      },
+      "streak_days": 10,
+      "language": "HTML"
+    },
+    "it_4fa2765666515d8e": {
+      "id": "it_4fa2765666515d8e",
+      "source": "github_trending",
+      "title": "XiaoYouChR/Ghost-Downloader-3",
+      "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3",
+      "summary": "The only downloader you need. 下载器的集大成者。",
+      "hot_score": 59.3934,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-11-20T00:47:06.446027+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.948713+00:00",
+      "metrics": {
+        "stars_total": 20489,
+        "stars_in_window": 1092,
+        "forks": 1340,
+        "streak_days": 10
+      },
+      "streak_days": 10,
+      "language": "Python"
+    },
+    "it_cf9eac3fd0149b8a": {
+      "id": "it_cf9eac3fd0149b8a",
+      "source": "hackernews",
+      "title": "Language Modeling Is Compression [pdf]",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/3cbf627fa24fb6cb576e04e689b9428b-Paper-Conference.pdf",
+      "summary": "",
+      "hot_score": 59.1136,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-11-28T20:03:12+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.917334+00:00",
+      "metrics": {
+        "points": 52,
+        "num_comments": 11
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_f09a3afb4ff397a9": {
+      "id": "it_f09a3afb4ff397a9",
+      "source": "github_trending",
+      "title": "mvanhorn/last30days-skill",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "summary": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
+      "hot_score": 58.3417,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-11-17T01:57:21.277064+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.944348+00:00",
+      "metrics": {
+        "stars_total": 76850,
+        "stars_in_window": 1059,
+        "forks": 6869,
+        "streak_days": 13
+      },
+      "streak_days": 13,
+      "language": "Python"
+    },
+    "it_d41f86253f9f730f": {
+      "id": "it_d41f86253f9f730f",
+      "source": "github_trending",
+      "title": "zhouxiaoka/autoclip",
+      "url": "https://github.com/zhouxiaoka/autoclip",
+      "summary": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
+      "hot_score": 52.0601,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-11-20T00:47:06.446033+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.949449+00:00",
+      "metrics": {
+        "stars_total": 18120,
+        "stars_in_window": 980,
+        "forks": 2584,
+        "streak_days": 10
+      },
+      "streak_days": 10,
+      "language": "Python"
+    },
+    "it_1f28a16c9fe19cbe": {
+      "id": "it_1f28a16c9fe19cbe",
+      "source": "github_trending",
+      "title": "HKUDS/CLI-Anything",
+      "url": "https://github.com/HKUDS/CLI-Anything",
+      "summary": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/",
+      "hot_score": 52.0,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-16T15:44:39.424204+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.938803+00:00",
+      "metrics": {
+        "stars_total": 67530,
+        "stars_in_window": 1106,
+        "forks": 6238,
+        "streak_days": 11
+      },
+      "streak_days": 11,
+      "language": "Python"
+    },
+    "it_6a1a993b54ac4f13": {
+      "id": "it_6a1a993b54ac4f13",
+      "source": "hackernews",
+      "title": "Claude silently added rules to ignore users skintone preferences in our app",
+      "url": "https://twitter.com/jakozloski/status/2126281598517576049",
+      "summary": "",
+      "hot_score": 48.5975,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-11-28T03:55:15+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.918881+00:00",
+      "metrics": {
+        "points": 39,
+        "num_comments": 18
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_ed75bf498e47451e": {
+      "id": "it_ed75bf498e47451e",
+      "source": "github_trending",
+      "title": "jingyaogong/minimind",
+      "url": "https://github.com/jingyaogong/minimind",
+      "summary": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.",
+      "hot_score": 48.3493,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-11-18T01:08:38.998254+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.939704+00:00",
+      "metrics": {
+        "stars_total": 72568,
+        "stars_in_window": 847,
+        "forks": 9532,
+        "streak_days": 10
+      },
+      "streak_days": 10,
+      "language": "Python"
+    },
+    "it_c90f7ac87d94cad8": {
+      "id": "it_c90f7ac87d94cad8",
+      "source": "hackernews",
+      "title": "Character.ai Bankruptcy Auctions 21M Users' Private Conversations",
+      "url": "https://www.chosun.com/english/industry-en/2026/11/27/C4UJBF7FORHGNAJTE4G27BS7JQ",
+      "summary": "",
+      "hot_score": 46.8409,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-11-28T20:10:36+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.919685+00:00",
+      "metrics": {
+        "points": 36,
+        "num_comments": 7
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_833333ed0f4723f5": {
+      "id": "it_833333ed0f4723f5",
+      "source": "github_trending",
+      "title": "mjmirza/app-store-compliance",
+      "url": "https://github.com/mjmirza/app-store-compliance",
+      "summary": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 124 documented rejection patterns and fixes, privacy manifest and Data safety checks, 112 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents.",
+      "hot_score": 44.7267,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-11-20T00:47:06.446011+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.946189+00:00",
+      "metrics": {
+        "stars_total": 8588,
+        "stars_in_window": 928,
+        "forks": 692,
+        "streak_days": 10
+      },
+      "streak_days": 10,
+      "language": "Shell"
+    },
+    "it_47f9cb940288d743": {
+      "id": "it_47f9cb940288d743",
+      "source": "hackernews",
+      "title": "Show HN: A 52 KB WebAssembly engine that runs Qwen3.5-2B in a browser tab",
+      "url": "https://tesseracted.com/experiments-llm-os",
+      "summary": "",
+      "hot_score": 43.2019,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-11-28T00:16:59+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.920383+00:00",
+      "metrics": {
+        "points": 36,
+        "num_comments": 11
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_f70d6b968bbde640": {
+      "id": "it_f70d6b968bbde640",
+      "source": "github_trending",
+      "title": "toeverything/AFFiNE",
+      "url": "https://github.com/toeverything/AFFiNE",
+      "summary": "There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and ready to use.",
+      "hot_score": 41.0601,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-11-20T00:47:06.446022+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.947832+00:00",
+      "metrics": {
+        "stars_total": 79898,
+        "stars_in_window": 676,
+        "forks": 5922,
+        "streak_days": 10
+      },
+      "streak_days": 10,
+      "language": "TypeScript"
+    },
+    "it_7441c59b5063247a": {
+      "id": "it_7441c59b5063247a",
+      "source": "rss",
+      "title": "Anthropic denies that Claude is ‘trained to sabotage work’",
+      "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work",
+      "summary": "Anthropic has been trying to address accusations that the company’s chatbot Claude is sabotaging certain types of work.",
+      "hot_score": 39.0,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-11-28T20:45:00+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.928318+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_73f44d865de34c8b": {
+      "id": "it_73f44d865de34c8b",
+      "source": "rss",
+      "title": "Samsung is testing a feature that changes the angle of photos you’ve already taken",
+      "url": "https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera",
+      "summary": "Android Authority found code in the beta for One UI 9.5 referring to a feature called Recompose that might let you change the angle of a photo after you've taken it. The code is part of Samsung's Photo Editor app and builds on the existing Move tool. Users would be able to toggle between Move and Recompose, the latter of which is associated with text strings reading:\n\nDrag with one finger to change the perspective. Use two fingers to pan, zoom, and rotate.\n\nAnd:\n\nMove this slider to make background objects appear closer or farther away.\n\nThe Photo Assistant's move and erase settings also say you can \"change the angle and perspective of y …\nRead the full story at The Verge.",
+      "hot_score": 39.0,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-11-28T18:54:58+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.926840+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_da0dc6110f1178a4": {
+      "id": "it_da0dc6110f1178a4",
+      "source": "rss",
+      "title": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’",
+      "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors",
+      "summary": "After Apple sued OpenAI this summer, OpenAI has fired back with a countersuit of its own.",
+      "hot_score": 38.9491,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-11-28T17:46:47+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.929154+00:00",
+      "metrics": {
+        "rank_score": 0.6667
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_71c7aad5f1d4cec4": {
+      "id": "it_71c7aad5f1d4cec4",
+      "source": "rss",
+      "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
+      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations",
+      "summary": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously ), you're very likely to get a useful result, and you may even get one that's aesthetically impressive. Most importantly, because these images are defined using code you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model.\nPoster design with Gemini 4 Neon\nGemini 4 Neon is getting some buzz for its 2D design skills, so I decided to try it out in AI Studio starting with the prompt:\n\nCreate an SVG poster promoting the Kakapo recovery project, research details first, make the poster look really cool and give it a 1970s graphic design\n\nIt took some iteration, partly because AI Studio doesn't render SVGs, so the models there can't spot visual mistakes without assistance.\n\nMake the kakapo a bit more realistic, especially the face (image search for references)\n\nThen:\n\n[IMAGE] The text here doesn't fit the pill, fix it\n\nAnd:\n\n[IMAGE 2], [IMAGE 3] Also these\n\nHere's the full transcript , exported from AI Studio as Markdown because I couldn't find a way to share a session that didn't require a Google login to view.\nThe end result is pretty solid:\n\nAI Studio ran Google searches to find those numbers - I've checked and they are all correct. I like that it included red rimu tree fruit on the branch, since those are essential for the breeding season .\nWhether or not you like the poster, the key thing about it is that everything is editable . You can directly edit the text in the SVG, or you can open it in Inkscape or Adobe Illustrator or Boxy SVG and edit it visually.\nIt's not just SVG\nI have a well documented fondness for SVG generation, but it's not the only game in town.\nA model hooked up to a coding agent environment can execute code to generate images. This opens up a whole realm of possibilities - generated image files, HTML and CSS, 2D HTML Canvas elements, Blender scripts, WebGPU shaders, PDF... any image mechanism that can be represented by a file on disk or the output of a script can be targeted by a model with a coding agent.\nOne of the reasons vibe game development has exploded recently is that models like Claude Opus 5.5 and GPT-6 Astra and Gemini 4 Neon are capable of creating good-enough quality game assets - 3D models, textures, sprites, etc - entirely through writing code.\nBuilding them with code means that tweaking, reusing, and remixing them is a case of the model writing even more code.\nIn comparison to image models\nMost AI image generation tools use models that directly output bitmap graphics. Stable Diffusion, DALL-E, and Midjourney were early leaders in that space. The past ~15 months have seen the emergence of LLM-driven variants of this like Google's Nano Banana and OpenAI's ChatGPT Images. These have become competent at editing existing images and preserving details, which means you can iterate on a design over multiple conversation turns without it devolving into a mess.\nThey still have their limitations. They can produce weird glitches which become apparent when you zoom in on the details. They output text shapes directly from the model, which means you don't get the same guaranteed consistency that you would have with a real font-based typography system.\n\nThey are also inherently flat . You can describe changes you want in text, or draw annotations on an image to describe what you want, but you can't take control of an individual element or layer and directly manipulate it to get exactly what you want.\n\nUpdate : There has been innovation here that I was unaware of when I wrote this article. Ideogram 4.0 for example claims \"bounding-box layout control\" through structured JSON prompting.\n\nImages created through generated code solve all of those problems.\nIf you are generating photorealistic images then dedicated image models still have their place. For most of what I care about - explanatory diagrams, editable poster designs, UI components, visualizations, assets for games - code-driven images feel to me like a better bet.\nI thought Anthropic was at a disadvantage\nAfter Nano Banana and ChatGPT Images I thought Anthropic had a serious product gap on their hands.\nOpenAI and Google both had excellent image generation models as part of their product suites. They even had generative video models - Google still does with Veo and now Omni , OpenAI sunset Sora .\nThe business world still runs on PowerPoint, so if you're selling an enterprise contract having a great image generation model seemed to me like it would be an expected feature for many customers.\nThese days Claude can quite happily churn out visually compelling presentations and website designs, and Claude Design provides a full design system platform. All built around code-driven images!\nThis feels like another variant of the bitter lesson : I was convinced a specialist image model was necessary to serve customers with design problems. It turns out the text-output LLMs just kept getting more capable until they could handle visual design by writing code.\n\nTags: design , svg , ai , openai , generative-ai , llms , anthropic , claude , gemini , text-to-image , coding-agents",
+      "hot_score": 38.9388,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-11-28T17:45:40+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.921119+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_a51925584f282ba8": {
+      "id": "it_a51925584f282ba8",
+      "source": "hackernews",
+      "title": "Google adding official Google AI plan support to Pi coding agent",
+      "url": "https://github.com/earendil-works/pi/pull/12614",
+      "summary": "",
+      "hot_score": 37.0179,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-11-28T05:42:49+00:00",
+      "last_seen_at": "2026-11-28T23:52:17.023361+00:00",
+      "metrics": {
+        "points": 30,
+        "num_comments": 6
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_3973f080fe72e258": {
+      "id": "it_3973f080fe72e258",
+      "source": "rss",
+      "title": "Sakana AI’s CEO says its homegrown models are about more than Japan’s national security",
+      "url": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security",
+      "summary": "Sakana AI aims to strengthen Japan’s industrial competitiveness with homegrown AI models.",
+      "hot_score": 36.9608,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-11-28T14:00:00+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.929917+00:00",
+      "metrics": {
+        "rank_score": 0.3333
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_c1554ceee74e45d1": {
+      "id": "it_c1554ceee74e45d1",
+      "source": "rss",
+      "title": "datasette-charts-pie 0.1a0",
+      "url": "https://simonwillison.net/2026/Nov/28/datasette-charts-pie",
+      "summary": "Release: datasette-charts-pie 0.1a0\nI don't like pie charts or donut charts, so I left them out of datasette-charts - but then I needed to build a plugin to exercise the ability to add new chart types... and here we are!\n\n\n\n\n\n\n\nHere are live demos (in Datasette Lite) of Pie , Donut , Sunburst , Rose .\n\n\nTags: datasette-charts , datasette , visualization",
+      "hot_score": 33.5721,
+      "topic_id": "tp_93e951e14953",
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-11-28T06:28:23+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.922499+00:00",
+      "metrics": {
+        "rank_score": 0.6667
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_df37b0d32de3b65d": {
+      "id": "it_df37b0d32de3b65d",
+      "source": "rss",
+      "title": "200亿美元…史上最贵AI自媒体",
+      "url": "https://www.qbitai.com/2026/11/513577.html",
+      "summary": "这可能是有史以来，ROI（投资回报率）最高的个人博客。",
+      "hot_score": 33.5375,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-11-28T14:38:56+00:00",
+      "last_seen_at": "2026-11-28T23:52:16.930779+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "zh"
+    }
+  },
+  "meta": {
+    "mode": "hybrid",
+    "day": "2026-11-29",
+    "generated_at": "2026-11-28T23:52:57.351092+00:00",
+    "window": {
+      "since": "2026-11-27T23:52:09.630348+00:00",
+      "until": "2026-11-28T23:52:17.052249+00:00",
+      "hours": 24.0,
+      "since_local": "2026-11-28T07:52+08:00",
+      "until_local": "2026-11-29T07:52+08:00",
+      "tz": "Asia/Shanghai"
+    },
+    "analysis": {
+      "items": 43,
+      "scored": 43,
+      "topics": 1,
+      "new_entity_mention_rows": 54,
+      "state_items": 16
+    },
+    "llm": {
+      "degraded": false,
+      "degraded_reason": "",
+      "calls": 1
+    },
+    "collect": {
+      "ok_sources": 6,
+      "failed_sources": 1,
+      "skipped": 0,
+      "total_items": 103
+    },
+    "verify": {
+      "verified": 1,
+      "unverifiable": 0,
+      "deferred": 21,
+      "failed": 0,
+      "llm_calls": 1
+    },
+    "predictions": {
+      "total": 244,
+      "verified": 21,
+      "pending": 200,
+      "unverifiable": 23,
+      "hit_rate": 0.14285714285714285,
+      "weighted_score": 0.14285714285714285,
+      "brier": 0.31797619047619047
+    },
+    "prediction_generation": {
+      "mode": "hybrid",
+      "generated": 5,
+      "inserted": 5,
+      "dropped": [],
+      "llm_calls": 1,
+      "candidate_pool": 20,
+      "degraded": false,
+      "degraded_reason": ""
+    },
+    "brief": {
+      "max_items_per_section": 10,
+      "velocity_board_enabled": true,
+      "velocity_board_top_n": 5
+    },
+    "signals": {
+      "entities": 980,
+      "points": 1981,
+      "with_velocity": 129,
+      "insufficient": 112,
+      "cold_start": 739,
+      "min_window_hours": 6.0
+    },
+    "enhance_total": 27,
+    "enhanced": 27,
+    "enhance_skipped_count": 0,
+    "enhance_cache_hit": 10,
+    "enhance_cost_cny": 0.0076
+  }
+}
