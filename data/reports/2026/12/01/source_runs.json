@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-01",
+  "generated_at": "2026-12-01T08:41:10.279614+00:00",
+  "collected": true,
+  "sources": [
+    {
+      "source": "github_trending",
+      "status": "ok",
+      "item_count": 16,
+      "started_at": "2026-12-01T08:40:11.028254+00:00",
+      "finished_at": "2026-12-01T08:40:11.139150+00:00",
+      "error": null
+    },
+    {
+      "source": "arxiv",
+      "status": "ok",
+      "item_count": 60,
+      "started_at": "2026-12-01T08:40:11.063738+00:00",
+      "finished_at": "2026-12-01T08:40:11.859518+00:00",
+      "error": null
+    },
+    {
+      "source": "hf_papers",
+      "status": "ok",
+      "item_count": 50,
+      "started_at": "2026-12-01T08:40:11.064626+00:00",
+      "finished_at": "2026-12-01T08:40:16.101140+00:00",
+      "error": null
+    },
+    {
+      "source": "hackernews",
+      "status": "ok",
+      "item_count": 9,
+      "started_at": "2026-12-01T08:40:11.065342+00:00",
+      "finished_at": "2026-12-01T08:40:16.312520+00:00",
+      "error": null
+    },
+    {
+      "source": "reddit",
+      "status": "failed",
+      "item_count": 0,
+      "started_at": "2026-12-01T08:40:11.066092+00:00",
+      "finished_at": "2026-12-01T08:40:11.142776+00:00",
+      "error": "CollectorError: [reddit] 全部 subreddit 均失败（最后：HTTP 404）"
+    },
+    {
+      "source": "rss",
+      "status": "degraded",
+      "item_count": 37,
+      "started_at": "2026-12-01T08:40:11.066726+00:00",
+      "finished_at": "2026-12-01T08:40:20.066111+00:00",
+      "error": null
+    },
+    {
+      "source": "inbox",
+      "status": "degraded",
+      "item_count": 0,
+      "started_at": "2026-12-01T08:40:11.066947+00:00",
+      "finished_at": "2026-12-01T08:40:11.139260+00:00",
+      "error": null
+    }
+  ]
+}
