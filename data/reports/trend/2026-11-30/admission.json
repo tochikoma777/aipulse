@@ -1,0 +1,7 @@
+{
+  "level": "strict",
+  "max_structure_claims": 1,
+  "reason": "上期结构方向未延续（过度声称），下期只允许 1 条结构判断",
+  "based_on": "2026-11-01",
+  "verdict": "fail"
+}

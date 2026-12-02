@@ -1,0 +1,89 @@
+{
+  "topic": "开源项目：无板块按斜率收缩——真实迁移还是单日脉冲？",
+  "window_start": "2026-11-01",
+  "window_end": "2026-11-30",
+  "window_days": 30,
+  "evidence_count": 15,
+  "llm_calls": 9,
+  "attempts": 9,
+  "truncated": [],
+  "prompt_tokens": 23056,
+  "completion_tokens": 6586,
+  "cost_cny": 0.118568,
+  "failures": [],
+  "falsification_usable": 8,
+  "falsification_total": 8,
+  "statements": [
+    {
+      "persona": "optimist",
+      "invalid_reason": "",
+      "key_points": 3,
+      "cited_item_ids": 7,
+      "char_count": 586,
+      "falsification_violations": []
+    },
+    {
+      "persona": "skeptic",
+      "invalid_reason": "",
+      "key_points": 3,
+      "cited_item_ids": 9,
+      "char_count": 669,
+      "falsification_violations": []
+    },
+    {
+      "persona": "engineer",
+      "invalid_reason": "",
+      "key_points": 3,
+      "cited_item_ids": 5,
+      "char_count": 433,
+      "falsification_violations": []
+    },
+    {
+      "persona": "investor",
+      "invalid_reason": "",
+      "key_points": 3,
+      "cited_item_ids": 9,
+      "char_count": 706,
+      "falsification_violations": []
+    }
+  ],
+  "cross": [
+    {
+      "persona": "optimist",
+      "invalid_reason": "",
+      "challenges": 3,
+      "concessions": 1,
+      "cited_item_ids": 6
+    },
+    {
+      "persona": "skeptic",
+      "invalid_reason": "",
+      "challenges": 4,
+      "concessions": 1,
+      "cited_item_ids": 8
+    },
+    {
+      "persona": "engineer",
+      "invalid_reason": "",
+      "challenges": 4,
+      "concessions": 1,
+      "cited_item_ids": 9
+    },
+    {
+      "persona": "investor",
+      "invalid_reason": "",
+      "challenges": 4,
+      "concessions": 1,
+      "cited_item_ids": 8
+    }
+  ],
+  "moderator": {
+    "invalid_reason": "",
+    "consensus": 4,
+    "key_disagreements": 4,
+    "actionable_conclusions": 5,
+    "overall_confidence": 0.32,
+    "falsifications": 4,
+    "falsification_violations": []
+  }
+}

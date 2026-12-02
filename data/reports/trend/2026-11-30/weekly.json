@@ -1,0 +1,282 @@
+{
+  "schema_version": 2,
+  "window": {
+    "start": "2026-11-01",
+    "end": "2026-11-30",
+    "days": 30
+  },
+  "comparison": {
+    "start": "2026-11-01",
+    "end": "2026-11-30",
+    "days": 30
+  },
+  "headlines": [
+    "产业与新闻板块份额由11.3%升至18.3%，单月抬升7.02pp",
+    "连续在榜6天的三条同时跌出Top30，6天成本月在榜上限",
+    "rss来源条目5→8、github_trending热度份额44.7%→39.2%"
+  ],
+  "judgements": [
+    {
+      "key": "rising_topics",
+      "title": "上升主题",
+      "claim": "产业与新闻板块份额单月抬升7.02pp，斜率+0.58pp/天，为唯一明确上行板块。",
+      "cited_item_ids": [
+        "it_bac68c4c09ffe7d6",
+        "it_845006a01a25e866",
+        "it_60e7dd75a350a2fe"
+      ]
+    },
+    {
+      "key": "falling_topics",
+      "title": "降温主题",
+      "claim": "无板块按斜率收缩，降温体现为多条连续在榜5至6天后跌出Top30。",
+      "cited_item_ids": [
+        "it_7e3acd207369e7ad",
+        "it_ebfcd2cb02eb3c5c",
+        "it_b9769016e4b337b4"
+      ]
+    },
+    {
+      "key": "emerging_topics",
+      "title": "新进榜",
+      "claim": "新进榜以单日在榜的社区条目为主，开源侧长驻条目靠持续供给而非脉冲。",
+      "cited_item_ids": [
+        "it_2f3994a0ed282d9d",
+        "it_27d1d8a4f04e089d",
+        "it_f859b2d15e1457f4"
+      ]
+    },
+    {
+      "key": "structural_changes",
+      "title": "结构变化",
+      "claim": "热度份额由代码仓库来源向资讯类来源迁移，注意力集中度下降。",
+      "cited_item_ids": [
+        "it_bac68c4c09ffe7d6",
+        "it_845006a01a25e866"
+      ]
+    },
+    {
+      "key": "second_order_effects",
+      "title": "二阶影响",
+      "claim": "增量供给来自分散条目，策展排序权重被稀释，榜单型来源抗波动能力下降。",
+      "cited_item_ids": [
+        "it_a4e85f0863890b24",
+        "it_f7fc24d300640e30"
+      ]
+    },
+    {
+      "key": "prediction_review",
+      "title": "预言复盘",
+      "claim": "本周仅1条预言到期且落空，命中率0/1，其余147条待验证。",
+      "cited_item_ids": []
+    },
+    {
+      "key": "watchlist",
+      "title": "下期观察",
+      "claim": "下期核验长驻条目连续天数是否停在14天，以及同期进入者是否同步衰减。",
+      "cited_item_ids": [
+        "it_f09a3afb4ff397a9",
+        "it_f859b2d15e1457f4",
+        "it_27d1d8a4f04e089d"
+      ]
+    }
+  ],
+  "caveats": [
+    "对比区间 2026-11-01→2026-11-30（30 天，源集合同构；全窗口 30 天）",
+    "社区舆论：供给源 reddit 在 2026-11-18/2026-11-19/2026-11-20/2026-11-21/2026-11-22/2026-11-23/2026-11-24/2026-11-25/2026-11-26/2026-11-27/2026-11-28/2026-11-29/2026-11-30 整源 0 条（份额 0.4397→0.4244，斜率 +0.19pp/天 仅供参考）",
+    "2026-11-01 hf_papers：degraded，item_count=0",
+    "2026-11-02 arxiv：failed，item_count=0",
+    "2026-11-03 arxiv：failed，item_count=0",
+    "2026-11-04 arxiv：failed，item_count=0",
+    "2026-11-05 arxiv：failed，item_count=0",
+    "2026-11-07 arxiv：failed，item_count=0",
+    "2026-11-07 hf_papers：degraded，item_count=0",
+    "2026-11-08 arxiv：failed，item_count=0",
+    "2026-11-08 hf_papers：degraded，item_count=0",
+    "2026-11-09 arxiv：failed，item_count=0",
+    "2026-11-10 arxiv：failed，item_count=0",
+    "2026-11-11 arxiv：failed，item_count=0",
+    "2026-11-12 hf_papers：failed，item_count=0",
+    "2026-11-15 hf_papers：degraded，item_count=0",
+    "2026-11-16 hf_papers：degraded，item_count=0",
+    "2026-11-17 hf_papers：failed，item_count=0",
+    "2026-11-18 hf_papers：failed，item_count=0",
+    "2026-11-18 reddit：failed，item_count=0",
+    "2026-11-19 hf_papers：failed，item_count=0",
+    "2026-11-19 reddit：failed，item_count=0",
+    "2026-11-20 hf_papers：failed，item_count=0",
+    "2026-11-20 reddit：failed，item_count=0",
+    "2026-11-21 hf_papers：failed，item_count=0",
+    "2026-11-21 reddit：failed，item_count=0",
+    "2026-11-22 hf_papers：degraded，item_count=0",
+    "2026-11-22 reddit：failed，item_count=0",
+    "2026-11-23 hf_papers：degraded，item_count=0",
+    "2026-11-23 reddit：failed，item_count=0",
+    "2026-11-24 reddit：failed，item_count=0",
+    "2026-11-25 reddit：failed，item_count=0",
+    "2026-11-26 hf_papers：failed，item_count=0",
+    "2026-11-26 reddit：failed，item_count=0",
+    "2026-11-27 hf_papers：failed，item_count=0",
+    "2026-11-27 reddit：failed，item_count=0",
+    "2026-11-28 hf_papers：failed，item_count=0",
+    "2026-11-28 reddit：failed，item_count=0",
+    "2026-11-29 hf_papers：degraded，item_count=0",
+    "2026-11-29 reddit：failed，item_count=0",
+    "2026-11-30 hf_papers：failed，item_count=0",
+    "2026-11-30 reddit：failed，item_count=0"
+  ],
+  "segments": [
+    {
+      "key": "rising_topics",
+      "title": "上升主题",
+      "body": "产业与新闻板块在 2026-11-01→2026-11-30 的同构区间内份额由 0.113 升至 0.1832，首末差 +7.02pp，斜率 +0.58pp/天（20 天），方向以斜率为主；这一幅度意味着该板块在 30 天内从约每九条占一条升至接近每五条占一条，代表条目 it_bac68c4c09ffe7d6、it_845006a01a25e866、it_60e7dd75a350a2fe 同处这一上行段。相邻两日热度上升条目为零，说明上行是区间级别的份额抬升，而非单日脉冲。\n\n开源项目板块出现多组同步变化，但均未做显著性检验：21 条组 mean r=0.889、min r=-0.997、n_days=3~13，coherent=False，组内出现分化，不作同向解读，成员含 it_27d1d8a4f04e089d、it_f09a3afb4ff397a9；8 条组 mean r=0.873、n_days=3~4，coherent=False，同样只作分化处理，成员含 it_81446f2462dee9e2、it_ec8c7e5f32546a34；7 条组 mean r=0.875、min r=0.045、n_days=3~6，coherent=False，成员含 it_8292947de71d6092、it_8689a4b04d08f36d。仅 2 条组 coherent=True、n_days=5~5、mean r=0.888，可写「观察到同步变化」，成员 it_a4e85f0863890b24、it_f7fc24d300640e30；另一 2 条组 coherent=False、n_days=4~4，不作同向解读，成员 it_cdc5efdead963d80、it_d12395c2145ab2bb。\n\n社区舆论因 reddit 源自 2026-11-18 起连续整源 0 条，不对该板块作结构性趋势判断。",
+      "char_count": 773,
+      "cited_item_ids": [
+        "it_27d1d8a4f04e089d",
+        "it_60e7dd75a350a2fe",
+        "it_81446f2462dee9e2",
+        "it_8292947de71d6092",
+        "it_845006a01a25e866",
+        "it_8689a4b04d08f36d",
+        "it_a4e85f0863890b24",
+        "it_bac68c4c09ffe7d6",
+        "it_cdc5efdead963d80",
+        "it_d12395c2145ab2bb",
+        "it_ec8c7e5f32546a34",
+        "it_f09a3afb4ff397a9",
+        "it_f7fc24d300640e30"
+      ],
+      "boilerplate_hits": [],
+      "violations": [
+        "超出本节字数上限（773 > 600）"
+      ],
+      "llm_calls": 1,
+      "prompt_tokens": 2282,
+      "completion_tokens": 489,
+      "skipped_reason": ""
+    },
+    {
+      "key": "falling_topics",
+      "title": "降温主题",
+      "body": "本月无按斜率判定为份额下降的板块，降温主要体现在连续在榜后跌出 Top30 的条目上。it_7e3acd207369e7ad 连续在榜 5 天后于 11-19 跌出 Top30，最后热度 77.95，为这批条目中最高，说明其退榜并非热度绝对值偏低，而是相对位次被挤压。it_d12395c2145ab2bb 连续在榜 4 天，11-04 跌出时热度 81.61，高于上述条目，意味着短期高热度未能维持连续在榜。it_ebfcd2cb02eb3c5c 与 it_5f20605667d728f2 均为连续 6 天在榜后跌出，最后热度分别为 67.79 和 65.94，退榜时点分别在 11-06 与 11-19，显示 6 天是本月较常见的在榜上限。it_b9769016e4b337b4 同样连续 6 天，11-19 跌出时热度 54.03，处于这批条目的低位。it_99fbe7d0e939a8a8、it_55e52705c413dcb8 分别连续 5 天和 4 天后于 11-18、11-19 跌出，热度 58.49 与 71.45。it_cdc5efdead963d80 连续 4 天，11-04 跌出时热度 62.18。相邻两日热度下降幅度均在 0.03 量级，属噪声范围，不作趋势解读。社区舆论板块因 reddit 在 11-18 至 11-30 整源 0 条，不对其作结构性判断。",
+      "char_count": 538,
+      "cited_item_ids": [
+        "it_55e52705c413dcb8",
+        "it_5f20605667d728f2",
+        "it_7e3acd207369e7ad",
+        "it_99fbe7d0e939a8a8",
+        "it_b9769016e4b337b4",
+        "it_cdc5efdead963d80",
+        "it_d12395c2145ab2bb",
+        "it_ebfcd2cb02eb3c5c"
+      ],
+      "boilerplate_hits": [],
+      "violations": [],
+      "llm_calls": 1,
+      "prompt_tokens": 2391,
+      "completion_tokens": 399,
+      "skipped_reason": ""
+    },
+    {
+      "key": "emerging_topics",
+      "title": "新进榜",
+      "body": "11 月新进榜以社区舆论单日条目为主：8 条均为在榜 1 天、最长连续 1 天，热度从 it_2f3994a0ed282d9d 的 83.84 递减到 it_3168a8b0e795a1c5 的 54.35，首尾差 29.49，说明这批条目靠单点事件冲高、缺乏连续曝光支撑，只能作为观察，不能据此判断议题转向。开源项目侧则以反复进出为主：it_27d1d8a4f04e089d 与 it_f859b2d15e1457f4 均在榜 14 天、最长连续 13 天，连续天数占在榜天数 0.929，意味着其位置由持续供给维持而非脉冲式上榜；对比 it_e317aa5d77744524 在榜 7 天但最长连续仅 2 天（0.286），说明后者属于多次短暂回榜、稳定性明显偏弱。it_b72ae434cf4573bb 在榜 2 天、最长连续 1 天，热度 50.64，处于本组低位，暂不构成结构性信号。",
+      "char_count": 363,
+      "cited_item_ids": [
+        "it_27d1d8a4f04e089d",
+        "it_2f3994a0ed282d9d",
+        "it_3168a8b0e795a1c5",
+        "it_b72ae434cf4573bb",
+        "it_e317aa5d77744524",
+        "it_f859b2d15e1457f4"
+      ],
+      "boilerplate_hits": [],
+      "violations": [],
+      "llm_calls": 1,
+      "prompt_tokens": 1741,
+      "completion_tokens": 268,
+      "skipped_reason": ""
+    },
+    {
+      "key": "structural_changes",
+      "title": "结构变化",
+      "body": "产业与新闻板块份额斜率 +0.58pp/天（20 天，已排除 10 个板块空日），代表条目 it_bac68c4c09ffe7d6、it_845006a01a25e866、it_60e7dd75a350a2fe；同期 rss 来源条目 5→8、热度份额 0.113→0.1832，两者方向一致，推测该板块的份额抬升主要由 rss 侧供给扩张驱动，而非存量条目热度自然累积。下降侧按斜率判定为空，走平或采集异常的板块已剔除，因此本期不给出份额收缩的板块判断。\n\n来源构成上，github_trending 条目 13→11、热度份额 0.4472→0.3923，与 rss 的 0.113→0.1832 形成此消彼长；这一对比意味着头部热度正从单一代码仓库来源向资讯类来源分散，推测编辑口径下的注意力集中度在下降。hackernews 条目 11→11、热度份额 0.4174→0.4244，基本持平，未参与上述迁移。reddit 在 2026-11-18 至 11-30 整源 0 条，社区舆论板块不作任何结构性趋势判断。\n\n持续性分布为 1-2 天 538 条、3-4 天 19 条、≥5 天 25 条，窗口内最长连续在榜 14 天；短窗口条目占绝对多数，说明本期榜单以事件性条目为主，推测结构变化的可解释性更多来自来源侧而非条目自身生命周期。\n\n同步变化组 [section:开源项目] 成员 it_a4e85f0863890b24、it_f7fc24d300640e30，mean r=0.888、n_days=5，未做显著性检验，仅观察到同步变化，不作相关或共动解读。\n\n替代/背离关系：本期无可验证的替代/背离关系。",
+      "char_count": 661,
+      "cited_item_ids": [
+        "it_60e7dd75a350a2fe",
+        "it_845006a01a25e866",
+        "it_a4e85f0863890b24",
+        "it_bac68c4c09ffe7d6",
+        "it_f7fc24d300640e30"
+      ],
+      "boilerplate_hits": [],
+      "violations": [
+        "超出本节字数上限（661 > 600）"
+      ],
+      "llm_calls": 1,
+      "prompt_tokens": 2279,
+      "completion_tokens": 437,
+      "skipped_reason": ""
+    },
+    {
+      "key": "second_order_effects",
+      "title": "二阶影响",
+      "body": "推测部分：产业与新闻板块份额斜率 +0.58pp/天（it_bac68c4c09ffe7d6、it_845006a01a25e866、it_60e7dd75a350a2fe 为代表），若延续，受益方是能以低成本持续产出产业侧内容的聚合与编辑型来源，承压方是依赖单一高热条目的策展位——rss 条目 5→8、热度份额 0.113→0.1832，意味着增量供给更多来自分散条目而非头部集中，策展方的排序权重会被稀释。github_trending 热度份额 0.4472→0.3923，条目 13→11，说明榜单型来源的单位条目承载热度上升，其运营方在条目减少时反而更依赖少数高位项目，抗波动能力下降。\n\n开源项目组内 it_a4e85f0863890b24 与 it_f7fc24d300640e30 观察到同步变化（n_days=5，未做显著性检验），推测二者共享同一上游发布节奏，跟进方需按发布周期而非日频排期。\n\n持续性分布中 1-2 天条目 538 条、≥5 天 25 条，长尾占比极高，推测单条内容的边际曝光价值集中在少数长驻条目上，短周期条目的生产者议价能力弱。\n\n社区舆论板块因 reddit 整源 0 条，不作趋势判断。下一步看两点：一是产业与新闻斜率能否在源集合不变的前提下维持正值；二是开源项目组的同步变化在更长窗口是否仍成立。以上均为推测。",
+      "char_count": 551,
+      "cited_item_ids": [
+        "it_60e7dd75a350a2fe",
+        "it_845006a01a25e866",
+        "it_a4e85f0863890b24",
+        "it_bac68c4c09ffe7d6",
+        "it_f7fc24d300640e30"
+      ],
+      "boilerplate_hits": [],
+      "violations": [],
+      "llm_calls": 1,
+      "prompt_tokens": 2162,
+      "completion_tokens": 350,
+      "skipped_reason": ""
+    },
+    {
+      "key": "prediction_review",
+      "title": "预言复盘",
+      "body": "本周到期预言仅 1 条已验证：it_xxxxxxxx 关于 Anthropic 产品变更的判断落空（miss），命中率 0/1，其余 147 条待验证，最早到期 2026-11-20。",
+      "char_count": 83,
+      "cited_item_ids": [],
+      "boilerplate_hits": [],
+      "violations": [],
+      "llm_calls": 1,
+      "prompt_tokens": 788,
+      "completion_tokens": 51,
+      "skipped_reason": ""
+    },
+    {
+      "key": "watchlist",
+      "title": "下期观察",
+      "body": "下期观察聚焦三个可核验对象。其一，[it_f09a3afb4ff397a9] 已连续在榜 14 天，是当前长榜中驻留最久的一条；若 11-30 后其连续天数停在 14 不再增长、且单日热度跌破 83.84 这一新进榜门槛，则“长榜条目具备持续吸附力”的判断被证伪。其二，[it_2f3994a0ed282d9d] 在 11-30 单日热度 83.84、在榜仅 1 天，与 [it_710c39fdd7860464] 的 83.25 相差 0.59，意味着两条新进榜条目热度几乎贴平、尚无分层；若后续 5 天内前者连续在榜天数升至 3 天以上而后者停在 1 天，则“新进榜热度不可延续”被证伪。其三，[it_f859b2d15e1457f4] 与 [it_27d1d8a4f04e089d] 同为连续 13 天，二者天数完全一致（13→13），说明这一批长榜条目是同期进入、节奏同步；若 12 月上旬两者连续天数出现 2 天以上分叉，则“同期进入者同步衰减”被证伪。上述均为推测，需以逐日在榜记录复核。",
+      "char_count": 415,
+      "cited_item_ids": [
+        "it_27d1d8a4f04e089d",
+        "it_2f3994a0ed282d9d",
+        "it_710c39fdd7860464",
+        "it_f09a3afb4ff397a9",
+        "it_f859b2d15e1457f4"
+      ],
+      "boilerplate_hits": [],
+      "violations": [],
+      "llm_calls": 1,
+      "prompt_tokens": 1083,
+      "completion_tokens": 318,
+      "skipped_reason": ""
+    }
+  ],
+  "llm": {
+    "calls": 8,
+    "attempts": 8,
+    "truncated_segments": [],
+    "prompt_tokens": 16246,
+    "completion_tokens": 2898,
+    "cost_cny": 0.076576,
+    "model_tier": "strong"
+  }
+}
