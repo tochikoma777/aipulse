@@ -1,0 +1,938 @@
+{
+  "date": "2026-12-02",
+  "headline": "「苦涩教训」从模型蔓延到智能体外壳：手写提示与工具编排正被通用方法反噬",
+  "headline_item_id": "it_4ac4d49fac1a6bad",
+  "overview_bullets": [
+    {
+      "icon": "🤖",
+      "topic": "外壳退场",
+      "text": "Freehand 把 Sutton 的「苦涩教训」搬到 agent harness 上：主流外壳替模型做的提示规定与工具编排决策，正被更通用的方法逐步吃掉，工程护城河在缩水。"
+    },
+    {
+      "icon": "🛠️",
+      "topic": "技能即产品",
+      "text": "GitHub 趋势被 Claude Code「技能包」刷屏——BugHunter 82 个技能、superpowers 方法论、last30days 跨平台调研，说明当下最热的开源不是模型而是可插拔的 agent 技能层。"
+    },
+    {
+      "icon": "📄",
+      "topic": "视频即渲染",
+      "text": "多篇论文把视频生成重新拆成「场景构建 + 渲染」两段（Video Models as Generative Renderers、DominoPlanner、VideoRSI），图形学管线正在回流进生成模型。"
+    },
+    {
+      "icon": "📉",
+      "topic": "缓存成本",
+      "text": "Claude 5 分钟 prompt 缓存对 GPT 30 分钟缓存的对比被顶上 HN，长会话与停顿的隐性成本开始成为选型变量，而非只看单价。"
+    },
+    {
+      "icon": "🔐",
+      "topic": "红队工具化",
+      "text": "BugHunter 把 681 份披露报告模式固化成 24 类漏洞攻击矩阵，安全攻防正在被包装成 agent 可直接调用的技能资产。"
+    }
+  ],
+  "executive_summary": "今天的主线不是新模型，而是「谁来决定模型怎么干活」——外壳、技能、缓存策略这些中间层正在被重新定价，而视频与科研 agent 则在把可验证性当作下一块硬骨头。",
+  "editor_note": {
+    "core": "今天最该记住的是 Freehand 的判断：agent 外壳里那些手工写死的提示与工具编排，正重演预训练时代的「苦涩教训」。原因是模型能力一旦通用化，任何替模型做决定的中间层都会变成负债而非资产——这直接威胁当前一大批靠 harness 工程吃饭的产品。",
+    "cross_signal": "三条线互相印证：Freehand 说外壳该瘦身，GitHub 趋势却在疯狂堆技能包（BugHunter 82 技能、superpowers、CLI-Anything），而论文侧 Sage-Med-Harness、WorldOlympiad 2.0 又在造更复杂的 harness。同一件事，一边在拆、一边在建，说明「外壳」的价值正在从固定编排转向可被模型自行调用的能力供给。",
+    "counterintuitive": "最反直觉的是：热度最高的开源项目几乎全是 Claude Code 的技能包与插件，而不是模型或框架——生态的注意力已经从「谁的模型强」错位到「谁给 agent 配的工具多」，这类项目的实际长期价值大概率被高估。",
+    "risk": "最大的盲点是可验证性赤字：LegoReview 明确指出代码评审的开放式自然语言结论难以验证，而大量 agent 技能包（尤其红队类）把攻击模式固化成可调用资产，一旦被滥用或误用，防护方拿不出可验证的评测标准。缓存对比帖缺乏正文，也提醒我们别把社区热度当作实测结论。"
+  },
+  "contradictions": [
+    "Freehand 主张 harness 应减少对模型的预设干预，而同日多篇论文（Sage-Med-Harness、WorldOlympiad 2.0、ProxyVerse-15K 的 harness distillation）恰恰在构建更重的 harness，方向相反。",
+    "开源社区把 agent 能力封装成大量固定技能与斜杠命令，与「苦涩教训」所批评的「把知识写进系统终将被通用方法超越」直接冲突。"
+  ],
+  "underrated": [
+    "Zero-Data On-Policy Self-Evolution of Large Language Models：零数据自进化，若成立将绕开数据瓶颈，热度仅 60。",
+    "LegoReview: Scaling Code Review Data with Verification from Pull Request Histories：coding agent 普及后代码评审数据规模化是被低估的刚需。",
+    "InsightPro: Condensed Domain Knowledge as a First Step toward Autonomous Research：把领域知识压缩作为自主研究第一步，路线朴素但可能是科研 agent 的真正入口。",
+    "LeanWAM: Lean Imagination for Efficient World Action Model Training：世界动作模型的训练效率问题，比刷榜更影响机器人落地。",
+    "Claude 5-minute prompt cache vs GPT 30-minute cache：缓存时长差异对长会话成本结构的影响，被当作八卦而非工程参数讨论。"
+  ],
+  "sections": [
+    {
+      "name": "开源项目",
+      "summary": "开源热度集中在 agent 技能层与知识基础设施，模型本身反而缺席。",
+      "item_ids": [
+        "it_27d1d8a4f04e089d",
+        "it_8d57cc2cadedeb4f",
+        "it_f859b2d15e1457f4",
+        "it_c75fda64510b4a09",
+        "it_f09a3afb4ff397a9",
+        "it_4fa2765666515d8e",
+        "it_1f28a16c9fe19cbe",
+        "it_d41f86253f9f730f"
+      ]
+    },
+    {
+      "name": "论文与研究",
+      "summary": "研究侧两股力量：视频/世界模型向可验证、可分解的渲染管线收敛，agent 侧则押注自进化与评测器进化。",
+      "item_ids": [
+        "it_4ac4d49fac1a6bad",
+        "it_289fb7ed966f8a62",
+        "it_a46dc7cc750fbf88",
+        "it_45bdd77099745c1b",
+        "it_94671384b0ab3fad",
+        "it_6bf4c858759a2a3f",
+        "it_e0ed6cd773d93d5c",
+        "it_ef4b9a3e653a639e",
+        "it_7b22ea1eaf75d4dc",
+        "it_7b3ee3a7476dcaf4",
+        "it_7d5e3ffdec02fe20",
+        "it_a7019ec33acacde5",
+        "it_990fd189a34a7588",
+        "it_2e41190de8a73e83",
+        "it_9d2615ed3d82d942",
+        "it_78f8a6a5b35a1757",
+        "it_a08a8c6df39d4d39",
+        "it_16d36ddcfeb31920",
+        "it_432a8d7e348a1e50",
+        "it_00943137e6e20235",
+        "it_813d19adef6db8ff"
+      ]
+    },
+    {
+      "name": "社区舆论",
+      "summary": "HN 讨论聚焦 prompt 缓存的停顿成本，实用主义压过模型榜单。",
+      "item_ids": [
+        "it_a20805e4e2a8c492"
+      ]
+    },
+    {
+      "name": "产业与新闻",
+      "summary": "今日无独立产业新闻条目，产业信号主要隐含在开源与论文的工程化取向中。",
+      "item_ids": []
+    }
+  ],
+  "comments": [
+    {
+      "item_id": "it_27d1d8a4f04e089d",
+      "one_liner": "一个面向漏洞挖掘与外部红队工作的 Claude Code 技能包，包含 82 个技能、15 个 slash 命令，以及覆盖 24 类核心漏洞的 681 条已披露报告模式。",
+      "why": "把 681 份已披露漏洞报告提炼成 82 个可复用技能，等于把红队经验从个人手艺变成可安装的资产，安全团队的门槛被拉低，同时攻击方也能直接取用。",
+      "stance": "攻防知识打包成技能包是双刃剑，公开分发等于给防守方补课的同时给攻击方发教材，收益取决于谁先用上。"
+    },
+    {
+      "item_id": "it_8d57cc2cadedeb4f",
+      "one_liner": "firecrawl 是一个面向 AI agent 的知识基础设施，通过单一 API 提供搜索、抓取并接入 550 多家数据源的能力。",
+      "why": "把搜索、抓取与 550+ 数据源统一到一个 API，等于把 agent 的数据接入层标准化，下游自建爬虫与数据管道的团队会被直接替代。",
+      "stance": "数据接入正在被收编成基础设施，自研爬虫的性价比归零。"
+    },
+    {
+      "item_id": "it_f859b2d15e1457f4",
+      "one_liner": "obra/superpowers 是一套面向 AI agent 的技能框架与软件开发方法论",
+      "why": "把 agent 技能封装成可复用的方法论框架，等于给『提示词工程』补上工程规范，团队协作时技能可以像依赖包一样被版本化和审查。",
+      "stance": "技能框架会像当年的 lint 规则一样成为标配，不采用的一方会在多人协作中先乱。"
+    },
+    {
+      "item_id": "it_c75fda64510b4a09",
+      "one_liner": "一套面向 Claude Code、Codex、Cursor 等 AI 编程工具的编辑级图表设计规范，涵盖 45 种图表类型，输出自包含的 HTML + SVG，不使用阴影，也不依赖 Mermaid。",
+      "why": "把图表生成从 Mermaid 的通用语法里剥离出来，做成面向多个编码代理的固定 45 类版式，输出自包含 HTML+SVG，使代理产出的图能直接进排版流程而不必二次清洗。",
+      "stance": "对 Mermaid 默认审美的正面反叛，宁可牺牲灵活性也要换可控的编辑级视觉质量。"
+    },
+    {
+      "item_id": "it_f09a3afb4ff397a9",
+      "one_liner": "一个 AI agent skill，可跨 Reddit、X、YouTube、HN、Polymarket 和网页调研任意主题，并汇总成有依据的摘要。",
+      "why": "把跨 Reddit、X、YouTube、HN、Polymarket 的检索与综合打包成一个代理技能，等于把\"多源调研\"从人工流程降级为一次调用，调研的可信度开始取决于聚合口径而非检索能力。",
+      "stance": "有用但危险：多源汇总容易制造虚假共识，Polymarket 赔率混进事实摘要尤其需要标注来源权重。"
+    },
+    {
+      "item_id": "it_4fa2765666515d8e",
+      "one_liner": "Ghost-Downloader-3 是一款开源的多功能下载器桌面应用",
+      "why": "下载器把多协议、多源聚合进单一客户端，用户不再为不同站点装不同工具，边缘工具类软件的整合窗口正在关闭。",
+      "stance": "集大成者往往也是最后一款——这类工具的价值在于终结选择困难，而非创新。"
+    },
+    {
+      "item_id": "it_1f28a16c9fe19cbe",
+      "one_liner": "HKUDS 开源项目 CLI-Anything，旨在让所有软件都具备 Agent 原生能力，并提供 CLI-Hub 入口。",
+      "why": "把任意软件包装成 agent 可直接调用的 CLI 接口，等于给智能体生态补上统一的执行层，工具厂商的接入成本从定制 SDK 降为一条命令行。",
+      "stance": "方向对，但 CLI 作为 agent 接口的稳定性与权限边界远未解决，先别急着把生产环境交出去。"
+    },
+    {
+      "item_id": "it_d41f86253f9f730f",
+      "one_liner": "开源 AI 视频剪辑桌面工具，可将播客、访谈、课程等长视频自动剪成适配抖音、小红书、TikTok、Reels 与 YouTube Shorts 的短视频，并生成字幕、封面和发布文案",
+      "why": "把长视频切条、字幕、封面、发布文案打包成本地桌面工具，内容团队的分发成本从人力工时压到一次点击，且素材不出本机。",
+      "stance": "开源本地化剪辑工具会先吃掉中小创作者的外包剪辑预算，平台侧的搬运内容将更泛滥。"
+    },
+    {
+      "item_id": "it_4ac4d49fac1a6bad",
+      "one_liner": "一篇论文，指出「苦涩的教训」已延伸到 agent harness 领域：主流 harness 替模型预设了大量决策，而通用方法终将超越这些人工设计。",
+      "why": "把「苦涩教训」从模型层搬到智能体框架层：提示词与工具编排里手写的先验会被通用方法吃掉，靠精心调校 harness 建立的产品壁垒随之贬值。",
+      "stance": "框架层的工程护城河被高估了，押注提示词工程的公司该重新算账。"
+    },
+    {
+      "item_id": "it_289fb7ed966f8a62",
+      "one_liner": "一篇综述，讨论视频模型正演变为生成式渲染器，把场景构建与像素渲染重新分离，并梳理其基础、接口与系统。",
+      "why": "视频生成重新拆成「场景描述」与「渲染」两段，控制权从端到端模型上移到上游接口，内容与运镜可被单独编程和复用。",
+      "stance": "这是视频生成走向可工程化的正确一步，端到端黑箱叙事该退场了。"
+    },
+    {
+      "item_id": "it_a46dc7cc750fbf88",
+      "one_liner": "提出 Sage-Med-Harness，用可共同演化的组件生态来扩展医疗 agent，免去跨领域资源与运行时控制的手工配置。",
+      "why": "把医疗智能体的框架配置从手工调参变成可共演化的组件生态，跨科室、跨资源的规模化部署不再卡在人工适配这一环。",
+      "stance": "医疗智能体的瓶颈在集成而非模型，这类组件化路线比再刷一个基准更有价值。"
+    },
+    {
+      "item_id": "it_45bdd77099745c1b",
+      "one_liner": "提出 CohereWorld，用强化学习后训练加两类一致性奖励，提升交互式视频世界模型在视角变化与长时探索中的空间与长程一致性。",
+      "why": "用强化学习奖励直接约束视角变化后的场景身份与几何一致性，交互式世界模型的长时探索不再越走越漂。",
+      "stance": "一致性是世界模型能否用于训练与仿真的门槛，用奖励硬约束比堆数据更对症。"
+    },
+    {
+      "item_id": "it_94671384b0ab3fad",
+      "one_liner": "提出 EvalOpt，借助人类偏好反馈演化评估器，用于开放式任务的多维度质量评判。",
+      "why": "让评估器本身随人类偏好演化，开放式任务的评分不再依赖静态代理指标，评估与被评估对象同步迭代。",
+      "stance": "评估器会变成可训练资产，静态基准的时代正在结束。"
+    },
+    {
+      "item_id": "it_6bf4c858759a2a3f",
+      "one_liner": "提出 Sage-Interaction，一个全双工交互的全能模型，可在实时对话的同时把长耗时任务委派给 agent 执行。",
+      "why": "把全双工实时对话与长任务委派合进同一个模型，助手不必在「陪聊」和「干活」之间二选一，交互延迟与任务时长解耦。",
+      "stance": "对话式助手与智能体不该是两个产品，这个合并方向是对的。"
+    },
+    {
+      "item_id": "it_e0ed6cd773d93d5c",
+      "one_liner": "提出 DominoPlanner，让视频生成中的物理动力学可编程，从而建模复杂物理交互及其因果依赖。",
+      "why": "把物理因果依赖做成可编程接口，视频生成从「看起来像」转向「按指定因果链演化」，可控性从外观下沉到动力学。",
+      "stance": "物理可控才是视频生成进入仿真与影视管线的入场券，外观控制已经饱和。"
+    },
+    {
+      "item_id": "it_ef4b9a3e653a639e",
+      "one_liner": "提出 LeanWAM，通过精简想象过程降低 world action model 训练中未来视觉预测的开销。",
+      "why": "压缩世界动作模型中的未来想象开销，机器人策略训练不再被视频骨干的推理成本拖住，训练预算转向真实动作数据。",
+      "stance": "砍掉冗余想象是务实之举，世界模型该为动作服务而不是炫技。"
+    },
+    {
+      "item_id": "it_7b22ea1eaf75d4dc",
+      "one_liner": "提出 VideoRSI，用可验证的自我改进方法提升 code-to-video 生成中 3D 场景程序的质量。",
+      "why": "给代码到视频的生成引入可验证的自改进闭环，LLM 导演写的场景程序能被自动检验，自我提升不再依赖人工打分。",
+      "stance": "可验证性是自改进的唯一可信基础，这条路线比无监督自博弈靠谱得多。"
+    },
+    {
+      "item_id": "it_7b3ee3a7476dcaf4",
+      "one_liner": "提出 LIFE-VLR，重新审视视觉潜在推理中隐状态的提取位置、跨步变化与读出方式等基本假设。",
+      "why": "拆解视觉潜在推理中「在哪取、要不要变、读什么」三个未经验证的假设，多模态推理的设计空间从直觉走向可检验。",
+      "stance": "该领域大量结论建立在未受检验的默认设定上，这篇的质疑比又一个新模块更有价值。"
+    },
+    {
+      "item_id": "it_a20805e4e2a8c492",
+      "one_liner": "对比 Claude 的 5 分钟 prompt cache 与 GPT 的 30 分钟缓存，讨论对话停顿带来的成本差异",
+      "why": "提示缓存的存活时长直接决定多轮对话、agent 循环和批处理流水线在停顿后是否要重新付全额输入 token 费用，6 倍差距把「暂停成本」从工程细节变成架构选型变量，长间隔工作流的团队会因此重新分配模型预算。",
+      "stance": "缓存时长是实打实的成本杠杆，但把 5 分钟对 30 分钟当成模型优劣来比是错位的——这是产品定价策略的差异，不是能力差异，谁按标题党结论选型谁吃亏。"
+    }
+  ],
+  "stats": {
+    "total_items": 30,
+    "by_section": {
+      "开源项目": 8,
+      "论文与研究": 21,
+      "社区舆论": 1,
+      "产业与新闻": 0
+    },
+    "top_entities": [
+      "智能体",
+      "推理",
+      "Qwen",
+      "强化学习",
+      "开源模型",
+      "多模态",
+      "Claude"
+    ]
+  },
+  "items": {
+    "it_4ac4d49fac1a6bad": {
+      "id": "it_4ac4d49fac1a6bad",
+      "source": "hf_papers",
+      "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+      "url": "arxiv:2612.02442",
+      "summary": "The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually outgrown by general methods. We show that this lesson has now come to agent harnesses. Mainstream harnesses decide a great deal on the model's behalf -- prompts prescribe how to approach a task, tool suites and timeouts fix how to act, and threshold compaction decides what to remember -- and every such decision is fixed before the model has seen the task. For weaker models these presets are a crutch; for frontier models they become a cage. We introduce Freehand, a general-purpose harness built on one rule: give the model a shell, its own memory, and a meter -- and let it decide everything else. Across five domains and three frontier model families, Freehand is better, cheaper, and faster at the same time. It outscores the first-party harness of every model (Codex, Claude Code, and Gemini CLI) in all 11 settings, by 5.1 points on average at 49% lower cost, and runs fastest on average: in a controlled side-by-side rerun, each of the other harnesses takes 17-62% longer. It also outperforms OpenCode, Pi, DeepSeek Harness, and a bash-only harness that still fixes its workflow and timeouts, while with lower-tier models the first-party harnesses win again. As models grow stronger, the best harness is the one that decides the least. Code: https://github.com/microsoft/FreeHand",
+      "hot_score": 80.4106,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-11-30T19:00:00+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.167627+00:00",
+      "metrics": {
+        "num_comments": 3,
+        "upvotes": 132
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_a20805e4e2a8c492": {
+      "id": "it_a20805e4e2a8c492",
+      "source": "hackernews",
+      "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+      "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+      "summary": "",
+      "hot_score": 80.2953,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-01T16:27:59+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.111926+00:00",
+      "metrics": {
+        "points": 432,
+        "num_comments": 194
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_289fb7ed966f8a62": {
+      "id": "it_289fb7ed966f8a62",
+      "source": "hf_papers",
+      "title": "Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond",
+      "url": "arxiv:2612.02428",
+      "summary": "Computer graphics separates building a scene from rendering it into pixels, whereas early text-to-video models folded both tasks into one generator. Recent systems are separating them again: what a video contains and how it unfolds are increasingly specified upstream -- through detailed prompts, reference images and clips, or spatial proxies from artists, programs, game engines, and simulators -- leaving the video model to preserve what is specified and fill in the remaining visual detail. We call video models used this way generative renderers, and argue that video generation is shifting from open-ended content invention toward faithful conditional rendering. We organize external inputs along a specification ladder: text prompts (tier 0), subject references (tier 1), combinations of images, clips, audio, and timed text (tier 2), and externally constructed structure (tier 3), supplied as a fixed clip before generation (3a) or streamed from an evolving state (3b). Synthesizing over 340 works and comparing 72 representative systems across tiers 1-3, we examine why this shift is happening now (physics, memory, iteration cost), why completing coarse proxies generatively remains attractive where rasterization requires finished 3D assets, and what separates 2026 systems from 2023 pipelines: persistent programmatic state, native clay references in commercial models, and real-time streaming. We then review interfaces, proxy interpretation, training, streaming, adherence evaluation, and the conditions under which this separation would fold back toward end-to-end generation.",
+      "hot_score": 79.4106,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-11-30T19:00:00+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.175292+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 114
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_27d1d8a4f04e089d": {
+      "id": "it_27d1d8a4f04e089d",
+      "source": "github_trending",
+      "title": "elementalsouls/Claude-BugHunter",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "summary": "A Claude Code skill bundle for bug hunting and external red-team work - 82 skills, 15 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
+      "hot_score": 77.0004,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-11-15T23:03:21.804510+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.148316+00:00",
+      "metrics": {
+        "stars_total": 32691,
+        "stars_in_window": 2029,
+        "forks": 3276,
+        "streak_days": 13
+      },
+      "streak_days": 13,
+      "language": "Python"
+    },
+    "it_a46dc7cc750fbf88": {
+      "id": "it_a46dc7cc750fbf88",
+      "source": "hf_papers",
+      "title": "Sage-Med-Harness: Scaling Medical Agents with a Co-Evolving Component Ecosystem",
+      "url": "arxiv:2612.02356",
+      "summary": "Artificial intelligence (AI) co-scientists and co-clinicians are rapidly advancing across biomedical research and clinical care. However, scaling such agents to diverse medical tasks is hindered by manual harness configuration across domain resources and runtime controls. Here we introduce Sage-Med-Harness, an open framework that builds medical agents on demand by pairing a unified component ecosystem with a co-evolving harness composer. The ecosystem standardizes over 10,000 medical components, combining open-source domain resources with runtime controls extracted from published studies. It audits each component for runnability and safety, and links dependencies, compatibility, and alternatives in a relation graph. For each task, the composer queries this graph to assemble a candidate agent, and an independent evaluator reviews trial runs to guide revisions before verified configurations return to the ecosystem for reuse. We applied Sage-Med-Harness in five case studies spanning cancer target prioritization, clinical trial analysis, viral genomics, clinical diagnosis, and digital pathology. Notably, assembled agents surpassed the per-rank best of 74 nucleotide foundation models across all five viral taxonomic ranks on ViroBench (85.8% versus 76.0% Macro-F1), and reproduced AI-based PD-L1 whole-slide scoring with 0.930 intraclass correlation against pathologist scores. More broadly, Sage-Med-Harness turns community-wide biomedical advances and verified workflows into an open, continually evolving foundation for generalist medical AI.",
+      "hot_score": 76.4106,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-11-30T19:00:00+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.190329+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 49
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_45bdd77099745c1b": {
+      "id": "it_45bdd77099745c1b",
+      "source": "hf_papers",
+      "title": "CohereWorld: Reinforcing Spatial and Long-Horizon Consistency in Interactive World Models",
+      "url": "arxiv:2612.02452",
+      "summary": "Interactive video world models often struggle to preserve scene identity and geometry across viewpoint changes and extended exploration. We present CohereWorld, a reinforcement learning post-training framework that introduces two complementary rewards for spatial and long-horizon consistency. The Cross-Action Branch Consistency Reward aligns jointly visible scene content across noise-matched action branches from a shared history, while the Long-Horizon Loop Consistency Reward evaluates scene recovery at pose-matched revisits along closed camera trajectories. Both rewards combine semantic and geometric feedback, with cross-action supervision additionally anchoring information preservation to the last history observation. Together with action-following and visual-quality feedback, they form a three-level reward framework. Stagewise reward training progresses from action-and-quality warm-up to cross-action training and then loop training, with no reward evaluation or optimization at inference. We further introduce CohereBench and the accompanying CohereData to support consistency training and evaluate cross-action scene preservation and single- and repeated-loop consistency over short, medium, and long horizons. Experiments demonstrate leading cross-action and loop consistency on CohereBench and improved subject and background consistency on VBench. Systematic ablations validate the benefits of our consistency rewards and stagewise training.",
+      "hot_score": 74.4106,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-11-30T19:00:00+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.160200+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 34
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_94671384b0ab3fad": {
+      "id": "it_94671384b0ab3fad",
+      "source": "hf_papers",
+      "title": "EvalOpt: Evolving Evaluators for Open-Ended Tasks with Human Feedback",
+      "url": "arxiv:2612.02431",
+      "summary": "Evaluating open-ended outputs requires task-dependent judgments across multiple aspects of quality that must be balanced in context. Existing proxy metrics and model-based evaluators do not consistently align with human preferences. Although humans can often identify the better of two outputs, converting those judgments into an effective evaluation procedure remains difficult. We present EvalOpt, a framework that evolves evaluators for open-ended tasks from human feedback while keeping base-model weights fixed. EvalOpt combines disagreement-based preference mining with depth-first evaluator evolution. It maintains a promising improvement direction across revisions until diagnostics support moving on or a rejection or resource limit is reached, while unsuccessful candidates guide further revisions without replacing the best evaluator retained on validation data. Across 19 domains, EvalOpt achieves 69.6% held-out decisive-pair accuracy, outperforming the initial Seed evaluator and GEPA, the strongest baseline, by 8.0 and 5.5 percentage points under matched feedback and search budgets. On four analysis domains, it exceeds fixed-patience continuation by 3.9 points, while preference mining improves over random sampling by 1.8 points in existing-label replay at the same feedback budget. Independent blinded judgments favor EvalOpt-guided over Seed-guided outputs at tie-aware preference rates of 60.8% for critique-guided refinement and 59.1% for reward-guided training.",
+      "hot_score": 73.4106,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-11-30T19:00:00+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.215191+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 61
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_8d57cc2cadedeb4f": {
+      "id": "it_8d57cc2cadedeb4f",
+      "source": "github_trending",
+      "title": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "summary": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "hot_score": 72.672,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-11-20T00:47:06.445974+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.151792+00:00",
+      "metrics": {
+        "stars_total": 215029,
+        "stars_in_window": 1241,
+        "forks": 11460,
+        "streak_days": 13
+      },
+      "streak_days": 13,
+      "language": "TypeScript"
+    },
+    "it_6bf4c858759a2a3f": {
+      "id": "it_6bf4c858759a2a3f",
+      "source": "hf_papers",
+      "title": "Sage-Interaction, an Omni Interaction Model with Agentic Task Delegation",
+      "url": "arxiv:2612.02084",
+      "summary": "Assistants for everyday life and scientific work must engage with users in real time while carrying out tasks that can take substantially longer than a conversational response. We present Sage-Interaction, an interaction omni-model that combines full-duplex communication with agentic task delegation through asynchronous background execution. To train Sage-Interaction, we develop a role-playing multi-agent system that generates interaction data from real-world scenarios, such as travel planning and scientific calculation. We further introduce an asymmetric objective for audio-video supervision to account for denser audio signals and sparser video signals. At inference time, a real-time frontend delegates longer-running tasks to a backend while continuing to interact with the user; the frontend then incorporates returned results into the ongoing conversation. Across full-duplex audio evaluations, Sage-Interaction achieves state-of-the-art performance on FD-Bench V1.5 with an aggregate score of 80.73 and a turn-taking latency of 1.29 seconds. It also achieves strong performance on streaming video understanding, leading open-source video models. On agentic tasks, it achieves state-of-the-art delegation F1 on Daily Delegation, with a time-to-speech latency of 1.02 seconds.",
+      "hot_score": 72.4106,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-11-30T19:00:00+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.216503+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 56
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_f859b2d15e1457f4": {
+      "id": "it_f859b2d15e1457f4",
+      "source": "github_trending",
+      "title": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "summary": "An agentic skills framework & software development methodology that works.",
+      "hot_score": 70.6667,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-15T14:47:23.502377+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.149085+00:00",
+      "metrics": {
+        "stars_total": 331126,
+        "stars_in_window": 2028,
+        "forks": 29635,
+        "streak_days": 15
+      },
+      "streak_days": 15,
+      "language": "Shell"
+    },
+    "it_e0ed6cd773d93d5c": {
+      "id": "it_e0ed6cd773d93d5c",
+      "source": "hf_papers",
+      "title": "DominoPlanner: Making Physical Dynamics Programmable in Video Generation",
+      "url": "arxiv:2612.02403",
+      "summary": "Physically grounded video generation aims to synthesize visually realistic videos that faithfully obey physical laws. While existing approaches offer effective control over appearance and coarse motion, they struggle to model complex physical interactions and their underlying causal dependencies. To address this deficiency, we propose DominoPlanner, a framework that learns to compose code tools into physically grounded, executable plans, explicitly computing interactions and coordinating dependent events prior to video synthesis. To turn these symbolic plans into reliable generator inputs, we introduce PhyHarness to execute each plan and verify it against event specifications. It then routes the resulting numerical, structural, and appearance controls into frozen video generators across diverse conditioning modes. Training a planner to produce the verifiable plans requires supervision over tool execution. Therefore, we curate DominoPlanner-100K, a dataset of verified code tool trajectories and routing decisions. With it, we employ supervised finetuning to bootstrap tool composition and reinforcement learning to further refine decisions via solver feedback and selective video rollouts. Extensive experiments on PhyGenBench, VideoPhy-2, and the VBench-2.0 physics suite demonstrate consistent improvements across diverse general video generation backbones. To further evaluate cascading causal interactions beyond single events, we propose DominoChainBench, a benchmark of multistage event chains on which our method achieves substantial gains in causal consistency. In essence, physical reasoning becomes a policy over executable controls, shifting causal dynamics from implicit pixel prediction to verifiable code execution.",
+      "hot_score": 70.4106,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-11-30T19:00:00+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.181038+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 21
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_ef4b9a3e653a639e": {
+      "id": "it_ef4b9a3e653a639e",
+      "source": "hf_papers",
+      "title": "LeanWAM: Lean Imagination for Efficient World Action Model Training",
+      "url": "arxiv:2612.02077",
+      "summary": "World action models (WAMs) typically leverage pretrained video generation backbones to couple robot action prediction with future visual dynamics modeling, enabling policies to anticipate how the environment may evolve. Although WAMs differ in how predicted futures are used at inference, future visual prediction remains a common training objective that encourages the model to learn how the scene may evolve from the current observation. We argue that, since scene evolution is inferred from the current observation and the observation stream is already updated throughout the video backbone to support action prediction, future tokens can leverage its progressively refined representations through attention to predict future frames without being updated at every layer. However, existing WAMs largely inherit full-depth future-token processing from pretrained video generators, incurring substantial training cost. Building on this insight, we introduce LeanWAM, an efficient imagination framework that employs boundary-anchored sparse depth routing to enable asymmetric computation within a shared backbone. LeanWAM preserves the original video prediction objective and supervision while substantially reducing training cost. Experiments across three action-future coupling schemes, including joint prediction, inverse-dynamics modeling, and representation-only designs, on LIBERO, RoboTwin 2.0, and real-world robotic manipulation tasks show that LeanWAM can reduce the computational cost of training by up to 2.04times while improving task success.",
+      "hot_score": 67.4106,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-11-30T19:00:00+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.219514+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 27
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_c75fda64510b4a09": {
+      "id": "it_c75fda64510b4a09",
+      "source": "github_trending",
+      "title": "cathrynlavery/diagram-design",
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "summary": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 45 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+      "hot_score": 64.3386,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-11-20T00:47:06.445994+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.153379+00:00",
+      "metrics": {
+        "stars_total": 77635,
+        "stars_in_window": 1141,
+        "forks": 5414,
+        "streak_days": 13
+      },
+      "streak_days": 13,
+      "language": "HTML"
+    },
+    "it_7b22ea1eaf75d4dc": {
+      "id": "it_7b22ea1eaf75d4dc",
+      "source": "hf_papers",
+      "title": "VideoRSI: Verifiable Self-Improvement for Code-to-Video Generation",
+      "url": "arxiv:2611.38151",
+      "summary": "Executable environments let coding agents improve themselves; the key is reliable program verification. In code-to-video generation, an LLM director writes a 3D scene program that a video model renders realistically. Coupling geometry, physics, motion and camera, this complex visual task is hard to verify. To make it verifiable for self-improvement, we ask what to verify and how. We observe that the generator treats the proxy as a hard 4D constraint and the prompt as a soft appearance prior: program-level 4D errors pass irreversibly into the video, yet stay invisible to VLM judges on 2D frames. We therefore verify at the program level: VideoRSI executes each program and maintains a unified 4D state of objects and camera, on which all spatiotemporal constraints are checked. As a non-compensatory filter, the verifier drives self-improvement at two levels: rejection-sampling fine-tuning on verified self-generated trajectories updates the weights, and verifier-gated harness evolution refines the workflow. The resulting Qwen3.8-27B director yields much better videos with equally rich scenes, approaching frontier closed-source models (GPT-6.1). Project page: https://steller-chen.github.io/VideoRSI/",
+      "hot_score": 63.9802,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-11-26T19:00:00+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.217457+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 48
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_7b3ee3a7476dcaf4": {
+      "id": "it_7b3ee3a7476dcaf4",
+      "source": "hf_papers",
+      "title": "LIFE-VLR: Revisiting Formation, Evolution, and Readout in Visual Latent Reasoning",
+      "url": "arxiv:2611.39353",
+      "summary": "Visual latent reasoning uses continuous hidden states as intermediate representations and has shown promising gains on multimodal tasks. However, existing systems rely on untested assumptions about where latent states should be extracted, whether they need to change across steps, and what information the model can utilize from them. We systematically examine these assumptions across the three stages of a latent state's lifecycle: formation, evolution, and readout. Specifically, we find that (1) during formation, earlier decoder layers retain stronger visual alignment and often outperform the default final layer as state sources; (2) during evolution, cross-step state variation is not required, whereas preserving visual focus improves accuracy even as state diversity decreases; and (3) during readout, task information is retained in latent states yet underutilized for answer prediction, creating a critical bottleneck alongside visual recovery. Guided by these findings, we propose a unified training procedure that combines visually aligned layer selection, visual subspace grounding, and a staged curriculum for visual and task readout. Across nine benchmarks, two frameworks (LVR and MONET), and three backbones spanning 3B to 27B parameters, our approach improves accuracy in 51 of 54 comparisons by up to 17.35 percentage points and maintains gains after reinforcement learning.",
+      "hot_score": 63.3216,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-11-28T19:00:00+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.218463+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 33
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_7d5e3ffdec02fe20": {
+      "id": "it_7d5e3ffdec02fe20",
+      "source": "hf_papers",
+      "title": "LegoReview: Scaling Code Review Data with Verification from Pull Request Histories",
+      "url": "arxiv:2612.00862",
+      "summary": "As coding agents write a growing share of software, automated code review becomes increasingly necessary. Training capable reviewers calls for scaling verifiable tasks and verified trajectories. However, code review produces open-ended, natural-language findings whose correctness cannot be verified simply by running tests. We observe that pull request (PR) histories provide an implicit verification signal: discussions, code revisions, and other actions reveal which findings were accepted or fixed and which were withdrawn or rejected. Therefore, we introduce LegoReview, a pipeline that reconstructs reviewed code snapshots from merged GitHub PRs and uses their discussions and revisions to construct verifiable review tasks and verify training trajectories. From 556k merged PRs, we build 168k review tasks and 60k verified trajectories, spanning eight programming languages and eight finding categories such as correctness, maintainability, and design. Fine-tuning Qwen3.5-35B-A3B-Base on just 1k verified trajectories raises F1 score from 5.7 to 43.1 on our proposed LegoReview-Bench, and scaling to 60k raises it further to 56.1. Further, the benefits of review training extend to coding tasks like feature implementation and issue resolution: compared to coding-only training, joint training with review trajectories raises scores from 26.5 to 31.9 on DeepSWE and from 62.8 to 70.6 on SWE-bench Pro V2 Hard. Behavioral analysis suggests that review training encourages more frequent code checks during implementation and improves the recognition and revision of incorrect patches.",
+      "hot_score": 62.4106,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-11-30T19:00:00+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.224477+00:00",
+      "metrics": {
+        "num_comments": 3,
+        "upvotes": 16
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_a7019ec33acacde5": {
+      "id": "it_a7019ec33acacde5",
+      "source": "hf_papers",
+      "title": "Visual In-Context Reinforcement Learning with General-Purpose Pretrained Regressors",
+      "url": "arxiv:2612.01153",
+      "summary": "Interactive visual environments such as games and embodied control require decisions over high-dimensional visual observations and long decision horizons, making policies costly to train and tune for each new task. In-context reinforcement learning avoids per-task training by conditioning a pretrained model on past interactions. Several methods rely on domain-specific pretraining or label historical interactions using repeated value updates or a trained teacher. We show that neither is necessary for high-dimensional visual tasks and introduce Visual In-context Monte Carlo (VIMC) reinforcement learning, a simple baseline that utilizes Monte Carlo returns from completed episodes as labels. Starting with an empty first-in, first-out (FIFO) buffer, VIMC learns competitive visual policies by conditioning a general-purpose pretrained regressor on these examples as they accumulate. Analyzing the FIFO mechanism reveals that repetitive visual observations can fill the buffer and crowd out rare informative examples. We therefore propose VIMC-Pro, a prioritized context curation strategy which preserves diverse and informative historical transitions at negligible overhead from lengthy visual interactions, via grouping experiences by visual similarity and allocating context slots according to each group's prediction bias. Our methods outperform competitive baselines across diverse visual tasks. Further analysis shows their strong generalizability and potential for scalability. Code is available at https://github.com/Fir-lat/VIMC",
+      "hot_score": 61.4106,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-11-30T19:00:00+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.225407+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 15
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_990fd189a34a7588": {
+      "id": "it_990fd189a34a7588",
+      "source": "hf_papers",
+      "title": "Zero-Data On-Policy Self-Evolution of Large Language Models",
+      "url": "arxiv:2612.00577",
+      "summary": "On-policy self-distillation (OPSD) pairs training problems with privileged information to supervise a model's own rollouts. The learning value of each pair depends on the current model, making effective pairs difficult to curate. We introduce On-Policy Self-Evolution (OPSE), a zero-data method in which the model acts as a synthesizer, writing problems around strategies it might overlook as a solver. It expresses each strategy in a hint that only the teacher sees. The synthesizer's GRPO reward scales with hint-induced teacher-student divergence only when the hint preserves the model's majority answer (the most frequent sampled answer) and increases its share of completed responses. Each training round distills the student on generated problem-hint pairs with the lowest divergence early in student responses. The updated student initializes the next round. Across three model families and four competition math benchmarks, one round improves average accuracy by 1.5-3.3 points, versus at most 0.7 for zero-data baselines and 0.3 for OPSD and GRPO on curated data. Qwen3-4B rises from 55.7% before training to 59.0% after one round and 62.6% after three. Code is available at https://github.com/GasolSun36/OPSE.",
+      "hot_score": 60.048,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-11-29T19:00:00+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.222470+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 18
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_2e41190de8a73e83": {
+      "id": "it_2e41190de8a73e83",
+      "source": "hf_papers",
+      "title": "MemJev: Training Jev for Hierarchical Action Policy with Recurrent Visual Memory",
+      "url": "arxiv:2611.35688",
+      "summary": "History-dependent embodied tasks require robots to remember past observations when choosing the next subgoal and target object. Once such a decision is made, a pretrained action policy can execute it from the current observation without retraining. The remaining challenge is to maintain and efficiently query a compact representation of the growing visual history at bounded cost. We present MemJev, a high-level memory system built on an open-source vision-language variant of Jev, a decision-making model. We train it to keep the visual history in a fixed-size recurrent state, and it scores candidate subgoals and objects in a single forward pass. Decision questions read temporary copies of this state alongside recent frames, keeping persistent history separate from decision queries. With fixed recent-window and candidate budgets, history storage and history-dependent computation per decision remain bounded independently of episode length. We train the model on decision questions and memory questions derived from RoboMME demonstrations. Across all 16 RoboMME tasks with a frozen low-level policy, MemJev achieves 57.3% mean success over three seeds, compared with 33.8% for Qwen-VL subgoals and 42.5% for MemER under the same policy and test episodes, while taking a median of 158 ms per decision, against more than 1 s for both methods, and keeping the history in a fixed-size memory as the episode grows longer.",
+      "hot_score": 59.7465,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-11-25T19:00:00+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.220460+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 23
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_f09a3afb4ff397a9": {
+      "id": "it_f09a3afb4ff397a9",
+      "source": "github_trending",
+      "title": "mvanhorn/last30days-skill",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "summary": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
+      "hot_score": 59.6674,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-11-17T01:57:21.277064+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.153999+00:00",
+      "metrics": {
+        "stars_total": 79361,
+        "stars_in_window": 1059,
+        "forks": 7211,
+        "streak_days": 16
+      },
+      "streak_days": 16,
+      "language": "Python"
+    },
+    "it_4fa2765666515d8e": {
+      "id": "it_4fa2765666515d8e",
+      "source": "github_trending",
+      "title": "XiaoYouChR/Ghost-Downloader-3",
+      "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3",
+      "summary": "The only downloader you need. 下载器的集大成者。",
+      "hot_score": 59.3386,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-11-20T00:47:06.446027+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.157034+00:00",
+      "metrics": {
+        "stars_total": 23275,
+        "stars_in_window": 1092,
+        "forks": 1633,
+        "streak_days": 13
+      },
+      "streak_days": 13,
+      "language": "Python"
+    },
+    "it_9d2615ed3d82d942": {
+      "id": "it_9d2615ed3d82d942",
+      "source": "hf_papers",
+      "title": "DOMINO: A Cause-and-Effect-Aware Graph-based Agent and Real-World Benchmark for Physically Plausible Multi-Turn Image Editing",
+      "url": "arxiv:2611.39488",
+      "summary": "Instruction-guided image editors can perform requested edits while overlooking their physical consequences. In multi-turn editing, these consequences depend on states established by earlier edits, requiring both physical updates and state preservation. To this end, we propose DOMINO, a training-free, cause-and-effect-aware graph-based agent for physically plausible multi-turn image editing. Our framework consists of two stages: cause-and-effect-aware planning (Stage 1) and physically plausible image editing (Stage 2). In Stage 1, Weaver builds a scene graph of physical states and interactions to support reasoning about physical consequences. Using this graph, Forecaster infers these consequences and constructs an editing plan specifying which attributes to update or preserve. Sentinel reviews the plan for physical plausibility and conflicts between update and preservation requirements, providing feedback for refinement. In Stage 2, Consequence-to-Region Attention (CRA) translates the reviewed plan into spatial guidance for a frozen editor. Each edited image provides the scene state for planning the next turn. We further construct DOMINO-Bench, a real-world benchmark comprising 151 editing sequences with single- and mixed-physics scenarios. It uses photographed outcomes to evaluate physical consequences and cause-and-effect continuity, testing how earlier changes affect later outcomes. Together, the framework and benchmark connect physical reasoning, spatial edit control, and real-world evaluation of state consistency across successive edits.",
+      "hot_score": 59.3216,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-11-28T19:00:00+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.221464+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 19
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_78f8a6a5b35a1757": {
+      "id": "it_78f8a6a5b35a1757",
+      "source": "hf_papers",
+      "title": "RoboEscape: Generating Verifiable Escape Rooms for Long-Horizon Robot-Use Agents",
+      "url": "arxiv:2612.02012",
+      "summary": "Evaluating robot-use agents on long-horizon tasks requires diverse physical environments with verifiable solutions and outcomes. We introduce RoboEscape, a framework for generating verifiable escape rooms for robot-use agents. To escape, an agent must explore rooms, discover and combine clues, operate physical mechanisms, and avoid irreversible mistakes. RoboEscape generates candidate levels by composing reusable mechanisms and validates them through symbolic planning and physical execution in Isaac Sim. The symbolic representation also enables automatic progress measurement and failure analysis. We evaluate 11 models over 560 scored attempts, with all models tested on 20 single-room levels and four on the full set of 100 levels across five difficulty tiers. The best observed escape rates are 60% on single-room levels and 18.8% on multi-room levels, revealing substantial challenges in long-horizon reasoning and physical interaction.",
+      "hot_score": 57.4106,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-11-30T19:00:00+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.228146+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 11
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_a08a8c6df39d4d39": {
+      "id": "it_a08a8c6df39d4d39",
+      "source": "hf_papers",
+      "title": "InsightPro: Condensed Domain Knowledge as a First Step toward Autonomous Research",
+      "url": "arxiv:2611.40962",
+      "summary": "Research ideation is a pivotal first step toward autonomous scientific discovery. Human researchers often identify important problems in accumulated literature knowledge and connect insights within or across fields to propose new explanations or mechanisms for solving problems. Inspired by this process, we combine reusable external knowledge organization with reasoning in an agent's limited working context. We introduce InsightPro, a literature database that synthesizes AI research into compact insights and problems linked to supporting papers, enabling agents to access a field's accumulated research knowledge before ideation. We use this resource to guide agents in selecting problems, connecting insights, developing mechanisms, and checking contributions against prior work. Across 38 research domains and five generation models, single-agent and multi-agent prompting workflows based on this database lead adapted research ideation baselines in contribution, importance, novelty, and literature novelty under two independent LLM judges, and are in the first tier in soundness and proposal quality. These results support a human-inspired approach to automated research ideation: organizing accumulated knowledge into an inspectable external structure and using it to guide problem selection and mechanism design.",
+      "hot_score": 57.048,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-11-29T19:00:00+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.226351+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 14
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_16d36ddcfeb31920": {
+      "id": "it_16d36ddcfeb31920",
+      "source": "hf_papers",
+      "title": "VaRL: Value-assisted Reinforcement Learning for Diffusion Post-Training",
+      "url": "arxiv:2611.40610",
+      "summary": "Group-wise post-training is widely used to align diffusion models, yet treating rewards purely as scalar weights without differentiating through the sampler makes optimization indirect and sample-inefficient. Direct reward-gradient methods such as ReFL, DRaFT-LV, DRTune, and LeapAlign improve efficiency by backpropagating differentiable rewards, but rely on truncated or partially detached surrogate paths that deviate from multi-step inference; consequently, increasing reward along the surrogate path does not guarantee higher quality on full inference rollouts. We propose Value-assisted Reinforcement Learning (VaRL), an on-policy endpoint-distillation framework that learns a differentiable approximation to the current policy's remaining denoising trajectory. In each round, a frozen snapshot of the current policy generates complete trajectories, from which a student velocity model learns scheduler-consistent endpoint predictions at intermediate states. The policy is then updated through a single local denoising step composed with the student endpoint map and a differentiable reward model, keeping the backward path short while anchoring supervision to recent full rollouts. Under local endpoint-accuracy and smoothness conditions, we bound the discrepancy between the student-induced adjoint and the full-rollout reward gradient. On FLUX.1-dev, VaRL achieves 0.4229 on HPSv2.1 and 78.58 on GenEval while maintaining stable reward growth over more than 10,000 updates. On Wanx-T2V-14B, our 20-step model achieves aesthetic and motion GSB gains of 44.33\\% and 33.33\\% over the pretrained model and consistently outperforms a ReFL-style baseline. Finally, simply averaging the trained teacher and student weights yields competitive 4-step and 8-step generators without extra distillation.",
+      "hot_score": 56.048,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-11-29T19:00:00+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.227252+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 13
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_432a8d7e348a1e50": {
+      "id": "it_432a8d7e348a1e50",
+      "source": "hf_papers",
+      "title": "Agent2Figure: Evidence-Grounded Scientific Figure Generation via Geometry Compilation to Editable Vectors",
+      "url": "arxiv:2612.02439",
+      "summary": "Automatically generating scientific method figures requires both content faithfulness and geometric correctness. Existing approaches fall into two families: one directly produces non-editable raster images, while the other generates vector code but asks the model to predict absolute coordinates, which is where layout errors originate and where they are hardest to repair automatically. We propose Agent2Figure, which reformulates method-figure generation as a compilation process that separates semantic decisions from geometric solving. A language model first produces FigureSpec, a typed, evidence-grounded intermediate representation that describes visual elements, semantic relations, grouping constraints, and their source text in the paper, but contains no coordinates. A deterministic geometry compiler then solves all element positions, connection anchors, and orthogonal paths, so that alignment, non-overlap, and port-to-port connection hold by construction for every object it constrains and every relation FigureSpec declares. A geometry checker and a vision-language reviewer diagnose residual issues, after which the system patches FigureSpec and recompiles rather than editing the final image. On PaperBananaBench (292 samples), Agent2Figure reaches an overall score of 63.9 against 57.4 for PaperBanana under the same judge, on a scale where the author's own figure is 50 by construction, and lowers the alignment, non-orthogonality, and connector-crossing error rates to 3.4%, 7.2%, and 1.7%.",
+      "hot_score": 55.9106,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-11-30T19:00:00+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.169562+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 9
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_00943137e6e20235": {
+      "id": "it_00943137e6e20235",
+      "source": "hf_papers",
+      "title": "WorldOlympiad 2.0: Evaluating Embodied World Models with a Self-Evolving Agent Harness and Continuous Action Evaluation",
+      "url": "arxiv:2611.41757",
+      "summary": "Evaluating embodied world models requires assessing physical plausibility, 3D geometry, and instruction-aligned behavior across diverse simulators, embodiments, and rollout modes. Existing benchmarks rely on fixed task sets or passive-video judges, which cannot generate new physics-verified tasks or reliably adapt them across incompatible model interfaces--where subtle setup or conversion errors can bias evaluation scores. Meanwhile, prior motion metrics discretize rollouts: action-chunk metrics require explicit action heads and matched control rates, whereas frame judges and 2D tracks cannot recover continuous action trajectories or separate path errors from timing errors. We present WorldOlympiad 2.0, pairing a self-evolving evaluation harness with Continuous Action Evaluation (CAE) on WorldOlympiad's three-track framework. Unlike policy agents that optimize task execution, our harness runs and safeguards the evaluation itself: it synthesizes physics-checked canonical references, adapts them to native rollout interfaces, scores the resulting rollouts, and evolves by turning diagnosed failures into regression-tested updates to its tools, skills, and persistent records under frozen scoring rules. CAE recovers continuous action trajectories directly from RGB videos without action heads or aligned frame rates to score speed-invariant path fidelity and time-aligned velocity-vector fidelity. We evaluate five models on 500 cases each from a pool of 1,100, for 2,500 rollouts in total. LingBot-VA leads the shared dual-arm set, whereas GR00T's simulator-executed rollouts score highly overall yet lowest on CAE--showing that visual ratings can mask severe trajectory errors. Newly collected real-robot demonstrations and rollout videos are included in the supplementary material.",
+      "hot_score": 54.048,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-11-29T19:00:00+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.230049+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 11
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_1f28a16c9fe19cbe": {
+      "id": "it_1f28a16c9fe19cbe",
+      "source": "github_trending",
+      "title": "HKUDS/CLI-Anything",
+      "url": "https://github.com/HKUDS/CLI-Anything",
+      "summary": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/",
+      "hot_score": 53.3333,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-16T15:44:39.424204+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.150116+00:00",
+      "metrics": {
+        "stars_total": 69778,
+        "stars_in_window": 1106,
+        "forks": 6550,
+        "streak_days": 14
+      },
+      "streak_days": 14,
+      "language": "Python"
+    },
+    "it_d41f86253f9f730f": {
+      "id": "it_d41f86253f9f730f",
+      "source": "github_trending",
+      "title": "zhouxiaoka/autoclip",
+      "url": "https://github.com/zhouxiaoka/autoclip",
+      "summary": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
+      "hot_score": 52.0053,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-11-20T00:47:06.446033+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.157527+00:00",
+      "metrics": {
+        "stars_total": 20771,
+        "stars_in_window": 980,
+        "forks": 2915,
+        "streak_days": 13
+      },
+      "streak_days": 13,
+      "language": "Python"
+    },
+    "it_813d19adef6db8ff": {
+      "id": "it_813d19adef6db8ff",
+      "source": "hf_papers",
+      "title": "ProxyVerse-15K: Scaling Editable 3D Proxies for Real Video through Harness Distillation",
+      "url": "arxiv:2611.36315",
+      "summary": "We introduce ProxyVerse-15K, which pairs 14,923 real-video clips (112.0 hours) across driving, outdoor walking and indoor egocentric domains with frame-aligned proxies, compact 4D scenes of typed primitives, posed object and human templates, and a camera path, renderable from new views and editable object by object. To build them at scale, we propose harness distillation: on a gold subset, whose proxies are verified against the video, a strong multimodal model performs human-guided recursive self-improvement through a render-compare-diagnose-edit-verify loop, and generalizable improvements are consolidated into a harness of detectors, repairs, narrow visual questions, layer modules and templates that open models run on the remaining clips without task-specific training. In proxy-to-video, removing proxy control reduces PSNR by 3.5-5.2 dB across the three domains, and with the same proxy our multi-domain baseline has higher PSNR than a much larger commercial video model in every domain. For the new inverse video-to-proxy task, a feed-forward baseline predicts typed 3D objects and trajectories, ground and static structure from posed video; trained on automated proxies and evaluated against gold, it improves driving and outdoor object prediction over a released monocular 3D detector. Proxy edits transfer object, motion and camera changes to the generated video. We will release the videos, proxies, renderings, harness code and baselines. Project page: https://garfield-kh.github.io/ProxyVerse/",
+      "hot_score": 50.7465,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-11-25T19:00:00+00:00",
+      "last_seen_at": "2026-12-02T15:15:22.229081+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 11
+      },
+      "streak_days": 0,
+      "language": "en"
+    }
+  },
+  "meta": {
+    "mode": "hybrid",
+    "day": "2026-12-02",
+    "generated_at": "2026-12-02T15:16:11.141492+00:00",
+    "window": {
+      "since": "2026-12-01T15:15:10.993680+00:00",
+      "until": "2026-12-02T15:15:22.291721+00:00",
+      "hours": 24.0,
+      "since_local": "2026-12-01T23:15+08:00",
+      "until_local": "2026-12-02T23:15+08:00",
+      "tz": "Asia/Shanghai"
+    },
+    "analysis": {
+      "items": 156,
+      "scored": 156,
+      "topics": 5,
+      "new_entity_mention_rows": 204,
+      "state_items": 16
+    },
+    "llm": {
+      "degraded": false,
+      "degraded_reason": "",
+      "calls": 1
+    },
+    "collect": {
+      "ok_sources": 6,
+      "failed_sources": 1,
+      "skipped": 0,
+      "total_items": 160
+    },
+    "verify": {
+      "verified": 1,
+      "unverifiable": 1,
+      "deferred": 23,
+      "failed": 0,
+      "llm_calls": 1
+    },
+    "predictions": {
+      "total": 259,
+      "verified": 22,
+      "pending": 209,
+      "unverifiable": 28,
+      "hit_rate": 0.13636363636363635,
+      "weighted_score": 0.13636363636363635,
+      "brier": 0.32579545454545455
+    },
+    "prediction_generation": {
+      "mode": "hybrid",
+      "generated": 5,
+      "inserted": 5,
+      "dropped": [],
+      "llm_calls": 1,
+      "candidate_pool": 20,
+      "degraded": false,
+      "degraded_reason": ""
+    },
+    "brief": {
+      "max_items_per_section": 10,
+      "velocity_board_enabled": true,
+      "velocity_board_top_n": 5
+    },
+    "signals": {
+      "entities": 1102,
+      "points": 2151,
+      "with_velocity": 129,
+      "insufficient": 112,
+      "cold_start": 861,
+      "min_window_hours": 6.0
+    },
+    "enhance_total": 19,
+    "enhanced": 19,
+    "enhance_skipped_count": 0,
+    "enhance_cache_hit": 8,
+    "enhance_cost_cny": 0.006606
+  }
+}

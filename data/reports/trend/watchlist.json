@@ -98,6 +98,51 @@
       "status": "dropped",
       "resolved_on": "2026-11-02",
       "resolved_hot": null
+    },
+    {
+      "issue": "2026-12-01",
+      "item_id": "it_27d1d8a4f04e089d",
+      "check_on": "2026-12-02",
+      "expectation": "[it_f859b2d15e1457f4] 与 [it_27d1d8a4f04e089d] 同为连续 13 天",
+      "status": "still_on",
+      "resolved_on": "2026-12-02",
+      "resolved_hot": 77.0
+    },
+    {
+      "issue": "2026-12-01",
+      "item_id": "it_2f3994a0ed282d9d",
+      "check_on": "2026-12-02",
+      "expectation": "[it_2f3994a0ed282d9d] 在 11-30 单日热度 83.84",
+      "status": "dropped",
+      "resolved_on": "2026-12-02",
+      "resolved_hot": null
+    },
+    {
+      "issue": "2026-12-01",
+      "item_id": "it_710c39fdd7860464",
+      "check_on": "2026-12-02",
+      "expectation": "与 [it_710c39fdd7860464] 的 83.25 相差 0.59",
+      "status": "dropped",
+      "resolved_on": "2026-12-02",
+      "resolved_hot": null
+    },
+    {
+      "issue": "2026-12-01",
+      "item_id": "it_f09a3afb4ff397a9",
+      "check_on": "2026-12-02",
+      "expectation": "[it_f09a3afb4ff397a9] 已连续在榜 14 天",
+      "status": "still_on",
+      "resolved_on": "2026-12-02",
+      "resolved_hot": 59.67
+    },
+    {
+      "issue": "2026-12-01",
+      "item_id": "it_f859b2d15e1457f4",
+      "check_on": "2026-12-02",
+      "expectation": "[it_f859b2d15e1457f4] 与 [it_27d1d8a4f04e089d] 同为连续 13 天",
+      "status": "still_on",
+      "resolved_on": "2026-12-02",
+      "resolved_hot": 70.67
     }
   ]
 }
