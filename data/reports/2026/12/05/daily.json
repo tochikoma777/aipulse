@@ -1,0 +1,953 @@
+{
+  "date": "2026-12-05",
+  "headline": "AI 安全叙事被现实打脸：Claude 仍被旧越狱手法攻破，而真正的密钥危机发生在传统密码学基础设施上",
+  "headline_item_id": "it_977b13d55e777f24",
+  "overview_bullets": [
+    {
+      "icon": "🔐",
+      "topic": "旧招仍灵",
+      "text": "Claude 被曝仍会中招多年前的越狱手法，说明模型对齐更像补丁叠加而非结构性修复，安全评估的可信度被直接削弱。"
+    },
+    {
+      "icon": "🛠️",
+      "topic": "智能体工具链",
+      "text": "chrome-devtools-mcp、openui、cursor/plugins、mattpocock/skills 同日上榜，编码智能体的“接口层”正在被开源社区快速标准化。"
+    },
+    {
+      "icon": "🏢",
+      "topic": "算力与营收",
+      "text": "OpenAI 年化营收传约 500 亿美元但季度停滞，台积电却再向亚利桑那追加 1000 亿美元——资本开支与收入曲线正在背离。"
+    },
+    {
+      "icon": "📉",
+      "topic": "叙事裂缝",
+      "text": "英伟达黄仁勋的国会作证把芯片走私问题闹大、机器人公司 Foundation 欠薪内斗，AI 产业的治理与财务泡沫同时露头。"
+    },
+    {
+      "icon": "📄",
+      "topic": "评测重建",
+      "text": "Artificial Analysis v5 重做榜单、MiniMax M4 上榜，模型评测正从“跑分”转向对实验室发布节奏的独立审计。"
+    }
+  ],
+  "executive_summary": "今天最清晰的信号不是新模型，而是“安全与治理的欠账”正从模型层蔓延到密钥、芯片与公司财务层，而工具链的开源繁荣恰恰在加速这一进程。",
+  "editor_note": {
+    "core": "今天最该记住的是 Claude 仍被旧越狱手法攻破：如果连上一代攻击面都没封住，那么所有“对齐进展”的对外表述都应打折看待，因为攻击成本远低于防御成本。",
+    "cross_signal": "HN 上私钥追查、后量子 SSH、密钥升级指南与 Infisical 上榜形成同一条线——安全焦虑正从模型层下沉到密钥与身份基础设施，而模型侧反而在原地踏步。",
+    "counterintuitive": "热度最高的是越狱与密钥八卦，但真正影响未来三年的是 chrome-devtools-mcp、openui、cursor/plugins 这类“无聊”的接口标准，它们决定智能体能否落地，却几乎没人讨论。",
+    "risk": "最危险的盲点是评测与资本的双重失真：Artificial Analysis 重做榜单、OpenAI 营收停滞却仍被当作增长故事，若榜单与财报都不独立，整个行业的决策依据就是沙上建塔。"
+  },
+  "contradictions": [
+    "OpenAI 年化营收传约 500 亿美元，但报道称该季度收入停滞，增长叙事与财务数据不一致。",
+    "业界普遍宣称模型安全对齐持续进步，但 Claude 仍被多年前的越狱手法攻破。",
+    "AI 公司一致声称技术将颠覆社会，但社会层面的具体应对计划几乎为零（Ars Live 指出）。",
+    "台积电追加 1000 亿美元扩产，与 OpenAI 收入停滞所暗示的需求侧疲软形成张力。"
+  ],
+  "underrated": [
+    "ChromeDevTools/chrome-devtools-mcp：给编码智能体接上浏览器调试能力，是智能体落地的关键接口",
+    "thesysdev/openui：生成式 UI 的开放标准，可能定义下一代前端交互协议",
+    "cursor/plugins：插件规范决定 Cursor 生态能否形成护城河",
+    "Post-Quantum GitHub SSH：后量子迁移已进入日常开发工具，而非遥远议题",
+    "How I almost found the eMudhra d=4 Private Key：真实密钥基础设施的脆弱性比模型越狱更具破坏力",
+    "Droidspaces-OSS：Android 上零损耗跑完整 Linux 发行版，边缘与移动开发场景被低估"
+  ],
+  "sections": [
+    {
+      "name": "开源项目",
+      "summary": "智能体周边工具（浏览器调试、生成式 UI、插件规范、技能目录）集中上榜，开源正在为编码智能体补齐“手脚”。",
+      "item_ids": [
+        "it_81446f2462dee9e2",
+        "it_b851c03d6e3627a6",
+        "it_66b0d3e172d9de9b",
+        "it_ca9278d97063820c",
+        "it_ee343f9a431773cd",
+        "it_fbe951a608f44f02",
+        "it_99fbe7d0e939a8a8",
+        "it_cd2c09fb4f60223e",
+        "it_18cab86b16b83273",
+        "it_af511f11f9e04747",
+        "it_8495f8fc75336d24"
+      ]
+    },
+    {
+      "name": "论文与研究",
+      "summary": "评测体系与模型能力边界成为研究侧焦点：榜单重建、新模型跑分与 LLM 写汇编的极端案例同台。",
+      "item_ids": []
+    },
+    {
+      "name": "社区舆论",
+      "summary": "HN 讨论集中在密码学与密钥：旧越狱、私钥追查、后量子 SSH 与密钥升级指南构成一条完整的安全焦虑链。",
+      "item_ids": [
+        "it_eb2c055e6f5ccc1f",
+        "it_1630ce80ae490fa7",
+        "it_977b13d55e777f24",
+        "it_aee9a77e6c0c98ef",
+        "it_7d5f5749e8da202c",
+        "it_ac1eb5aa46f1ad5c"
+      ]
+    },
+    {
+      "name": "产业与新闻",
+      "summary": "营收停滞、千亿扩产、国会质询与初创欠薪并存，AI 产业的资本叙事开始接受财务与政治的二次校验。",
+      "item_ids": [
+        "it_5bdc46f36c4abc08",
+        "it_c41741ad761b7662",
+        "it_f7ae1bec8a12bb3c",
+        "it_c7b309ef481b15bd",
+        "it_552772799c139148",
+        "it_de80ce686baebf16",
+        "it_75242ab176a8dd8d",
+        "it_e835193ce520497d",
+        "it_8a585589d4ec323b",
+        "it_7bbc7bca5d173b65",
+        "it_0c039545bb56cf51",
+        "it_4e02ed2490cfa889",
+        "it_9d20888656615720"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "item_id": "it_81446f2462dee9e2",
+      "one_liner": "mattpocock 公开自己 .agents 目录下的 Agent Skills 集合，面向实际工程场景。",
+      "why": "知名开发者把个人 .agents 目录直接开源，等于把「怎么调教编码代理」的私有经验变成可复制的公共资产，个人工作流开始成为可分发产品。",
+      "stance": "这类个人技能包的价值在实战沉淀而非框架，抄配置不如抄判断逻辑。"
+    },
+    {
+      "item_id": "it_b851c03d6e3627a6",
+      "one_liner": "andrewyng 开源的 openworker 项目仓库",
+      "why": "吴恩达把「worker」做成开源仓库，等于把智能体从对话玩具推向可被企业直接部署的劳动力单元，压低自建 agent 工具链的门槛。",
+      "stance": "明星背书能带来流量，但仓库若只是脚手架，热度会先于可用性透支。"
+    },
+    {
+      "item_id": "it_66b0d3e172d9de9b",
+      "one_liner": "基于多 Agent LLM 的金融交易框架 TradingAgents",
+      "why": "把多智能体拆成研究员、交易员、风控等角色互相辩论，让金融决策从单模型输出变成可审计的流程，吸引的是量化团队而非散户。",
+      "stance": "多智能体在金融场景的瓶颈是回测过拟合，不是架构不够花哨。"
+    },
+    {
+      "item_id": "it_ca9278d97063820c",
+      "one_liner": "面向生成式 UI 的开放标准 openui",
+      "why": "生成式 UI 缺标准时每家模型各写各的组件协议，这个项目试图把「模型输出界面」变成可互换的规范，前端框架的接入成本随之下降。",
+      "stance": "标准之争赢家通吃，先发者若拉不到主流模型厂商站台就是自娱自乐。"
+    },
+    {
+      "item_id": "it_ee343f9a431773cd",
+      "one_liner": "在 Android 与 Linux 上原生运行完整发行版的轻量容器运行时，类似 LXC 且无性能损耗",
+      "why": "在 Android 上以近原生性能跑完整 Linux 发行版，把手机变成随身开发机，绕开了云主机和 Termux 的性能折损。",
+      "stance": "技术路线扎实，但 Android 厂商的 SELinux 与内核限制会让它长期停在极客圈。"
+    },
+    {
+      "item_id": "it_fbe951a608f44f02",
+      "one_liner": "开源平台 Infisical，用于管理密钥、证书、访问权限与 AI Agent",
+      "why": "密钥管理平台把 AI Agent 也纳入凭证授权对象，意味着 agent 开始被当作需要最小权限的「员工」来治理，企业采购逻辑从工具转向合规。",
+      "stance": "方向对，但把 agent 塞进现有 secrets 模型只是权宜，真正的难题是运行时动态授权。"
+    },
+    {
+      "item_id": "it_99fbe7d0e939a8a8",
+      "one_liner": "把 Chrome DevTools 能力提供给编码 agent 使用的 MCP 工具",
+      "why": "让编码 agent 直接读取浏览器调试协议，等于把运行时性能、网络与 DOM 证据交给 agent，前端排障从猜测变成可验证的闭环。",
+      "stance": "这是 agent 从写代码走向验证代码的关键一步，官方出手做 MCP 比第三方封装更有说服力。"
+    },
+    {
+      "item_id": "it_cd2c09fb4f60223e",
+      "one_liner": "Bitcoin Core 的集成与预发布代码仓库",
+      "why": "比特币核心仓库持续出现在热榜，反映的是开发者对协议层治理与升级路径的持续关注，而非价格信号。",
+      "stance": "代码活跃度与币价无关，把它当行情指标的人会失望。"
+    },
+    {
+      "item_id": "it_18cab86b16b83273",
+      "one_liner": "一份葡萄牙语的计算机科学自学路线图",
+      "why": "葡语社区把计算机自学路线整理成公开课程表，降低了非英语地区转行者的信息门槛，也让「自学路径」本身成为可复用的开源资产。",
+      "stance": "内容价值高，但缺少练习与反馈闭环的路线图容易变成收藏夹里的装饰。"
+    },
+    {
+      "item_id": "it_af511f11f9e04747",
+      "one_liner": "Cursor 的插件规范与官方插件集合",
+      "why": "编辑器厂商亲自定义插件规范，等于把第三方扩展生态收进自己的分发与审核体系，插件作者从此要按平台规则分层。",
+      "stance": "这是从工具走向平台的典型动作，对生态是收编而非开放。"
+    },
+    {
+      "item_id": "it_eb2c055e6f5ccc1f",
+      "one_liner": "由 LLM 用汇编语言编写的 C64 第一人称 3D 游戏",
+      "why": "让模型直接产出 6502 汇编并跑通 3D 第一人称渲染，把「代码生成」的评测从刷题推到受硬件约束的极端场景，暴露模型对寄存器与内存布局的真实掌握度。",
+      "stance": "这类硬约束 demo 比任何 benchmark 分数都更能说明模型能力边界。"
+    },
+    {
+      "item_id": "it_1630ce80ae490fa7",
+      "one_liner": "Minimax M4 在 Artificial Analysis 上的基准测试成绩",
+      "why": "第三方基准站收录新模型成绩，给采购方提供了跨厂商的可比坐标，也让厂商发布会的自评数据失去垄断解释权。",
+      "stance": "基准榜单是必要之恶，但跑分与真实任务表现的鸿沟仍由用户自己买单。"
+    },
+    {
+      "item_id": "it_977b13d55e777f24",
+      "one_liner": "有测试显示 Claude 仍会被旧式越狱手法绕过",
+      "why": "前沿模型对已知越狱手法仍缺乏免疫力，意味着安全对齐停留在补丁式修补，攻击者用旧模板就能低成本复用，企业部署方必须自建输入过滤而非依赖厂商承诺。",
+      "stance": "把越狱当已解决问题来宣传的厂商，是在拿用户信任换发布节奏。"
+    },
+    {
+      "item_id": "it_aee9a77e6c0c98ef",
+      "one_liner": "一篇记录作者如何接近还原 eMudhra 的 d=4 私钥的逆向分析过程",
+      "why": "研究者逼近某 CA 的私钥参数，暴露的是证书体系里密钥生成环节的熵与实现缺陷，一旦成立，受影响的是所有信任该根证书的 TLS 连接。",
+      "stance": "CA 行业对密钥生成的自证透明度远远不够，出事前没人查、出事后没人认。"
+    },
+    {
+      "item_id": "it_7d5f5749e8da202c",
+      "one_liner": "介绍如何查找并升级使用 P-256、ED25519 和 Curve25519 的 SSH 与 PGP 密钥",
+      "why": "把 P-256、Ed25519、Curve25519 的迁移路径写成可操作指南，等于把密钥升级从专家任务降为运维例行工作，直接缩短旧算法在存量系统中的滞留时间。",
+      "stance": "这类实操文档比任何密码学宣言都更能推动现实中的算法换代。"
+    },
+    {
+      "item_id": "it_ac1eb5aa46f1ad5c",
+      "one_liner": "关于为 GitHub SSH 接入抗量子加密的实践说明",
+      "why": "GitHub 支持后量子 SSH 密钥，把抗量子签名从论文推进到日常 git 推送链路，开发者身份认证的长期保密性开始脱离 RSA/ECC 的单点依赖。",
+      "stance": "早一步支持是对的，但混合模式下的兼容性坑会被普通开发者用血来填。"
+    },
+    {
+      "item_id": "it_5bdc46f36c4abc08",
+      "one_liner": "Artificial Analysis v5 改版访谈，讲述 AI 模型排行榜的重建过程",
+      "why": "榜单重建意味着评测口径与权重被重新定义，模型厂商的营销叙事会随之改写，工程团队的选型依据也从跑分转向更细的维度拆分。",
+      "stance": "排行榜本身就是权力，改版方必须公开方法论，否则只是换一种方式带节奏。"
+    },
+    {
+      "item_id": "it_c41741ad761b7662",
+      "one_liner": "据报道 OpenAI 年化收入约 500 亿美元，当季收入持平并出现计费问题",
+      "why": "年化收入停在 500 亿美元且单季增长停滞，说明前沿模型的付费转化撞上天花板，计费故障与新模型上线节奏直接冲击下季度现金流预期。",
+      "stance": "收入曲线走平比亏损更危险，它意味着故事讲到了需要证明单位经济的时候。"
+    },
+    {
+      "item_id": "it_f7ae1bec8a12bb3c",
+      "one_liner": "Talk Python 播客一期，聊 Python 3.15 与 Datasette Lite、Datasette Agent 等话题",
+      "why": "3.15 让 3.11 成为可放心采用的基线，意味着大量仍卡在旧版本的团队获得一次低成本升级窗口，生态碎片化程度随之下降。",
+      "stance": "版本策略终于从追新转向稳态，这对生产环境是实打实的利好。"
+    },
+    {
+      "item_id": "it_c7b309ef481b15bd",
+      "one_liner": "介绍用 Datasette Lite 在浏览器 WebAssembly 中运行 Datasette 的演示",
+      "why": "把服务端 Python 应用整体搬进浏览器，消除了数据查询场景的部署与托管成本，让静态站点也能提供交互式数据分析，受众从运维扩展到内容作者。",
+      "stance": "WebAssembly 真正有价值的落点就是这种把后端成本归零的工具，而非跑分演示。"
+    },
+    {
+      "item_id": "it_552772799c139148",
+      "one_liner": "TSMC 追加 1000 亿美元投资其亚利桑那芯片工厂",
+      "why": "追加千亿美元产能把先进制程的供给重心向美国本土偏移，长期压低亚利桑那以外地区的议价空间，同时把芯片需求热度转化为多年资本锁定。",
+      "stance": "这是被补贴与地缘焦虑推着走的产能豪赌，需求一旦回落就是全行业的折旧噩梦。"
+    },
+    {
+      "item_id": "it_de80ce686baebf16",
+      "one_liner": "Apollo Research 高管称 OpenAI 正限制其独立评估者的工作",
+      "why": "独立评估者被限制接触，等于把安全审计从外部可验证降级为厂商自述，监管与下游采购方失去第三方证据链，风险定价随之失真。",
+      "stance": "一边喊安全一边收紧审计通道，这种自我认证的姿态经不起一次事故检验。"
+    },
+    {
+      "item_id": "it_75242ab176a8dd8d",
+      "one_liner": "洛杉矶人形机器人初创公司 Foundation Future Industries 因资金短缺拖欠工资，并因一笔用于购买 CEO 豪宅的公司贷款引发领导层纠纷。",
+      "why": "人形机器人初创公司拖欠工资、创始人被解雇、公司贷款被用于购买CEO豪宅，这三件事叠加，把「具身智能热潮」的资金链脆弱性暴露在台面上：投资人开始追问硬件公司烧钱速度与治理结构，后续同类项目的融资条款会收紧。",
+      "stance": "这不是个案，而是人形机器人泡沫的第一道裂缝，政治背书救不了现金流。"
+    },
+    {
+      "item_id": "it_e835193ce520497d",
+      "one_liner": "播客访谈 Ode 的 CTO 与联合创始人，谈这家获 Anthropic、Blackstone 等 15 亿美元投资的 AI 服务公司。",
+      "why": "Anthropic联合黑石、Hellman & Friedman向AI服务公司投入15亿美元，说明模型厂商正把变现重心从API转向「驻场交付+流程改造」的人力密集型服务，这会重塑企业采购AI的方式，也让咨询与系统集成商直面被替代的压力。",
+      "stance": "模型公司亲自下场做服务，是在用资本换落地速度，但服务业的毛利结构撑不起万亿叙事。"
+    },
+    {
+      "item_id": "it_8a585589d4ec323b",
+      "one_liner": "Ars Live 活动讨论如何确保 AI 惠及社会，聚焦各界应对 AI 冲击的具体方案进展缓慢。",
+      "why": "各大AI公司在对社会冲击的判断上罕见一致，却在具体治理方案上集体缺席，这使监管议程的实际推动者从企业转向立法者与民间，政策窗口一旦打开，合规成本将先落到中小开发者头上。",
+      "stance": "共识只停留在「会出事」，谁都不愿先付治理成本，这种集体沉默本身就是风险。"
+    },
+    {
+      "item_id": "it_7bbc7bca5d173b65",
+      "one_liner": "Jensen Huang 赴国会就芯片走私传闻作证，结果反而让 Nvidia 的麻烦进一步扩大。",
+      "why": "黄仁勋赴国会作证本意是平息芯片走私传闻，结果反而把Nvidia拖进出口管制与政治问责的漩涡，投资者对华营收预期与合规审查将同步承压，公司叙事从技术领先转向地缘风险。",
+      "stance": "公关式作证是战略失误，越解释越像有事，Nvidia该用审计数据而不是CEO口才回应。"
+    }
+  ],
+  "stats": {},
+  "items": {
+    "it_977b13d55e777f24": {
+      "id": "it_977b13d55e777f24",
+      "source": "hackernews",
+      "title": "Claude still falls for old jailbreak exploits",
+      "url": "https://spectrum.ieee.org/anthropic-ipo-security",
+      "summary": "",
+      "hot_score": 87.1203,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-04T18:03:19+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.259432+00:00",
+      "metrics": {
+        "points": 290,
+        "num_comments": 167
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_81446f2462dee9e2": {
+      "id": "it_81446f2462dee9e2",
+      "source": "github_trending",
+      "title": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "summary": "Skills for Real Engineers. Straight from my .agents directory.",
+      "hot_score": 80.0,
+      "topic_id": "tp_dca65b1cbda3",
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-31T03:55:58.260523+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.284029+00:00",
+      "metrics": {
+        "stars_total": 339547,
+        "stars_in_window": 2071,
+        "forks": 28701,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Shell"
+    },
+    "it_aee9a77e6c0c98ef": {
+      "id": "it_aee9a77e6c0c98ef",
+      "source": "hackernews",
+      "title": "How I almost found the eMudhra d=4 Private Key",
+      "url": "https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html",
+      "summary": "",
+      "hot_score": 73.921,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-04T09:15:31+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.256542+00:00",
+      "metrics": {
+        "points": 345,
+        "num_comments": 71
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_b851c03d6e3627a6": {
+      "id": "it_b851c03d6e3627a6",
+      "source": "github_trending",
+      "title": "andrewyng/openworker",
+      "url": "https://github.com/andrewyng/openworker",
+      "summary": "",
+      "hot_score": 72.0,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-05T01:12:17.820110+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.286136+00:00",
+      "metrics": {
+        "stars_total": 20418,
+        "stars_in_window": 297,
+        "forks": 2956,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_eb2c055e6f5ccc1f": {
+      "id": "it_eb2c055e6f5ccc1f",
+      "source": "hackernews",
+      "title": "C64 3D first person game written in assembly by an LLM",
+      "url": "https://github.com/needlestack/lest-c64",
+      "summary": "",
+      "hot_score": 69.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-04T19:33:25+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.339546+00:00",
+      "metrics": {
+        "points": 99,
+        "num_comments": 33
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_66b0d3e172d9de9b": {
+      "id": "it_66b0d3e172d9de9b",
+      "source": "github_trending",
+      "title": "TauricResearch/TradingAgents",
+      "url": "https://github.com/TauricResearch/TradingAgents",
+      "summary": "TradingAgents: Multi-Agents LLM Financial Trading Framework",
+      "hot_score": 68.8333,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-26T03:04:00.871461+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.289820+00:00",
+      "metrics": {
+        "stars_total": 125113,
+        "stars_in_window": 1395,
+        "forks": 23924,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_ca9278d97063820c": {
+      "id": "it_ca9278d97063820c",
+      "source": "github_trending",
+      "title": "thesysdev/openui",
+      "url": "https://github.com/thesysdev/openui",
+      "summary": "The Open Standard for Generative UI",
+      "hot_score": 67.5,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-05T01:12:17.820105+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.285586+00:00",
+      "metrics": {
+        "stars_total": 17198,
+        "stars_in_window": 231,
+        "forks": 1198,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "TypeScript"
+    },
+    "it_ee343f9a431773cd": {
+      "id": "it_ee343f9a431773cd",
+      "source": "github_trending",
+      "title": "ravindu644/Droidspaces-OSS",
+      "url": "https://github.com/ravindu644/Droidspaces-OSS",
+      "summary": "A lightweight, LXC-like container runtime for Android and Linux. Run full Linux distributions natively with zero performance penalty",
+      "hot_score": 63.0,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-05T01:12:17.820120+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.287146+00:00",
+      "metrics": {
+        "stars_total": 3080,
+        "stars_in_window": 135,
+        "forks": 360,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Kotlin"
+    },
+    "it_7d5f5749e8da202c": {
+      "id": "it_7d5f5749e8da202c",
+      "source": "hackernews",
+      "title": "How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519",
+      "url": "https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys",
+      "summary": "",
+      "hot_score": 60.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-04T22:28:51+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.261311+00:00",
+      "metrics": {
+        "points": 87,
+        "num_comments": 38
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_fbe951a608f44f02": {
+      "id": "it_fbe951a608f44f02",
+      "source": "github_trending",
+      "title": "Infisical/infisical",
+      "url": "https://github.com/Infisical/infisical",
+      "summary": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
+      "hot_score": 58.5,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-05T01:12:17.820132+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.288231+00:00",
+      "metrics": {
+        "stars_total": 31364,
+        "stars_in_window": 66,
+        "forks": 2567,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "TypeScript"
+    },
+    "it_99fbe7d0e939a8a8": {
+      "id": "it_99fbe7d0e939a8a8",
+      "source": "github_trending",
+      "title": "ChromeDevTools/chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "summary": "Chrome DevTools for coding agents",
+      "hot_score": 57.6667,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-11-13T23:46:25.197655+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.289294+00:00",
+      "metrics": {
+        "stars_total": 60603,
+        "stars_in_window": 841,
+        "forks": 4904,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "TypeScript"
+    },
+    "it_cd2c09fb4f60223e": {
+      "id": "it_cd2c09fb4f60223e",
+      "source": "github_trending",
+      "title": "bitcoin/bitcoin",
+      "url": "https://github.com/bitcoin/bitcoin",
+      "summary": "Bitcoin Core integration/staging tree",
+      "hot_score": 54.0,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-05T01:12:17.820100+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.284636+00:00",
+      "metrics": {
+        "stars_total": 91033,
+        "stars_in_window": 49,
+        "forks": 39529,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "C++"
+    },
+    "it_ac1eb5aa46f1ad5c": {
+      "id": "it_ac1eb5aa46f1ad5c",
+      "source": "hackernews",
+      "title": "Post-Quantum GitHub SSH",
+      "url": "https://bauer.codes/post/2026/12/post-quantum-github-ssh",
+      "summary": "",
+      "hot_score": 51.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-04T21:29:43+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.262679+00:00",
+      "metrics": {
+        "points": 31,
+        "num_comments": 18
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_18cab86b16b83273": {
+      "id": "it_18cab86b16b83273",
+      "source": "github_trending",
+      "title": "Universidade-Livre/ciencia-da-computacao",
+      "url": "https://github.com/Universidade-Livre/ciencia-da-computacao",
+      "summary": "🎓 Um caminho para a educação autodidata em Ciência da Computação!",
+      "hot_score": 49.5,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-05T01:12:17.820115+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.286621+00:00",
+      "metrics": {
+        "stars_total": 21312,
+        "stars_in_window": 59,
+        "forks": 1740,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": null
+    },
+    "it_af511f11f9e04747": {
+      "id": "it_af511f11f9e04747",
+      "source": "github_trending",
+      "title": "cursor/plugins",
+      "url": "https://github.com/cursor/plugins",
+      "summary": "Cursor plugin specification and official plugins",
+      "hot_score": 46.5,
+      "topic_id": "tp_d32c153ff40f",
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-16T15:44:39.424236+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.288764+00:00",
+      "metrics": {
+        "stars_total": 21652,
+        "stars_in_window": 416,
+        "forks": 2624,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "TypeScript"
+    },
+    "it_8495f8fc75336d24": {
+      "id": "it_8495f8fc75336d24",
+      "source": "github_trending",
+      "title": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "summary": "Autonomous Hacking Agent for Red Team",
+      "hot_score": 45.0,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-05T01:12:17.820125+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.287732+00:00",
+      "metrics": {
+        "stars_total": 7191,
+        "stars_in_window": 28,
+        "forks": 1452,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_1630ce80ae490fa7": {
+      "id": "it_1630ce80ae490fa7",
+      "source": "hackernews",
+      "title": "Minimax M4 Benchmarks on Artificial Analysis",
+      "url": "https://artificialanalysis.ai/models/minimax-m4",
+      "summary": "",
+      "hot_score": 42.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-04T20:35:27+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.262039+00:00",
+      "metrics": {
+        "points": 37,
+        "num_comments": 12
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_c41741ad761b7662": {
+      "id": "it_c41741ad761b7662",
+      "source": "rss",
+      "title": "OpenAI’s annualized revenue reportedly hovers at $50B",
+      "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b",
+      "summary": "Revenue was reportedly stagnant for the quarter, but the company also had a billing issue with its two new frontier models, it said, and ad revenue may be improving.",
+      "hot_score": 39.0,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-05T00:14:47+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.274112+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_f7ae1bec8a12bb3c": {
+      "id": "it_f7ae1bec8a12bb3c",
+      "source": "rss",
+      "title": "Talk Python: Hello Python 3.15, now we can use 3.11",
+      "url": "https://simonwillison.net/2026/Dec/4/talk-python",
+      "summary": "Talk Python: Hello Python 3.15, now we can use 3.11\nI'm the guest on the latest episode of the Talk Python podcast with Michael Kennedy. We talked about a bunch of different topics - Datasette Lite and Datasette Agent , my post about why Python 3.15 means I can start using Python 3.11 , and plenty of other fun tangents.\nI got a plug in for the PSF annual fundraiser and the Call for Proposals for PyCon US 2027 (deadline is December 19th) at the end as well.\n\nTags: python , datasette , datasette-lite , psf , podcast-appearances , datasette-agent",
+      "hot_score": 39.0,
+      "topic_id": "tp_41165e26b0c4",
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-04T23:54:46+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.263226+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_c7b309ef481b15bd": {
+      "id": "it_c7b309ef481b15bd",
+      "source": "rss",
+      "title": "Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4)",
+      "url": "https://simonwillison.net/2026/Dec/4/datasette-lite",
+      "summary": "Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4)\nDatasette Lite at at lite.datasette.io runs the server-side Datasette Python web application entirely in the browser, thanks to WebAssembly and Pyodide . Here's a video intro to what that can do and why it's useful.\nAlso features data from the 2019 Squirrel Census ! Here are those squirrels on a map in Datasette Lite .\nSee the Datasette Lite documentation for full coverage of the different options supported by the tool.\n\n\nTags: youtube , datasette , webassembly , pyodide , datasette-lite",
+      "hot_score": 39.0,
+      "topic_id": "tp_41165e26b0c4",
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-04T23:34:10+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.264298+00:00",
+      "metrics": {
+        "rank_score": 0.6667
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_552772799c139148": {
+      "id": "it_552772799c139148",
+      "source": "rss",
+      "title": "TSMC adds $100B to Arizona factory because everyone is thirsty for chips",
+      "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips",
+      "summary": "You want chips? TSMC is going to pour another $100 billion into its new Arizona chip factory.",
+      "hot_score": 39.0,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-04T22:07:35+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.274785+00:00",
+      "metrics": {
+        "rank_score": 0.8
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_de80ce686baebf16": {
+      "id": "it_de80ce686baebf16",
+      "source": "rss",
+      "title": "OpenAI is restricting its independent evaluators, Apollo Research exec says",
+      "url": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says",
+      "summary": "OpenAI's pilot for hosting independent evaluators in its lab is already running into complaints.",
+      "hot_score": 39.0,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-04T21:02:42+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.275359+00:00",
+      "metrics": {
+        "rank_score": 0.6
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_75242ab176a8dd8d": {
+      "id": "it_75242ab176a8dd8d",
+      "source": "rss",
+      "title": "Robo-soldier startup imploding after co-founder firing, missed payrolls",
+      "url": "https://arstechnica.com/ai/2026/12/robo-soldier-startup-imploding-after-co-founder-firing-missed-payrolls",
+      "summary": "A cash crunch has led a humanoid robotics company to miss payroll periods and sparked a leadership dispute over a company loan used to purchase the CEO's luxury home. Such developments suggest an existential crisis for Foundation Future Industries, a Los Angeles startup backed by Eric Trump that claims to be developing robo-soldiers for modern battlefields.\nFoundation CEO Sankaet Pathak fired his co-founder, Mike LeBlanc, along with four other employees on November 25, according to reporting by CNBC . Anonymous sources told CNBC that LeBlanc had asked for repayment and documentation of a company loan taken by Pathak to buy a $4.6 million home in 2025.\nLeBlanc responded by filing a wrongful termination lawsuit with the Los Angeles Superior Court on December 3. In the lawsuit, he reportedly describes Pathak as a “serial fraudster” who misled investors about the loan. Read full article\nComments",
+      "hot_score": 39.0,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-04T20:37:49+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.277213+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_e835193ce520497d": {
+      "id": "it_e835193ce520497d",
+      "source": "rss",
+      "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
+      "url": "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly",
+      "summary": "Open video on YouTube ↗ Ode with Anthropic thinks you can build a trillion-dollar services business right now. Anthropic, Blackstone and Hellman & Friedman are among the investors who put $1.5 billion behind that bet. In this episode, we talk with Eddie Siegel, Ode’s CTO and cofounder, and Hugh Wimberly, a staff software engineer there, about what happens to the services business with cheap code and intelligence. Eddie and CEO Chris Taylor spent two and a half years quietly building Fractional AI. Then word got around in private equity, and in May, Anthropic chose Fractional as the team to build its new services venture around. Ode launched in July with $1.5 billion in total funding from Anthropic, Blackstone, Hellman & Friedman and other investors. A few things I didn’t expect. Ode took over a project from a services firm that had more than 30 people working on it. When it came time to hand over the source code, the firm sent a Word document. Eddie’s never seen an AI code modernization project work, but Ode’s about to take one on because the client says it’s worth over $3 billion a year to them. And Ode has no plans to build a platform. As they see it, the model is the platform. We also got into why outcome-based pricing gets messy in practice, why firms that bill by the hour are in trouble, whether Ode will start buying companies, and what kind of engineer thrives in forward deployed work. The biggest AI opportunity is stuck inside the incumbents Eddie and Chris didn’t set out to build a services company. They kept bouncing between product ideas. Whenever they looked at building something that worked across industries, they figured the labs would eventually build it themselves. If they picked one industry, they’d be up against companies that had spent decades learning how it worked, had thousands of employees and already knew all the customers. Their third cofounder, Travis May, who founded Datavant, helped them see another way in. He thought the biggest AI opportunity in healthcare was inside the giant payers and hospital systems. Those companies couldn’t build world-class applied AI teams on their own, so Fractional became that team. Eddie says he groaned at the idea of running a services business. What changed his mind was realizing how much of the work falls to the engineers inside a business, even when they have a great model to work with. Jump to the origin story discussion → Over-delivery is the sales team Fractional didn’t have connections in private equity. Then it took on a project that mattered to the CEO of its first PE-backed client. The work went well enough that the client brought it up at a board meeting. Soon the investors were calling to ask if Fractional could do the same thing for other companies in their portfolio. That’s how one project led to the next, and Ode still doesn’t have a traditional sales team. Legacy firms tend to stick to what’s in the contract. Ode gives its engineers room to work on what the client actually needs, even if that changes along the way. If the CISO won’t let them use the real data, they build the best synthetic dataset they can and keep going without extending the contract. If they find something halfway through that would make a bigger difference to the client’s bottom line, they go after it. Jump to the private equity discussion → Why Ode teamed up with a lab Staying independent was tempting. Fractional was already a great business. But Eddie wants to build a trillion-dollar services firm, and he thought he had a much better shot with a lab as a partner. Then Anthropic and Blackstone called. They were putting together a group of investors with Hellman & Friedman, and Fractional was the team they wanted to build around. Hugh thinks Anthropic captures only a small slice of the value its tokens generate. By his estimate, Ode’s current team could spend a century on the work that’s already out there. The joint venture lets Ode stay independent while working closely with Anthropic. That matters because clients count on Ode to tell them which models and tools are ready to use in their businesses. The engineers try everything, and most still find their way back to Claude Code. Jump to the Anthropic deal discussion → Not the Palantir version of an FDE Jesse Zhang wrote that a forward deployed engineer’s job is to “eat pain and excrete product.” Eddie calls that a very Palantir view of the job. Clients come to Ode with problems they couldn’t solve themselves, so the engineers expect to get stuck sometimes. When a project gets painful, the team gets together afterward to figure out what to do differently next time. As Eddie sees it, suffering isn’t the job. At Ode, they usually say “AI engineer.” A forward deployed engineer can also mean a solutions architect who configures somebody else’s software. Ode hires generalists with deep engineering experience. About half are former founders, roughly 80% have more than ten years of experience, and almost none come from services. Eddie says people from big consulting firms usually aren’t a fit. Hugh was the fifth engineering hire, and in two years he’s worked on seven projects with six clients. Jump to the FDE discussion → Four people, billion-dollar impact Projects usually start with an Ode principal who knows a CEO, a PE firm or an account team at Anthropic. The client rarely shows up with a spec. They have a rough idea of what they want, and figuring out what to build can take two phone calls or three months of paid work. For a long time, the team doing the work was two engineers and a part-time forward deployed product manager. Eddie says Claude Code is what makes a team that small possible. Eddie wants to keep the teams small even as they take on bigger projects. He thinks they’re headed toward a point where four people can create a billion dollars in value in a few months. The hard part is getting new hires up to speed. Ode is growing about sixfold a year, about as fast as its experienced engineers can train people alongside them. It even uses AI to follow projects, flag risks and spot when a team is drifting from its playbook. Jump to the team structure discussion → The 8¢ document Clients often ask Ode to tie some of its fee to how well a project goes. Ode’s happy to do that if it gets a share of the upside. One client was spending about a dollar to process each document. Ode figured it could get that down to about eight cents, so it proposed a flat fee plus whatever it saved the client below twenty cents a document. The client turned it down. They believed Ode could hit the number, and they wanted to keep the savings. Even when both sides like the idea of outcome-based pricing, the details get tricky. If it takes six months to build something before you can measure the result, that’s six months without getting paid. If the client’s team barely uses it, the numbers suffer. And sometimes you get halfway through a project and realize you’ve been measuring the wrong thing. Ode still wants to get paid for results. Eddie thinks firms that bill by the hour have a bigger problem. If Claude Code cuts the hours on a project in half, they need twice as much work just to bill what they did before. Jump to the pricing discussion → The model is the platform Candidates often ask Hugh what Ode gets to keep if the client owns everything the team builds. His answer is that code is cheap now, and the engineers take what they’ve learned into the next project. Ode once pulled a voice agent framework out of a client project, used it with other clients and even used it to run internal interviews. Six months later, it was obsolete. If that framework were your startup’s product, you’d be in trouble. For Ode, it had already paid off. The team had a six-month head start on work clients kept asking for. Something similar happened with agents. Early on, Ode advised clients to give models as little freedom as possible. The engineers built pipelines where most of the steps were fixed in advance. Then they tested an agent that could choose which tools to use. It beat every pipeline they’d built by hand, and that changed how they build today. Jump to the platform discussion → Never seen it work. Taking it on anyway. Ode pushes back on a lot of requests. Executives ask for an MCP server or a chatbot that somehow fits a century’s worth of product into one chat window. CIOs say they need to get all their data in one place first. Sometimes they’re right. Often, Eddie thinks, it’s an excuse to put off the work. And if the team thinks Claude Desktop with a few MCP servers will be able to handle the job within a year, Ode won’t build a whole product around it. Take code modernization. Often the real problem is getting two systems to work together, and the people who run the business need to decide how that should work. Other times, an executive spent a weekend rewriting something with Claude Code and came back with a prototype that looked right until someone tried to use it. Eddie’s never seen an AI code modernization project succeed, but they’re about to take on their first one anyway. The client convinced them the problem is worth $3 billion a year, so they’ve agreed on milestones where both sides will decide whether to keep going. Jump to the code modernization discussion → Show notes Ode — the AI services firm built with Anthropic, where Eddie is CTO and Hugh is a staff software engineer. Announcing Ode with Anthropic — CEO Chris Taylor's launch post. What I believe and where we're headed — Eddie's post on Ode's thesis. Anthropic, Blackstone, and Hellman & Friedman introduce Ode with Anthropic — the July launch announcement and full investor list. Anthropic and OpenAI are both launching joint ventures for enterprise AI services — TechCrunch on the $1.5 billion venture and the $300 million each from Anthropic, Blackstone and Hellman & Friedman. Ode acquires Casper Studios — the August deal for an AI services firm that helps companies put Claude to work. To FDE, or not to FDE? — Jesse Zhang on when forward deployed engineering makes sense. Voice Agents: the good, the bad, and the ugly — Eddie's AI Engineer Summit 2025 talk from the Fractional AI days. Ode careers — the roles Ode is hiring for. Timestamps 0:00 Intro 0:42 Meet Eddie Siegel and Hugh Wimberly of Ode 1:11 Why Fractional AI became a services company 9:47 Turning months of software setup into a few AI sessions 16:54 Medical coding: getting hospitals paid billions more 24:08 Going viral in private equity 25:34 The 30-person firm that delivered source code in Word 31:34 Why billable-hour consultancies are in trouble 33:12 How the Anthropic and Blackstone deal came together 44:53 Do FDEs just \"eat pain and excrete product\"? 46:05 Anatomy of an Ode engagement 49:37 Tiny pods, billion-dollar impact 50:31 Outcome-based pricing and the 8¢ document 54:41 100 engineers and growing 6x a year 1:02:29 \"The model is the platform\" 1:06:51 Why AI code modernization hasn't worked yet 1:10:48 What the capital is for: M&A and Casper Studios 1:12:56 Who Ode is hiring Transcript Automatically transcribed from the revised edit; names and wording may contain errors. 0:00 Ultimately, what we decided is we wanted to build the biggest possible business. We think we're living in a moment now where you can actually build a trillion dollar services business. The legacy services business had a team of 30 something people in there. And when they left off, they delivered the source code in Microsoft Word. And then we operated for, like, two and a half years in obscurity. Like, we were kicking ass the entire time, and nobody knew it except for the people that worked at the company or the clients. Four of the right people with the right technology and the right initial conditions and buy in from the client can have a billion dollar impact on a company in ones of months. That's the trajectory we're on. And so I've not ever seen this use case actually be successful. We're actually taking on our first one soon. Alright. We're here in the studio for Ode's first podcast, best... Biggest podcast. We'll talk about the entire journey from Fractional to Ode, but welcome. We got Basil as well on the forward deployed side. And thanks so much. Really great to be here. Yeah. I'm so excited. Really excited. We had fun on our prep call just talking about, like, how you wanted to tell the story. I guess maybe you guys are well equipped to just start from the beginning of introducing, like, your backgrounds and the journey into Fractional. My journey might take a little longer, so Hugh will jump in the middle because Hugh jumped us in the in the middle of the story. Was here since, you know, before we were Fractional when we were, like, an idea. The sort of, like, origin of the company was, you know, Chris and I... So Chris is my my cofounder. He's our our CEO now. We were we like, were, working on something very different. You know? Like, our backgrounds are serial entrepreneurs that have started a bunch of our sort of product companies, and we met on the early team at a company called LiveRamp. And so we'd spent all of our time in in product companies. We were working on something else. And while that was happening, it was just starting to feel like this, you know... The AI moment started to feel very real. And, like, we didn't wanna be kind of, like, out, you know, on the sidelines, not in the middle of the action. So we were, like, sort of trying to figure out what to do. And I'll just shout out for those who don't know LiveRamp. Auren Hoffman, legendary SaaS CEO. Like, in the data side, less on the AI side, but I'm sure, you 1:30 know, like That's right. A lot of talent has come from LiveRamp. LiveRamp was an incredibly talent dense place. I mean, there's there's actually... There's a lot of ex LiveRampers at Ode now, and a lot of my my network came from there. Like, one of the... LiveRamp was a very cool company in a lot of ways, but, like, one of the coolest things it did was just, like, the LiveRamp mafia is huge, and it's, like, very talent dense. So there's, like, a lot a lot of very cool people came out of that network. Now the only thing Auren has to do is just invest in people that leave LiveRamp. He's fine. He's set for life. Exactly. And, like, our first engineer was an ex LiveRamp, and Chris is an ex LiveRamp. Our third cofounder, Travis, was eventually CEO of LiveRamp. And so, yeah, we're like, a lot of LiveRamp mafia in the in the in the kinda... In the circle. But for us, yeah, I don't know. We were like... We were trying to be like, you know, how do we participate in the moment, basically? Like, this is a giant thing happening. Where does our kind of expertise play here? And, like, initially, we had all of these product ideas. Like, not because we... You know, this story is gonna end with us building a services business, you know, like, Ode Ode is not a product company. But at the time, it's not like we sat down and we're like, you know, should we build a product company? Should we build a services company? Like, that was not like a dichotomy that even really occurred to us. Like, we just were trying to build cool stuff. And we had gone far down the road on, like, a few different ideas. And, like, we kept struggling with, like... The ideas we would have would either be, like, some horizontal thing. Like, let's build, you know, voice agent software to make voice agents. Let's build a platform for building voice agents. And then we'd kind of be like, I don't know. Like, are the labs gonna eat this over time? Is this actually durable? 3:00 I'm not sure. And, like, if the reason we're able to do this now is because we're kind of early, why don't we just use that for something? Let's go build something vertical. Right? Like, let's... The whole world of, like, health care is doing lots of manual phone calls to people. Like, can we go do some, you know, automated phone calls with AI? And we kinda kept swirling between these, like, vertical ideas and horizontal ideas. And for the vertical ideas, it was always like... It felt like we're gonna get stomped by the incumbents. It was like, if you wanna go do something in the health care world, well, there's already people making those phone calls that have been doing it for fifty years and have thousands of employees and know the ins and outs of how every insurance company works and every hospital system works, all the data, all the process know how, all the money, all the distribution. And so it was like through that lens that we like... You know, we teamed back up with with Travis May, who was also... You know, he was a LiveRamp. He has the the most epic rise of all time. He went from intern to CEO at LiveRamp. Jesus. Yeah. I know. And so, like, you know, we were, like, kicking the tires of these health care ideas, we didn't actually know anything about health care. And Travis had this, like, mammoth, you know, exit with Datavant in the health care world. And so we called him to be like, is this a good idea? And he was like, no. Why? Because the incumbents had the rights to win. He was kind of like, you know, I think, like, the biggest AI health care opportunity is not an opportunity that you can kind of, you know, go tackle from the outside, because like step one is reinvent the incumbents business. You know, if you're going to go tackle some revenue cycle idea or something, you got to go compete with a revenue cycle company. The biggest thing is trapped inside of the incumbents in the business. Like, the the biggest health care opportunity is inside of a giant payer, you know, or a giant revenue cycle company or a giant hospital system or something. But also, they're kinda they might not figure it out because, like, it takes, like, really top engineering talent to do this stuff. And these are not the companies that are set up to to, like, really build the world's greatest applied AI engineering teams. And so it's through that lens that we're like, maybe we can just help. Maybe we can actually build a team they can't necessarily build, attract the world's greatest engineers, build it San Francisco headquarters, and, you know, attract people like Hugh, who's sitting here next to me, hasn't even introduced himself yet, who, you know, they wanna go reinvent industries with AI, but they don't wanna work in the legacy industry. 4:30 You know? Like, I don't know how you feel about this, Hugh, but, like, would you be excited about reinventing how the tax and accounting industry works, and would you be excited about working at a 100 year old tax and accounting That would that would be difficult. Yeah. Yeah. Yeah. Yeah. So that was the initial insight. And maybe Hugh, you wanna tell your story of, like, how you came across them? You know, I've worked at big companies and small companies, but never as small as this. I think, like, my small startups have been 200 people. I I also worked for a while with BCG X, which in some ways has a similar model. It's definitely consulting. Like, it was a lot of building data engineering pipeline for other companies. And that was very stressful, but in a fast paced way that I kind of enjoyed. And a headhunter found me, but you were very small at the time. I think I was your fifth engineering hire. 6:00 That's right. And there were a couple of things that just totally sold me about it. Knowing what that consulting experience was like, I knew, okay. This is probably gonna be stressful. Right? This might be a really hard thing. We'll see. But, oh, you're already profitable? Like, I'm your fifth engineering hire and you're already profitable? Okay. Then less risky. But also just, I'm gonna get to work on a new problem every six months, maybe even every three months. Like, I've now been at Ode for two years, and I've worked on seven projects with six different clients. And just like the richness of experience of getting to iterate on a new thing over and over, find different shaped problems in different industries, that is so cool. And it's just like the best learning experience. And when I accepted, I did not know that I would be there for more than six months. I just knew that if I took the job, then I would get to learn a ton, and applied AI is the thing that everyone wants to be doing right now. I wanna ask you about, like, Fractional's business model because it was unique compared to other consulting businesses. Right? Yeah. Yeah. Could you talk through that a little bit? Like, because you didn't actually a 100%, like, full time hire people, or did you 7:30 No. We did. Like, all engineers? Yes. Always. Oh, okay. Yes. We were always full time in person. Well, I guess Monday through Thursday in person, but, know, everyone's in person. The thesis was always, like, bring in the great engineers that are in the big engineering talent hubs early. I think, you know For a while, you actually thought that just engineers were enough and we didn't even need PMs? That was dumb. But, yes, we did think that for, like, a while. I think, yeah, the initial initial thesis did not go a lot further than, like, let's just get the best engineers in one room and then it'll be fine. Turns out you need to do a lot more than than that. In PMs, like, product or project? So product, but the role is forward deployed product manager. And so, like, it is a strange name for something that is like many things. And, like, we've oscillated over the course of the history on, like, what should the pie chart look like? It's it's a mix of, like, you know... It's basically everything but the engineering Yeah. And making sure that engagements with clients kind of run, you know So a bit of sales too, a bit of account management. Well, they take over, like, as the as the engagement is, like, fully closed. Also, like, all of our business is, like, inbound word-of-mouth kind of bit. Like, we don't have the thing you would traditionally call sales because it's just sort of a flood of demand. What we have is, like, sort of shaping an engagement. You know, people come to us anywhere in their journey on, like, knowing or not knowing what AI can do for them, and we do have to sort of, like, turn that into something we think can be successful, transformative, impactful, like a fit for our team. We have a role called principal that does that. The FDPMs are more like help the engagement run smoothly. They do a lot of traditional product work, but they also do a lot of sort of relationship management, stakeholder management, you know, sort of like... You know, if I flash back to, like, some of our earliest engagements where it was like, we didn't have the role. It was just engineers. Some of our earliest engagements, like, had all of the things that should make them go incredibly well. Like, we're engaging with a client that is like, I know them personally. I've got a relationship. They have a really hard problem they've tried themselves, but where we feel like we can actually do it, we have one of the best engineers in the world working on it. 9:00 We're succeeding. Like, it should be so perfect. And then we, like, almost get fired in the middle because, like, we don't know how to show that our work is actually good. We're we're not good at demos. We're not good at, like, communicating this stuff. And so the FDPMs are meant to help with a lot of that stuff. For those... Has the statute of limitation expired enough that you can maybe talk about the kind of hard problems that people approach you with just for people who've never been in this world? Yeah. I mean, we have a few that we can talk about publicly, but I think it actually might be useful if I anonymize them a little bit just so we can actually go deeper and just talk about some technical details. Well, so one interesting one, actually, this is one that you've worked on, so we can probably go deeper on this one, is they're a software company, but they're not like a, you know, Silicon Valley based software company. They like sort of make this this niche software for compliance related workflows. So think you're like a big company. You have some big, like, vendor review process or you have some, like, onboarding of a new... Or you have to, like, sort of prove that you're, you know, compliant with a bunch of frameworks or something. Have some bespoke workflow to do that because you're a big company. You go to this company to get software to do that. And so what they make is, like, really complex, like, workflow. Picture, like, a giant anything machine where you can construct a DAG of steps and, like, there's steps, there's workflows, they trigger things, they can set... They send emails. It's, like, sort of tracking the workflow, very high... Highly complex. But their clients are not engineers, and so, like, who's gonna configure the software to match their clients? They have to configure it themselves. So first step anytime they sign up a new customer of their own is they gotta go learn about that customer's, like, compliance workflows, and they gotta configure the software. 10:30 Like, what are the steps? What are the fields? Like, all this stuff. And so it's like a many month long process. It's manual. It delays how long their clients actually take to experience value. And they wanna grow their business, you know, a lot, and this team is like sort of a bottleneck for growth. And so they came to us to kind of help with the problem. And the thing we ended up building, which like you... Hugh, you can talk a lot more about, but it's basically like it's a copilot ish thing where, like, you know, it's like a chat style UI where they can upload into this, like, artifacts they normally encounter in the sales process. Like, here's a call recording. Here is, like, a set of emails that we've exchanged. Here is, like, a requirements doc that we put together, here is like a PDF that the client already had sitting around that like describes their compliance workflows or something. And then this implementation person can have a conversation back and forth with the AI. It triggers a bunch of internal API calls within the company to like do the configuration of the platform for them, and it just spits out a fully configured thing. So they can now do this in, like, you know, a few half hour long kind of sitting down and talking to AI kind of cycles rather than, like, months of them doing, like, manual work. And then the result is that they grow the company a lot faster. The entire company is actually growing faster as a result of doing this. That's an example. We can go deep. I know there was abstract, and there's real software behind this stuff we can talk a lot about. I don't know if you have much arrows. Yeah. 12:00 Think it's actually probably something that exists at... Like, some version of this exists at thousands of companies where they have this implementation team that has a ton of domain knowledge about their customers and how to build business workflows into their system, and it just takes them a long time. Like, it might take them for a really complex customer more than a year to onboard it or or it did. And maybe they spend a third of that time talking to the actual customer. They spend on calls. They're trying to do discovery of the workflows, that sort of thing. And then they spend rest of their time in this UI clicking around. This is like an internal company software, and they are building little UI elements, and they are deciding what the contents of drop down menus should be and how to build this form and how this thing should look like. They're configuring this entire application. And so it might take them a hundred hours that they spend in that UI. And so we just wanted to skip that step. Like, no one wants to be doing that step. That is not where their domain knowledge is valuable. That is just like a busy work thing for them to do. So we're just taking the back end API that serviced that front end and having some kind of translation layer where the agent can interact with it and can build and construct and manipulate objects in that system and do all of that construction for them. So they just say what they want, or they give it a lot of documents from the customer, and it infers from the best practices understanding what their system should look like, and it builds those workflows and sets up the correct forms. And then they can just go through it and check and be like, oh, yeah. Yeah. That's the thing I wanted. 13:30 A big part of these projects tends to be, like, change management. It's not necessarily, like, just the technical work. So, like, maybe in that example or any other examples, like, how do you go about doing that? Oh, yeah. No. That... That's such a big deal. It is it is a huge deal. Then I find for people change management, meaning the client said one thing and then they changed their mind. No. No. No. It's like, how do you actually help that company change its own behavior so that they can adopt adopt Like, they have a customer service team or something, and now you're automating customer service, so what do they do? We're gonna have some other side. Also, like, with AI in particular, it's like people have this tendency where they know that AI can help with something, but then they're like... Their mind thinks about a chatbot. This actually was a chatbot, so this is going to go against what I said. But in many cases, chatbot is actually not the right form factor, partially because change management's hard. If you have this problem that AI can sort of automate the thing that you're doing today manually, if you just go build this new chatbot, there's like a new place people have to log in. They don't have to know to log in there. Someone has to make it part of their job to log in. They don't know the capabilities of the thing. What do I ask it? What do I not ask it? Especially if it's like a chat interface on top of something somewhat structured behind the scene. You're, like, guessing at the structure. It feels like, you know, like, a few years ago what it felt like to talk to, like, Alexa where I'm like, I didn't say the exact right magical incantation, but I didn't know what the incantation was. I think that's a really hard change about it for the story. Whereas, like, if you just are logging into the same UI you logged into yesterday, but the form is prefilled because AI had figured it out for you, that is a very low change management kind of situation. Okay. 15:00 Yeah. Yeah. So for instance, the the current engagement that I'm on is an accounting company, and accountants work in Excel all the time. And so they have these workflows that you would imagine wouldn't happen in Excel that do, and they use, you know, these stored procedures and and VBA scripts and stuff like that. And the change management of getting them to use a different surface to interact with their system, even if it takes them one tenth as much time, there's, like, some part of them that would still like to be working in Excel. Honestly, one of the interesting things about change management that I've now seen play out a couple of times is that it works really well when you have new people being brought onto the team. So prior prior to that, the the GRC company, there was one we worked on, and we did a similar kind of thing where there was like an internal API that needed to be called and we built an agent that handled this a lot and handled a lot of integrating the domain knowledge of the experts that were previously working with it. And they were continuing to work with it just sort of like an accelerated workflow. They were really good at their job. Like, they could do things really quickly. They knew exactly how things worked. But, also, that team was super bottlenecked on hiring. The way that they would impart that knowledge was like a three month internship process. There's just a lot to acquire. And our tool didn't actually speed them up that much. Like, maybe it made some things twice as fast. There were a couple of small things where maybe we made them 10 times as fast. But then they started hiring new people, and it knew how the system worked. So it could onboard people itself. We all honestly kind of just discovered this. Like, oh, this is actually, like, a really useful thing for it. And then they found that the people who were onboarded with this system, they got used to using it at the beginning of their job, were just so productive and became productive so much faster. And then the rest of the team, the old guard, was like, oh, okay. This is actually, like, a good system. Like, I can see how this this is useful. 16:30 Yeah. There... There's, like, a health care example that just comes to mind for this kind of thing where... So we did this work for a company in the health care world that does, like, something called secondary review. It's like a medical coding workflow where... So, basically, like, you know, a patient goes to a hospital, gets care. The hospital now has to figure out how do I bill the insurance company for this so that I get paid. And, like, the rules for how you do this, what codes do you assign to this patient's chart is, like, they're very arcane. There's, like, a lot of sort of, you know, nuance to how you do it. They don't wanna be doing this. They wanna be providing care to patients and, like, spending less time on this stuff. And so they they do... The hospital does it. They take a first pass, but then they send it to this company to do a second review. And so the second review, it's, like, meant to catch mistakes and, like, you know, fix things. Wow. Yeah. Oh, yeah. Oh, yeah. My guess is that the output of that process is some other middleman, but I don't actually know. This is not a totally unautomated process. They have a bunch of sort of legacy ML models that are doing much classification for them in a bunch of arenas. There's a lot a lot of automation happening. But fundamentally, at the end of all this, the charts get routed to a human who's an expert. And, like, they have these groups of people that, like, you still have, like, deep medical knowledge. Like I think in many cases, maybe in all cases actually, they're doctors. I'm not sure. But they're like, you know, deep medical knowledge. They understand how billing works. They understand the result of like what ends up kind of eventually getting paid. And so like they organize these people into these little pods that do this. And their view is that, like, it takes seven years to become really good. Like, it takes you really long to come back. 18:00 Second review? Yeah. Like, their pods that they think are the best have been doing it for, seven years. And so some of their pods are better at it than others, and they want to grow. They want to spend less time on this. They want to review more charts. Like, they kind of are forced with the current headcount they have to, like, be selective about which charts they review and which don't. And so they're trying to guess which ones might actually have errors in them so they can go correct them. And in some cases, you know, they have ML models to try and predict it. But the change management piece of this, you know, to your point, like, some of the impact here... Like, we definitely went into the project thinking about the impact more as, like, how do you make sure that people are only spending their attention where it, like, really needs their attention? Where we emerged in the project was, like, this is enabling the people that are less experienced at their company to perform like the most experienced people at the company because, you know, we're sort of like pre drafting sort of, you know, for them, like, what the rationale might be for a change. We're pre flagging things that might actually need to be reviewed. We also uncovered all these... Like, we were thinking about those problems and then uncovered all these additional revenue opportunities to these hospitals. So the hospitals are gonna end up getting paid, like, billions of dollars more than they're being paid before as a result of this. And so there's like... These these things are very multifaceted in, like, how they impact the business by the end. When you're, like, working on those projects, do you have like a fixed amount of time you have to do that in? Because like I'm assuming with a lot of the clients, it's like, you know, pulling teeth, getting some of that information out of people. So yeah, how do you guys do that? 19:30 So every engagement is a little bit of a special snowflake, but like I'd say the sort of standard thing is yes. We have a fixed amount of time, but we've done a lot of diligence on that. It's funny. Like, when I think back to the origin story of the company, my mindset was very much like software timeline estimation is like a famously unsolvable problem. Don't try and produce estimates. Like, you know... And like Chris, our CEO, like, the the clients need to know what, like, what's gonna happen here. And I'm like, no. No. No. No. You can't estimate how long it's gonna take to build stuff. Now I think we estimate it really, really well. And so I think about it as more of like an estimate. And... But but we do scope these things out in great detail. We're we're we're trying to sort of front load catching all of the risks. Like, how long might this take? What might be the points of uncertainty? What are the kinds of data we might need access to? What systems do we need access to? What people do we need access to? What cadences do we need to establish? And you know, a lot of what makes Ode special is the accumulation of 10,000,000 little things that, you know, culminate as like a playbook. But it's not just a written playbook. It's like a cultural playbook that, like, part of why we became Ode and work didn't just stay as, you know, fractional is that we were doing all this work in the world of private equity, and we developed this reputation for delivering unlike anybody else does. And, like, you know, we were just delivering these exceptional results. Big part of it is the sort of magic behind how we do scope these things, how we do kind of all the little things that go into deliver on these projects are are, you know, that are beyond just writing good software. I think that's a good segue to this image that we have. So a couple months ago, I mean, starting in, I guess, May is when Ode became a thing, Four different companies started these like PE joint ventures, or I guess like two of them did, and two of them started their own FDE orgs and, you know, committed a ton of capital towards it. 21:00 Mhmm. Why did it happen all within like two months? And I'm assuming this is not the beginning. I'm assuming there's gonna be a lot more than this. So, yeah, like, why did this all happen so quickly? Why is there so much money going in? And also, like, yeah, how did that transition from Fractional to Ode happen? So when we started Fractional and the idea first got floated for, like, maybe it should be a services business. Right? My reaction was like, bleh. Like, services. Oh, god. And, like, Chris was like, why did why did you have that reaction? And I had to kinda, like, unbox why. I think I just like pictured... Like, there's like a lot in the kind of zeitgeist that says like, you wanna be building product companies. They compound. They grow fast. They, you know, they can become huge. They're mission oriented. A services business is like, you're just like a gun for hire. And I picture like a small thing or I picture a big bureaucratic thing, you know, and I don't picture someone that like cares for the craft or super high engineering talent. Like, I think service businesses can be really good at delivering advice. I don't picture like an incredible super high octane engineering environment. Once I got past that, I think we realized much earlier than everyone else that actually extremely good engineering and extremely good talent were going to be some of the bottleneck for absorption of this technology into the economy. Like, you can create really good models. That does not create change within real businesses. 22:30 AI native businesses and startups can maybe adopt it, but, like, for the adoption to actually work, you need to go into these businesses and help them. And you need phenomenal sort of delivery to to make it work. And then we operated for, like, two and a half years out of obscurity. Like, we were kicking ass the entire time and nobody knew it except for the people that worked at the company or the clients. And then the world just sort of woke up to it. I think the world all started realizing it, you know, in part because, you know, folks like Fractional were starting to go, like, very vertical. Like, we were growing very, very fast and, like, we were making big changes inside companies. The question of, like, are you actually getting a return on your investment with AI started to get asked. You know, we've kind of moved out of the phase of just pure enthusiastic spending and into a little bit more discipline around what am I getting out of this. And the companies that were getting services from Fractional were the ones getting ROI. And so, you know, I don't want to take credit for the movement. Don't I don't have no idea, like, why why some of these folks... Like, what what was in their head when they they did this. But it did feel to us like the world was waking up to a thing that we saw early. One other thing that we saw early was that the world of private equity was very interesting for this. Like, when we first started, we were like... Our clients were just like anyone. It's like folks in our network. Airbyte was like our second client, I think. Like What what did we have you do? We built like an AI powered connector builder. So like That was my last project before I left Airbyte. Nice. Nice. Oh, I think maybe we picked up we picked up v3 after after we tried it. Yeah. If you look into GitHub, I'm there. Nice. Yeah. So that's kinda where it started, like stuff like that. It was like... We were just like, where can we help? Right? Like, is there a hard problem? 24:00 Was that, like, towards the end of the two years before you became No. That that was that like, very, very beginning. That was, like That you started working with PE? Oh, when we were starting with PE, 2024. Okay. So, like, you know, maybe, I don't know, six months into our existence or something, we started working with PE, and, like, we knew nothing about PE. We had no Rolodex. We had no inroads. But what started to happen was we had this really strong ethos for what we refer to as over delivery. Like, we're very obsessed with, like, delivering really, really outsized results for clients. We got our first PE backed client. We are working on, like, a top CEO level initiative for them, and we crushed it. We over delivered, and they talked about it in the boardroom. And the PE investors heard about it, and they called us up, and they were like, what's going on over there? Like, how do I get this into the rest of my portfolio? And we started kinda going viral in the world of PE from this happening. We're like, the more we over delivered, the more it got noticed, the more we would get rolled out in the whole portfolio. And so we started developing this reputation for being, like, really, really good. Can can you... Yeah. Oh, yeah. I think we're gonna ask the same question. Can talk about normal is and what overdeliver means? I think that there are a lot of service businesses that operate to kind of the letter of the law. Right? They they, like, put out an SOW and they agree with their client. This is what we're gonna do. This is the delivery date. This is what we're gonna require from you, and maybe things slip. Like, the the client isn't actually able to deliver something on time. And so they're gonna be like, well, you didn't give us the thing that we wanted, so we're gonna extend the contract for two weeks because we're gonna have to wait on you for this. And look, this thing that was in the contract, we delivered it. So good. 25:30 Like, encountered a client that where we picked up where a legacy services business left off. The legacy services business had a team of 30 something people in there. And when they left off, they delivered the source code in Microsoft Word. Oh, I remember that. I remember that. Like, like pasted every file? Yeah. Yeah. Yeah. That's exactly what zip it up. It might have been zipped. The the Word docs might have been zipped. No. I never found out the true story. The sense I got was that somewhere in the SOW, there was some line drawn around, like, what they were and weren't delivering and as a workaround for, like, but I... What do you mean I don't get the code? They were like, fine. But we said we delivered documents. We'll deliver you to doc. I... You know, I don't know if that's, like, exactly what happened, but, you know, this is the sort of letter of the law stuff that Hugh's talking about. We went in there with two or three people for a few months and way out delivered what they delivered. And so So so... But I... Do do you give people things they didn't ask for? Because sometimes I think We we dangerous. It's dangerous. So so I think that, you know, we run into the same roadblocks. Right? Like, we we hit clients that said that they could give us some kind of ground truth data, and then they go in and they find out that for... CISO is not gonna approve it right now, or they don't actually have access to it or they can't label it properly, we're gonna keep moving forward. We're gonna find some way. Like, okay. We're gonna build the best synthetic dataset we can and then get as far as we can until you can deliver this to us. And we're also really conscientious about building the thing that they need rather than the thing that they wanted. And so a lot of times, they're coming to us saying, oh, like, we have this idea. This is gonna be the next thing. Like, we're just hiring you to build it. And we look at it and we do the discovery and we see this is not the right solution at this problem. Like, we can solve this in a much better way. We can do something. And sometimes we don't discover that until we are in the middle of an engagement or a contract. And so over delivery to us says, like, if we find a way to increase their P&L, like, radically, that's what we're gonna do. We're not gonna, like, just deliver the On 27:00 that health care example from earlier, that was an interesting one because that one we actually get paid extra if we move a certain metric beyond what they thought was possible. So, yeah, we get paid some fees. We agree on some, like, success criteria. If we exceed the success criteria, we get paid extra. So, I mean, we did exceed it and we did get paid extra, but also we realized in the middle that was the wrong metric. I mean, it's a very useful metric, but it was not the only place where we could have impact. And so we started doing all this other you know, with them, like, not, like, against their will. You know, we're, meeting with them every single day, telling them what we discovered, showing them opportunities, and, like, saying, hey, we can go after this thing. A big part of the reason for this... Well, one is just that this is a reputation business. And, like, if you can get known for, like, people come to you with their hardest problems and then you somehow exceed their wildest expectations, you'll get a lot more business. This is better than advertising. Yes. Yes. Exactly. Like, I liked the quote from Jake today that is like, you know, marketing is easy when all of your clients do it for you. But the other thing is that, like, Ode's mission is to ensure that the benefits of AI are available widely through the economy. Right? Like, we are trying to create the diffusion of this technology and show that this gap between, like, what AI is capable of and economic reality can be shrunk. Right? Right now, there's this huge gap between what AI can do and what you see when you go look in a real non Silicon Valley business. We're trying to shrink that gap. The way we do it is by going into these engagements and trying to help. And the client obviously has a say in what we end up doing for them. But sometimes, you know, it's not until the middle of the engagement that you find the real opportunity to have the big impact. So we're trying to have big impact. 28:30 So do all of the engagements now have this sort of setup where it's like, hey, you get like this amount of money and then if you increase, you know, our EBITDA by x dollars, then you'll get, like, some percentage of that. They're not all contracted that way. That is the lens through which we look at opportunities. Know, we're in a kind of supply constrained market where we have way more demand for our services than what we can do. And so, like, part of how we pick clients is, like, based on how big of an impact we think we can have, and we're pretty religious around trying to measure that impact as close as possible to, like, actually hitting the P&L. The impact that is less... It has this kind of uptime or, know, this, like, level of accuracy and impact that is more like, we'll make this many dollars. You know, we'll reduce churn by this amount, that that sort of thing. And then we can... We price for that in a bunch of different ways. Like, there's there's different ways to make money off of that. One is you just charge more. Another is you get outcome based pricing. Another is you take an equity stake in the company, and then if you make them more successful, you're more successful. There's sort of a number of ways to happen. Before? Yes. Oh, wow. Yes. Yeah. So actually that brings me to this. You probably saw Long Lake and like Bending Spoons. Like Long Lake a couple days ago, they just bought Amex GBT. Like, why don't you just... If you're so good at transforming companies, why don't you just buy companies and transform them? 30:00 Oh, we were talking about this on the camo over here. I think this is not at all off the table for us, like, especially with the sort of partners we have in the capital we have access to now. I I don't think this is off the table at all. I think we do debate a little bit, like, do you go the full logical extreme and buy the whole company, or do you take a minority stake? I think one of the complexities with this is that if you take the AI piece of it out, being a good investor is independently a hard job. Like, private equity firms exist for a reason. It's not easy to, like, buy a company, create change, not destroy it, actually help it get better, like, make more money there than you would make in the market more broadly. And so I think we're we're we're eyes wide open about the fact there's, a whole industry there. I do think there's, like, an opportunity to, like, be investing in these companies, take more equity stakes, like, find more ways to go at risk to put our money where our mouth is. And I do expect we do a lot more of that over time. It's also a dilution. Right? Like, if we suddenly acquired a whole bunch of companies, there's a lot of overhead in... Now you have companies to manage. How are how are you integrating this? Like, who's working on this? And I think that we really wanna focus on the problems that we know we're really good at. Right. You can't create broad change if you're buying entire companies. Right? You can buy a couple companies at a time, like, you know, you get can there eventually, but, like, the biggest private equity firms, the biggest portfolios are impacting, you know, whatever, a thousand companies or something like that. Like, we wanna affect the entire economy. Overall, I think this is, like, on the right track. 31:30 Like, I think, you know, sort of, like, taking an actual stake in what you're creating so that you can do more than just... Like, a big problem that legacy services firms have here is that they're not able to capture the outcomes they're able to provide. Like, if you're a massive services business with hundreds of thousands of people trying to build them out by the hour, you're in big trouble right now. Like, you have to deploy giant teams and find justifications for them. It's bad news for you when your job gets easier or you're able to deliver bigger outcomes faster. Like, your job certainly gets twice as easy with Claude Code. You now gotta find twice as much work to do so you can, like, build the same number of hours before... That's, like, a place we don't wanna be. We wanna be tiny elite teams that are incentivized to deliver the biggest outcome in the shortest period of possible... As possible and to capture that value. Yeah. It seems like a lot of the lower level work that was being done by like dev shops offshore, like that industry is kind of declining. Like, have you guys seen that? Like in the numbers? I haven't really looked, so. But I feel like I've seen some graphs about this, that... Smaller legacy dev shop stuff. I don't know because we don't come into that much contact with it day They're to just in their element doing their thing. I guess, yeah. And like most of the customers we work with, most of the clients we work with, they tend to have engineering teams of some kind. Sometimes they are going to a third party. Yeah. So it's like a lot of these PE firms... Or at least like smaller PE firms would do that. So smaller portcos. Yeah. Yeah. Yeah. Yeah. It depends. It depends. Like, they don't all have engineering teams that some of do go to sort of, like, outside dev shops, but, like, they're just sort of structurally set up to buy that all the time, and I don't know that they're gonna actually change that much in that front. But, hopefully, those dev shops are, like, getting much more... Like, I think they are almost certainly feeling the pressure to be like, what do you mean this took you like 20 people in six months? Like, I just like worked up a prototype in Claude Code and I'm nontechnical. 33:00 Yeah. You know, I think that pressure has got to be hitting them in very real ways. So can we go back to... Okay. So you guys started working with PE firms as fractional Mhmm. And you were doing that for, two years. And then, you know, this whole thing with Ode and Anthropic happens. First of all, like, is it Goldstone? Blackstone. Yeah. And Blackstone. Well, we can talk about, like, the structure of the deal, but, like, how did that even come about? Why? Yeah. So this sort of moment is happening in the industry. We sense that this is all coming, all the stuff from your graph before. And, you know, we get to sort of decide for ourselves, you know, we're we're the best in the business at doing what we're doing. So what do we wanna do Like, you know, do we wanna stay independent? Do we wanna team up with a lab? What what should be the right next move for us? And, I mean, we had this amazing business. Right? Like, so I... The the path of independence was, like, quite tempting. But, ultimately, what we decided is we wanted to build the biggest possible business. We think we're living in a moment now where you can actually build a trillion dollar services business. If we want to, like, increase the odds of that, I think teaming up with a lab is going to dramatically increase the odds of actually being the one that does it. And then in the middle of that, you know, Anthropic and Blackstone approached us. You know, Anthropic decided they wanted to be in this. They talked to Blackstone and Hellman & Friedman, who are sort of putting together this, you know, sort of consortium of investors that were gonna back this thing. And they were like, the best game in town is fractional. We should go to talk to those guys. And so, you know, through that exploration, we just thought this makes sense. 34:30 Like, this is a great way for us to team up. Like, every Anthropic client that is out there, like, well, sort of every non AI native sort of Anthropic client out there has some part of their org where they need some help. Right? Like, you know, Anthropic has amazing primitives to provide, and they're gonna create amazing change. But if you are one of these health care companies that I was mentioning before, you can't just go buy Claude and be done and be transformed. And so this is a very natural kind of, like, you know, hand in glove thing here that made sense. And so we decided to team up. And so now we we became Ode. We became this joint venture between them and this consortium. So same same mission, but now with, you know, incredible folks around the table on a big war chest. Oh, I I just think Anthropic recognizes that this pyramid has a really wide base. Right? Like, Jane Street buys a bajillion tokens from Anthropic. I have no idea how many. But the amount of value that they get out of that is an amazing ROI. At the same time, Anthropic is capturing actually a very small value of those tokens that they're selling. And the same thing is true here, where if we... Like, with our current headcount, we would have a century of work ahead of us. There are so many companies that could be substantially transformed by just having really improving all of their processes, everything that's going on. And Anthropic is like, oh, there actually needs to be a business, like, that is that is doing this, that is a hyper... Hyperscaling, that's like is growing incredibly fast so that we can actually even begin to meet the demand that we're gonna see. Like, even without models improving, but, like, as models improve even more and can do more in the economy, like, someone needs to do that. 36:00 What's the significance of being a joint venture? And also, why are the PE firms involved? So the significance of the joint venture is just... I mean, it's just a structure. Right? Like, there's, like, multiple ways to structure this thing. But, like, I think the the key thing that that is really meant behind it is that it's an independent company. It's not part of Anthropic. It's not inside of Anthropic. It's With Anthropic. It's with Anthropic. Exactly. Yeah. The the idea is it's an independent company. The PE firms are providing capital. They also, you know, when we talk about, like, these real businesses in the real economy, I mean, the PE firms involved with Ode, I think, collectively have... I think the number is, $4,000,000,000,000 of assets under management or something. So, like, for a real chunk of the real economy, the sort of roads flow through them, and they need help too. They need a reliable answer to, like, what do they do in their own portfolio? And their their portfolios are gonna do a mix of things. Right? They're not only gonna buy from Ode, but I think they need a more reliable answer than just like, oh, there's like a market out there of companies and I'm sure they'll figure out how to serve me. They're like, how do I kind of like be very involved in the thing I need for my companies to get transformation? It's way more than 4,000,000,000,000. I can I can think of three companies together that sum to more than four That's just like, okay? Cool. Great. And and why is it called Ode? Like, where did the name come from? We were just looking for a name that was, like, reminiscent of or spiritually linked to Anthropic, but independent enough that it has its own identity and 37:30 Opus, Sonnet, Haiku. Exactly. There's, like, sort of like a like a poetry kind of theme here. Didn't want it to be confused with the model, but also wanted to seem like, you know Fits in. It fits. Were you already mostly a Claude Code shop? Like, is that... Does that even matter? We were almost all the way there. Like, so one of the trends that we... When we were like, who do we team up with is like, at the same time, we saw, like, we went from being, like, very sort of tool and model agnostic internally to being like, our engineers are preferring Claude Code all on their own. And, like, calling these clients we had, it just seemed like Anthropic was getting a lot of traction in these real enterprises. They, like, you know, if you sort of gave them their choice, they were, like, very interested in Anthropic. And so that was, you know, one of the ingredients that we saw happening, sort of. But also, like, our job is also to, like, be on the forefront of what's possible. Like, anytime a new thing comes out, like, we're testing everything. We're trying to figure out what's real, what's not. Like, our our clients need to rely on us to know, like, when something's actually truly enterprise ready. Right? There's a lot of stuff on Twitter. There's a lot of buzz. Like, these folks hear a lot of things. They need someone they can trust to be like, is this technique real? Is this model real? Is this tool real? Like, should I be building on this stack? And so we have to try things internally to, like, form our own opinions about what works and what doesn't. So there's a little bit of, like, a let a thousand blossoms bloom kind of thing happening inside the company as well. Yeah. I mean, one of things I'm really glad about being independent, the fact that we weren't purchased by Anthropic, is that we still have a lot of latitude to do that experimentation. Like, when new things come out, we're playing with it. We're experimenting it with... Like, we wanna know how various models compare to each other and, like, what the performance differences are and different tools. And I I feel like we have always been very strongly encouraged to experiment as much as possible, which is, you know, something I like I like about working here, but I'm not sure that we'd be able to do that. Like, if we got bought by Anthropic, we would just be like, no. Only use Claude Code. Don't don't Yeah. Don't use Claude Code for first, not Claude only. 39:00 Yeah. Right. Right. That said, I think really everyone Yeah. That I know of, like, uses Claude Code. Yeah. That's probably right. It's like people experiment with stuff and they're like, okay, back to Claude Code. Before we go forward, can either of you define forward deployed engineer? No. But we... So we, you know, tend to use the term... I mean, we're not actually very precious about terms at all. Yeah. But, like, we tend to use the term AI engineer. Okay. The reason we do that is because in a shirt. So, I mean, truly what is gonna happen is, like, in five years, all of our resumes are gonna say, like, whatever meaning it is all adopt... Has been adopted by the culture at that point of time, and, like, definitions are in flux. And these are all, like, our best attempt at sort of defining it in a moment. The thing we're a little sensitive to is that, like, people use the term forward deployed engineer differently. Some mean kind of what we mean. Somebody... A software engineer that you put into a client environment to, you know, build things with AI. Some people mean kind of like solutions architect, like a configurer of someone else's software, and that is very much not us. Like, we want to make sure it's clear that, like, this is hardcore engineering. Like, the the folks that we hire are not... They didn't have AI engineer on their resume before. They had software engineer on their resume before. Like, half of our team are former founders, and, like, I think somewhere in the 80% range of our team have, like, more than ten years of experience as generalist software engineers. Right? So, like, the strategy of the company is, like, the environment is supply constrained. Right? You've got unlimited companies that need really high quality AI services. 40:30 You have very limited number of people in the world that can say, oh, yeah. I've gone into five different companies and transformed them with AI. Right? You can't go hire those people. And so we hire these really impressive generalists with a mix of, like, how much AI experience they have. Maybe they, like, did the one AI thing at their last job. Maybe they didn't. Maybe they did some side projects or something. And with, in almost all cases, maybe you, you're one of the exceptions, like, no services background. Like, they haven't, like... Most people that have worked at a at a at a big consulting firm would not be a good fit at Ode. And then we turn them into AI engineers, where we put them into a client environment, we teach them how to deliver, but they're doing the same thing they always did. They're applying good old fashioned software engineering principles to how do I build big broad systems to solve business problems, and AI is the why now of that problem. A lot of these people are probably people who would be grossed out when you say you're a services business. So, yeah, how do you how do you pitch them on, hey, like, you know, it's not as gross as you think it is? The hardest part is getting to talk to them to begin with because, like, I think from a distance, like, yeah, you picture like a big consulting company or something. The reality is you're being a software engineer surrounded by other really talented software engineers like yourself on these tiny entrepreneurial teams going into these client environments, building systems serially to make changes to companies with AI. Like, how many other companies can you be at where, like, you just get exposure to problem after problem after problem and get all these reps in building these complex systems with AI? I mean, is that, like, how you how you think about it? 42:00 Yeah. I mean, I I talk to a lot of candidates who feel uncertain about this, and they have the same question. Like, forward deployed engineer, does that mean I'm just, you know, like, gun for hire or whatever? And there is a filter effect. Like, I probably wouldn't be talking to them in the first place if they were too grossed out by it. I would also say that it's not a great match for everyone. Right? We do have a lot of client contact. We really... Unfortunately, one of the constraints on hiring is we do need to hire engineers who are also really good at understanding people. Like, a huge part of my job is talking to subject matter experts and connecting with stakeholders and, like, understanding what the problem is really quickly and easing feelings there and just making sure that that's a really positive successful relationship. That's not what most people... Not... That is not what everyone wants to be doing. But people who can be good at that, who would otherwise be repelled by, you know, being in a services business, just telling them we work much more like a traditional start up. We are working in our own pods. We work with our own tools. We really aggressively protect our ability to move at our own pace and not get bogged down in whatever, you know, enterprise environment we happen to be working with. 43:30 I think one of the reasons... To your point about, like, it is it is not for everyone, like, you need a high tolerance for ambiguity. Like, the reason that half the team are former founders, it's not because you have to be a founder to do this. Like, right? Like, it's it's that founders tend to over index for these qualities that fit really well. It's like strong generalist engineers that can pattern match against a broad set of stuff they've done in the past that have a high tolerance for ambiguity, a low tolerance for, like, narrow swim lanes and narrow roles. They just wanna be on a small team of people like them with very few layers of abstraction between them and the thing they're trying to accomplish in the world, and just let me at the problem and go solve it. Those people do really well on the team. The people that really want, like, you know, to be handed tickets by a PM to, like, implement this one, you know, sort of piece of something, I think those types of software engineers don't fit quite as well. Question. So I went to your guys' coffee house. Yeah. What was it, like, month ago? Something like that. Yeah. Something like that. And there were some like Anthropic FDEs there. And like, I was like, oh, what's the difference between the Anthropic FDE versus like Ode FDE? How do you guys work together? Like, how does that work? Yeah. So we we collaborate on on stuff together. You know, we talked about, like, the mission... Our mission of being, like, to to, you know, serve, like, distribute this this technology and and the benefits of AI throughout the economy. Like, that's a big mission. That's gonna take a lot of people. That's gonna take, like, a lot of focus. So I'm sure you guys have seen this post from Jesse Zhang. He's the CEO of Decagon, where it was called to FDE or not to FDE. And in it, he basically said at Palantir, like his cofounder was at Palantir, that the job of an FDE is to eat pain and excrete product. And you're not really an FDE unless you're like working on a platform where you're like taking the pain, turning those learnings back into like your product basically, so that it gets better over time. 45:00 Yeah. If you had just shown me the part of this that said FDEs eat pain and excrete product and said what's the highest probability other word in the tweet, I would have said Palantir. I think this is a Palantir view of of what an FDE is. I do think there is a certain certain type of pain that comes from, like, being directly, there is no abstraction between you and what you're trying to solve. Right? And clients are coming to you because they couldn't get it done themselves or they didn't believe they could get it done themselves. And so there are reasons, and you have to come contact with those reasons and charge to these brick walls anyway. So you do have to persevere. I don't think it has to be as painful as this suggests. Like, that's... I mean, that has been our experience on some engagements, but they're like, when we experience it, we don't go, yeah. It's because, like, chewing glass is what we're here to do. We, retro it. We're like, why was that so hard? How do we make it easier next time? Alright. So now I wanna kinda go through, like, how does a... Like, an engagement actually look? Like, what do you... How is your team structured and organized when a project comes through the gate? Like, how do you decide who works on it? Like, all of that. So, yeah, maybe we can just start there. So Yep. How is your team organized? So typically, when a concept for an engagement comes in, it comes in through our principal team. So our principals, I said we don't really have, like, a traditional sales team because we don't, you know, we don't go out looking for business, basically. But someone's gotta be the point of contact when, you know, a potential client comes in. So that's that's the principal team. And so they tend to have, like, an executive relationship with, like, the CEO of a company or with a private equity firm or with someone on Anthropic who's got a territory of some kind. And so something comes in and it's... I mean, it runs the gamut. Right? Like, it could be, I need this thing built. That is incredibly rare. Or, like, when it happens, it's like, that's not the thing we end up building. It is more often a strategic vision for how AI can sort of reshape their company with parts of it that are long term aspirational, fuzzy, parts of it that are short term, oh god, we gotta get started yesterday, parts of it that are realistic, parts of it that are not. And so we have to sort of catch all of that and help start hunting for like, what in here is real? And so we start having calls with them and the the more calls we have and the more qualified it is, the more it seems like an Ode-shaped project where we can actually have impact and actually like really shape things. 46:30 Who's we, by the way, in this scenario? It starts off with being the principal. Oh, yeah. And then they start tapping technical resources. So we have a role on our team called fractional CTO. They are often involved at this stage. There is a role that we like loosely call tech lead, but it's not really what the rest of the industry means when they call tech lead. It's like a... It's a very hard job. It's like someone in Nestleks are running engagement to to full success since they're owning lots of client pieces of this. They they sometimes get involved. And so the technical folks get in and they they sort of help start vetting, you know, and shaping what is this. And they start to do research and like, let me... Help me meet the people that are doing whatever you're doing today that needs to help be, you know, be automated. I wanna get day in the life interviews. I wanna see what people are actually doing. Sometimes we hold workshops and we start to go through this process of, like, sort of shaping the engagement. And the hope is that the person participating in this, like, technical person, is the person who will eventually do the work. So you're, like, you're shaping your own engagement for later. You know, you're sort of, like, living with the full end to end cycle of what you're gonna end up doing. The amount of work that goes into this phase dramatically varies. There are certain projects you can figure out on the span of two phone calls. There are certain projects that you figure out in the span of three months. 48:00 Have you already sold the deal at at this point? The three month ones, yes. And the two phone call ones, no. And so, like, when you need to do a lot of digging, you sell them an engagement that is like, we need to do a lot of digging. And, like, you need to sort of actually design what you're gonna need to build for them. And sometimes that is the job of a forward deployed PM. Sometimes that is the job of of a tech lead. Sometimes they're working in concert. And so we construct these teams sort of like ad hoc to fit the needs of of the engagement. Eventually, we scope something. We design a statement of work that describes, like, here's what we hope to accomplish in how long. And there is so much art behind this. Right? There's so much, like, how specific do you wanna be? Like, we're engaging in something that is, like, highly speculative. Like, we're gonna... You you... It's false precision to say, like, here's exactly what it's gonna look like. You know? We're not gonna, like, put an architecture diagram out be like, this is what it's gonna look like. You know? We're like, here's what it might look like. I don't know. And then the actual engagement kicks in. And so, like, the development part of the engagement is usually a pod consisting of some number of engineers, some number of FD... Forward deployed product managers with some assistance from the principal and some oversight from the fractional CTO? 49:30 They're usually really small. For a while, almost all of our pods were two engineers and, you know, like a part time PM Yeah. An FDPM. We have some more larger now because we're just taking on larger jobs, but we still find... This is like... This wouldn't be possible if Claude Code didn't exist. Like, if it wasn't possible to just, like, delegate so much work and be so much more productive, we couldn't do this. This is the thing I'm religious about internally is, like, the pods have to stay small. Even when the impact gets very large, tiny teams. Tiny teams of the right people their thesis. Is this the skilled form of AI engineer? Yeah. And, like, the direction of travel... And, like, it's true today on some engagements on others, but eventually it'll be all engagements. The direction of travel is, like, four of the right people with the right technology and the right initial conditions and buy in from the client can have a billion dollar impact on a company in ones of months. That's the trajectory we're on. And so that's how we staff teams. Know, sometimes you need an extra person, but that's about it. You mentioned earlier, like, some, like, exotic, like, deal structures that you do. I'm assuming that you come up with that during this process of, like, the engineers actually thinking through, like, what's required to do the project, all that. So, like, how does that work? How are they involved in that if at all? Well, clients often ask for it. Oh, like, upfront? Yeah. They just say, oh, this is gonna be the outcome we're looking for? Or sorry. Like, this is how you're gonna get paid? Yeah. I mean, clients often, like, you know, they they think of it as will you go at risk. That's kind of how you think of it. You know? It's it's a kind of will you put your money where your mouth is kind of exercise. It's like, oh, this is really this is really pricey. 51:00 Yeah. Like, is there a way we can derisk this? And from our side, we're like, okay. Well, if we can capture some of the upside, that's way better for us. Yeah. I guess where I'm getting at is, like, you don't really know that until you scope it. Right? Mhmm. And so the end... The engineers are involved in that. It's like... Okay. Yes. But it's in the ones where the value based pricing is gonna be, like, the eventual fit, it's usually obvious from, like, the initial North Star. I see. By the time you figure out the North Star, you realize that an at risk thing is possible. Like, I'm trying to think of a good example, but, like, you know, the the shape of the thing is, like, oh, we process end of these documents a month, and it costs... We already know it costs us y dollars to process them. And, like, we wanna scale up to, like, 10 n of those to grow our business. Like, that's when they start to present like that, and you're like, okay. I'm... I can do math. Like, this seems like we can, like, sort of, you know, take a piece of this. And when it's that shape, they usually ask for it. Right? Because, like, we're expensive. Like... And so if you're uncertain if we can deliver, you're like, well, I would pay those rates and more if you actually did deliver. I just don't wanna pay those rates if you don't. And we're like, great. Like, we'll charge more if we deliver, and we'll just deliver. Yeah. It... Sometimes they also demure when we when we offer. Like, we have an example where it's like, oh, okay. So you process this many documents a year, and it costs you on average a dollar per document. And Value based pricing. Value based pricing. And so we're saying, like, we make an offer. And we're like, based on our technical analysis, we think that we can get this down to, like, 8¢ a document, inference costs, whatever. And so we offer, okay. How about you pay us this flat fee, but then you also pay us whatever the surplus is between below 20¢? They're And like, oh, you're gonna get it below 20¢. No. No. No. We just wanna play you fat... Fluffy. We're just gonna we're just gonna borrow some money. We wanna keep this for ourselves. 52:30 The the thing is, though, these always sound so great in theory, and the practice of this gets incredibly messy. Yeah. It's like you don't wanna be in their finances forever. Right? Yeah. Now you can because you're... You got... You hooked up with, like, Blackstone and whatever. But, like... Yeah. It is overhead. Yeah. Yeah. And, like, the ability to actually measure this stuff is never perfect. Oh, I run a franchise business. I have no fucking idea what they do. Yeah. You also can't... In the best circumstances, you can't measure it until it's fully done. Yeah. Like... And so the time... You know, a lot of our engagements are paid upfront. Like, now we're gonna have to... What if it takes us six months to implement this thing? We won't get paid for six months. So now we need to charge a premium for that. What if adoption gets the way? What if things outside of our control happen? Like, we need to be able to sort of fix those things. What if we discover halfway through the engagement that that was not the right thing to focus on and our incentives are misaligned? We need a mechanism for realigning them so that we can go create more impact. How often does that happen, by the way, the the focus scope shifts because halfway through you get the engagement. I feel like if you let me, it's just gonna happen 100% of the time. Yeah. That's probably really disruptive. I don't know. I think there's nuance in what it ends up looking like. It's it's like it's rare that it's like, wow, we were just way off on what we were looking for. It's more like once you're in there understanding the messiness of the problem, you find more opportunities to create value. That happens most of the time. And the SOWs are like, assume this. Like, they're like... They're they're describing a vague sort of trajectory and a timeline on which we believe we can we can deliver, not a specific path and a guarantee that that remains the path. 54:00 Wow. I feel like the far more common shape of it is that we are six weeks, eight weeks in into an engagement, and we happen on something where it's like, oh, we could make a huge impact here. They're like, we didn't we didn't book this, and this was not something that we discovered during the initial scoping phase. And then they're radically excited, and so we're just going to, like, sign a new SOW that is different and is tackling that problem. Right. I feel like that happens more often. Yeah. Like a second pod to do a second thing. And I feel like nearly every client in week, a few of the engagement is like, can we triple this and do do three times as much stuff? And then sometimes we do it, sometimes we don't. Yeah. And to roughly size it, just because we have the numbers available, you want a tiny team. So let's say two two to three engineers, maybe up to like five, let's call it, whatever. Right? I think that would probably be the biggest upper upper limit. You have a 100 engineers? In the ballpark. That means your maximum concurrency is, like, 20 pods or, you know, 20 to 40. Mhmm. Right? Something like that. That's... Don't you want more bullets than that, I guess? Oh, yeah. Yeah. But that's what they're saying. Right? The bottleneck is the people. Okay. Like, getting good people. Yeah. I mean, we're working on all the bottlenecks at once. Right? It's like you want the number of engineers per pod to be low. You want, like, you wanna get as much leverage of these folks as possible. You want them delivering bigger value faster. You want more people. You want better, bigger clients. You wanna price more, price, price higher. Like, all those things are happening. Mhmm. But we're all... We're growing very, very fast. We... I I really think that we could not possibly grow faster. Like, I think we are really straining the extent to which we can distribute knowledge and train people to work in the way that we need to work. Like, we don't... We're never going to start a... An engagement that is, like, all new people that we just hired. But if we're growing 6x a year, it's actually hard not to do that. Like, we just don't have Yeah. Enough super experienced people to to staff a whole bunch of 55:30 different The rate of absorption of folks is is one of the harder parts of of the challenge. It's like the the way to get really good at this work is to immerse yourself in the work next to people that are really good at it. And so, like, if everybody is new and nobody's seen the work before, like, you're sort of limiting your opportunities to do that. And so I think we're roughly at the sort of limits of where where that works. There's things you can chip away at around. You can train people. You can sort of, like... You know, we use AI to help with this in a lot of places. Like, we have, you know, a bunch of AI tools that are observing engagements and things that are happening internally and catching when they go off the rails and registering risks and helping us detect when we're going off the playbook. And helping us onboard people. Helping us onboard people. Exactly. Yeah. Also being the test projects for for people to work on, things like that. Is it possible to automate the work in FDE? I feel like I've come across people who, you know, say, hey. We should automate this. Yeah. Like, why is that not the case that you can automate that work? Like, I am AI-pilled enough to to think that I will not have a job forever, but I think that I will have a job as long as other people have jobs. Like My phrasing is AI engineer will be the last job. This is the job to automate the other jobs. Yeah. And and so much of this is about context acquisition. Right? Like, I have been on so many engagements, and I feel like every single one of them, the single hardest problem is quickly acquiring enough domain knowledge about the problem to actually work on it and solve it. Like, we can't adequately solve it unless we understand it at least at a superficial level, and so much of the job is just trying to ingest information that isn't anywhere. Like, a lot of it is implicit. Sometimes it's information that people don't even think of as information. Like, they don't even think that they know a thing. It's just an intuitive part of their workflow and process, and being able to discover that, being able to do that. I think there's a lot of AI tools and potential things in the future that will help with that, and we can write AI that will act as a copilot and, like, watch people's workflow and try to infer things from that and pull out that information to help us with our job. 57:00 But at the end of the day, we're still just, working at a higher abstraction level, and we're still... There's still so many problems to solve. Yeah. I think it's highly automatable in in parts. Like, it's just... Depends what you mean by automate. Like, automate to the point of disappearing? Definitely not. But, like, Claude need to hire more. Like, Claude Code automates a lot of what we do. We're hiring faster than we've ever hired before. We were actually just talking to Ara Kharazian from Ramp yesterday. He has this graph where he shows, like, they have all the the headcount data from companies split by, like, do they use AI lot versus do they not? And the ones that are using AI more, they actually grow headcount faster than all the other companies, which is pretty interesting. Makes sense? That does make sense to me and that, like, AI helps a lot in growth opportunities and that it helps you grow faster. And so you grow faster and headcount is involved. I think there's a lot of places where we're like, can be automating the work we do. We already sort of are in many cases, but it's like it's to help you get the engagement done a little faster with a little bit of a bigger impact to help disseminate the knowledge a little faster. It's like you take every little lever that the business has and you try and turn the dials as much as you can to make us grow as fast as possible, not will this job exist. Like this pulling context that is tacit knowledge out of people's brains and working in messy environments, I don't see how that could possibly go away. 58:30 Do there tend to be, like, certain buckets of applications that you guys build? You're just like, yeah, like voice agents, that tends to produce a lot of value for people, you know, document processing. Are there, like, certain categories like that? And then when you work on one project, does that make like the next one a lot easier? Or So yes and no. Everyone always wants the like, you know... Because show me which verticals you're good in. What what are the repeat use cases you have? Like Do we have a platform? Yeah. Exactly. Do you have a platform? And there's like a little bit of yes in all of these. Like, you know, the health care stuff, we've done a bunch of health care stuff, and it makes us better at more health care stuff. And, we're now breaking into financial services in a way that I expect that, like, two, three months from now, like, we speak the lingo in financial services a lot better than we did, you know, two, three months ago. Even when you have identical use cases across two different companies, the implementation can look wildly different, and that is something we've encountered many times. You can also find places where two completely different things that don't seem to have anything to do with each other have, like, similar implementations, like you build a voice agent. We had a point of our history where we did have this whole voice agent framework that we built that was abstracted out of some work we did for a client, and we used it to do a bunch of repeat work. And it was really useful, and we deployed it internally, and we're using it to conduct interviews with our engineers. And about six months later, it was obsolete. 1:00:00 Why is that? Because the technology isn't moving too fast. Oh, okay. Like, the toolkit out there to build this stuff is now a lot better, and you can kind of build an off the shelf voice agent to do what this thing did, like, much easier with with with, you know, just generally available tools. At the time, it filled a real gap. And, like, I think we'll do more of... Like, actually getting six months of lead time on the market and being able to to, you know, have a repeat use case for six months for a services business is awesome. Like, it's one of the nice things about being a services business is like, you look at that voice agent as a potential new product startup, and you're like, I'm not gonna do that. There's no moat behind this thing. You look at it as a services business, you're like, okay. I can do this repeat use case for next six months and get tons of efficiency. Like, that's pretty good. And And so we do a lot of that, but also everything is sort of, like, somewhat unique. And and our job is to be at the frontier. Right? Like, if if the way we're doing this is bring in the most incredible talent and work on the most impactful use cases, then you need to always be on the frontier of what's actually possible, and the frontier is shifting. And so, like, we can't be building what we were building a year ago. Like, we have to be building what's new, like, when some new technique is possible. Like like, one thing I think about is, like, as the term agents became really, like, sort of popular and, you know, every tweet was about agents and every, like, private equity portfolio company was like, what is an agent? How do I think about this stuff? Our advice at the time was actually like, don't think about it too much. Like, right now, it's not ready. Like, you know, every time we build one of these systems, what we find ourselves doing is trying to constrain the problem as much as possible, give it as little agency as possible. We're constructing these, like, pipelines of discrete steps with, like, many of them are deterministic steps. They're... You know, the most agentic thing in the market was Devin. It was, like, doing a really good job of branding itself. Was, like, highly agentic, and we were, I don't know. We don't actually use Devin, like, for ourselves. We're using, you know... We're... I don't know what we're using at the time. 1:01:30 We tried it. We fired it. Yeah. Exactly. Devin's actually good now. Yeah. Exactly. I heard that. Exactly. And then and then we waited for the it's actually good now moment. You know? And we used evals to sort of guide us where, like, you know, every one of these engagements, we build a set of evals. We start with the simplest possible thing and then we build around it. And then one day, the thing that scored the highest on the evals was like a true agent. You know, like the set of tools provided to an agent where the agent could decide what to do outperformed all the individual pipelines. And then we're like, now we're ready. Now we're gonna change everything we do. Now it's time. And so, like, you have to stay nimble, not just repeat the same implementation over and over and over again. I I do feel like I get this question a lot. And, again, it's often from candidates who are like, well, why... Like, don't you lose all of this that you get from an engagement if you move to a new engagement and all of that is the client's IP? And the answer is really no. Like, that is failing to understand the paradigm of code being cheap. I have learned so much from all of the engagements I've been on, and I am radically better at this than I was three engagements ago. But that is just knowledge and experience I have, and it's incumbent upon me to share that with the rest of the company so that we can grow and actually spread that. But it's not stored in the code. Like, it's not it's not a platform. It's not 1:03:00 And you don't plan to build a platform? No. Not in that sense. The model is the platform. Yeah. Yeah. Claude Code. Exactly. I am curious, you know, and I... I'm not... You know, he's more familiar with this world, and and I'm I'm not... I'm coming to this purely as an engineer. I would love to get on a record, like, what do people come to you with that's like a good idea and what's a bad idea? Like, what, you know, what what what is like... What do what do CTOs... CEOs come to you? They're like, please solve this problem and you're like, go away Or like, no. Like, that's very us. So this changes changes very much over time. So let me think about, like, a more modern good idea, bad idea. Well, the bad ideas are probably more interesting. Right? Because it's like a... It identifies a misconception that I think executives have a magic wand. They're like, okay, you guys are the best in the business. You solve this thing. And you're like, you're not thinking about it right. Why? So one is loose connection to the business case. Like, sometimes they don't really understand what they need. They're like... They're sort of being told you have to adopt AI, and they're like, I gotta get AI across my company. They're like, build me an an MCP. Yeah. Exactly. Build me an MCP. I need a chatbot. They try and cram, like, the entire, like, surface area. Like, everything their entire product does that they built over the course of a 100 years, they're trying to now cram into one chat UI by reinventing the whole thing. That definitely happens. I think an emergent theme right now that's, like, a a pattern is, like, they actually identify a thing they do wanna do that's a good idea. And then, like, the CEO talks to, like, you know, I don't know, the CIO or something. And CIO is like, but our data is not ready. Our data is a mess. And so we need to embark on, like, a big data unification project. Like, we need to get things out of these systems of record and into the right place, and, like, we need to construct the giant data warehouse and do a bunch of normalization and create, you know, sort of like some data governance program. And sometimes they're not wrong. Like, I actually think there's... It's hard to discern the right ones from the wrong ones. Because in the wrong case, it's like, I've never once met a company that was happy with the state of their data. Right? And this is just like an excuse and sort of like a catalytic moment where they can be like, you know, I can... Now I can do this. 1:04:30 And time and time again, what we see is like, yes, getting the access to the right data is hard, but not because it doesn't exist. Like, you... And and, you know, agents are highly capable of reading very unstructured stuff and, like, you know, they can understand systems they can go poke into and get the data they need. But from a business process point of view, like, might not want to be building some point solution, like, single AI thing right now that only has access to one system that's pulling out data in this, like, crappy format in a system of record they actually wanna get rid of. Like, maybe it does make sense for them to be... You know, get the... Through their data story in order. I don't know what what your experience is on on this front, if anything. I can think of at least two more prosaic examples. One is that, again, because we care about over delivering and we care about actually having a real impact, we don't wanna be building something that's going to be obviated in six months. Like, even if they're very happy with what we deliver six months later or a year later, if we think that this is something that smarter models are just gonna be able to do soon, that's not an ideal problem. So if we look at it and we're like, you could probably just do that by teaching your employees to use Claude Desktop and adding some, like, MCPs inside there. This is not something we wanna build a whole internal product surface for. And it's something that probably a year down the road, if we had built some product surface for it, that Claude Code... Claude Desktop would be better at doing. So, like, we're not gonna do this. And then there are are also ones where they're asking for something that we consider effectively impossible or too risky, where Code based modernization is 1:06:00 a category where that happens. Like... And again, I think the devil's in the details where, like, part of what we're trying to do when we're scoping these things is see if anyone on our team can develop conviction for, like, a path to victory. Mhmm. And if nobody can That's a then we're like, don't think we can do this. And so sometimes different people look at it differently. But, like, we've definitely seen... Like, there's a there's a prospect that comes I wanna call out code modernization, though, because the problem is that we've seen a few times, someone comes to us and we have, like, oh, we have a code modernization problem. And I don't know. This sounds exciting. Like, there are some Yeah. Like, really effective strategies, very interesting things doing for code modernization. Mechanical Orchard, really cool. I'm excited about what they're doing. But then we dig into the customer's problem, and it's not actually code modernization. Like, they actually want to do some, like, feature integration between dissimilar systems that would require a whole bunch of resolution by different business owners understanding how the problem works. Like, this is this is not code modernization. This is a completely different thing. And this is something that we can't just throw an agent at and have it immediately solve the problem. 1:07:30 Yeah. Or, like, client comes to us and is like, you know, we wanna change thing about our code base. We wanna change what language is written in or, like, you know, this thing was written by someone that's longed to part of the company. We don't even know how it works or what it does. And as a weekend project, like, I ask Claude Code, like, rewrite this thing and it, like, wrote me a doc that says what it does and then, like, you know, spun up a prototype in, a new language, then I can actually see the code. And so it seems to be working, except it doesn't actually work. And, like, I tried it and it's, like, it doesn't... It's totally broken. Doesn't work at all. But, like, maybe you guys can figure it out. I'm, like, actually fully modernize this and rewrite it. And we're, I don't think so. Like, I I have not ever seen this use case actually be successful. I do think this is a domain that AI is gonna be very successful in. We've just never once seen it happen yet with today's technology with our own two eyes to the point where we would be like, gonna look a client in the eye and say, we will succeed at this. You know, we will over deliver on this engagement. Or delivering value. That could that could be Yeah. Or delivering value. It's like, okay. We have this this, you know, code base that was written in Java eight or something. We wanna rewrite it in TypeScript. And the the question is really, like, well, why? Like, why will that be better? And we could definitely do this. We could even Yeah. I don't want the code base. I don't understand the TypeScript. Yeah. Exactly. Exactly. I mean, DHH is over here saying, like, I don't use Rails anymore. Like Is that true? I actually didn't Yeah. He went on Rails World. It, like, it, like, pissed off the entire I'm sure. He, like, went, like, went in front of, like, Matz, and they... Was, like, yeah. Don't use Ruby anymore. I use Rust. Amazing. Amazing. But, like, you know... And and he's like, I don't write Rust. I I don't know Rust. Yeah. Yeah. Yeah. Whatever. 1:09:00 I think if you go into a system... Like, a lot of these clients, they're companies that were, like, built by M&A over the course of, like, fifteen years. And so they've got 10 code bases that, in theory, do pretty similar things. The differences between them are not well understood. It should kind of be one system of record internally. This would be one database. It should be one code base. There isn't. No one can really tell why. You look in the database and, like, there's a bunch of fields that are, like, you know, hand coded, like, you'll look at the IDs and they'll be, one one one one one, and then you'll talk to somebody and be, like, oh, that's the thing we crammed into that field to mean this thing that no one knows about. Like, it is scary, and then, like, all the people that know that leave the company, and there's all this sort of trapped knowledge. And so you're, like, afraid to touch your systems. Mhmm. This is a real problem. Like, feel like they're afraid to touch them. They feel like they're afraid to, like, make changes. But also, we wanna feel conviction that we're gonna actually solve the problem, and this is, a pretty famously hard one so far. So so this is something you don't want to touch? So far. We're actually taking on our first one soon, but it's because we're on the same page with the client about the sort of level of risks. We've set, like, realistic intermediate milestones, and we're gonna decide together afterward. Like, it's basically... The project is turn over another card, and do we believe we should keep going? Yep. So this isn't one of the things where, oh, the models will be able to do this in a year, so we should wait. I don't know. I don't Although in this case, I think that waiting is not a great idea. Because the other thing about this engagement is they've convinced us this is worth a lot, like, $3,000,000,000 a year. So I don't know. Waiting a year is Yeah. Gonna cost you $3,000,000,000. Yeah. I do have to ask about, like, what's the money for? Because, you know, like, you have a services business. It's not supposed to be that capital intensive. Yep. And then, I guess, what are you hiring for? Because, obviously, we have a lot of engineers, so that's the call to action at the end. But just go... Give the vision of the the the company. 1:10:30 So it is not a capital intensive business. Like, it's a very healthy business that is going through hyper growth while being a very, very healthy business. The capital is there in case we find ways to accelerate it. Like, M&A is probably the top sort of choice for how you would do that. Kind of stuff. Yeah. But, like, you know, we talked before about, like, you know, is there a sort of, like, equity co investment model? Is there a PE rolled up model? Like, none of these things are things we've, like, sort of firmly decided on, but those are... You know, takes capital to do that. Yeah. You know, we You guys bought this company Casper Studios recently? Exactly. Yeah. So, like, Casper's a great example of this. Like, there are adjacent sort of service lines to what we do really well today that complement our services really, really well. You know, one thing about a services business is that M&A is actually quite challenging. You can't just go buy someone else that does what you do and integrate them and then have a consistency in how you deliver. One one reason why is because no one really does what we do the way we do it. But you can acquire things that are smaller than you that you can integrate, you know, in the right amount of time. And and I do think M&A over time will be a place where we get really talented founders that we can bring onto the team that we wouldn't otherwise encounter through the... Through hiring funnel. And then there's things like Casper where, like, it's additional service lines where, you know, the historical Ode bread and butter was like, let's go hunt down the one top use case in this business that is like really, really challenging where we're gonna turn on it for a few months, try and, like, you know, get a really highly performance system to... Where, like, one thing can really move the needle on their P&L. There's a lot of other things in that business that AI can help with. And if we wanna be a holistic AI transformation partner, there's a longer tail of other things. 1:12:00 And so Casper is really good at at, like, building things where, like, the eventual, like, surface area through which you interact with that is, like, maybe through a Claude skill or maybe through Cowork, you know, where, like, they're they're building a service that sits behind MCP that you're interacting with through Cowork and... Or where there's Better accessibility to their data so that they can actually... Like, the employees can use it effectively and Claude Code, whatever. Or use cases where... Like, repeat use cases that are not, like, sort of the core competitive advantage of a company. Like, that medical coding example, medical coding is the core workflow of that company. They've also got a finance team, and they close their books every month, and that's a pretty manual process. And, like, you know, there's processes like that that Casper's really good at tackling. Alright. So how many people are you guys trying to hire over the next, I don't know Infinite. Yeah. There's no numbers big enough. The the the ones. All in assets. Like Yeah. Presume you have a high bar. Yes. It... The bar is the limiter. Like, the the... We would hire as many exceptional exceptional generalist engineers with entrepreneurial backgrounds as we can find in San Francisco, New York, North Carolina, Dubai. I don't think that from, like, a cultural perspective and sharing skills, we could double in a quarter. Like, I would push back, but it just hasn't been a problem. Like, we can't find that many skilled tenants. Yes. Exactly. So, like, roughly 6x is the sort of physical limit of I don't probably, like, in the neighborhood. Yeah. No. And specifically, like, make a call. Like, who, like, who is the profile? Maybe not everyone that you're hiring, but just a... One particular profile you wanna highlight. You like working on a ton of different problems. Like, you want to be deeply investigate something really quickly and solve that and are willing then to let it go and then move on to the next project. So some people are... Wanna work on the same thing for three years and then to be super invested. We rotate pretty frequently, like, maybe even once every three months. That works really well for, you know, my ADHD. But also be someone who enjoys talking to people and understanding their problems, because you're gonna need to talk to the customer. You're gonna need to talk to the SMEs on their team, and you wanna have a, you know, jovial relationship with them. 1:13:30 And otherwise, the contract isn't gonna work super well. I mean, you know, the listeners know what Applied AI is. Right? Like, Ode is the best place in the world for exceptional people to learn Applied AI. Actually, that's probably the number one. Like, I I want the people who are coming to us, The reason that they're coming to us is they wanna be the very best at Applied AI. They they think that we are going to be the place where they can develop those skills the fastest and best. Alright. Well, that's all we have. Thank you. Yeah. You get somebody from here. Nice. Thanks very much for having us. Thank you. Thanks for reading",
+      "hot_score": 39.0,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-04T19:48:56+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.266482+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_8a585589d4ec323b": {
+      "id": "it_8a585589d4ec323b",
+      "source": "rss",
+      "title": "Ars Live: How to make sure AI benefits society",
+      "url": "https://arstechnica.com/staff/2026/12/ars-live-how-to-make-sure-ai-benefits-society",
+      "summary": "The big AI companies are fierce competitors, and there's not a whole lot they necessarily agree on. But they've been unanimous on one thing: that society will be upended by the technology they're developing. But so far, society has been remarkably slow when it comes to responding with specific plans or policies, a lack of action that fits in well with the governing philosophy of the generally anti-regulatory Trump administration.\nIt doesn't necessarily have to be that way. The Biden administration laid out a roadmap for an AI Bill of Rights , and later issued an executive order based on it that would govern its regulatory approach to the rapidly developing industry. Those documents sought to promote the idea that (among other things) users of these systems would be protected from discrimination and other harms and have their privacy protected.\nTrump rescinded this order on his first day back in office. But developments since then have, for many people, driven home the need for some sort of regulatory framework addressing AI and the disruptions it's creating. On December 8, Ars will be fortunate to have Alondra Nelson share her thoughts on what might be done to better align AI developments with the needs of society. Read full article\nComments",
+      "hot_score": 39.0,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-04T19:48:39+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.278081+00:00",
+      "metrics": {
+        "rank_score": 0.5
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_7bbc7bca5d173b65": {
+      "id": "it_7bbc7bca5d173b65",
+      "source": "rss",
+      "title": "Jensen Huang’s testimony has made Nvidia’s mess a lot bigger",
+      "url": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger",
+      "summary": "Jensen Huang went to Capitol Hill to shut down a chip-smuggling story and it had the opposite effect.",
+      "hot_score": 38.8141,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-04T18:52:15+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.275926+00:00",
+      "metrics": {
+        "rank_score": 0.4
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_0c039545bb56cf51": {
+      "id": "it_0c039545bb56cf51",
+      "source": "rss",
+      "title": "November sponsors-only newsletter",
+      "url": "https://simonwillison.net/2026/Dec/4/november",
+      "summary": "I just sent the November edition of my sponsors-only monthly newsletter . If you are a sponsor (or start a sponsorship now) you can access it here . This month:\n\nLLM inflection points at AIE Code Summit\nEngineering impact of LLMs on Lenny's Podcast\nMy month of Claude Fable 5.2\nExternal sandboxing for coding agents\nClaude helped solve the Riemann hypothesis\nModel releases in November\n\nMy October newsletter can now be seen here , as a preview of what you'll get. Pay $10/month to stay a month ahead of the free copy!\n\nTags: newsletter",
+      "hot_score": 38.7831,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-04T18:48:52+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.265428+00:00",
+      "metrics": {
+        "rank_score": 0.3333
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_4e02ed2490cfa889": {
+      "id": "it_4e02ed2490cfa889",
+      "source": "rss",
+      "title": "Trump is flip-flopping on Jensen Huang — or is he?",
+      "url": "https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth",
+      "summary": "President Donald Trump greets Nvidia CEO Jensen Huang during an AI briefing outside the White House in September. | Photo: Getty Images\n\nPresident Donald Trump is sticking by embattled Nvidia CEO Jensen Huang - for now. Friday morning, after Huang's two-day grilling before the Senate Banking Committee, Trump told reporters that he came away from the hearings thinking there had been \"nothing criminal, certainly.\"\nJust one day earlier, Trump told The New York Times that \"Republicans should do whatever they want to do to feel comfortable\" while questioning Huang, prompting speculation that Trump was backing away from him. \"I want the total truth to come out,\" Trump said. \"Whatever the truth may be, I want that to come out.\"\nBut Trump isn't writing Huang off yet. Somehow, Trump …\nRead the full story at The Verge.",
+      "hot_score": 38.7481,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-04T18:45:03+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.271240+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_5bdc46f36c4abc08": {
+      "id": "it_5bdc46f36c4abc08",
+      "source": "rss",
+      "title": "Inside Artificial Analysis v5: How the AI Leaderboard Got Rebuilt",
+      "url": "https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt",
+      "summary": "When we first had Artificial Analysis on , we talked about how a side project in Sydney became a leaderboard that engineers check every time a new model drops. For the return visit, we asked cofounders Micah Hill-Smith (@micahhsmith) and George Cameron (@georgecameron) what happens once the labs are training against the same public tests everyone uses to judge progress. In Intelligence Index v5 , 60% of the weight comes from evaluations with private test sets or held-out answers. Coding, science, knowledge work, and general capability each get an equal share. We walk through the redesign, including what the team can show publicly while keeping the actual scoring tasks private. The best way to see how much the test matters is to watch an agent build an investment-committee deck. In one AA-Briefcase run, the agent spent roughly two hours and took hundreds of steps through a data room before there was a deck to grade. You can price the tokens up front. The number of turns, how much context gets reused, and whether the resulting deck is any good are what make it a useful comparison. New since recording. Artificial Analysis launched Tokedex , an open-source token router and gateway. You can set a quality floor using their benchmark scores and route to the lowest-cost eligible model. It’s a concrete way to use the tradeoffs we discuss in the episode. If you can watch, see the annotated episode on YouTube for the cost breakdown, the investment deck and the robot-arm demo. In the episode\nWhy cheaper tokens can make for a more expensive agent run\nWhat a single Intelligence Index score hides\nHow to publish examples while keeping scoring tasks private\nWhen more reasoning buys a better answer\nWhy the harness matters when comparing two models\nHow AA-Briefcase grades an investment-committee deck\nWhy Artificial Analysis keeps training data sales out of its benchmarking business\nWhat changes when a physics benchmark lets models run code\nWhen you want 20, 200 or 2,000 tokens per second\nHow to benchmark models on your own workload\nWhat it takes for a model to write “Hello World” with a real robot arm\nSponsored by Deepgram Deepgram. Context is everything. Chapters 0:00 Introduction 1:48 Deepgram 3:33 Cold open 4:25 The cost of a task 11:14 Inside the index 15:22 Model personality 25:01 Private test sets 30:03 Training to the test 38:33 Reasoning effort 44:11 Reference harnesses 50:02 Gateways & budgets 58:33 Briefcase 1:05:10 Evaluator independence 1:08:13 Building index v5 1:23:33 Progress over time 1:30:59 The cost frontier 1:37:43 Decision models 1:46:03 Custom evals 1:54:13 Robotics 2:01:18 What to measure next",
+      "hot_score": 38.563,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-04T18:24:42+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.267491+00:00",
+      "metrics": {
+        "rank_score": 0.75
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_9d20888656615720": {
+      "id": "it_9d20888656615720",
+      "source": "rss",
+      "title": "Expanding AI access for California’s public servants",
+      "url": "https://openai.com/index/expanding-ai-access-california-government",
+      "summary": "Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote.",
+      "hot_score": 37.2954,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-04T16:00:00+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.270592+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "en"
+    }
+  },
+  "meta": {
+    "mode": "hybrid",
+    "day": "2026-12-05",
+    "generated_at": "2026-12-05T01:13:03.122633+00:00",
+    "window": {
+      "since": "2026-12-04T01:12:17.684237+00:00",
+      "until": "2026-12-05T01:12:25.355209+00:00",
+      "hours": 24.0,
+      "since_local": "2026-12-04T09:12+08:00",
+      "until_local": "2026-12-05T09:12+08:00",
+      "tz": "Asia/Shanghai"
+    },
+    "analysis": {
+      "items": 103,
+      "scored": 103,
+      "topics": 1,
+      "new_entity_mention_rows": 126,
+      "state_items": 11
+    },
+    "llm": {
+      "degraded": false,
+      "degraded_reason": "",
+      "calls": 1
+    },
+    "collect": {
+      "ok_sources": 5,
+      "failed_sources": 2,
+      "skipped": 0,
+      "total_items": 103
+    },
+    "verify": {
+      "verified": 1,
+      "unverifiable": 2,
+      "deferred": 19,
+      "failed": 0,
+      "llm_calls": 1
+    },
+    "predictions": {
+      "total": 269,
+      "verified": 26,
+      "pending": 205,
+      "unverifiable": 38,
+      "hit_rate": 0.11538461538461539,
+      "weighted_score": 0.11538461538461539,
+      "brier": 0.3312500000000001
+    },
+    "prediction_generation": {
+      "mode": "hybrid",
+      "generated": 5,
+      "inserted": 5,
+      "dropped": [],
+      "llm_calls": 1,
+      "candidate_pool": 20,
+      "degraded": false,
+      "degraded_reason": ""
+    },
+    "brief": {
+      "max_items_per_section": 10,
+      "velocity_board_enabled": true,
+      "velocity_board_top_n": 5
+    },
+    "signals": {
+      "entities": 1168,
+      "points": 2237,
+      "with_velocity": 129,
+      "insufficient": 112,
+      "cold_start": 927,
+      "min_window_hours": 6.0
+    },
+    "enhance_total": 26,
+    "enhanced": 26,
+    "enhance_skipped_count": 0,
+    "enhance_cache_hit": 2,
+    "enhance_cost_cny": 0.010902
+  }
+}
