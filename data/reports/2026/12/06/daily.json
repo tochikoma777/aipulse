@@ -1,0 +1,952 @@
+{
+  "date": "2026-12-06",
+  "headline": "OpenAI 与 Anthropic 罕见联合承认现行互联网密码学存在数学层面的弱点——AI 安全叙事第一次从「模型会不会作恶」转向「地基是否还牢」",
+  "headline_item_id": "it_4e3a8ed43e49733c",
+  "overview_bullets": [
+    {
+      "icon": "🔐",
+      "topic": "密码学裂缝",
+      "text": "两家头部实验室分别发现现行公钥体系数学基础中的弱点并同步上报，同时公开定性为「非即时威胁」，这种「先披露再降温」的节奏本身就是信号。"
+    },
+    {
+      "icon": "🤖",
+      "topic": "编码智能体",
+      "text": "Mistral 推出面向超大代码库的编码智能体 Vibe，与 Cursor 插件规范、Chrome DevTools MCP、Figma MCP 指南一起，把智能体的战场从「聊天」推进到「工程链路」。"
+    },
+    {
+      "icon": "🛠️",
+      "topic": "本地推理",
+      "text": "Strata、unsloth、omlx 三条线同时指向消费级硬件跑大模型，Apple Silicon 与多厂商 GPU 被统一抽象，本地化不再是极客玩具而是部署选项。"
+    },
+    {
+      "icon": "🏢",
+      "topic": "平台问责",
+      "text": "巴西就 YouTube 上的假 AI 医生向 Google 追责，AI 生成内容的责任开始从「生成者」向「分发平台」转移。"
+    },
+    {
+      "icon": "💬",
+      "topic": "免费套壳",
+      "text": "free-claude-code 这类「多 harness + 多模型 + 13 亿免费 token」项目冲上趋势榜，说明开发者对订阅墙的绕过需求远大于对合规的顾虑。"
+    }
+  ],
+  "executive_summary": "今天最值得记住的不是某个新模型，而是 AI 产业开始同时处理两件事：向上补密码学的地基，向下抢工程链路的入口——前者决定信任，后者决定收入。",
+  "editor_note": {
+    "core": "🎯 今天最该记住的是 OpenAI 与 Anthropic 的联合声明：两家竞争者在同一天承认同一类密码学弱点，说明问题不是某家模型的 bug，而是整个互联网信任层的结构性假设被撼动；它们强调「非即时威胁」，恰恰因为一旦被理解为即时威胁，迁移成本将无法承受。",
+    "cross_signal": "🔍 交叉信号很清楚：一边是密码学地基出现裂缝（it_4e3a8ed43e49733c、it_aa094c6772274c77、it_b659c06b5e1f981b），另一边是 Infisical 把「AI Agents 的密钥与访问」写进产品定位（it_fbe951a608f44f02）——安全厂商已经在为「智能体持有凭证」这个新攻击面提前铺货。",
+    "counterintuitive": "🔄 反直觉的是，热度最高的不是密码学，而是 free-claude-code 这类绕过订阅的套壳项目（it_215ffc4b6269dede）：社区用脚投票表明，当前阶段开发者对「便宜可用」的敏感度远高于「安全可信」，这与头部实验室的安全叙事形成错位。",
+    "risk": "⚠️ 风险在于「非即时威胁」这句话会被当作不作为的许可证：密码学迁移周期以年计，而智能体正在以周为单位获得更多凭证与执行权限，两者时间尺度不匹配，真正的危险窗口可能出现在迁移完成之前。"
+  },
+  "contradictions": [
+    "OpenAI 与 Anthropic 一方面称密码学弱点「不是即时威胁」，另一方面又强调「立即向联邦安全机构披露」，披露的紧迫性与定性的轻描淡写自相矛盾。",
+    "社区一边追捧 free-claude-code 等免费多模型 harness，一边又对 Claude 拒绝透露 Dario Amodei 家属信息大加讨论——同一群体既要求模型无限制可用，又要求模型有明确边界。"
+  ],
+  "underrated": [
+    "Datasette Agent - an AI assistant for analyzing data in SQLite（把智能体塞进 SQLite 分析工作流，比通用聊天更有落地价值）",
+    "datasette-llm 0.2a0（LLM 命令行统一入口，是智能体工具链里被忽视的粘合层）",
+    "BitterSecurity/Decepticon（自主红队攻击智能体，安全攻防两侧同时智能体化的证据）",
+    "jundot/omlx（Apple Silicon 上的连续批处理与 SSD 缓存推理服务，本地部署的关键拼图）",
+    "I'm Archiving the GTK Bindings（桌面生态维护者退场，开源可持续性问题被 AI 热度掩盖）"
+  ],
+  "sections": [
+    {
+      "name": "开源项目",
+      "summary": "趋势榜被「智能体基础设施」占据：MCP 接入、本地推理、编码 harness 与密钥管理构成同一条流水线。",
+      "item_ids": [
+        "it_ea332081f36c2144",
+        "it_f9cae49600d24cdd",
+        "it_ca9278d97063820c",
+        "it_81446f2462dee9e2",
+        "it_fbe951a608f44f02",
+        "it_66b0d3e172d9de9b",
+        "it_bbcd13498b9d934d",
+        "it_a46da224bc91aea8",
+        "it_99fbe7d0e939a8a8",
+        "it_215ffc4b6269dede",
+        "it_cd2c09fb4f60223e",
+        "it_b851c03d6e3627a6",
+        "it_d973d309846e016e",
+        "it_ee343f9a431773cd",
+        "it_a72a84d6c2e28e33",
+        "it_af511f11f9e04747",
+        "it_18cab86b16b83273",
+        "it_8495f8fc75336d24"
+      ]
+    },
+    {
+      "name": "论文与研究",
+      "summary": "密码学弱点披露是今天唯一真正的研究级事件，其余条目多为工程实现而非新知识。",
+      "item_ids": []
+    },
+    {
+      "name": "社区舆论",
+      "summary": "社区在 Claude 的信息边界、移动操作系统垄断与艺术机构伦理上同时开火，情绪集中在「谁有权决定」。",
+      "item_ids": [
+        "it_b659c06b5e1f981b",
+        "it_b18daacf4627b011",
+        "it_0be79c41bea71b3d",
+        "it_409f492887621d98",
+        "it_232aefebc891f2a9",
+        "it_5e0b8e7384530abd",
+        "it_94cee7c0585cfb9d"
+      ]
+    },
+    {
+      "name": "产业与新闻",
+      "summary": "平台责任与编码工具商业化是产业侧两条主线，前者是监管压力，后者是收入压力。",
+      "item_ids": [
+        "it_34ef841fbb5f7fd2",
+        "it_a388511cbc444454",
+        "it_4e3a8ed43e49733c",
+        "it_aa094c6772274c77",
+        "it_f9c8f6bb2c9b4463"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "item_id": "it_ea332081f36c2144",
+      "one_liner": "收录各大品牌设计系统的 DESIGN.md 文件合集，放入项目即可让编码 agent 生成风格匹配的 UI",
+      "why": "把品牌设计规范固化成可被编码代理直接读取的 DESIGN.md，等于给生成式 UI 装上一份可复用的约束层，前端产出的风格一致性从人工评审转移到提示词资产。",
+      "stance": "设计系统正在变成提示词资产，设计师的交付物会被重新定义。"
+    },
+    {
+      "item_id": "it_f9cae49600d24cdd",
+      "one_liner": "Strata 推理引擎，支持在 Intel、AMD、Nvidia、Apple 等消费级硬件上一键安装运行大模型",
+      "why": "把跨 Intel、AMD、Nvidia、Apple 的推理后端统一到一键安装，降低了消费级硬件跑大模型的门槛，硬件碎片化不再是普通用户的前置障碍。",
+      "stance": "推理引擎的竞争点已从跑分转向安装体验，谁先做到零配置谁赢。"
+    },
+    {
+      "item_id": "it_ca9278d97063820c",
+      "one_liner": "thesysdev 推出的生成式 UI 开放标准 openui",
+      "why": "生成式 UI 若形成开放标准，模型输出将从纯文本协议升级为可渲染的界面契约，前后端与模型之间的接口层会被重新划分。",
+      "stance": "标准之争比功能之争更关键，先占住协议位置的一方掌握生态话语权。"
+    },
+    {
+      "item_id": "it_81446f2462dee9e2",
+      "one_liner": "mattpocock 公开自己 .agents 目录下的 Agent Skills 集合，面向实际工程场景。",
+      "why": "知名开发者把个人 .agents 目录直接开源，等于把「怎么调教编码代理」的私有经验变成可复制的公共资产，个人工作流开始成为可分发产品。",
+      "stance": "这类个人技能包的价值在实战沉淀而非框架，抄配置不如抄判断逻辑。"
+    },
+    {
+      "item_id": "it_fbe951a608f44f02",
+      "one_liner": "Infisical 开源平台，用于管理密钥、证书、访问权限与 AI Agent 凭据",
+      "why": "把 AI Agent 的凭据纳入与密钥、证书同一套权限体系，意味着 Agent 从脚本附属品变成需要被审计的一等身份，安全边界随之扩展。",
+      "stance": "Agent 凭据管理是迟早要还的技术债，早做集中管控的组织少踩坑。"
+    },
+    {
+      "item_id": "it_66b0d3e172d9de9b",
+      "one_liner": "基于多 Agent LLM 的金融交易框架 TradingAgents",
+      "why": "把多智能体拆成研究员、交易员、风控等角色互相辩论，让金融决策从单模型输出变成可审计的流程，吸引的是量化团队而非散户。",
+      "stance": "多智能体在金融场景的瓶颈是回测过拟合，不是架构不够花哨。"
+    },
+    {
+      "item_id": "it_bbcd13498b9d934d",
+      "one_liner": "unsloth 的本地 UI，可运行和训练 LLM 与扩散模型，支持 GGUF、MLX 及多种主流模型",
+      "why": "把训练与推理收进同一个本地 UI 并覆盖 GGUF、MLX 与多个新模型家族，微调从命令行工程变成桌面操作，非专业团队也能自建模型。",
+      "stance": "本地训练工具平民化会挤压云端微调服务的低端市场。"
+    },
+    {
+      "item_id": "it_a46da224bc91aea8",
+      "one_liner": "可自托管的 WhatsApp CRM 模板，含共享收件箱、联系人、销售管道、群发与无代码自动化",
+      "why": "把 WhatsApp 客服、销售管道与自动化打包成可自托管模板，中小团队绕开 SaaS 订阅与数据出境，客户数据留在自己服务器上。",
+      "stance": "自托管 CRM 的真正卖点是数据主权，不是功能数量。"
+    },
+    {
+      "item_id": "it_99fbe7d0e939a8a8",
+      "one_liner": "把 Chrome DevTools 能力提供给编码 agent 使用的 MCP 工具",
+      "why": "让编码 agent 直接读取浏览器调试协议，等于把运行时性能、网络与 DOM 证据交给 agent，前端排障从猜测变成可验证的闭环。",
+      "stance": "这是 agent 从写代码走向验证代码的关键一步，官方出手做 MCP 比第三方封装更有说服力。"
+    },
+    {
+      "item_id": "it_215ffc4b6269dede",
+      "one_liner": "让 Claude Code、Codex 等多种编码 harness 免费使用的工具，支持终端、IDE、手机与浏览器会话",
+      "why": "以聚合多家编码代理与免费额度为卖点，把付费编程助手的入口变成可替换的壳层，厂商的订阅壁垒被从客户端侧削弱。",
+      "stance": "这类项目靠灰色额度生存，合规风险迟早反噬使用者，别把生产流程押上去。"
+    },
+    {
+      "item_id": "it_b659c06b5e1f981b",
+      "one_liner": "Hacker News 上关于密码学传闻的讨论，细节正变得越来越具体",
+      "why": "密码学传闻从模糊猜测转向具体细节，通常意味着某个广泛部署的原语或实现存在未公开问题，迁移成本会落在所有依赖方身上。",
+      "stance": "在细节被证实前就该做密码敏捷性预案，等公告出来再迁移已经晚了。"
+    },
+    {
+      "item_id": "it_b18daacf4627b011",
+      "one_liner": "Hacker News 讨论：Claude 拒绝提供关于 Dario Amodei 妻子的信息",
+      "why": "模型对创始人私人信息设限引发讨论，实质是公众对 AI 公司透明度与内容策略边界的追问，信任成本会转嫁到产品采用决策上。",
+      "stance": "拒答私人信息本身合理，但拒绝的判定标准必须公开，否则就是选择性透明。"
+    },
+    {
+      "item_id": "it_0be79c41bea71b3d",
+      "one_liner": "Hacker News 讨论：为何需要至少第三种移动操作系统选项",
+      "why": "移动操作系统双寡头格局让应用分发与抽成规则缺乏制衡，第三选项的缺位直接抬高了开发者的渠道成本与政策风险。",
+      "stance": "第三移动 OS 的商业可行性存疑，但监管应先把分发与侧载的门打开。"
+    },
+    {
+      "item_id": "it_409f492887621d98",
+      "one_liner": "一位开发者宣布将归档自己维护的 GTK 语言绑定项目",
+      "why": "维护者主动归档 GTK 绑定，意味着下游依赖该绑定的应用将失去上游修复与新版 GTK 适配，迁移成本被转嫁给使用者。",
+      "stance": "这是开源维护者精力耗尽的又一记警钟，靠个人英雄主义撑跨平台绑定不可持续。"
+    },
+    {
+      "item_id": "it_232aefebc891f2a9",
+      "one_liner": "瑞银报告称全球 3302 位亿万富翁合计持有近 20 万亿美元财富",
+      "why": "瑞银统计显示三千余名亿万富翁握有近 20 万亿美元，财富集中度继续抬升，为税收与再分配政策争论提供量化弹药。",
+      "stance": "数字本身不惊人，惊人的是它还在涨——贫富差距不是趋势预测，是已完成的账本。"
+    },
+    {
+      "item_id": "it_5e0b8e7384530abd",
+      "one_liner": "Mistral 推出面向大型代码库的编程智能体 Mistral Vibe",
+      "why": "Mistral 把编码代理的卖点押在超大代码库上，直接对准企业遗留系统这一付费意愿最强的场景，与 Copilot、Cursor 争夺同一预算。",
+      "stance": "大仓库才是真战场，谁能在百万行屎山里不迷路，谁才配谈生产力。"
+    },
+    {
+      "item_id": "it_94cee7c0585cfb9d",
+      "one_liner": "",
+      "why": "巴西就 YouTube 上冒充医生的 AI 内容向谷歌追责，把平台对生成式内容的审核义务从道德呼吁推进到跨境法律索赔。",
+      "stance": "平台靠推荐算法吃流量红利，就别想在假医生害人时装无辜。"
+    },
+    {
+      "item_id": "it_34ef841fbb5f7fd2",
+      "one_liner": "Datasette Agent 发布演示，可在 SQLite 数据库上做 AI 辅助的数据分析，并集成 Datasette Charts",
+      "why": "把自然语言查询接到 SQLite 上并联动图表，让不写 SQL 的人也能直接对本地数据发问，分析门槛从语法转向提问质量。",
+      "stance": "本地数据加自然语言是正确方向，但生成的 SQL 必须可审阅，黑箱答案比不会查更危险。"
+    },
+    {
+      "item_id": "it_a388511cbc444454",
+      "one_liner": "datasette-llm 发布 0.2a0，新增 datasette llm 子命令以在 Datasette 中直接使用标准 LLM 命令",
+      "why": "datasette-llm 把标准 LLM 命令行搬进 Datasette 子命令，密钥配置与模型调用统一到同一入口，插件生态的接入成本下降。",
+      "stance": "小版本号、大意义：AI 能力正从独立应用退化成基础设施里的一个子命令。"
+    },
+    {
+      "item_id": "it_4e3a8ed43e49733c",
+      "one_liner": "OpenAI 与 Anthropic 发表联合声明，称新发现的密码学漏洞并非迫在眉睫的威胁",
+      "why": "两家头部实验室联合淡化新发现的密码学缺陷，等于用厂商信用为现有加密体系背书，会影响企业是否启动迁移评估。",
+      "stance": "说‘不是立即威胁’的人，往往也是最有能力提前准备的人——别把他们的从容当成你的。"
+    },
+    {
+      "item_id": "it_aa094c6772274c77",
+      "one_liner": "OpenAI 与 Anthropic 称各自发现互联网加密体系底层数学中的弱点，并已第一时间披露",
+      "why": "缺陷出在现行密码学的数学根基而非实现漏洞，一旦被证实可利用，受冲击的是全互联网的 TLS 与签名体系，而非某家产品。",
+      "stance": "数学层面的裂缝没有补丁文化可依赖，行业该把后量子迁移从路线图挪到日程表。"
+    },
+    {
+      "item_id": "it_f9c8f6bb2c9b4463",
+      "one_liner": "布鲁克林非营利艺术空间 Pioneer Works 因承办 Palantir 节日派对遭艺术家群体批评并致歉",
+      "why": "艺术机构因承接 Palantir 团建遭艺术家抵制并取消活动，说明数据承包商的声誉风险已外溢到与其合作的任何文化场所。",
+      "stance": "非营利空间靠社区活着，却拿社区的钱去服务监控承包商，被反噬是必然。"
+    }
+  ],
+  "stats": {
+    "total_items": 31,
+    "sections_count": 4,
+    "top_source": "github_trending"
+  },
+  "items": {
+    "it_ea332081f36c2144": {
+      "id": "it_ea332081f36c2144",
+      "source": "github_trending",
+      "title": "VoltAgent/awesome-design-md",
+      "url": "https://github.com/VoltAgent/awesome-design-md",
+      "summary": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
+      "hot_score": 87.5,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-06T00:25:36.381960+00:00",
+      "last_seen_at": "2026-12-06T00:25:42.395594+00:00",
+      "metrics": {
+        "stars_total": 134793,
+        "stars_in_window": 1600,
+        "forks": 14830,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": null
+    },
+    "it_5e0b8e7384530abd": {
+      "id": "it_5e0b8e7384530abd",
+      "source": "hackernews",
+      "title": "Mistral Vibe: The coding agent for chonky codebases",
+      "url": "https://mistral.ai/products/vibe",
+      "summary": "",
+      "hot_score": 86.261,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-05T15:38:36+00:00",
+      "last_seen_at": "2026-12-06T00:25:42.364092+00:00",
+      "metrics": {
+        "points": 305,
+        "num_comments": 115
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_f9cae49600d24cdd": {
+      "id": "it_f9cae49600d24cdd",
+      "source": "github_trending",
+      "title": "Niko1221/Strata",
+      "url": "https://github.com/Niko1221/Strata",
+      "summary": "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",
+      "hot_score": 80.0,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-06T00:25:36.381924+00:00",
+      "last_seen_at": "2026-12-06T00:25:42.391639+00:00",
+      "metrics": {
+        "stars_total": 51988,
+        "stars_in_window": 804,
+        "forks": 6022,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "C++"
+    },
+    "it_ca9278d97063820c": {
+      "id": "it_ca9278d97063820c",
+      "source": "github_trending",
+      "title": "thesysdev/openui",
+      "url": "https://github.com/thesysdev/openui",
+      "summary": "The Open Standard for Generative UI",
+      "hot_score": 79.8951,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-05T01:12:17.820105+00:00",
+      "last_seen_at": "2026-12-06T00:25:42.393353+00:00",
+      "metrics": {
+        "stars_total": 18203,
+        "stars_in_window": 964,
+        "forks": 1338,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "TypeScript"
+    },
+    "it_b18daacf4627b011": {
+      "id": "it_b18daacf4627b011",
+      "source": "hackernews",
+      "title": "Claude refuses to share information on Dario Amodei's wife",
+      "url": "https://www.reddit.com/r/artificial/comments/1wsrppt/why_does_claude_refuse_to_share_any_info_on_dario",
+      "summary": "",
+      "hot_score": 79.0428,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-05T14:04:26+00:00",
+      "last_seen_at": "2026-12-06T00:25:42.366634+00:00",
+      "metrics": {
+        "points": 152,
+        "num_comments": 81
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_81446f2462dee9e2": {
+      "id": "it_81446f2462dee9e2",
+      "source": "github_trending",
+      "title": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "summary": "Skills for Real Engineers. Straight from my .agents directory.",
+      "hot_score": 77.5,
+      "topic_id": "tp_dca65b1cbda3",
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-31T03:55:58.260523+00:00",
+      "last_seen_at": "2026-12-06T00:25:42.390441+00:00",
+      "metrics": {
+        "stars_total": 340476,
+        "stars_in_window": 2071,
+        "forks": 28890,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Shell"
+    },
+    "it_94cee7c0585cfb9d": {
+      "id": "it_94cee7c0585cfb9d",
+      "source": "hackernews",
+      "title": "Brazil Sends Google the Bill for YouTube's Fake AI Doctors",
+      "url": "https://latinamericanpost.com/business-and-finance/brazil-sends-google-the-bill-for-youtubes-fake-ai-doctors",
+      "summary": "",
+      "hot_score": 74.8929,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-05T21:20:56+00:00",
+      "last_seen_at": "2026-12-06T00:25:42.368237+00:00",
+      "metrics": {
+        "points": 130,
+        "num_comments": 39
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_fbe951a608f44f02": {
+      "id": "it_fbe951a608f44f02",
+      "source": "github_trending",
+      "title": "Infisical/infisical",
+      "url": "https://github.com/Infisical/infisical",
+      "summary": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
+      "hot_score": 69.8951,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-05T01:12:17.820132+00:00",
+      "last_seen_at": "2026-12-06T00:25:42.388229+00:00",
+      "metrics": {
+        "stars_total": 31967,
+        "stars_in_window": 499,
+        "forks": 2723,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "TypeScript"
+    },
+    "it_0be79c41bea71b3d": {
+      "id": "it_0be79c41bea71b3d",
+      "source": "hackernews",
+      "title": "The need for at least a third mobile OS option",
+      "url": "https://blog.ovalerio.net/archives/3359",
+      "summary": "",
+      "hot_score": 68.4643,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-05T19:30:07+00:00",
+      "last_seen_at": "2026-12-06T00:25:42.368953+00:00",
+      "metrics": {
+        "points": 87,
+        "num_comments": 61
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_66b0d3e172d9de9b": {
+      "id": "it_66b0d3e172d9de9b",
+      "source": "github_trending",
+      "title": "TauricResearch/TradingAgents",
+      "url": "https://github.com/TauricResearch/TradingAgents",
+      "summary": "TradingAgents: Multi-Agents LLM Financial Trading Framework",
+      "hot_score": 62.5,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-26T03:04:00.871461+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.289820+00:00",
+      "metrics": {
+        "stars_total": 125113,
+        "stars_in_window": 1395,
+        "forks": 23924,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_bbcd13498b9d934d": {
+      "id": "it_bbcd13498b9d934d",
+      "source": "github_trending",
+      "title": "unslothai/unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "summary": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
+      "hot_score": 60.0,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-06T00:25:36.381910+00:00",
+      "last_seen_at": "2026-12-06T00:25:42.389807+00:00",
+      "metrics": {
+        "stars_total": 81208,
+        "stars_in_window": 181,
+        "forks": 7675,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_a46da224bc91aea8": {
+      "id": "it_a46da224bc91aea8",
+      "source": "github_trending",
+      "title": "ArnasDon/wacrm",
+      "url": "https://github.com/ArnasDon/wacrm",
+      "summary": "Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations. Fork it, brand it, host it.",
+      "hot_score": 57.5,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-06T00:25:36.381964+00:00",
+      "last_seen_at": "2026-12-06T00:25:42.396168+00:00",
+      "metrics": {
+        "stars_total": 3267,
+        "stars_in_window": 167,
+        "forks": 7355,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "TypeScript"
+    },
+    "it_99fbe7d0e939a8a8": {
+      "id": "it_99fbe7d0e939a8a8",
+      "source": "github_trending",
+      "title": "ChromeDevTools/chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "summary": "Chrome DevTools for coding agents",
+      "hot_score": 57.5,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-11-13T23:46:25.197655+00:00",
+      "last_seen_at": "2026-12-06T00:25:42.395042+00:00",
+      "metrics": {
+        "stars_total": 60977,
+        "stars_in_window": 841,
+        "forks": 5041,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "TypeScript"
+    },
+    "it_215ffc4b6269dede": {
+      "id": "it_215ffc4b6269dede",
+      "source": "github_trending",
+      "title": "Alishahryar1/free-claude-code",
+      "url": "https://github.com/Alishahryar1/free-claude-code",
+      "summary": "Use Claude Code, Codex, Antigravity, VSCode, Pi, and OpenCode (and 6 other harnesses) for free (1.3B+ free tokens) from your terminal, app, IDE, or phone, and now from the browser with native browser sessions (multi-harness + multi-model) like OpenClaw (voice supported + ToS friendly)",
+      "hot_score": 57.5,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-11-12T23:45:30.751762+00:00",
+      "last_seen_at": "2026-12-06T00:25:42.393889+00:00",
+      "metrics": {
+        "stars_total": 77268,
+        "stars_in_window": 461,
+        "forks": 12089,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_cd2c09fb4f60223e": {
+      "id": "it_cd2c09fb4f60223e",
+      "source": "github_trending",
+      "title": "bitcoin/bitcoin",
+      "url": "https://github.com/bitcoin/bitcoin",
+      "summary": "Bitcoin Core integration/staging tree",
+      "hot_score": 57.3951,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-05T01:12:17.820100+00:00",
+      "last_seen_at": "2026-12-06T00:25:42.391060+00:00",
+      "metrics": {
+        "stars_total": 91306,
+        "stars_in_window": 307,
+        "forks": 39661,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "C++"
+    },
+    "it_b659c06b5e1f981b": {
+      "id": "it_b659c06b5e1f981b",
+      "source": "hackernews",
+      "title": "Cryptography rumors are getting more specific",
+      "url": "https://www.johndcook.com/blog/2026/12/05/dlp-attack",
+      "summary": "",
+      "hot_score": 55.6071,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-05T20:59:58+00:00",
+      "last_seen_at": "2026-12-06T00:25:42.369609+00:00",
+      "metrics": {
+        "points": 86,
+        "num_comments": 46
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_232aefebc891f2a9": {
+      "id": "it_232aefebc891f2a9",
+      "source": "hackernews",
+      "title": "UBS: 3,302 billionaires now hold almost $20T wealth",
+      "url": "https://www.ubs.com/global/en/media/display-page-ndp/en-20261203-bar26.html",
+      "summary": "",
+      "hot_score": 55.3937,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-05T03:53:54+00:00",
+      "last_seen_at": "2026-12-06T00:25:42.370115+00:00",
+      "metrics": {
+        "points": 68,
+        "num_comments": 87
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_b851c03d6e3627a6": {
+      "id": "it_b851c03d6e3627a6",
+      "source": "github_trending",
+      "title": "andrewyng/openworker",
+      "url": "https://github.com/andrewyng/openworker",
+      "summary": "",
+      "hot_score": 54.8951,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-05T01:12:17.820110+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.286136+00:00",
+      "metrics": {
+        "stars_total": 20418,
+        "stars_in_window": 297,
+        "forks": 2956,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_d973d309846e016e": {
+      "id": "it_d973d309846e016e",
+      "source": "github_trending",
+      "title": "jundot/omlx",
+      "url": "https://github.com/jundot/omlx",
+      "summary": "LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar",
+      "hot_score": 52.5,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-06T00:25:36.381905+00:00",
+      "last_seen_at": "2026-12-06T00:25:42.388876+00:00",
+      "metrics": {
+        "stars_total": 24479,
+        "stars_in_window": 81,
+        "forks": 2356,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_409f492887621d98": {
+      "id": "it_409f492887621d98",
+      "source": "hackernews",
+      "title": "I'm Archiving the GTK Bindings",
+      "url": "https://forum.crystal-lang.org/t/im-archiving-the-gtk-bindings/9601",
+      "summary": "",
+      "hot_score": 49.1786,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-05T21:14:57+00:00",
+      "last_seen_at": "2026-12-06T00:25:42.370698+00:00",
+      "metrics": {
+        "points": 54,
+        "num_comments": 31
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_ee343f9a431773cd": {
+      "id": "it_ee343f9a431773cd",
+      "source": "github_trending",
+      "title": "ravindu644/Droidspaces-OSS",
+      "url": "https://github.com/ravindu644/Droidspaces-OSS",
+      "summary": "A lightweight, LXC-like container runtime for Android and Linux. Run full Linux distributions natively with zero performance penalty",
+      "hot_score": 47.3951,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-05T01:12:17.820120+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.287146+00:00",
+      "metrics": {
+        "stars_total": 3080,
+        "stars_in_window": 135,
+        "forks": 360,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Kotlin"
+    },
+    "it_a72a84d6c2e28e33": {
+      "id": "it_a72a84d6c2e28e33",
+      "source": "github_trending",
+      "title": "figma/mcp-server-guide",
+      "url": "https://github.com/figma/mcp-server-guide",
+      "summary": "A guide on how to use the Figma MCP server",
+      "hot_score": 45.0,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-06T00:25:36.381951+00:00",
+      "last_seen_at": "2026-12-06T00:25:42.394604+00:00",
+      "metrics": {
+        "stars_total": 2392,
+        "stars_in_window": 14,
+        "forks": 303,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_af511f11f9e04747": {
+      "id": "it_af511f11f9e04747",
+      "source": "github_trending",
+      "title": "cursor/plugins",
+      "url": "https://github.com/cursor/plugins",
+      "summary": "Cursor plugin specification and official plugins",
+      "hot_score": 42.5,
+      "topic_id": "tp_d32c153ff40f",
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-16T15:44:39.424236+00:00",
+      "last_seen_at": "2026-12-06T00:25:42.392842+00:00",
+      "metrics": {
+        "stars_total": 21892,
+        "stars_in_window": 416,
+        "forks": 2756,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "TypeScript"
+    },
+    "it_18cab86b16b83273": {
+      "id": "it_18cab86b16b83273",
+      "source": "github_trending",
+      "title": "Universidade-Livre/ciencia-da-computacao",
+      "url": "https://github.com/Universidade-Livre/ciencia-da-computacao",
+      "summary": "🎓 Um caminho para a educação autodidata em Ciência da Computação!",
+      "hot_score": 42.3951,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-05T01:12:17.820115+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.286621+00:00",
+      "metrics": {
+        "stars_total": 21312,
+        "stars_in_window": 59,
+        "forks": 1740,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": null
+    },
+    "it_8495f8fc75336d24": {
+      "id": "it_8495f8fc75336d24",
+      "source": "github_trending",
+      "title": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "summary": "Autonomous Hacking Agent for Red Team",
+      "hot_score": 39.8951,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-05T01:12:17.820125+00:00",
+      "last_seen_at": "2026-12-05T01:12:25.287732+00:00",
+      "metrics": {
+        "stars_total": 7191,
+        "stars_in_window": 28,
+        "forks": 1452,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_34ef841fbb5f7fd2": {
+      "id": "it_34ef841fbb5f7fd2",
+      "source": "rss",
+      "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)",
+      "url": "https://simonwillison.net/2026/Dec/5/datasette-agent",
+      "summary": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)\nA video introduction to Datasette Agent , the AI assistant for Datasette that can help analyze and explore data held in a SQLite database.\nThis demo also shows Datasette Agent's integration with Datasette Charts , including asking the agent to add annotations to a chart to explain a gap in the visualized data.\nI recorded the video using the agent.datasette.io preview instance, which you can sign in to with GitHub (authentication is there purely to discourage abuse) to try out Datasette Agent yourself.\n\n\nI've also updated the datasette.io homepage to show the advent calendar:\n\n\nTags: sqlite , youtube , ai , datasette , generative-ai , llms , datasette-agent , datasette-charts",
+      "hot_score": 39.0,
+      "topic_id": "tp_04994e4a2b61",
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-05T23:57:34+00:00",
+      "last_seen_at": "2026-12-06T00:25:42.371839+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_a388511cbc444454": {
+      "id": "it_a388511cbc444454",
+      "source": "rss",
+      "title": "datasette-llm 0.2a0",
+      "url": "https://simonwillison.net/2026/Dec/5/datasette-llm",
+      "summary": "Release: datasette-llm 0.2a0\nInstalling Datasette Agent always pulls in the datasette-llm dependency, which itself pulls in LLM .\ndatasette-llm now adds a datasette llm sub-command to Datasette which makes all of the standard LLM commands available. This means that you can configure an API key like this:\ndatasette llm keys set openai\n# Paste key here\n\nPreviously you needed to use LLM directly, but if you had installed Datasette using Homebrew or uv tool install datasette followed by the plugin then LLM would not be on your $PATH .\n\n\nTags: llm , datasette , generative-ai , datasette-agent , ai , llms",
+      "hot_score": 39.0,
+      "topic_id": "tp_04994e4a2b61",
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-05T23:12:52+00:00",
+      "last_seen_at": "2026-12-06T00:25:42.372824+00:00",
+      "metrics": {
+        "rank_score": 0.75
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_f9c8f6bb2c9b4463": {
+      "id": "it_f9c8f6bb2c9b4463",
+      "source": "rss",
+      "title": "Brooklyn art space faces backlash after hosting Palantir holiday party",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1050956/brooklyn-art-space-faces-backlash-after-hosting-palantir-holiday-party",
+      "summary": "Pioneer Works, a non-profit arts venue in Red Hook, Brooklyn, is facing intense backlash and has been forced to apologize after hosting Palantir's holiday party. Dozens of artists, including residents like DJ Haram, have spoken out against Pioneer Works. And it was forced to cancel its Press Play literary arts festival, and a security guard was arrested for assaulting a Hell Gate reporter covering protests outside the event.\nAccording to reports, most staff only found out who was renting the space as Palantir began loadout for its party, prompting the resignation of at least one employee . Artists began canceling appearances almost immediate …\nRead the full story at The Verge.",
+      "hot_score": 39.0,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-05T22:46:47+00:00",
+      "last_seen_at": "2026-12-06T00:25:42.377266+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_4e3a8ed43e49733c": {
+      "id": "it_4e3a8ed43e49733c",
+      "source": "rss",
+      "title": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’",
+      "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat",
+      "summary": "OpenAI and Anthropic released a joint statement discussing recent research that apparently set off alarms at federal security agencies.",
+      "hot_score": 39.0,
+      "topic_id": "tp_2649f08f462d",
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-05T20:22:40+00:00",
+      "last_seen_at": "2026-12-06T00:25:42.380028+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_aa094c6772274c77": {
+      "id": "it_aa094c6772274c77",
+      "source": "rss",
+      "title": "OpenAI and Anthropic found ‘weaknesses’ in internet cryptography",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
+      "summary": "OpenAI and Anthropic released a joint statement saying they had separately identified weaknesses in the cryptography that underlies internet security. These flaws are baked into the mathematics of our current cryptographic systems. The companies say they immediately disclosed these weaknesses to the US government and acknowledged that they were the \"frontier SI companies\" referred to in the December 2nd NSA announcement recommending accelerating the transition to post-quantum cryptography standards.\nTheir joint statement begins:\n\nIn recent months, while testing unreleased models, researchers at OpenAI and Anthropic separately found weaknes …\nRead the full story at The Verge.",
+      "hot_score": 39.0,
+      "topic_id": "tp_2649f08f462d",
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-05T19:49:32+00:00",
+      "last_seen_at": "2026-12-06T00:25:42.378198+00:00",
+      "metrics": {
+        "rank_score": 0.6667
+      },
+      "streak_days": 0,
+      "language": "en"
+    }
+  },
+  "meta": {
+    "mode": "hybrid",
+    "day": "2026-12-06",
+    "generated_at": "2026-12-06T00:26:21.849152+00:00",
+    "window": {
+      "since": "2026-12-05T00:25:35.041371+00:00",
+      "until": "2026-12-06T00:25:42.460907+00:00",
+      "hours": 24.0,
+      "since_local": "2026-12-05T08:25+08:00",
+      "until_local": "2026-12-06T08:25+08:00",
+      "tz": "Asia/Shanghai"
+    },
+    "analysis": {
+      "items": 110,
+      "scored": 110,
+      "topics": 2,
+      "new_entity_mention_rows": 140,
+      "state_items": 14
+    },
+    "llm": {
+      "degraded": false,
+      "degraded_reason": "",
+      "calls": 1
+    },
+    "collect": {
+      "ok_sources": 5,
+      "failed_sources": 2,
+      "skipped": 0,
+      "total_items": 105
+    },
+    "verify": {
+      "verified": 1,
+      "unverifiable": 3,
+      "deferred": 19,
+      "failed": 0,
+      "llm_calls": 1
+    },
+    "predictions": {
+      "total": 274,
+      "verified": 27,
+      "pending": 206,
+      "unverifiable": 41,
+      "hit_rate": 0.1111111111111111,
+      "weighted_score": 0.1111111111111111,
+      "brier": 0.3282407407407408
+    },
+    "prediction_generation": {
+      "mode": "hybrid",
+      "generated": 5,
+      "inserted": 5,
+      "dropped": [],
+      "llm_calls": 1,
+      "candidate_pool": 20,
+      "degraded": false,
+      "degraded_reason": ""
+    },
+    "brief": {
+      "max_items_per_section": 10,
+      "velocity_board_enabled": true,
+      "velocity_board_top_n": 5
+    },
+    "signals": {
+      "entities": 1182,
+      "points": 2259,
+      "with_velocity": 134,
+      "insufficient": 112,
+      "cold_start": 936,
+      "min_window_hours": 6.0
+    },
+    "enhance_total": 22,
+    "enhanced": 22,
+    "enhance_skipped_count": 0,
+    "enhance_cache_hit": 3,
+    "enhance_cost_cny": 0.00816
+  }
+}
