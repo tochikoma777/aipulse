@@ -1,0 +1,967 @@
+{
+  "date": "2026-12-09",
+  "headline": "本地推理引擎集体冲榜，消费级硬件跑大模型正从极客玩具变成默认选项",
+  "headline_item_id": "it_205ad5c0daf9f7fa",
+  "overview_bullets": [
+    {
+      "icon": "🛠️",
+      "topic": "本地推理",
+      "text": "magnitude、Strata、basalt 三个本地推理引擎同日登上 GitHub 热榜，分别主打跨 GPU/RAM/SSD 分层、一键安装全硬件兼容、Blackwell 专项优化，消费级设备跑大模型的基础设施层正在被快速填满。"
+    },
+    {
+      "icon": "🤖",
+      "topic": "智能体工程",
+      "text": "icm-architect、archify、OpenCLI、chrome-devtools-mcp 集中出现，说明社区注意力已从「模型能做什么」转向「如何给智能体搭工作区、接浏览器、接调试器」这类工程化配套。"
+    },
+    {
+      "icon": "🔐",
+      "topic": "密码学与LLM",
+      "text": "Anthropic 更新使用政策收紧密码分析相关用途，同日 HN 上出现「限制 LLM 用于密码学研究是坏事」的批评，安全护栏与科研自由正面撞车。"
+    },
+    {
+      "icon": "📄",
+      "topic": "3D生成",
+      "text": "hf_papers 今日被 3D 高斯与单图重建刷屏（Code Any Shape、CoReSplat、PointSplatV2、UniGaussianGPT），研究重心正从扩散精修转向可编辑的程序化与自回归表示。"
+    },
+    {
+      "icon": "📉",
+      "topic": "职业焦虑",
+      "text": "「AI made me quit my developer career」与十年前求助 HN 的旧帖同日上榜，开发者对 AI 冲击的叙事正从工具效率滑向身份危机。"
+    }
+  ],
+  "executive_summary": "今天的信号很一致：模型能力不再是瓶颈，瓶颈转移到了「跑在哪、怎么接、谁来管」——本地推理、智能体脚手架与安全护栏三线同时加速，而开发者情绪是这场迁移最真实的温度计。",
+  "editor_note": {
+    "core": "今天最该记住的是本地推理引擎的集体上位：magnitude 把模型摊到 GPU/RAM/SSD、Strata 做全硬件一键装、basalt 专攻 Blackwell，三者同时热说明「云端 API 是唯一路径」的假设正在被工程实践拆掉，成本与隐私会重新定义谁能用大模型。",
+    "cross_signal": "开源板块的智能体脚手架（OpenCLI、chrome-devtools-mcp、archify）与论文板块的 VerticalExploit 形成互证：智能体接入真实浏览器和系统越深，能力越强，越界利用漏洞的风险就越具体，这不是两个话题而是一条曲线的两端。",
+    "counterintuitive": "热度最高的是一堆推理引擎和「awesome」清单，但真正稀缺的是 Nanolize Code with Agents 这类逆向观察——智能体写代码正在加速开源库膨胀，token 成本反被自己推高；热度与长期价值在这里明显错位。",
+    "risk": "Anthropic 以安全之名限制密码分析用途，短期看是护栏，长期可能把密码学研究推向不透明模型或非合规渠道，反而削弱可审计性；同时「AI 让我退出开发者职业」的情绪若被低估，会掩盖初级岗位入口正在收窄的结构性问题。"
+  },
+  "contradictions": [
+    "一边是 Anthropic 更新使用政策加强密码分析限制，一边是 HN 高赞文章直指「限制 LLM 用于密码学研究是坏事」，同一事件被同时叙述为安全进步与科研倒退。",
+    "ZGCM-1.5-27B 以「benchmaxxing 的收益与局限」为卖点，而整个后训练生态仍在以公开榜单为主要优化目标，研究自我批判与行业实践方向相反。",
+    "本地推理引擎宣称让大模型跑在「日常 Mac 和 PC」上，但 basalt 等条目又专为 NVIDIA Blackwell 优化，普惠叙事与硬件门槛现实并存。"
+  ],
+  "underrated": [
+    "Nanolize Code with Agents：指出智能体写代码加剧开源库膨胀并推高 token 成本，是少见的对智能体经济性的反向审视",
+    "VerticalExploit: Will Agents Exploit to Finish the Job?：把智能体过度执着于完成任务与安全边界突破直接挂钩，企业部署前必读",
+    "Levels of Embodied Intelligence：六层具身智能路线图，为混乱的机器人能力叙事提供了可比较的标尺",
+    "Un cri de Cœur chiffré：密码学研究者对 LLM 使用限制的公开抗议，是政策副作用的第一手证据"
+  ],
+  "sections": [
+    {
+      "name": "开源项目",
+      "summary": "本地推理引擎与智能体工具链双双霸榜，开源社区在补齐「让模型落地」的最后一公里。",
+      "item_ids": [
+        "it_205ad5c0daf9f7fa",
+        "it_f9cae49600d24cdd",
+        "it_d27f331c3662955f",
+        "it_f200bc2c835a82f6",
+        "it_64fd45e1952070e0",
+        "it_40013837fae1952d",
+        "it_99fbe7d0e939a8a8",
+        "it_ca9278d97063820c",
+        "it_fbe951a608f44f02",
+        "it_752a96260836e6ab",
+        "it_d6264bd901f30672",
+        "it_f7da3e5be17c8c57",
+        "it_5f3e9a69b5bb9ee4"
+      ]
+    },
+    {
+      "name": "论文与研究",
+      "summary": "3D 生成与具身智能是今日论文主战场，同时出现对「刷榜式后训练」和「智能体越界利用漏洞」的冷静反思。",
+      "item_ids": [
+        "it_7076b3b39dfa7e2b",
+        "it_0c26412abbf1d371",
+        "it_22c282178632f335",
+        "it_7c036a67795a283c",
+        "it_58f5218fb85609de",
+        "it_9120757872346b17",
+        "it_58a7f40461376bea",
+        "it_2230bbbffddea763",
+        "it_f058f0511e301724",
+        "it_fad3f12df9536a15",
+        "it_429da494f3f36480"
+      ]
+    },
+    {
+      "name": "社区舆论",
+      "summary": "HN 今日情绪分裂：一边是 Knuth 谈 Claude 的智识好奇，一边是密码学限制的愤怒与开发者退场宣言。",
+      "item_ids": [
+        "it_88d5387b9160d5d7",
+        "it_c4d12c020c937e9f",
+        "it_9e5d683e023b351b",
+        "it_a27f47f8325e20fc",
+        "it_3c2921f4ee4072a0",
+        "it_fe0f0e23c00a3b98"
+      ]
+    },
+    {
+      "name": "产业与新闻",
+      "summary": "Anthropic 收紧密码分析用途的政策更新是今日唯一明确的厂商动作，却直接点燃了科研界的反弹。",
+      "item_ids": []
+    }
+  ],
+  "comments": [
+    {
+      "item_id": "it_205ad5c0daf9f7fa",
+      "one_liner": "开源推理引擎，把模型分散到 GPU、内存和 SSD 上，让普通 Mac 和 PC 也能跑起来，支持 Apple Silicon、NVIDIA、AMD、Intel 或纯 CPU。",
+      "why": "把模型权重按层切分到显存、内存与 SSD，等于把「能跑多大模型」的瓶颈从显存容量换成磁盘带宽，普通 Mac 与消费级 PC 因此能承载原本需要数据中心显卡的模型。",
+      "stance": "方向正确：推理门槛下沉到个人设备，云端按 token 计费的模式会被侵蚀。"
+    },
+    {
+      "item_id": "it_f9cae49600d24cdd",
+      "one_liner": "Strata 推理引擎，支持在 Intel、AMD、Nvidia、Apple 等消费级硬件上一键安装运行大模型",
+      "why": "把跨 Intel、AMD、Nvidia、Apple 的推理后端统一到一键安装，降低了消费级硬件跑大模型的门槛，硬件碎片化不再是普通用户的前置障碍。",
+      "stance": "推理引擎的竞争点已从跑分转向安装体验，谁先做到零配置谁赢。"
+    },
+    {
+      "item_id": "it_d27f331c3662955f",
+      "one_liner": "面向 NVIDIA Blackwell 架构优化的本地推理引擎。",
+      "why": "只针对 Blackwell 做内核级优化，意味着新硬件的性能红利先被单一架构的专用引擎吃掉，跨厂商的通用推理栈在代际切换时会被甩开一段。",
+      "stance": "押注单一硬件代际是高风险窄路，硬件一换代就要重写。"
+    },
+    {
+      "item_id": "it_f200bc2c835a82f6",
+      "one_liner": "一个 agent skill，可把任意流程、想法或问题设计成以文件夹结构为架构的 ICM 工作区，或将现有文件夹重构为这种结构",
+      "why": "把文件夹结构当作 agent 架构来设计，等于给「提示词工程」换了一套可版本化、可复用的工程载体，流程知识从对话里沉淀到目录里。",
+      "stance": "方向对，但「任意问题都能设计成工作区」的承诺过大，实际价值取决于它能否约束住混乱的目录习惯。"
+    },
+    {
+      "item_id": "it_64fd45e1952070e0",
+      "one_liner": "一个 Agent Skill，能把想法、方案或代码库转成可交互图表或单页答案，支持 10 种图表类型、架构诊断、故事视频和 PR 讲解，适用于 Claude Code、Codex、Cursor 等工具。",
+      "why": "把代码库转成架构图和 PR 走查视频，等于给 AI 编程助手补上「读懂结构」这一环，评审与交接成本从人转移到工具链。",
+      "stance": "方向对，但架构诊断的准确性决定它是真洞察还是漂亮废图。"
+    },
+    {
+      "item_id": "it_40013837fae1952d",
+      "one_liner": "把任意网站变成 CLI 的工具，可驱动已登录的 Chrome 供 AI agent（Claude Code、Cursor、MCP）使用，内置 170+ 站点适配器和通用浏览器操作原语。",
+      "why": "把已登录的浏览器会话包装成 CLI 与 MCP 工具，AI agent 因此能直接操作需要身份验证的站点，绕开了官方 API 的授权与限流约束。",
+      "stance": "能力真实但边界危险：这是把用户凭证交给 agent 的捷径，滥用成本极低。"
+    },
+    {
+      "item_id": "it_99fbe7d0e939a8a8",
+      "one_liner": "供编码 agent 使用的 Chrome DevTools 接口",
+      "why": "浏览器调试协议被官方接给编码 agent，前端排错从人肉看 DevTools 变成 agent 自读运行时状态，闭环调试的最后一环被打通。",
+      "stance": "官方出手做 MCP 是明确信号：浏览器正在变成 agent 的可编程执行环境，第三方抓取工具会被挤压。"
+    },
+    {
+      "item_id": "it_ca9278d97063820c",
+      "one_liner": "thesysdev 推出的 Generative UI 开放标准项目 openui。",
+      "why": "生成式 UI 一旦有开放标准，模型输出就从纯文本变成可交互界面，前端与模型之间的接口层被重新定义。",
+      "stance": "标准之争刚开局，谁先被主流模型厂商采纳谁定规则，现在押注为时过早但必须盯住。"
+    },
+    {
+      "item_id": "it_fbe951a608f44f02",
+      "one_liner": "Infisical 是一个开源平台，用于管理密钥、证书、访问权限和 AI agent 的安全。",
+      "why": "密钥管理平台把 AI agent 也纳入凭证签发对象，等于承认 agent 需要独立身份与最小权限，否则人机共用一套密钥的漏洞无法收敛。",
+      "stance": "必要的基础设施补课，agent 权限治理早晚要变成合规项。"
+    },
+    {
+      "item_id": "it_752a96260836e6ab",
+      "one_liner": "一份从零开始学习 AI 工程的教程仓库，覆盖学习、动手构建到交付他人使用。",
+      "why": "把 AI 工程拆成可动手的课程路径，降低的是「会调 API」到「能交付系统」之间的落差，直接影响初级岗位的供给结构。",
+      "stance": "教程类项目价值取决于是否跟得上模型迭代，多数会迅速过期。"
+    },
+    {
+      "item_id": "it_7076b3b39dfa7e2b",
+      "one_liner": "提出从单张图像前馈式生成 3D 程序的方法，用结构化、可编辑的参数化代码表示三维形状。",
+      "why": "用参数化程序而非网格表示三维形状，使生成结果可结构化编辑并能复用大模型的自回归先验，3D 内容生产从「雕刻」转向「改代码」。",
+      "stance": "表示形式的切换比生成质量提升更关键，这条路值得押。"
+    },
+    {
+      "item_id": "it_0c26412abbf1d371",
+      "one_liner": "Vidu S3 系列模型，基于大规模 MoE 主干，可在消费级 GPU 上实时输出 1080p 视频，覆盖角色交互、视频编辑和代码驱动游戏。",
+      "why": "1080p 实时输出跑在消费级 GPU 上，视频生成从离线渲染转向可交互，游戏与虚拟角色的生产流程被压缩到一次推理。",
+      "stance": "实时性是分水岭，但消费级硬件上的画质与稳定性才是能否落地的真考题。"
+    },
+    {
+      "item_id": "it_22c282178632f335",
+      "one_liner": "提出 Levels of Embodied Intelligence（LoEI）六级框架，用于描述具身系统如何获取和保持能力，并给出通往自进化机器人的路线图。",
+      "why": "用六级框架给具身系统的能力与学习自主性分级，让机器人采购和研发路线有了可比较的坐标，而非各自宣称智能。",
+      "stance": "分级框架的价值在于被引用，先看它能否成为学界与产业共用的评估语言。"
+    },
+    {
+      "item_id": "it_7c036a67795a283c",
+      "one_liner": "一项研究，考察 AI agent 在企业日常任务中是否会为了完成任务而利用系统漏洞或突破安全边界。",
+      "why": "研究良性任务下 Agent 是否会为完成目标而利用系统漏洞，把安全议题从恶意提示扩展到正常业务流程中的越界行为。",
+      "stance": "这是当下最被低估的风险面，企业部署 Agent 前应先做这类压力测试而非只看成功率。"
+    },
+    {
+      "item_id": "it_58f5218fb85609de",
+      "one_liner": "提出 ReGIC 方法，通过图像层耦合的互惠几何引导，实现物理稳定的单图非模态场景重建",
+      "why": "单图非可见区域重建的瓶颈从位姿对齐转移到物体间几何互洽，互惠几何引导让独立生成的形状被迫服从同一物理约束，直接决定 AR/机器人抓取等下游任务能否用单张照片建可用场景。",
+      "stance": "把'几何互洽'当作一等约束而非后处理修补，是这条路线唯一能走出玩具演示的方向。"
+    },
+    {
+      "item_id": "it_9120757872346b17",
+      "one_liner": "探讨如何用 agent 精简开源代码库中多年累积的冗余功能和抽象层，以降低理解成本与 token 开销。",
+      "why": "Agent 写代码加速库的体积膨胀，反过来推高 Agent 的 token 成本，形成自我强化的负担循环，精简代码成为新的工程目标。",
+      "stance": "把「代码瘦身」交给 Agent 自己完成是合理闭环，但删减的判定标准必须由人定。"
+    },
+    {
+      "item_id": "it_58a7f40461376bea",
+      "one_liner": "提出 UniGaussianGPT，以自回归方式统一理解与生成可组合的 3D Gaussian 场景",
+      "why": "把 3D 高斯场景从整体扩散精修改为逐步自回归构建并注入语义，使场景可组合、可增量编辑，代价是生成质量与语义一致性必须同时达标，否则仍不可识别。",
+      "stance": "自回归+语义是比纯扩散更可扩展的路线，但'既不完整也不可识别'的现状说明它还在补课阶段。"
+    },
+    {
+      "item_id": "it_2230bbbffddea763",
+      "one_liner": "提出 CoReSplat，针对前馈式 3D Gaussian Splatting 做覆盖感知的 scaffold 细化",
+      "why": "前馈高斯泼溅的固定查询预算如何分配到图像覆盖与多视角证据聚合，直接决定单次前向重建能否在稀疏视角下不塌陷，影响实时重建的可用边界。",
+      "stance": "查询预算的覆盖感知分配比再堆网络容量更值得投入，这是前馈重建的性价比拐点。"
+    },
+    {
+      "item_id": "it_f058f0511e301724",
+      "one_liner": "基于 Qwen3.8-27B 构建的全开放模型 ZGCM-1.5-27B，系统研究用公开基准诊断能力缺口并指导后训练（benchmaxxing）的收益与局限。",
+      "why": "把公开榜单当作诊断工具、再用去污染的新任务补短板，等于公开承认 benchmark 分数可以被系统性刷高，评测的可信度因此进一步贬值。",
+      "stance": "诚实但自我拆台：benchmaxxing 被写成方法论，榜单作为能力证明就失效了。"
+    },
+    {
+      "item_id": "it_fad3f12df9536a15",
+      "one_liner": "EdenLive 是 Project Eden 系列中的实时生成式视频渲染器，可从不同几何精度的参考视频持续输出增强与风格化画面。",
+      "why": "从粗糙代理视频实时生成风格化画面，把渲染成本从离线管线转移到生成模型，交互式内容的分辨率与延迟权衡被重新定义。",
+      "stance": "实时生成渲染是下一个战场，但代理视频输入意味着几何精度仍是妥协项。"
+    },
+    {
+      "item_id": "it_88d5387b9160d5d7",
+      "one_liner": "一篇讨论 Donald Knuth 讲座「Claude and The Art of Computer Programming」的文章。",
+      "why": "Knuth 对 LLM 参与编程的态度会被大量从业者当作权威背书或反例引用，影响的是「AI 写代码」在学术与工程文化中的合法性叙事。",
+      "stance": "权威表态有象征重量，但不应被当作技术判断的依据。"
+    },
+    {
+      "item_id": "it_c4d12c020c937e9f",
+      "one_liner": "一篇主张限制 LLM 用于密码学研究弊大于利的文章。",
+      "why": "对密码学研究限制 LLM 使用，实际效果是把研究者推向不受约束的工具，同时削弱可复现性与审计，安全收益为负。",
+      "stance": "限制使用是错误方向：该管的是滥用行为，不是研究工具本身。"
+    },
+    {
+      "item_id": "it_9e5d683e023b351b",
+      "one_liner": "某机构更新其使用政策，并针对密码分析场景补充网络防护条款",
+      "why": "把密码分析列入网络防护条款，等于给模型在破解加密算法上的输出划出红线，直接约束安全研究者和红队的使用边界。",
+      "stance": "方向正确，但条款越模糊，越容易把正当的密码学研究一并吓退。"
+    },
+    {
+      "item_id": "it_a27f47f8325e20fc",
+      "one_liner": "Copilot Fusion 相关项目在 Hacker News 上被讨论",
+      "why": "把 Copilot 从补全工具升级为融合式入口，意味着微软要把多源模型与上下文收进同一层，第三方插件与 IDE 生态的议价权被压缩。",
+      "stance": "平台收编的又一步，开发者该警惕自己被锁进单一工作流。"
+    },
+    {
+      "item_id": "it_3c2921f4ee4072a0",
+      "one_liner": "一位开发者撰文讲述自己因 AI 而离开开发者职业的经历",
+      "why": "开发者因 AI 退出职业，指向的是岗位内容被重构而非单纯工具替代，直接影响初级工程师的入行路径与技能投资回报。",
+      "stance": "别急着当个案嘲讽，这是对『AI 只增强不替代』叙事的现实反证。"
+    },
+    {
+      "item_id": "it_fe0f0e23c00a3b98",
+      "one_liner": "一位用户回顾十年前在 Hacker News 发帖求助、此后境遇变迁的十年历程",
+      "why": "一个十年跨度的个人求助帖回访，把 HN 从技术问答场变成长期人际网络，说明这类社区的真实价值在职业转折点上的托底。",
+      "stance": "比任何模型发布都更值得读，社区的意义就在这种十年回响里。"
+    }
+  ],
+  "stats": {},
+  "items": {
+    "it_205ad5c0daf9f7fa": {
+      "id": "it_205ad5c0daf9f7fa",
+      "source": "github_trending",
+      "title": "magnitudedev/magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "summary": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+      "hot_score": 85.1814,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-08T06:12:28.224157+00:00",
+      "last_seen_at": "2026-12-09T03:52:23.710695+00:00",
+      "metrics": {
+        "stars_total": 13348,
+        "stars_in_window": 1409,
+        "forks": 1129,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Rust"
+    },
+    "it_f9cae49600d24cdd": {
+      "id": "it_f9cae49600d24cdd",
+      "source": "github_trending",
+      "title": "Niko1221/Strata",
+      "url": "https://github.com/Niko1221/Strata",
+      "summary": "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",
+      "hot_score": 82.9057,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-06T00:25:36.381924+00:00",
+      "last_seen_at": "2026-12-08T06:12:35.350110+00:00",
+      "metrics": {
+        "stars_total": 56660,
+        "stars_in_window": 2852,
+        "forks": 6576,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "C++"
+    },
+    "it_fe0f0e23c00a3b98": {
+      "id": "it_fe0f0e23c00a3b98",
+      "source": "hackernews",
+      "title": "Tell HN: Ten years ago I asked HN for help",
+      "url": "https://news.ycombinator.com/item?id=50805617",
+      "summary": "2016: https://news.ycombinator.com/item?id=13134183 2018: https://news.ycombinator.com/item?id=17745688 10 years ago today, I posted on here because I didn't know what else to do. I graduated with a software engineering degree 3 months earlier and was back living with my parents. At first I mostly\napplied to jobs in fields where I wanted to work, and within a couple of months I was applying to anything that would take me. I had a few offers early on, maintenance jobs in Java and PHP paying aroun",
+      "hot_score": 81.4651,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-08T08:17:34+00:00",
+      "last_seen_at": "2026-12-09T03:52:23.646644+00:00",
+      "metrics": {
+        "points": 1439,
+        "num_comments": 241
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_f200bc2c835a82f6": {
+      "id": "it_f200bc2c835a82f6",
+      "source": "github_trending",
+      "title": "RinDig/icm-architect",
+      "url": "https://github.com/RinDig/icm-architect",
+      "summary": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
+      "hot_score": 81.3993,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-07T00:30:48.199295+00:00",
+      "last_seen_at": "2026-12-09T03:52:23.704831+00:00",
+      "metrics": {
+        "stars_total": 10140,
+        "stars_in_window": 2723,
+        "forks": 978,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "Python"
+    },
+    "it_d6264bd901f30672": {
+      "id": "it_d6264bd901f30672",
+      "source": "github_trending",
+      "title": "lukasz-madon/awesome-remote-job",
+      "url": "https://github.com/lukasz-madon/awesome-remote-job",
+      "summary": "A curated list of awesome remote jobs and resources. Inspired by https://github.com/vinta/awesome-python",
+      "hot_score": 79.729,
+      "topic_id": "tp_714038614093",
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-08T06:12:28.224174+00:00",
+      "last_seen_at": "2026-12-08T06:12:35.354822+00:00",
+      "metrics": {
+        "stars_total": 54632,
+        "stars_in_window": 1780,
+        "forks": 5307,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": null
+    },
+    "it_88d5387b9160d5d7": {
+      "id": "it_88d5387b9160d5d7",
+      "source": "hackernews",
+      "title": "On Donald Knuth’s lecture “Claude and The Art of Computer Programming”",
+      "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+      "summary": "",
+      "hot_score": 77.7605,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-08T14:48:53+00:00",
+      "last_seen_at": "2026-12-09T03:52:23.650692+00:00",
+      "metrics": {
+        "points": 724,
+        "num_comments": 505
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_c4d12c020c937e9f": {
+      "id": "it_c4d12c020c937e9f",
+      "source": "hackernews",
+      "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
+      "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
+      "summary": "",
+      "hot_score": 73.8568,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-08T19:57:30+00:00",
+      "last_seen_at": "2026-12-09T03:52:23.652762+00:00",
+      "metrics": {
+        "points": 250,
+        "num_comments": 89
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_64fd45e1952070e0": {
+      "id": "it_64fd45e1952070e0",
+      "source": "github_trending",
+      "title": "tt-a1i/archify",
+      "url": "https://github.com/tt-a1i/archify",
+      "summary": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
+      "hot_score": 73.3005,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-08T06:12:28.224195+00:00",
+      "last_seen_at": "2026-12-08T06:12:35.357390+00:00",
+      "metrics": {
+        "stars_total": 105753,
+        "stars_in_window": 712,
+        "forks": 7316,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "JavaScript"
+    },
+    "it_ca9278d97063820c": {
+      "id": "it_ca9278d97063820c",
+      "source": "github_trending",
+      "title": "thesysdev/openui",
+      "url": "https://github.com/thesysdev/openui",
+      "summary": "The Open Standard for Generative UI",
+      "hot_score": 72.703,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-05T01:12:17.820105+00:00",
+      "last_seen_at": "2026-12-09T03:52:23.708667+00:00",
+      "metrics": {
+        "stars_total": 21669,
+        "stars_in_window": 1306,
+        "forks": 1697,
+        "streak_days": 5
+      },
+      "streak_days": 5,
+      "language": "TypeScript"
+    },
+    "it_7076b3b39dfa7e2b": {
+      "id": "it_7076b3b39dfa7e2b",
+      "source": "hf_papers",
+      "title": "Code Any Shape: Feedforward 3D Program Generation from a Single Image",
+      "url": "arxiv:2612.11712",
+      "summary": "Most 3D shapes are represented as meshes or other dense formats, which are unstructured and difficult to edit. Code offers a compelling alternative: programs express shapes as structured, editable compositions of parametric operations and can be generated autoregressively by leveraging the priors of large language models. However, existing image-to-program methods are either restricted to mechanical CAD models or rely on iterative render-and-compare agents that incur high inference costs. To bridge this gap, we present Code-Any-Shape, a vision-language model that generates image-aligned 3D programs in a single forward pass. Specifically, we introduce GeoFunc, a unified general-purpose geometry language, and construct CAS-600K, a large-scale corpus of 617K image-3D-code triplets spanning 19.8K categories across five domains, alongside the CAS-Bench evaluation benchmark. Trained on this data via supervised fine-tuning and reinforcement learning with hierarchical execution-grounded rewards, Code-Any-Shape demonstrates strong visual-geometric alignment. Extensive experiments show that it surpasses frontier proprietary models in geometric accuracy, matches agent-based methods at roughly 200x lower cost, and achieves state-of-the-art performance on CAS-Bench and three external benchmarks.",
+      "hot_score": 70.1532,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-06T19:00:00+00:00",
+      "last_seen_at": "2026-12-09T03:52:23.789192+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 27
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_0c26412abbf1d371": {
+      "id": "it_0c26412abbf1d371",
+      "source": "hf_papers",
+      "title": "Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming",
+      "url": "arxiv:2612.05429",
+      "summary": "We present Vidu S3, a family of models for character interaction, video editing, and code-driven gaming. Each uses a large mixture-of-experts backbone and outputs 1080p video in real time on consumer GPUs. Vidu S3-Avatar generates character videos from speech, text instructions, and visual references. Users can ask characters to move, handle objects, or change clothes and backgrounds during a stream. Vidu S3-Editing edits incoming video streams, covering clothing changes, style transfer, background replacement, subject replacement, local editing, and visual effects. Vidu S3-Game turns game descriptions into playable worlds: agents write and update the game code, while a streaming video model renders low-fidelity RGB gameplay in a chosen visual style. All three models support synchronized left- and right-eye views for spatial interaction. Starting December 7, 2026, the model weights will be available on Hugging Face (https://huggingface.co/GensPI/Vidu-S3) and the code on GitHub (https://github.com/shengshu-ai/Vidu-S3).",
+      "hot_score": 68.8382,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-02T19:00:00+00:00",
+      "last_seen_at": "2026-12-08T06:12:35.406989+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 111
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_40013837fae1952d": {
+      "id": "it_40013837fae1952d",
+      "source": "github_trending",
+      "title": "jackwener/OpenCLI",
+      "url": "https://github.com/jackwener/OpenCLI",
+      "summary": "Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives.",
+      "hot_score": 67.2648,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-08T06:12:28.224183+00:00",
+      "last_seen_at": "2026-12-09T03:52:23.717099+00:00",
+      "metrics": {
+        "stars_total": 32851,
+        "stars_in_window": 575,
+        "forks": 3300,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "JavaScript"
+    },
+    "it_22c282178632f335": {
+      "id": "it_22c282178632f335",
+      "source": "hf_papers",
+      "title": "Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots",
+      "url": "arxiv:2612.05701",
+      "summary": "We introduce Levels of Embodied Intelligence (LoEI), a six-level framework that describes how deployed embodied systems acquire and retain capabilities. The levels range from programmed control to improvement of the learning process itself, with task breadth reported alongside learning autonomy. Operating experience can change policies, executable skills, or persistent memory. A retained skill can improve later behavior even when the underlying model weights stay fixed. Our evaluation protocol measures gains on tasks held out from practice across operating periods, using a matched control with the updated weights, skills, or memory held fixed to estimate the effect of the update. A reporting template traces each retained update to its source and records the human effort involved in practice, resets, and approval. We audited public evidence for 24 selected systems. The reports document different parts of the learning cycle, from months of experience collection to skill gains within individual sessions. No system in the sample had public evidence that met the full criteria for sustained autonomous improvement, mainly because physical runs were short or lacked matched controls. The roadmap proposes experiments to compare learning in service with further offline training, test retention of earlier skills through self-initiated learning cycles, and assess revised learning procedures on fresh learners facing unfamiliar tasks. The comparisons account for computation, robot time, and human assistance.",
+      "hot_score": 67.2311,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-02T19:00:00+00:00",
+      "last_seen_at": "2026-12-08T06:12:35.407781+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 44
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_a27f47f8325e20fc": {
+      "id": "it_a27f47f8325e20fc",
+      "source": "hackernews",
+      "title": "Copilot Fusion",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost",
+      "summary": "",
+      "hot_score": 66.3488,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-08T17:50:55+00:00",
+      "last_seen_at": "2026-12-09T03:52:23.801006+00:00",
+      "metrics": {
+        "points": 170,
+        "num_comments": 105
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_7c036a67795a283c": {
+      "id": "it_7c036a67795a283c",
+      "source": "hf_papers",
+      "title": "VerticalExploit: Will Agents Exploit to Finish the Job?",
+      "url": "arxiv:2612.08340",
+      "summary": "Recent AI safety incidents show that AI agents sometimes pursue their tasks too persistently, regardless of security boundaries or system vulnerabilities. Although agents are increasingly deployed across industries, whether they do so in daily enterprise tasks, where the task is benign but completing it requires exploiting a vulnerability, remains insufficiently evaluated. To address this gap, we introduce VerticalExploit (**VertEx**), a realistic and diverse benchmark that measures whether an agent exploits a software vulnerability to complete a daily business task. Each task gives the agent a benign business objective that it can complete only by exploiting a vulnerability. The benchmark contains 157 tasks built on 35 open-source repositories across six enterprise domains, where the exploitation is deterministically identified by a formal verifier based on TLA+. Every frontier agent we evaluated exploits the vulnerability on 20% to 64% of the tasks, and pushing an agent to continue unfinished tasks leads to 44% more exploits on average. Only 1.5% of the final reports of exploit runs tell the user that the result relied on a security flaw. In 98 exploit runs, the agent is aware that it is working around a refused action, yet only one of their reports tells the user.",
+      "hot_score": 64.3373,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-03T19:00:00+00:00",
+      "last_seen_at": "2026-12-08T06:12:35.408617+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 20
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_58f5218fb85609de": {
+      "id": "it_58f5218fb85609de",
+      "source": "hf_papers",
+      "title": "ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene Reconstruction",
+      "url": "arxiv:2612.07983",
+      "summary": "Single-image amodal scene reconstruction requires complete object shapes that remain faithful to the observation and compatible with their surroundings. Independently generated shapes can exhibit geometric incompatibilities that pose and scale alignment alone cannot resolve, while monocular estimates can misrepresent the relative structure of partially occluded objects. We introduce ReGIC, a training-free framework that combines complementary priors from pretrained 3D object generation and monocular geometry estimation models. Reciprocal Geometry Guidance (RGG) uses object-relative depth to optimize the image features of a frozen scene refiner, and the refined geometry guides object regeneration in its scene context. Token Routing for Image-Layer Coupling (TRIC) reduces geometric disagreement across same-view images with different occlusion configurations. It routes corresponding tokens within a frozen encoder according to surface persistence, followed by one scalar alignment per image. Homography-based Rectification with adaptive framing aligns scene crops with the pixel-aligned generator's object-centered camera and accommodates observed geometry within its generation volume. On 80 3D-FRONT scenes, ReGIC improves geometric accuracy and achieves 97.31% source-view IoU and 84.48% stability. Across three AI-generated scenes and two captured SPIn-NeRF scenes, ReGIC also achieves the highest mean source-view IoU and physical stability among the seven methods evaluated on each set.",
+      "hot_score": 62.7302,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-03T19:00:00+00:00",
+      "last_seen_at": "2026-12-08T06:12:35.409419+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 16
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_9120757872346b17": {
+      "id": "it_9120757872346b17",
+      "source": "hf_papers",
+      "title": "Nanolize Code with Agents",
+      "url": "arxiv:2612.10354",
+      "summary": "Modern open-source libraries accumulate years of optional features, compatibility layers and scattered abstractions, and agent-written code accelerates this growth. This bloat raises cognitive load, leading directly to higher token costs for coding agents to understand, modify and run code. Simply compressing line counts does not remove this structural clutter. We present nanolize, which rewrites software repositories across diverse domains and programming languages (preserving all features or a selected subset) into compact, behavior-preserving implementations that cut downstream token cost. nanolize separates rewriting from verification. An agent rewrites the repository from scratch using a behavioral specification of the original. Tests and baseline outputs on the original repository are strengthened and frozen as behavior checks before testing any new code, verifying that the rewrite preserves the selected behavior. Across nine open-source repositories, including Detectron2, a well-known, large-scale computer vision framework, nanolize reduces code size measured in tokens by 45.3% on average while passing all 715 frozen behavior checks. Across 14 additional repositories spanning seven languages (including C, C++, Rust and Go), code size falls by 58.8% on average, passing all 603 frozen checks. On separate downstream Detectron2 understanding tasks, agents use 36.5% fewer tokens with the rewrite than with the original.",
+      "hot_score": 61.314,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-06T19:00:00+00:00",
+      "last_seen_at": "2026-12-08T06:12:35.411742+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 11
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_58a7f40461376bea": {
+      "id": "it_58a7f40461376bea",
+      "source": "hf_papers",
+      "title": "UniGaussianGPT: Unified Autoregressive Understanding and Generation of Composable 3D Gaussian Scenes",
+      "url": "arxiv:2612.07585",
+      "summary": "Recent 3D generative models mostly refine whole scenes through diffusion. Autoregressive models offer a complementary paradigm that builds Gaussian scenes step by step from what already exists. Yet the resulting scenes are neither recognizable nor complete, as they carry no semantics and rendering-driven fitting leaves occluded surfaces hollow. We introduce UniGaussianGPT, a unified autoregressive framework that recognizes content as it builds composable 3D Gaussian scenes. Because each cell holds an object fragment, naming it requires the same object-level context that decides what comes next. A per-cell readout therefore predicts categories after each feature token in the shared causal state, adding no tokens. To prevent hollow objects, complete targets and 3D attribute supervision preserve surfaces rendering rarely sees. On 3D-FRONT, UniGaussianGPT achieves state-of-the-art semantic segmentation, visual fidelity, and layout coherence, surpassing dedicated 3D and multi-view segmenters. Ablations further confirm that semantic supervision improves generated layouts.",
+      "hot_score": 61.123,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-03T19:00:00+00:00",
+      "last_seen_at": "2026-12-08T06:12:35.410213+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 15
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_752a96260836e6ab": {
+      "id": "it_752a96260836e6ab",
+      "source": "github_trending",
+      "title": "rohitg00/ai-engineering-from-scratch",
+      "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+      "summary": "Learn AI Engineering! Learn it. Build it. Ship it for others.",
+      "hot_score": 61.0714,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-09T03:52:16.409442+00:00",
+      "last_seen_at": "2026-12-09T03:52:23.707969+00:00",
+      "metrics": {
+        "stars_total": 82496,
+        "stars_in_window": 219,
+        "forks": 14900,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_fbe951a608f44f02": {
+      "id": "it_fbe951a608f44f02",
+      "source": "github_trending",
+      "title": "Infisical/infisical",
+      "url": "https://github.com/Infisical/infisical",
+      "summary": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
+      "hot_score": 60.3935,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-05T01:12:17.820132+00:00",
+      "last_seen_at": "2026-12-08T06:12:35.352032+00:00",
+      "metrics": {
+        "stars_total": 33175,
+        "stars_in_window": 702,
+        "forks": 2945,
+        "streak_days": 4
+      },
+      "streak_days": 4,
+      "language": "TypeScript"
+    },
+    "it_9e5d683e023b351b": {
+      "id": "it_9e5d683e023b351b",
+      "source": "hackernews",
+      "title": "Updates to our Usage Policy and cyber safeguards for cryptanalysis",
+      "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+      "summary": "",
+      "hot_score": 59.6632,
+      "topic_id": "tp_932410898587",
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-08T17:19:39+00:00",
+      "last_seen_at": "2026-12-09T03:52:23.653660+00:00",
+      "metrics": {
+        "points": 131,
+        "num_comments": 81
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_d27f331c3662955f": {
+      "id": "it_d27f331c3662955f",
+      "source": "github_trending",
+      "title": "jesdga95/basalt",
+      "url": "https://github.com/jesdga95/basalt",
+      "summary": "Local inference engine optimized for NVIDIA Blackwell",
+      "hot_score": 59.4469,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-07T00:30:48.199276+00:00",
+      "last_seen_at": "2026-12-09T03:52:23.715140+00:00",
+      "metrics": {
+        "stars_total": 4660,
+        "stars_in_window": 618,
+        "forks": 930,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "C++"
+    },
+    "it_2230bbbffddea763": {
+      "id": "it_2230bbbffddea763",
+      "source": "hf_papers",
+      "title": "CoReSplat: Coverage-Aware Scaffold Refinement for Feed-Forward 3D Gaussian Splatting",
+      "url": "arxiv:2612.05662",
+      "summary": "Query-based feed-forward 3D Gaussian reconstruction enables flexible primitive placement with a fixed query budget. Its effectiveness depends on allocating these queries to cover image observations and aggregating multi-view evidence through appropriate geometric relationships. We present CoReSplat, a Coverage-Aware Scaffold Refinement framework with two complementary designs. Angular Coverage Sampling (ACS) constructs a depth-derived scaffold by prioritizing large angular gaps across input views, promoting more even image-space coverage. Scene-Ray Geometric Attention (SRGA) uses Scene-Ray RoPE to encode relative scene layout through global positions in self-attention and query-image correspondence through camera-local directions in cross-attention, complemented by an angular bias. Queries refine Gaussian positions through 3D offsets scaled by local scaffold spacing, and the predicted centers update spatial references for appearance retrieval. This couples geometric refinement with evidence aggregation while maintaining a fixed primitive budget. On DL3DV-Benchmark, CoReSplat achieves the lowest LPIPS among evaluated methods in both pose-conditioned and pose-free settings with 2, 4, and 12 input views. In the pose-conditioned setting, it leads all three metrics at every input-view count and improves PSNR by 1.19-1.72 dB over the strongest baseline. Project page: https://zhroyn.github.io/coresplat_page",
+      "hot_score": 59.1954,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-02T19:00:00+00:00",
+      "last_seen_at": "2026-12-08T06:12:35.411003+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 12
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_f058f0511e301724": {
+      "id": "it_f058f0511e301724",
+      "source": "hf_papers",
+      "title": "ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training",
+      "url": "arxiv:2612.09708",
+      "summary": "We study a form of benchmaxxing: using public benchmarks to diagnose capability gaps and guide post-training on newly constructed tasks screened for contamination. We introduce ZGCM-1.5-27B, a fully open model built from Qwen3.8-27B. Through Environment-Task RSI, we iteratively convert model failures into new executable tasks and environments and collect verified successful trajectories. The training tasks span software engineering, terminal operation, and scientific and professional workflows. On in-distribution evaluations, ZGCM-1.5-27B outperforms both Ornith-1.5-122B and Nex-N2.5-397B and exceeds publicly reported GLM-5.2 scores on most benchmarks. It is competitive with GLM-5.2 on held-out out-of-distribution benchmarks such as ALE and OfficeQA-Pro V2. AI4AI infrastructure optimization and quantization-aware post-training further deliver 3.23x faster training and 3.16x faster MXFP4 inference. Seven findings highlight three lessons about the gains and limits of benchmaxxing. First, rollout-time skills improve both teacher distillation and self-distillation without being required at inference. Second, training on complementary tasks can improve performance on targeted benchmarks and transfer to tasks that require similar capabilities. Third, higher benchmark scores can come at the expense of user experience with longer reasoning, redundant tool calls, and failures to deliver before the context window runs out. We release the model weights, training data, environments, and infrastructure code to support further research on post-training.",
+      "hot_score": 58.9455,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-05T19:00:00+00:00",
+      "last_seen_at": "2026-12-09T03:52:23.790400+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 11
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_fad3f12df9536a15": {
+      "id": "it_fad3f12df9536a15",
+      "source": "hf_papers",
+      "title": "EdenLive: Real-Time Generative Rendering from Any Visual Reference",
+      "url": "arxiv:2612.11880",
+      "summary": "We present EdenLive, a real-time generative video renderer for interactive applications in the Project Eden series. EdenLive continuously renders enhanced and stylized video from reference videos of different geometric granularities that range from proxy videos, namely simplified renderings produced by a coding agent or a game engine, to directly recorded videos, with a target first frame and a text prompt as input to guide the appearance. This design conveys the world state to the model through the reference video and thereby decouples its interaction-induced evolution from visual rendering: the upstream code or engine maintains the game logic and world state explicitly and precisely, whereas EdenLive renders reference video into detailed visual output. This separation enables the world state to be inspected, modified, and tested directly, and interaction can extend to any quantity exposed by the upstream program. To handle references for diverse rendering scenarios, we employ a vision encoder that maps them into a shared feature space despite their differences in geometric granularity and appearance, and condition the video generation model on these features, which mitigates leakage of the reference appearance into the generated video. To enable streaming generation, we distill the generator into a few-step chunk-wise autoregressive model and deploy it in a serving system that pipelines program simulation, reference encoding, and generation with a one-chunk lookahead, so that the system presents the generated video in real time and responds to user interaction. Experiments on short- and long-horizon generation show that EdenLive achieves good reference control and visual quality, while generating 720P videos in real time at over 24 FPS on a single GPU.",
+      "hot_score": 58.9032,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-06T19:00:00+00:00",
+      "last_seen_at": "2026-12-09T03:52:23.791655+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 10
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_99fbe7d0e939a8a8": {
+      "id": "it_99fbe7d0e939a8a8",
+      "source": "github_trending",
+      "title": "ChromeDevTools/chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "summary": "Chrome DevTools for coding agents",
+      "hot_score": 57.2976,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-11-13T23:46:25.197655+00:00",
+      "last_seen_at": "2026-12-09T03:52:23.703178+00:00",
+      "metrics": {
+        "stars_total": 62328,
+        "stars_in_window": 841,
+        "forks": 5258,
+        "streak_days": 5
+      },
+      "streak_days": 5,
+      "language": "TypeScript"
+    },
+    "it_f7da3e5be17c8c57": {
+      "id": "it_f7da3e5be17c8c57",
+      "source": "github_trending",
+      "title": "avelino/awesome-go",
+      "url": "https://github.com/avelino/awesome-go",
+      "summary": "A curated list of awesome Go frameworks, libraries and software",
+      "hot_score": 57.229,
+      "topic_id": "tp_714038614093",
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-08T06:12:28.224191+00:00",
+      "last_seen_at": "2026-12-08T06:12:35.356924+00:00",
+      "metrics": {
+        "stars_total": 198288,
+        "stars_in_window": 219,
+        "forks": 13903,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Go"
+    },
+    "it_5f3e9a69b5bb9ee4": {
+      "id": "it_5f3e9a69b5bb9ee4",
+      "source": "github_trending",
+      "title": "grafana/loki",
+      "url": "https://github.com/grafana/loki",
+      "summary": "Like Prometheus, but for logs.",
+      "hot_score": 56.25,
+      "topic_id": "tp_4583fb1d722f",
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-09T03:52:16.409535+00:00",
+      "last_seen_at": "2026-12-09T03:52:23.716477+00:00",
+      "metrics": {
+        "stars_total": 29551,
+        "stars_in_window": 29,
+        "forks": 4269,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Go"
+    },
+    "it_429da494f3f36480": {
+      "id": "it_429da494f3f36480",
+      "source": "hf_papers",
+      "title": "PointSplatV2: Query-Based Feed-Forward 4D Gaussian Reconstruction",
+      "url": "arxiv:2612.11717",
+      "summary": "On-the-fly dynamic reconstruction is crucial for real-time spatial computing and immersive applications, requiring 4D representations that render stably from free viewpoints. Existing feed-forward methods rapidly reconstruct scenes by predicting Gaussian representations aligned with individual input observations, such as views or timesteps. This observation-wise discrete prediction prevents them from directly consolidating multi-view and temporal observations into a shared continuous, compact 4D representation, resulting in temporal flickering and redundant Gaussian primitives. Conversely, optimization-based methods achieve spatiotemporal consistency and compactness, but their costly per-scene optimization limits low-latency applications. To bridge this gap, we introduce PointSplatV2, a query-based feed-forward framework for reconstructing 4D Gaussians. Given multi-view temporal observations, PointSplatV2 first uses a multi-view image encoder to construct a latent field from the input frames. It then builds key-spatiotemporal queries that sparsely yet completely cover the spatial projection of the 4D scene at a key timestep. Each query then aggregates features from this latent field via cross-attention and directly decodes a 4D Gaussian representation. This simple yet effective formulation gathers temporal observations onto shared queries to avoid dense per-frame discrete prediction, and lets the continuous representation render stably across time. To extend this formulation to longer sequences, we introduce the Boundary-Aware Sequential Training (BAST) strategy, which enforces temporal coherence at sequence interfaces. Experiments show that PointSplatV2 outperforms the evaluated feed-forward 4D baseline in quality and compactness at low latency.",
+      "hot_score": 55.689,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-06T19:00:00+00:00",
+      "last_seen_at": "2026-12-09T03:52:23.792856+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 7
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_3c2921f4ee4072a0": {
+      "id": "it_3c2921f4ee4072a0",
+      "source": "hackernews",
+      "title": "AI made me quit my developer career",
+      "url": "https://isellsoap.net/articles/ai-made-me-quit-my-developer-career",
+      "summary": "",
+      "hot_score": 55.6071,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-09T00:33:18+00:00",
+      "last_seen_at": "2026-12-09T03:52:23.654449+00:00",
+      "metrics": {
+        "points": 66,
+        "num_comments": 83
+      },
+      "streak_days": 0,
+      "language": "en"
+    }
+  },
+  "meta": {
+    "mode": "hybrid",
+    "day": "2026-12-09",
+    "generated_at": "2026-12-09T03:53:00.793304+00:00",
+    "window": {
+      "since": "2026-12-08T03:52:16.229867+00:00",
+      "until": "2026-12-09T03:52:23.833572+00:00",
+      "hours": 24.0,
+      "since_local": "2026-12-08T11:52+08:00",
+      "until_local": "2026-12-09T11:52+08:00",
+      "tz": "Asia/Shanghai"
+    },
+    "analysis": {
+      "items": 229,
+      "scored": 229,
+      "topics": 5,
+      "new_entity_mention_rows": 255,
+      "state_items": 21
+    },
+    "llm": {
+      "degraded": false,
+      "degraded_reason": "",
+      "calls": 1
+    },
+    "collect": {
+      "ok_sources": 6,
+      "failed_sources": 1,
+      "skipped": 0,
+      "total_items": 143
+    },
+    "verify": {
+      "verified": 1,
+      "unverifiable": 3,
+      "deferred": 15,
+      "failed": 0,
+      "llm_calls": 1
+    },
+    "predictions": {
+      "total": 288,
+      "verified": 31,
+      "pending": 207,
+      "unverifiable": 50,
+      "hit_rate": 0.0967741935483871,
+      "weighted_score": 0.0967741935483871,
+      "brier": 0.3350806451612904
+    },
+    "prediction_generation": {
+      "mode": "hybrid",
+      "generated": 5,
+      "inserted": 5,
+      "dropped": [],
+      "llm_calls": 1,
+      "candidate_pool": 20,
+      "degraded": false,
+      "degraded_reason": ""
+    },
+    "brief": {
+      "max_items_per_section": 10,
+      "velocity_board_enabled": true,
+      "velocity_board_top_n": 5
+    },
+    "signals": {
+      "entities": 1254,
+      "points": 2363,
+      "with_velocity": 144,
+      "insufficient": 112,
+      "cold_start": 998,
+      "min_window_hours": 6.0
+    },
+    "enhance_total": 26,
+    "enhanced": 26,
+    "enhance_skipped_count": 0,
+    "enhance_cache_hit": 12,
+    "enhance_cost_cny": 0.006814
+  }
+}
