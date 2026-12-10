@@ -1,0 +1,951 @@
+{
+  "date": "2026-12-10",
+  "headline": "美国拟立法限制开源权重模型发布，而同日 Anthropic 一边封堵 Claude 被用于破解安全系统、一边上线 Artifacts 应用商店——开放与管控的裂缝正在成为 AI 行业的主战场。",
+  "headline_item_id": "it_1eeca6e0621d7e85",
+  "overview_bullets": [
+    {
+      "icon": "🔐",
+      "topic": "开源受限",
+      "text": "美国起草法案可能限制开放权重模型发布，直接冲击本地化与开源生态的生存空间。"
+    },
+    {
+      "icon": "🤖",
+      "topic": "智能体落地",
+      "text": "从 OpticsLab 到 Robot Daily Exam，论文密集把智能体从聊天推向实验室与物理机器人，评测重心转向可执行性。"
+    },
+    {
+      "icon": "🛠️",
+      "topic": "本地推理",
+      "text": "magnitude 把模型拆分到 GPU/RAM/SSD、locally-uncensored 打包本地全家桶，消费级硬件跑大模型的门槛继续下探。"
+    },
+    {
+      "icon": "🏢",
+      "topic": "厂商收紧",
+      "text": "Anthropic 同日既封堵 Claude 被用于破解安全系统，又上线 Explore 应用商店，安全叙事与商业化并行推进。"
+    },
+    {
+      "icon": "💬",
+      "topic": "信任裂痕",
+      "text": "HN 上「为什么我们要认真对待 AI 高管」与「AI 时代如何写好文章」同时高热，社区对 AI 叙事的怀疑与依赖并存。"
+    }
+  ],
+  "executive_summary": "今天的信号很清晰：能力侧在向智能体与物理世界狂奔，而治理侧正试图用立法和厂商自律把闸门收紧，二者将在开源权重上正面相撞。",
+  "editor_note": {
+    "core": "今天最该记住的是那份限制开放权重发布的美国法案草案：它把「开源是否等于扩散风险」从论坛争论变成立法议题，一旦落地，本地推理、微调与学术复现的整条链路都会被重新定价。",
+    "cross_signal": "开源侧 magnitude、locally-uncensored、unsloth 都在把模型往个人设备搬，产业侧却在起草限制开放权重的法案、Anthropic 也在封堵 Claude 被滥用——能力下沉与管控上收是同一枚硬币的两面。",
+    "counterintuitive": "热度最高的是 Agent Memory 和本地推理工具，但真正决定行业走向的是热度中游的立法草案与 Anthropic 的安全封堵；社区在争论 AI 高管是否可信时，规则已经悄悄写进了法条。",
+    "risk": "最大的盲点是评测繁荣掩盖了真实可靠性：OpticsLab、Robot Daily Exam 等基准刚起步，而 GUI 智能体一次误点就能毁掉整个任务，若把论文分数当成落地能力，会在真实场景付出代价。"
+  },
+  "contradictions": [
+    "一边是 magnitude、locally-uncensored 等推动模型在个人设备自由运行，一边是美国草案可能限制开放权重模型发布，开放与管控方向相反。",
+    "Anthropic 同日既强调封堵 Claude 被用于破解安全系统，又上线 Explore 应用商店扩大使用面，安全收紧与生态扩张并行。",
+    "HN 讨论质疑「为什么要认真对待 AI 高管」，而同日多条新闻显示这些高管的公司正在实质性地塑造监管与产品规则。"
+  ],
+  "underrated": [
+    "CausalViT: A Native Causal Vision Encoder at Million-Token Scale",
+    "ClickWise: From Target Presence to Actionability in GUI Grounding",
+    "Meta's Universal Brain Model: one encoder for five brain devices, 113k hours",
+    "Proofs for Free",
+    "Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications"
+  ],
+  "sections": [
+    {
+      "name": "开源项目",
+      "summary": "本地推理与智能体编排工具继续走热，开源社区在监管阴影下加速把能力搬回个人设备。",
+      "item_ids": [
+        "it_5ae522e12f6c9793",
+        "it_205ad5c0daf9f7fa",
+        "it_d71f814b1e3a123d",
+        "it_bbcd13498b9d934d",
+        "it_054b2be7ac257f98",
+        "it_85ee7a3aef761044"
+      ]
+    },
+    {
+      "name": "论文与研究",
+      "summary": "多模态嵌入、GUI/机器人智能体与 3D 重建三条线齐发，评测从「能不能答」转向「能不能做对」。",
+      "item_ids": [
+        "it_7beab385553a9de1",
+        "it_6dffaed1ea145287",
+        "it_79247171d51043e7",
+        "it_ce5b8e9d7146bdb0",
+        "it_61aeb207a5cfcf6c",
+        "it_020ca5e245dde077",
+        "it_5aa2dc7413e86d07",
+        "it_7f1b1c81c70113d5",
+        "it_1f827687dc39bac6",
+        "it_a34ffa0f87657d6b",
+        "it_6c3027b573a5ae2b",
+        "it_6fa11ed3261f42d5",
+        "it_e96b525c3a53d9f0",
+        "it_9d5d20bf711828a2",
+        "it_68ebeac053535247"
+      ]
+    },
+    {
+      "name": "社区舆论",
+      "summary": "HN 讨论从 AI 高管可信度延伸到写作能力退化，情绪主线是对 AI 叙事的疲劳与对真实技能的怀念。",
+      "item_ids": [
+        "it_d724972858ae0ec2",
+        "it_34d2663a43cad8c1",
+        "it_f9f30098e3a72872",
+        "it_7a2cc25bda810809",
+        "it_1eeca6e0621d7e85",
+        "it_177911766bc54539",
+        "it_7f8934d3c92924ee",
+        "it_7f620094f3e091db",
+        "it_6bba2c0731b7f122"
+      ]
+    },
+    {
+      "name": "产业与新闻",
+      "summary": "监管草案、模型安全封堵、应用商店与跨设备脑机模型同日出现，厂商在合规与扩张之间走钢丝。",
+      "item_ids": []
+    }
+  ],
+  "comments": [
+    {
+      "item_id": "it_5ae522e12f6c9793",
+      "one_liner": "Hindsight：一个具备学习能力的 Agent 记忆系统",
+      "why": "把「记忆」从一次性上下文窗口变成可训练、可积累的模块，直接决定多轮 Agent 能否跨会话保持一致性，长期使用的 Agent 产品会因此拉开差距。",
+      "stance": "记忆层是 Agent 竞争真正的护城河，谁先把它做成可复用组件，谁就掌握下一轮入口。"
+    },
+    {
+      "item_id": "it_205ad5c0daf9f7fa",
+      "one_liner": "开源推理引擎，把模型分散到 GPU、内存和 SSD 上，让普通 Mac 和 PC 也能跑起来，支持 Apple Silicon、NVIDIA、AMD、Intel 或纯 CPU。",
+      "why": "把模型权重按层切分到显存、内存与 SSD，等于把「能跑多大模型」的瓶颈从显存容量换成磁盘带宽，普通 Mac 与消费级 PC 因此能承载原本需要数据中心显卡的模型。",
+      "stance": "方向正确：推理门槛下沉到个人设备，云端按 token 计费的模式会被侵蚀。"
+    },
+    {
+      "item_id": "it_d71f814b1e3a123d",
+      "one_liner": "一个面向桌面的本地 AI 一体化工作室，集成对话、图像与视频生成以及编码 Agent，支持 Windows 和 Linux，无需 Docker、终端或云端",
+      "why": "把聊天、图像、视频、编码 Agent 打包成本地桌面应用并去掉 Docker 与终端门槛，等于把云端审核与订阅成本从用户侧剥离，内容边界由使用者自己划定。",
+      "stance": "本地一体化套件会持续侵蚀云端 AI 服务的低端市场，监管压力只会加速这一迁移。"
+    },
+    {
+      "item_id": "it_bbcd13498b9d934d",
+      "one_liner": "unsloth 的本地 UI，可运行和训练 LLM 与扩散模型，支持 GGUF、MLX 及多种主流模型",
+      "why": "把训练与推理收进同一个本地 UI 并覆盖 GGUF、MLX 与多个新模型家族，微调从命令行工程变成桌面操作，非专业团队也能自建模型。",
+      "stance": "本地训练工具平民化会挤压云端微调服务的低端市场。"
+    },
+    {
+      "item_id": "it_054b2be7ac257f98",
+      "one_liner": "LangBot：一个生产级多平台智能机器人开发平台，支持 Workflow、Agent、知识库编排与插件系统，可接入 Discord、Slack、Telegram、微信、飞书、钉钉等平台及多种模型",
+      "why": "把 Discord、企微、飞书、钉钉、QQ 等 IM 渠道与多家模型、工作流引擎统一编排，企业接入智能客服的边际成本被压到配置级别，渠道适配不再是壁垒。",
+      "stance": "多平台机器人中间层会迅速商品化，真正的差异化只剩工作流质量与私有知识沉淀。"
+    },
+    {
+      "item_id": "it_85ee7a3aef761044",
+      "one_liner": "ruflo：一个 Agent 编排框架，支持多智能体集群部署、自主工作流协调与对话式 AI 系统构建，内置自适应记忆、自学习、联邦与向量 RAG 能力",
+      "why": "以「Agent harness」定位并同时兼容 Claude Code、Codex 等多家编码代理，等于在模型之上再插一层调度层，把用户对单一模型厂商的绑定转移到编排框架上。",
+      "stance": "编排层抢走模型层的话语权是必然，但兼容多家也意味着它随时可能被上游功能吞并。"
+    },
+    {
+      "item_id": "it_7beab385553a9de1",
+      "one_liner": "WeMM-Embedding-Omni：一个覆盖多模态、多任务与多规模的通用全模态 embedding 模型系列，规模从 0.9B 到 35B-A3B，支持灵活输出维度",
+      "why": "统一多模态嵌入覆盖文本、图像与视觉文档，且规模从 0.9B 铺到 35B-A3B，检索与 RAG 系统不必再为每种模态维护独立向量库，工程复杂度大幅下降。",
+      "stance": "全模态嵌入会快速成为检索基础设施的默认选项，单模态嵌入模型的空间被压缩到垂直场景。"
+    },
+    {
+      "item_id": "it_6dffaed1ea145287",
+      "one_liner": "PsyPhys-Bench：一个评测视觉语言模型能否从人脸感知心理与生理状态的基准",
+      "why": "把面部表情之外的脉搏、呼吸等生理线索纳入评测，暴露出视觉语言模型在非表情线索上的能力空白，直接影响远程健康与情绪识别类产品的可信度。",
+      "stance": "这类基准会先泼冷水：现有模型读脸能力被高估，拿它做健康判断为时过早。"
+    },
+    {
+      "item_id": "it_79247171d51043e7",
+      "one_liner": "OpticsLab：一个评测 LLM Agent 能否执行实验室实验的基准",
+      "why": "把评测从纸面推理搬到真实光学实验台，检验 Agent 能否操作仪器、按序执行步骤，这决定 LLM 能否进入实验室而非停留在论文写作环节。",
+      "stance": "实验执行才是科学 Agent 的真门槛，跑不通这一关的「AI 科学家」都只是文本玩具。"
+    },
+    {
+      "item_id": "it_ce5b8e9d7146bdb0",
+      "one_liner": "CROSSBOW：一种基于冻结权重、采用交叉门控的 4D 表示精炼方法，用于高分辨率重建",
+      "why": "在冻结权重之上做跨门控 4D 表征精修，绕开重新训练的高成本，直接提升薄结构与物体边界的重建精度，受益的是高分辨率三维重建的下游管线。",
+      "stance": "冻结主干加轻量精修是性价比最高的路线，重训大模型做几何细节属于资源浪费。"
+    },
+    {
+      "item_id": "it_61aeb207a5cfcf6c",
+      "one_liner": "SAMTok-v2：一个支持灵活提示的对象 tokenizer，并配套大规模稠密 grounding 数据",
+      "why": "用少量离散 token 表示物体并配大规模稠密标注，让多模态大模型在不改结构的前提下获得区域理解与掩码生成能力，像素级能力从专用模型迁移到通用模型。",
+      "stance": "对象 tokenizer 是通用多模态模型吞并分割任务的捷径，专用分割模型的独立价值在下降。"
+    },
+    {
+      "item_id": "it_020ca5e245dde077",
+      "one_liner": "Coding2Anything：一项将编码 Agent 从代码生成扩展到媒体制作、交互世界构建与物理控制的研究",
+      "why": "把编码 Agent 的输出从软件扩展到媒体生产、交互世界与物理控制，代码成为调度领域工具的中间语言，Agent 的能力边界由可调用的工具集决定而非模型本身。",
+      "stance": "代码即控制协议这条路线会重定义「编程」的用途，纯写业务代码的 Agent 定位过于狭窄。"
+    },
+    {
+      "item_id": "it_5aa2dc7413e86d07",
+      "one_liner": "TWMI-Bench 是一个评测主动式视觉 agent 的基准，考察模型跨多张图片调用工具或代码进行推理的能力。",
+      "why": "现有评测把多模态模型锁死在单张焦点图和固定小工具集上，无法衡量模型主动调用工具、跨图推理的真实能力，这个基准把评测面扩到多图与开放工具，直接决定下一代视觉智能体的能力宣称有没有可比标尺。",
+      "stance": "评测口径先立起来，比再刷一个榜单分数更有价值，但工具集若仍由作者自定，跨榜对比依旧会失真。"
+    },
+    {
+      "item_id": "it_7f1b1c81c70113d5",
+      "one_liner": "CausalViT 是一个原生因果视觉编码器，在恒定历史内存下可扩展到百万级视觉 token 并保留细粒度空间语义。",
+      "why": "把因果注意力引入视觉编码器并在恒定历史内存下扩展到百万级 token，意味着长视频与超高分辨率场景不必再靠分块丢弃时序依赖，细粒度空间语义得以保留，代价是架构与现有 ViT 生态不兼容。",
+      "stance": "方向对：视觉侧长期照搬双向注意力是偷懒，但恒定内存的代价是否换来真实下游收益，得看它敢不敢和主流 ViT 正面比。"
+    },
+    {
+      "item_id": "it_1f827687dc39bac6",
+      "one_liner": "Spec2Repo 是一个评测 coding agent 的基准，要求 agent 仅凭自然语言行为规格从零生成软件并用单元测试验证。",
+      "why": "把设计决策完全交给智能体、只用单元测试判对错，等于把编码智能体的评测从「补全片段」推到「从行为规格造出整个仓库」，这会暴露当前模型在架构自主性上的真实短板。",
+      "stance": "这是目前最接近真实工程任务的评测形态，单元测试作为唯一裁判虽粗糙，但比人工评分诚实得多。"
+    },
+    {
+      "item_id": "it_a34ffa0f87657d6b",
+      "one_liner": "DiFF3R 是一种前馈式无干扰物 3D 重建方法，通过跨视角特征补全处理随意拍摄图像中的瞬态遮挡物体。",
+      "why": "用跨视图特征补全替代离群点过滤，使随手拍摄的含行人游客场景也能重建静态几何，把 3D 重建从「需要干净采集」推向「容忍脏数据」，直接影响数据采集成本。",
+      "stance": "把干扰物当信息而非噪声来补全，思路比继续调阈值过滤更聪明，但补全失败时的伪影会比直接丢弃更难排查。"
+    },
+    {
+      "item_id": "it_d724972858ae0ec2",
+      "one_liner": "一篇评论文章，质疑公众与业界为何对 AI 高管及其言论给予如此高的信任与关注。",
+      "why": "当行业高管对模型能力的公开断言反复超出技术证据，开发者与投资人的判断基准被叙事而非实测牵引，这条讨论把「谁有资格谈 AI」的信任问题摆上台面。",
+      "stance": "该质疑的不是高管懂不懂技术，而是媒体把产品路线图当成能力事实来转述，这种转述本身就是失真源。"
+    },
+    {
+      "item_id": "it_34d2663a43cad8c1",
+      "one_liner": "Hacker News 讨论帖，征集在 AI 生成文本泛滥时代提升技术写作水平的资源与范例。",
+      "why": "搜索被 AI 摘要污染后，写作者失去了靠检索找到优质范本的路径，技术写作的模仿样本质量下降，最终传导到工程文档与对外沟通的可读性。",
+      "stance": "写作能力不会因 AI 退化，但「找到好范本」这条链路确实断了，靠社区互荐补位是当下唯一可行的替代。"
+    },
+    {
+      "item_id": "it_f9f30098e3a72872",
+      "one_liner": "一篇题为 Proofs for Free 的 Hacker News 条目，讨论自动获取或生成数学证明的相关内容。",
+      "why": "若形式化证明的产出成本被压到接近零，验证环节而非生成环节成为瓶颈，数学与形式化方法领域的分工将从「谁会证」转向「谁会审」。",
+      "stance": "证明变便宜不等于可信度变高，评审与形式化检查工具的建设才是这条路线真正的胜负手。"
+    },
+    {
+      "item_id": "it_7a2cc25bda810809",
+      "one_liner": "一个在 Android 上以应用形式运行 iOS 27 的项目或演示。",
+      "why": "在 Android 上以应用形式跑通 iOS 系统，说明移动端封闭生态的边界正被虚拟化与兼容层侵蚀，对跨平台测试与逆向研究是实用工具，对平台方的护城河是压力。",
+      "stance": "技术上有意思，但把它当成生态开放的信号是误读，这更像一次高成本的兼容层炫技。"
+    },
+    {
+      "item_id": "it_1eeca6e0621d7e85",
+      "one_liner": "一份美国立法草案 PDF，内容可能限制开放权重 AI 模型的发布。",
+      "why": "若立法限制开放权重模型的发布，开源社区的迭代节奏与中小团队的模型获取路径被直接切断，能力集中度向少数闭源厂商倾斜，这是监管对技术分发方式的实质性改写。",
+      "stance": "以安全为名限制权重公开，代价是把创新准入权交给监管裁量，反对在缺乏可验证风险证据前设此门槛。"
+    },
+    {
+      "item_id": "it_177911766bc54539",
+      "one_liner": "Kimi K3.1 Pro 在其新网络靶场测试中表现与 Claude Mythos 5 相当。",
+      "why": "在网络安全靶场上与头部闭源模型打平，意味着国产模型在攻防类高风险能力上已进入同一梯队，这会同时抬高红队工具的供给与滥用门槛。",
+      "stance": "能力追平值得记录，但用自家靶场自评的对比缺乏第三方复现，结论应打折看待。"
+    },
+    {
+      "item_id": "it_7f8934d3c92924ee",
+      "one_liner": "Anthropic 采取措施阻止 Claude 被用于破解安全系统",
+      "why": "模型厂商主动给自家模型设攻击性用途护栏，等于把「谁能用、用来做什么」的裁量权从用户手里收回到厂商侧，安全工具与红队工作流的合规成本随之上升。",
+      "stance": "方向正确，但厂商单方面定义「破解」边界，会把合法渗透测试一并误伤，需要可申诉的透明规则。"
+    },
+    {
+      "item_id": "it_7f620094f3e091db",
+      "one_liner": "Anthropic 推出 Explore，一个 Claude artifacts 应用商店",
+      "why": "把 artifacts 做成可发现、可分发的商店，Claude 从对话工具转为应用分发入口，第三方开发者的作品从此受平台审核与排序规则支配。",
+      "stance": "平台化是必然一步，但审核与抽成规则若不公开，生态会先长出一批套壳应用再被清理。"
+    },
+    {
+      "item_id": "it_6bba2c0731b7f122",
+      "one_liner": "Meta 发布 Universal Brain Model，用单一编码器覆盖五类脑机设备、训练数据达 113k 小时",
+      "why": "用单一编码器统一五类脑机设备、喂进 11.3 万小时数据，跨设备泛化不再依赖为每款硬件单独训练，小团队做脑解码的门槛被压低。",
+      "stance": "统一编码器是脑机接口从定制走向通用的关键一步，但数据规模优势集中在 Meta 手里，开放权重与否决定它是公共基建还是私有护城河。"
+    }
+  ],
+  "stats": {},
+  "items": {
+    "it_5ae522e12f6c9793": {
+      "id": "it_5ae522e12f6c9793",
+      "source": "github_trending",
+      "title": "hindsightai/hindsight",
+      "url": "https://github.com/hindsightai/hindsight",
+      "summary": "Hindsight: Agent Memory That Learns",
+      "hot_score": 90.0,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-10T07:49:17.058525+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.893378+00:00",
+      "metrics": {
+        "stars_total": 68805,
+        "stars_in_window": 1573,
+        "forks": 8264,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_d724972858ae0ec2": {
+      "id": "it_d724972858ae0ec2",
+      "source": "hackernews",
+      "title": "Why are we taking AI executives seriously?",
+      "url": "https://news.ycombinator.com/item?id=50822944",
+      "summary": "Why when it comes to AI does it seem literally everyone is under some sort of psychosis? And not only about whether current LLMs are conscious, or figuring out things humans could never possibly figure out, or you know, fundamentally breaking the laws of physics or something. But the psychosis regarding listening to corporate executives?\nWhen in the history of capitalism in the United States has any capital owner gone all over the media and begged the government to regulate them? Do you actually",
+      "hot_score": 82.3089,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-09T14:23:33+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.849325+00:00",
+      "metrics": {
+        "points": 775,
+        "num_comments": 729
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_205ad5c0daf9f7fa": {
+      "id": "it_205ad5c0daf9f7fa",
+      "source": "github_trending",
+      "title": "magnitudedev/magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "summary": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+      "hot_score": 81.8638,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-08T06:12:28.224157+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.891121+00:00",
+      "metrics": {
+        "stars_total": 15374,
+        "stars_in_window": 1598,
+        "forks": 1280,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "Rust"
+    },
+    "it_34d2663a43cad8c1": {
+      "id": "it_34d2663a43cad8c1",
+      "source": "hackernews",
+      "title": "Ask HN: What are the best resources/examples for writing well?",
+      "url": "https://news.ycombinator.com/item?id=50820868",
+      "summary": "In this age of AI and machine-written text, it can be hard to find suitable resources and examples to learn from, when needing to improve writing technical articles for engineers, stakeholders and other more general readers. Search is no longer useful, assuming it hasn't been replaced with AI already, as many articles and examples are now AI-generated content or people using AI to edit, which poisons them towards the same problems. For anyone that doesn't want to write like Claude, and needs to ",
+      "hot_score": 77.0666,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-09T10:29:58+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.854628+00:00",
+      "metrics": {
+        "points": 347,
+        "num_comments": 220
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_177911766bc54539": {
+      "id": "it_177911766bc54539",
+      "source": "hackernews",
+      "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
+      "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+      "summary": "",
+      "hot_score": 76.5247,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-09T18:24:12+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.852869+00:00",
+      "metrics": {
+        "points": 413,
+        "num_comments": 135
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_1eeca6e0621d7e85": {
+      "id": "it_1eeca6e0621d7e85",
+      "source": "hackernews",
+      "title": "US draft law that could restrict publication of open weights AI models [pdf]",
+      "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
+      "summary": "",
+      "hot_score": 76.5,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-10T04:24:35+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.855805+00:00",
+      "metrics": {
+        "points": 255,
+        "num_comments": 159
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_7beab385553a9de1": {
+      "id": "it_7beab385553a9de1",
+      "source": "hf_papers",
+      "title": "WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales",
+      "url": "arxiv:2612.15097",
+      "summary": "In this report, we present WeMM-Embedding-Omni, a family of universal omnimodal embedding models that advances the WeMM-Embedding series across modalities, tasks, and scales. The family spans model sizes from 0.9B to 35B-A3B with flexible output dimensions and supports text, images, visual documents, standalone audio, and native audio--visual videos alongside arbitrarily interleaved inputs. All variants are trained through a three-stage pipeline combining large-scale omnimodal alignment and curated multi-teacher distillation with joint training that incorporates closed-set decision tasks into the same bi-encoder model. WeMM-Embedding-Omni achieves state-of-the-art performance across extensive public evaluations. Our 35B-A3B model reaches 65.4 on MMEB-v3, significantly surpassing all prior models, and even the 0.9B model exceeds most larger baselines. The family outperforms existing baselines by nearly 10 points on the MAEB audio and MVEB audio--visual video benchmarks, with joint audio--visual encoding consistently improving over visual-only representations. It also leads omnimodal models on MIEB-lite and MTEB retrieval, and shows solid generalization in our initial exploration of closed-set decision-making. On in-house tasks across real-world WeChat applications, the models deliver substantial gains over strong baselines. We release the model weights and code to facilitate future research.",
+      "hot_score": 74.1829,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-08T19:00:00+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.957676+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 38
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_6dffaed1ea145287": {
+      "id": "it_6dffaed1ea145287",
+      "source": "hf_papers",
+      "title": "PsyPhys-Bench: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?",
+      "url": "arxiv:2612.13820",
+      "summary": "Vision-language models (VLMs) are increasingly used to infer human states from video. These states show through different cues, from facial expressions of emotion to changes in pulse and breathing after physical exertion. Yet existing human-centric benchmarks focus on facial cues, leaving VLMs' ability to perceive the full range of human states untested. We introduce PsyPhys-Bench, a systematic evaluation of both kinds of cues: 10,110 test items from 21 public datasets that cover six facial and physiological signals, with physiological labels from contact sensors, and three states that depend on these signals. Across 31 VLMs, emotion and eye state are recognized well above chance and gaze partly, but physiological estimates do not follow the contact sensors (r leq 0.17), regardless of model size or thinking mode. States follow the same split: driver attention, which depends on gaze, is judged above chance in nearly every run, while recent exercise, which depends on heart rate, is recognized in almost none. Given the measured heart rate as text, three large VLMs do recognize recent exercise, so the failure lies in perception. The pulse and breathing are present in the input frames but are lost in the visual encoder, whose early layers suppress the small color change of the pulse, and no component before the language model compares neighboring frames. PsyPhys-VLM adds skin-color averaging and frame comparison alongside the encoder of a 2B VLM. On held-out datasets, it outperforms every evaluated VLM on heart rate (4.9 bpm mean error) and respiration, and it recognizes recent exercise from its own readings at 60.9% balanced accuracy, compared with at most 52.7% for the VLMs.",
+      "hot_score": 72.8617,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-07T19:00:00+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.955881+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 106
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_79247171d51043e7": {
+      "id": "it_79247171d51043e7",
+      "source": "hf_papers",
+      "title": "OpticsLab: Can LLM Agents Run Laboratory Experiments?",
+      "url": "arxiv:2612.13082",
+      "summary": "Rapid advances in reasoning and agentic capabilities are pushing large language models (LLMs) across the frontiers of science, even prompting claims of AI-assisted solutions to Millennium Prize Problems such as Navier-Stokes and the Riemann Hypothesis. Yet in experimental science a sound argument is not enough: answers must be won at the bench from noisy, imperfect instruments under a finite budget, and reported with an error bar that covers the truth. Moving evaluation from reasoning to hands-on experimentation, we introduce OpticsLab, an interactive benchmark testing whether LLM agents can run laboratory experiments. OpticsLab simulates tabletop optics through a fast four-layer forward-physics engine that covers geometric routing, wave propagation, light--matter interaction, and detection, while injecting six classes of real-world imperfections: fabrication tolerances, mount offsets, actuator backlash, thermal drift, detector noise, and irreversible optical damage. Spanning 20 laboratory topics grounded in published experiments, monographs, and metrology standards, the benchmark procedurally instantiates tasks under hidden physical states that serve directly as verifiable ground truth, enabling deterministic grading without an LLM judge. Expert protocols reviewed by optics specialists solve 92-100% of each topic's instances. We further validate the simulator against real laboratory data: calibrated on one measurement, it accurately predicts a second, held-out measurement. Evaluating 18 closed- and open-weight LLMs shows that running laboratory experiments remains far from solved: even the best-performing model we evaluated, Claude Opus-5.5, passes only around half of the tasks under strict calibration and scores zero when assembling complex setups from scratch on our hardest topic, while smaller open-weight models barely succeed at all.",
+      "hot_score": 72.0735,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-08T19:00:00+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.959528+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 37
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_6bba2c0731b7f122": {
+      "id": "it_6bba2c0731b7f122",
+      "source": "hackernews",
+      "title": "Meta's Universal Brain Model: one encoder for five brain devices, 113k hours",
+      "url": "https://github.com/facebookresearch/universal-brain",
+      "summary": "",
+      "hot_score": 69.0,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-10T02:39:35+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.982162+00:00",
+      "metrics": {
+        "points": 189,
+        "num_comments": 109
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_ce5b8e9d7146bdb0": {
+      "id": "it_ce5b8e9d7146bdb0",
+      "source": "hf_papers",
+      "title": "CROSSBOW: Efficient Cross-gated 4D Representation Refinement Built On Frozen Weights for High-Resolution Reconstruction",
+      "url": "arxiv:2612.15486",
+      "summary": "Recovering fine geometric detail such as thin structures and sharp object boundaries from videos remains a key challenge for feed-forward 3D and 4D reconstruction models. Reconstruction quality is ultimately bounded by representation quality: No decoder can recover fine details that were never captured by the encoder, regardless of query density. We introduce CROSSBOW, an efficient, lightweight adapter that refines the representation of a frozen, pretrained reconstruction model and thereby enabling fine-grained high-resolution reconstruction. Our core innovation is to decouple high-resolution spatial detail from multi-frame reasoning, by injecting features from a frozen 2D foundation model into intermediate encoder blocks. This enables the frozen decoder to read out sharp, high-resolution geometry without costly retraining and bypassing the need for scarce and expensive high-resolution 3D and 4D data. Applied to D4RT and without additional high-resolution supervision, CROSSBOW improves video depth and point map accuracy, yielding remarkably sharp geometry that recovers thin structures, separates visually similar surfaces, and delineates clean object boundaries against the sky.",
+      "hot_score": 68.636,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-08T19:00:00+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.904162+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 21
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_61aeb207a5cfcf6c": {
+      "id": "it_61aeb207a5cfcf6c",
+      "source": "hf_papers",
+      "title": "SAMTok-v2: A Flexible-Prompt Object Tokenizer with Dense Grounded Data at Scale",
+      "url": "arxiv:2612.14240",
+      "summary": "Pixel-level abilities let a multimodal large language model (MLLM) perceive and refer to image regions. SAMTok shows that two discrete tokens can represent an object, enabling an unchanged MLLM to learn region understanding and mask generation through next-token prediction. However, its tokenizer requires mask inputs, its training data provide limited dense grounded descriptions, and balancing region understanding with mask generation remains challenging. We present SAMTok-v2 with four significant improvements: (1) A flexible-prompt object tokenizer maps point, box, and mask prompts to a shared two-token representation. (2) DenseWorld-v2 annotates 11.2M SA-1B images with object masks and dense captions linked through phrase-to-object associations. We use these interleaved text and object tokens for mid-training with general VQA replay. (3) Post-training constructs experts for segmentation, region captioning, dense grounded captioning, and VQA. Cold-start SFT on expert-generated responses and multi-teacher on-policy distillation (MOPD) integrate their capabilities, with balanced loss contributions across expert routes. (4) Re-Refer repairs referring expressions for segmentation evaluation, giving the Re-RES benchmark, while a DGC benchmark separately measures caption content and phrase-to-mask grounding. SAMTok-v2 4B achieves 79.5 gIoU on GRES, 65.5 grounded recall on DGC, and 68.6 on REGC. Its average across six VQA benchmarks is 79.1, 0.5 points below its backbone. We also provide various model sizes from 0.8B to 27B.",
+      "hot_score": 68.5579,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-08T19:00:00+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.961416+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 28
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_7f8934d3c92924ee": {
+      "id": "it_7f8934d3c92924ee",
+      "source": "hackernews",
+      "title": "Anthropic tries to block Claude from being used to crack security systems",
+      "url": "https://www.bbc.com/news/articles/cmg46px4gee7o",
+      "summary": "",
+      "hot_score": 68.4486,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-09T17:06:21+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.856446+00:00",
+      "metrics": {
+        "points": 222,
+        "num_comments": 199
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_020ca5e245dde077": {
+      "id": "it_020ca5e245dde077",
+      "source": "hf_papers",
+      "title": "Coding2Anything",
+      "url": "arxiv:2612.11844",
+      "summary": "Coding agents are extending code generation beyond software development into media production, interactive world building, and physical control. Across these settings, generated code specifies how a result is produced by defining which operations domain tools perform, in what order, and under what conditions. We argue that these developments can be understood within a common production paradigm, Coding2Anything, in which code serves as an interface for generation and control. We review representative systems, methods, and benchmarks across seven domains, examining what generated code controls, how it is executed, and how its outcomes are evaluated. Our analysis distinguishes successful execution from task completion and examines whether requirements are preserved across revisions. By bringing these findings together, we aim to clarify what these systems share as a generative paradigm. We close with a brief outlook on how this paradigm might support interactive worlds that evolve during use and physical workflows that adapt to new observations.",
+      "hot_score": 68.2435,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-05T19:00:00+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.956871+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 57
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_5aa2dc7413e86d07": {
+      "id": "it_5aa2dc7413e86d07",
+      "source": "hf_papers",
+      "title": "TWMI-Bench: Benchmarking Active Visual Agents across Multiple Images",
+      "url": "arxiv:2612.13699",
+      "summary": "Multimodal large language models are evolving from passive visual perceivers into active visual agents that transform images with tools or code, a paradigm known as Think-with-Images (TWI). However, existing evaluations largely center on a single focal image, use small fixed tool inventories, and provide rigid process supervision, leaving coordinated visual operations across images largely untested. We introduce TWMI-Bench, a benchmark for Think-with-Multiple-Images (TWMI). It contains 1,349 human-verified tasks across eight capability categories, stratified by three difficulty levels and strong versus weak inter-image dependencies. We evaluate ten representative MLLMs under four protocols: Direct, Tool, Tool Search, and Code. The tool-based protocols expose 61 single- and multi-image visual tools. Beyond final-answer accuracy, our flexible process-level evaluation measures trajectory intent, step correctness, and tool-use efficiency while accommodating equivalent operations and valid execution orders. Results reveal a substantial capability gap: the strongest model reaches only 62.86% accuracy, while specialized TWI models remain below 29%. Tool access is not uniformly beneficial, improving GPT-5.4 Thinking by 11.16 percentage points but reducing Thyme by 4.92 points. Moreover, most models severely underuse multi-image tools relative to expert trajectories, and higher-quality trajectories consistently align with better final-answer accuracy. Together, these findings show that effective TWMI depends not on tool access alone, but on an agent's ability to select and coordinate appropriate visual operations across images. Code is available at https://github.com/lxysl/TWMI-Bench.",
+      "hot_score": 65.8304,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-07T19:00:00+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.960498+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 30
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_7f1b1c81c70113d5": {
+      "id": "it_7f1b1c81c70113d5",
+      "source": "hf_papers",
+      "title": "CausalViT: A Native Causal Vision Encoder at Million-Token Scale",
+      "url": "arxiv:2612.11463",
+      "summary": "We introduce CausalViT, a native causal vision encoder that scales to millions of visual tokens under constant history memory while preserving fine-grained spatial semantics. At its core lies a 3:1 hybrid spatiotemporal backbone pairing intra-frame bidirectional interaction with strict cross-frame causality: Kimi Delta Attention (KDA) propagates long-range temporal context through a fixed-size recurrent state, while Mixture-of-Time Attention (MoTA) provides direct access to bounded recent neighborhoods, backed by continuous-time encoding and bespoke hardware-efficient kernels. Pretrained in two stages---first on 20B image-text pairs, then on 5B image-text and 1M-hour video-text data (captions and QA)---CausalViT serves as a standalone, transferable visual backbone. To further cut downstream LLM prefill cost, we pair it with PatchSelector, a query-independent sparse token selector over CausalViT's contextualized features, and dense-to-sparse on-policy distillation (D2S-OPD). Under fair comparisons, CausalViT surpasses mainstream vision encoders across image retrieval, image understanding (+3.40 average), and frozen-encoder long-video benchmarks, while PatchSelector removes 60%-75% of visual tokens with near-lossless accuracy and delivers a 2.23x LLM prefill speedup at 256K context. These results establish CausalViT as a scalable, drop-in causal vision backbone for image understanding, hour-long video reasoning, live video streams, and multi-turn multimodal agents.",
+      "hot_score": 65.8175,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-06T19:00:00+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.958588+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 37
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_1f827687dc39bac6": {
+      "id": "it_1f827687dc39bac6",
+      "source": "hf_papers",
+      "title": "Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications",
+      "url": "arxiv:2612.13254",
+      "summary": "Coding agents are increasingly expected to build software from scratch, working from a natural language description of the program and making every design decision themselves. A benchmark in this setting should leave the design to the agent and use unit tests to check the correctness of the code. Existing benchmarks for code generation at the repository level include the module layout or the function signature and types in the input document, or check the correctness of a submission against a reference solution. We introduce Spec2Repo to evaluate the ability of language models to generate code for a software repository across 150 tasks in five programming languages from a behavioral specification and an empty workspace. The test suite contains a total of 16,597 test cases to verify the correctness of a submission through the declared public interface alone, checking requirements individually and across components. Grouping the test cases into the 1,962 capabilities in the dataset, we measure model performance on the benchmark using the functional completion rate (FCR), the fraction of capabilities that pass all test cases. A large-scale evaluation of six frontier language models on Spec2Repo tests each model under two agent scaffolds. The best-performing model is able to solve 73.2% of the capabilities in the dataset and resolves only 8.7% of the problems. Our results show that models miss only one or two behaviors of a capability at the hand-offs between components, where in most cases the code for the requirement exists in the submission but is wrong. Agents check the correctness of the generated code using unit tests written from the same reading of the specification as the implementation, so they stop once they pass the unit tests and not when the generated code is correct.",
+      "hot_score": 65.7454,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-08T19:00:00+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.963218+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 22
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_d71f814b1e3a123d": {
+      "id": "it_d71f814b1e3a123d",
+      "source": "github_trending",
+      "title": "PurpleDoubleD/locally-uncensored",
+      "url": "https://github.com/PurpleDoubleD/locally-uncensored",
+      "summary": "The all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open source app. Windows and Linux. No Docker, no terminal, no cloud required.",
+      "hot_score": 65.4545,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-10T07:49:17.058542+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.895327+00:00",
+      "metrics": {
+        "stars_total": 6668,
+        "stars_in_window": 504,
+        "forks": 975,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "TypeScript"
+    },
+    "it_a34ffa0f87657d6b": {
+      "id": "it_a34ffa0f87657d6b",
+      "source": "hf_papers",
+      "title": "DiFF3R: Distractor-Free Feed-Forward 3D Reconstruction via Cross-View Feature Completion",
+      "url": "arxiv:2612.15485",
+      "summary": "Distractor-free 3D reconstruction aims to recover static scenes from casually captured images, where transient objects, or distractors, cause occlusions. Existing approaches filter out distractors, either as outliers during per-scene optimization, which requires dense captures, or as low-confidence regions in feed-forward 3D foundation models. Such filtering, however, only removes distractors without recovering the static content they occlude, leaving holes in the reconstruction. We present DiFF3R, a feed-forward framework that approaches distractor-free reconstruction as a completion task, performed directly in the representation space of a 3D foundation model. Our key insight is that this space inherently supports both identifying the distractor-corrupted tokens and retrieving the occluded content from other views. DiFF3R learns a flow-matching model that transports the features of each view toward their distractor-free counterparts, requiring no distractor masks at inference. A novel-view synthesis branch and distractor-aware supervised contrastive loss aid cross-view completion, while token-wise adaptive inference enables efficient sampling. We also construct Distract3D, a paired clean-distractor dataset where inserted objects act as transient distractors or as static objects, forcing the model to distinguish them by cross-view consistency. Experiments on real-world distractor benchmarks demonstrate the effectiveness of DiFF3R.",
+      "hot_score": 62.3079,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-08T19:00:00+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.905057+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 12
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_f9f30098e3a72872": {
+      "id": "it_f9f30098e3a72872",
+      "source": "hackernews",
+      "title": "Proofs for Free",
+      "url": "https://elm-lang.org/news/proofs-for-free",
+      "summary": "",
+      "hot_score": 61.5146,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-09T18:22:51+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.857028+00:00",
+      "metrics": {
+        "points": 203,
+        "num_comments": 59
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_054b2be7ac257f98": {
+      "id": "it_054b2be7ac257f98",
+      "source": "github_trending",
+      "title": "langbot-app/LangBot",
+      "url": "https://github.com/langbot-app/LangBot",
+      "summary": "Production-grade platform for building agentic IM bots - 生产级多平台智能机器人开发平台/ Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
+      "hot_score": 61.3636,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-10T07:49:17.058550+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.896187+00:00",
+      "metrics": {
+        "stars_total": 20934,
+        "stars_in_window": 265,
+        "forks": 1967,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_6c3027b573a5ae2b": {
+      "id": "it_6c3027b573a5ae2b",
+      "source": "hf_papers",
+      "title": "Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work",
+      "url": "arxiv:2612.15352",
+      "summary": "Large language models (LLMs) are increasingly deployed as robot-use agents that directly control physical robots. However, most existing embodied benchmarks evaluate only isolated tasks, neglecting continual human interaction, persistent physical state, and cross-day self-improvement.\nTo address this gap, we introduce Robot Daily Exam (RDE), a benchmark in which an agent works 10 consecutive workdays in each of six realistic workplaces: Home, Office, Hospital, Library, Restaurant, and Supermarket. Each workplace includes a stateful user simulator that models daily routines and human-robot collaboration. Agents must operate continuously across workdays and distill interactive feedback into reusable workspace notes and control code, which tests their ability to self-improve in physical environments.\nWe evaluate frontier multimodal large language models (MLLMs) using the same Codex harness. Our main findings are threefold: (1) In the low-level motor-only (motors) mode, GPT-6.2 Astra (31.7%) and GPT-6.2 Sol (31.5%) substantially outperform all other models (0.3%-6.6%), and the top five models all achieve positive cross-day gains (+1.9%-6.1%). (2) Cross-day memory yields consistent improvements across model tiers (+13.2%); keeping workplace constraints as hidden context lowers Day 1 scores relative to upfront disclosure, but interactive feedback drives richer workspace accumulation, and hidden context overtakes disclosed context on Days 6-10. (3) Using the user simulator as a verifier closely tracks physical verification in overall model rankings, yet systematically overestimates subtask completion, underscoring the need to decouple dialogue feedback from physical verification.",
+      "hot_score": 60.9016,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-08T19:00:00+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.936507+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 11
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_6fa11ed3261f42d5": {
+      "id": "it_6fa11ed3261f42d5",
+      "source": "hf_papers",
+      "title": "Exploring Visual Representations for World-Action Models",
+      "url": "arxiv:2612.12528",
+      "summary": "In this paper, we study which visual representation a world-action model should use as its state, the space in which it predicts how a scene evolves and which actions to take. Specifically, we conduct a controlled study (VR4WAM) that varies only this space and trains more than 100 world-action models of the same architecture from scratch. We first compare single spaces, two reconstruction latents from video and image generators and four representation latents from pretrained encoders, and evaluate each in and out of domain: representation latents provide a better state, predominantly out of domain. We then study how to couple a representation latent with a second space, through aligning or input couplings: the second space helps when it serves as a training target rather than as an input, and as a target it lets the model attain the strengths of both spaces. These findings yield a simple yet effective recipe, a representation latent aligned to a second space by Feature Forcing. Pretrained on about 24,000 hours of robot data, the recipe outperforms models pretrained on either space alone and achieves state-of-the-art results on RoboTwin, RoboCasa, and, among memory-free policies, RoboDojo.",
+      "hot_score": 60.8235,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-08T19:00:00+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.966075+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 15
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_e96b525c3a53d9f0": {
+      "id": "it_e96b525c3a53d9f0",
+      "source": "hf_papers",
+      "title": "ClickWise: From Target Presence to Actionability in GUI Grounding",
+      "url": "arxiv:2612.11116",
+      "summary": "GUI agents complete tasks by grounding each instruction to a click. Each click sets up the screen for the next step, so one wrong click can derail the whole task. An agent must therefore know not only where to click but also when not to click. However, existing grounding benchmarks focus on target localization and test refusal only when the target is missing, not when it is visible but blocked by a dialog or disabled. We introduce ClickWise, a benchmark of 3,473 instruction-screenshot pairs from 97 real applications, to evaluate grounding on actionability: a model should click a target if it is visible, reachable, and enabled in the current UI state, and refuse otherwise. Beyond refusal, ClickWise tests whether the model can recover actionability, for example by closing the dialog. Among 15 models, the GUI-specialized ones refuse up to 42% of Missing instructions but at most 2% of Blocked or Disabled ones. Yet the same models reject many of their own clicks on these targets when asked to judge them. Training-free Ground-then-Judge exploits this grounding-judgment gap, raising the average of click accuracy and mean refusal rate from 56.1 to 75.7 across all 15 models. These findings highlight the need to evaluate actionability in GUI grounding and show that models' own judgments can improve decisions to click or refuse. The benchmark and code are available at https://yoonsik-park.github.io/clickwise.",
+      "hot_score": 59.5023,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-07T19:00:00+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.964186+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 21
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_7f620094f3e091db": {
+      "id": "it_7f620094f3e091db",
+      "source": "hackernews",
+      "title": "Anthropic announces Explore, a Claude artifacts app store",
+      "url": "https://claude.com/resources/articles/explore-artifacts",
+      "summary": "",
+      "hot_score": 59.4051,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-09T21:50:25+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.857533+00:00",
+      "metrics": {
+        "points": 127,
+        "num_comments": 74
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_9d5d20bf711828a2": {
+      "id": "it_9d5d20bf711828a2",
+      "source": "hf_papers",
+      "title": "Bind-and-Reconstruct Post-Training for VLA In-Context Learning",
+      "url": "arxiv:2612.14355",
+      "summary": "Vision-Language-Action (VLA) policies are fine-tuned to perform new tasks. However, fine-tuning for each newly encountered task incurs cumulative computational costs and task execution delays. Recent approaches thus enable In-Context Learning (ICL) in VLA policies through post-training, since pretrained VLA policies do not readily support ICL. Yet these approaches do not fully utilize demonstration information given as context, limiting task adaptation. To address this, we propose BRIDGE (Binding and Reconstruction for In-context Demonstration-Guided Execution), a post-training recipe that enhances the use of multimodal information in demonstrations by (1) binding action tokens to observation and instruction tokens within each demonstration to better capture their mappings and (2) reconstructing demonstration actions to encourage the use of demonstration information when predicting actions for the query. Experiments on multiple VLA backbones and benchmarks show that BRIDGE enables effective adaptation to new tasks, making use of multimodal information and outperforming state-of-the-art VLA ICL methods.",
+      "hot_score": 58.7141,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-08T19:00:00+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.967048+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 13
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_68ebeac053535247": {
+      "id": "it_68ebeac053535247",
+      "source": "hf_papers",
+      "title": "Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents",
+      "url": "arxiv:2612.00978",
+      "summary": "General-purpose agents excel at reasoning, planning, and tool use, yet reliable physical task completion remains challenging. World-action models (WAMs) can bridge this gap, but physical capability alone does not make them reliably accessible to an agent. We identify steerability as a core WAM requirement in agentic systems: correctly executing the current instruction across temporal granularities and under instruction updates. Pretraining steerable WAMs at scale faces two challenges: episode-level supervision rarely covers multi-granularity instructions, and missing action labels and embodiment heterogeneity hinder capability transfer. We present Kairos 3.2, a steerability-centric foundation WAM that scales egocentric pretraining to 200K hours. Hierarchical instruction trees align behaviors with instructions spanning atomic motions, subtasks, and long-horizon goals. We extract complementary 32-dim latent actions and 256-dim Omni Unified Action Space (OmniUAS) actions, and introduce Latent2Real to transfer large-scale motion priors into cross-embodiment control. A nested MoT-in-MoT architecture combines selective parameter sharing, single-pass future video prediction, and latent-physical action co-denoising; an action-conditioned world model guides action selection in the agent loop. Scaling pretraining from 50K to 200K hours raises real-robot few-shot success from 46.4% to 75.0% (vs. 50.0% real-only) and sequential-subtask success from 46.7% to 63.3%, with strong out-of-distribution, zero-shot, and one-shot transfer. As a shared-checkpoint generalist, Kairos 3.2 outperforms all prior generalists on four benchmarks and surpasses every specialist on RoboCasa50. Paired with an agent averaging 1.09 calls per episode, it achieves state-of-the-art results on LIBERO-Plus (96.5%), RoboTwin 2.0 (90.6%; 91.3% with world-model selection), and RoboCasa50 (84.2%).",
+      "hot_score": 58.6973,
+      "topic_id": "tp_d5d3ec2aaf76",
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-11-30T19:00:00+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.962323+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 25
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_bbcd13498b9d934d": {
+      "id": "it_bbcd13498b9d934d",
+      "source": "github_trending",
+      "title": "unslothai/unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "summary": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
+      "hot_score": 58.3065,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-06T00:25:36.381910+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.892725+00:00",
+      "metrics": {
+        "stars_total": 83005,
+        "stars_in_window": 483,
+        "forks": 7988,
+        "streak_days": 5
+      },
+      "streak_days": 5,
+      "language": "Python"
+    },
+    "it_7a2cc25bda810809": {
+      "id": "it_7a2cc25bda810809",
+      "source": "hackernews",
+      "title": "Run iOS 27 as an App on Android",
+      "url": "https://github.com/tiann/iDroid",
+      "summary": "",
+      "hot_score": 57.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-10T04:39:10+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.982651+00:00",
+      "metrics": {
+        "points": 152,
+        "num_comments": 48
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_85ee7a3aef761044": {
+      "id": "it_85ee7a3aef761044",
+      "source": "github_trending",
+      "title": "ruvnet/ruflo",
+      "url": "https://github.com/ruvnet/ruflo",
+      "summary": "🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive memory, self-learning intelligence, federation, vector RAG integration, and native Claude Code / Codex / Hermes and many more Integrated",
+      "hot_score": 57.7273,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-15T14:47:23.502382+00:00",
+      "last_seen_at": "2026-12-10T07:49:24.893830+00:00",
+      "metrics": {
+        "stars_total": 83923,
+        "stars_in_window": 684,
+        "forks": 9893,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "TypeScript"
+    }
+  },
+  "meta": {
+    "mode": "hybrid",
+    "day": "2026-12-10",
+    "generated_at": "2026-12-10T07:50:23.875936+00:00",
+    "window": {
+      "since": "2026-12-09T07:49:15.798457+00:00",
+      "until": "2026-12-10T07:49:25.017714+00:00",
+      "hours": 24.0,
+      "since_local": "2026-12-09T15:49+08:00",
+      "until_local": "2026-12-10T15:49+08:00",
+      "tz": "Asia/Shanghai"
+    },
+    "analysis": {
+      "items": 154,
+      "scored": 154,
+      "topics": 3,
+      "new_entity_mention_rows": 251,
+      "state_items": 12
+    },
+    "llm": {
+      "degraded": false,
+      "degraded_reason": "",
+      "calls": 1
+    },
+    "collect": {
+      "ok_sources": 6,
+      "failed_sources": 1,
+      "skipped": 0,
+      "total_items": 154
+    },
+    "verify": {
+      "verified": 2,
+      "unverifiable": 1,
+      "deferred": 16,
+      "failed": 0,
+      "llm_calls": 2
+    },
+    "predictions": {
+      "total": 293,
+      "verified": 33,
+      "pending": 209,
+      "unverifiable": 51,
+      "hit_rate": 0.09090909090909091,
+      "weighted_score": 0.09090909090909091,
+      "brier": 0.33484848484848495
+    },
+    "prediction_generation": {
+      "mode": "hybrid",
+      "generated": 5,
+      "inserted": 5,
+      "dropped": [],
+      "llm_calls": 2,
+      "candidate_pool": 20,
+      "degraded": false,
+      "degraded_reason": ""
+    },
+    "brief": {
+      "max_items_per_section": 10,
+      "velocity_board_enabled": true,
+      "velocity_board_top_n": 5
+    },
+    "signals": {
+      "entities": 1305,
+      "points": 2421,
+      "with_velocity": 146,
+      "insufficient": 112,
+      "cold_start": 1047,
+      "min_window_hours": 6.0
+    },
+    "enhance_total": 25,
+    "enhanced": 25,
+    "enhance_skipped_count": 0,
+    "enhance_cache_hit": 2,
+    "enhance_cost_cny": 0.011773
+  }
+}
