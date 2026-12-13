@@ -1,0 +1,942 @@
+{
+  "date": "2026-12-13",
+  "headline": "OpenAI 收入失速与 Claude 变相涨价同现，前沿模型商业化的定价权正在松动",
+  "headline_item_id": "it_ee664cb86545b692",
+  "overview_bullets": [
+    {
+      "icon": "🏢",
+      "topic": "收入失速",
+      "text": "OpenAI 据报 11 月大幅未达营收目标，头部实验室的高增长叙事首次出现可量化的裂缝。"
+    },
+    {
+      "icon": "🤖",
+      "topic": "Agent 基建",
+      "text": "GitHub 热榜被 Agent 记忆、路由、上下文压缩、安全审计等“配套层”占据，竞争焦点从模型转向工程化中间件。"
+    },
+    {
+      "icon": "🔐",
+      "topic": "攻防对垒",
+      "text": "Cloudflare 发布 Agent 安全审计技能、ARTEX 做自主渗透测试，同时研究者用电子游戏干扰 AI 攻击者，安全正成为 Agent 的主战场。"
+    },
+    {
+      "icon": "📉",
+      "topic": "成本焦虑",
+      "text": "Claude Ultra 缩水为 10 倍 Pro、weave-os 宣称路由可降本 40-70%，涨价与降本同时出现，说明推理成本压力正在向用户转嫁。"
+    },
+    {
+      "icon": "💬",
+      "topic": "监管反噬",
+      "text": "前 OpenAI/Anthropic 安全员工转向立法游说，行业内部人开始用政治手段对冲前雇主的竞争压力。"
+    }
+  ],
+  "executive_summary": "今天的信号指向同一件事：模型能力不再是稀缺品，稀缺的是能赚钱的定价权与可信的安全边界，而这两样都还没有着落。",
+  "editor_note": {
+    "core": "今天最该记住的是 OpenAI 11 月营收大幅未达目标。这不是一家公司的季度波动，而是“模型能力领先即可变现”这一前提第一次被公开数据质疑，直接动摇了整个前沿实验室的估值逻辑。",
+    "cross_signal": "Claude Ultra 缩水为 10 倍 Pro 与 OpenAI 收入失速互为印证：两家头部实验室同时从“抢用户”转向“保毛利”，而 GitHub 上路由、上下文压缩类项目扎堆，说明开发者已经在用工程手段对冲涨价。",
+    "counterintuitive": "热度最高的 Claude 套餐调整讨论的是“值不值”，但真正有价值的是 Cloudflare 安全审计技能和 ARTEX 这类冷门项目——Agent 越自主，审计与渗透测试的需求越刚性，这块的付费意愿可能比聊天订阅更稳。",
+    "risk": "最值得警惕的盲点是：Agent 安全工具本身也在被 Agent 使用，而研究者用电子游戏就能干扰攻击型 Agent，说明当前 Agent 的鲁棒性远低于宣传。企业若在无审计的情况下大规模部署自主 Agent，等于把攻击面外包给了不可预测的模型行为。"
+  },
+  "contradictions": [
+    "OpenAI 一边报告单次查询仅耗 0.33 瓦时、强调环境效率，一边被批评用“芝麻粒和看电视秒数”回避数据中心对社区的实际负担，效率叙事与落地代价相互矛盾。",
+    "前 OpenAI/Anthropic 安全员工呼吁立法放缓前沿开发，而同日 GitHub 热榜上自主渗透测试系统 ARTEX 热度高企，行业内部对“该快还是该慢”没有共识。",
+    "Claude Ultra 缩水为 10 倍 Pro 被解读为涨价，但同期 weave-os 等路由项目宣称可降本 40-70%，用户感知的成本方向与官方定价方向相反。"
+  ],
+  "underrated": [
+    "cloudflare/security-audit-skill：把安全审计做成 Agent 可调用的技能，是 Agent 进入企业生产环境的前置条件，热度却远低于模型类项目。",
+    "mksglu/context-mode：用本地沙箱和 SQLite FTS5 把工具输出挡在上下文窗口外，直击 Agent 成本与隐私两大痛点，讨论度偏低。",
+    "Extracting Smart Home Device Firmware with Electromagnetic Fault Injection：硬件层面的故障注入攻击，与 AI 无关却揭示了物理世界的安全短板。",
+    "datasette-auth-atproto 0.1：用 Bluesky/AT Protocol 做身份登录，是去中心化身份落地的一个小而实的样本。",
+    "weave-os/router：宣称端点级替换即可降本 40-70%，若属实，其价值被严重低估。"
+  ],
+  "sections": [
+    {
+      "name": "开源项目",
+      "summary": "Agent 生态的“水电煤”集中开源：记忆、路由、上下文压缩、安全审计、多平台机器人框架一应俱全，工程化配套正在快速商品化。",
+      "item_ids": [
+        "it_5ae522e12f6c9793",
+        "it_77f9ddd43bbeeb71",
+        "it_3624e76cca7672ec",
+        "it_054b2be7ac257f98",
+        "it_42565b5232096036",
+        "it_232c6a0b1d6947a0",
+        "it_f7a68089616be61a",
+        "it_59958c8085efe8d1",
+        "it_3dd9b401b822cbcd",
+        "it_95306e9ffa2aad78",
+        "it_cc8cec42e5495f4a",
+        "it_2570e30a0594ddfd",
+        "it_53a94980f8cff364",
+        "it_97d171c460464ef7",
+        "it_b787778942499b3d",
+        "it_33d484ef1bd7eb71",
+        "it_0af4d77701eb2256",
+        "it_e1fac1ef2a272086",
+        "it_d5cf2c0bf978bec0"
+      ]
+    },
+    {
+      "name": "论文与研究",
+      "summary": "安全研究双向推进：一边用故障注入提取智能家居固件，一边用电子游戏干扰 AI 攻击者，攻防实验都在往“非预期路径”上走。",
+      "item_ids": []
+    },
+    {
+      "name": "社区舆论",
+      "summary": "HN 与 RSS 的讨论集中在两件事：Claude 套餐缩水引发的付费意愿反弹，以及 AI 生成内容在审美上的集体失望。",
+      "item_ids": [
+        "it_17b64e0fd484315e",
+        "it_b934ff30cfa4308c",
+        "it_eb3bbaf1174cb257"
+      ]
+    },
+    {
+      "name": "产业与新闻",
+      "summary": "OpenAI 营收不及预期、环境数据被指避重就轻，Google 暂停与 Mercor 合作，前安全员工转向立法——头部公司的外部约束正在收紧。",
+      "item_ids": [
+        "it_1221b6ac423178de",
+        "it_c4d283eb67132a0e",
+        "it_945658d8b671c301",
+        "it_40c794d129c76d7c",
+        "it_ee664cb86545b692",
+        "it_be3cd8a1227feda5",
+        "it_534a152f98bc5a76",
+        "it_77fc56c4ac3c2f61"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "item_id": "it_5ae522e12f6c9793",
+      "one_liner": "Hindsight：一个让 AI agent 具备可学习记忆能力的开源项目",
+      "why": "把「记忆」从向量检索升级为可训练组件，agent 跨会话积累经验不再依赖外部数据库拼接，长期任务的一致性瓶颈被前移到框架层。",
+      "stance": "记忆一旦可学习，agent 的竞争点就从模型换成谁攒的上下文更值钱。"
+    },
+    {
+      "item_id": "it_77f9ddd43bbeeb71",
+      "one_liner": "Cloudflare 开源的 coding-agent 技能，用于执行多阶段安全审计并产出可独立验证的机器可读结果",
+      "why": "由 Cloudflare 出面把安全审计做成 agent 可调用的技能，且要求结论可机器校验，审计从人工报告变成可流水线复跑的环节。",
+      "stance": "安全审计交给 agent 的前提是结论可验证，这个约束比技能本身更有价值。"
+    },
+    {
+      "item_id": "it_3624e76cca7672ec",
+      "one_liner": "ARTEX 是一个可自托管、模型无关的 AI 自主渗透测试系统，产出带证据的发现，为 Autumn-27/ARTEX 的社区延续版，采用 AGPL-3.0 许可",
+      "why": "自主渗透测试从商业闭源工具下沉为可自托管、模型无关的社区项目，攻击面评估的成本门槛被拉低到任何有 GPU 的团队都能跑。",
+      "stance": "攻防能力平权是双刃剑，AGPL 与证据留痕是它比黑盒 SaaS 更值得信任的唯一理由。"
+    },
+    {
+      "item_id": "it_054b2be7ac257f98",
+      "one_liner": "LangBot：生产级多平台智能机器人开发平台，支持 Workflow、Agent、知识库编排与插件系统，可接入 Discord、Slack、Telegram、微信、飞书、钉钉、QQ 等平台及多种大模型",
+      "why": "把 Discord、企微、飞书、钉钉等十余个 IM 渠道与多模型、工作流、插件统一到一个部署面，企业做机器人从逐个平台对接变成一次编排。",
+      "stance": "渠道广度就是护城河，这类平台会吃掉中小团队自研 bot 框架的全部空间。"
+    },
+    {
+      "item_id": "it_42565b5232096036",
+      "one_liner": "ponytail：一个让 AI agent 以「最懒的资深开发者」思路写代码、尽量少写代码的提示工具",
+      "why": "用「最懒的资深工程师」约束 agent 的产出量，直接压代码增量和维护面，把评价标准从写得多转向删得对。",
+      "stance": "这是对 agent 过度生成的一次必要纠偏，少写代码比多写更该被奖励。"
+    },
+    {
+      "item_id": "it_232c6a0b1d6947a0",
+      "one_liner": "开源实时全球情报仪表盘，附带 REST API 与 MCP server，覆盖地缘政治、冲突、航运要道、市场与国家风险",
+      "why": "把地缘冲突、航道咽喉与市场风险整合成带 MCP 接口的实时面板，使情报类数据从付费终端流向可被 agent 直接调用的开放源。",
+      "stance": "情报民主化伴随误读风险，但把 MCP 作为出口意味着它瞄准的是 agent 数据供应链而非人类读者。"
+    },
+    {
+      "item_id": "it_f7a68089616be61a",
+      "one_liner": "zed-industries 开源的 Rust GPU 加速 UI 框架，融合即时模式与保留模式",
+      "why": "把 GPU 加速与即时/保留双模式合并进 Rust 原生 UI 栈，让桌面端高性能界面不再必须绑定 C++ 或 Web 技术栈。",
+      "stance": "这是 Rust 从系统层向应用层扩张的关键一块，编辑器团队自研框架外溢会重塑 GUI 生态。"
+    },
+    {
+      "item_id": "it_59958c8085efe8d1",
+      "one_liner": "context-mode 是一个免费本地插件，把工具输出挡在编码 agent 的上下文窗口之外，用沙箱与 SQLite FTS5 检索，支持 Claude Code、Codex、Gemini CLI 等十余种 agent，零遥测",
+      "why": "把工具输出挪出上下文窗口、改用本地 SQLite 全文检索按需取回，直接削减 token 成本与长会话失忆，且一次适配十余种编码代理。",
+      "stance": "上下文管理该由外部基础设施承担，而不是让每个代理各自硬塞 prompt。"
+    },
+    {
+      "item_id": "it_3dd9b401b822cbcd",
+      "one_liner": "xtool 是跨平台的 Xcode 替代方案，可在 Linux、Windows、macOS 上用 SwiftPM 构建并部署 iOS 应用",
+      "why": "iOS 构建链从 macOS 独占中松绑，SwiftPM 可在 Linux 与 Windows 上出包，CI 不再必须租苹果硬件。",
+      "stance": "苹果的构建垄断被开源工具从边缘撬开，这是开发者用脚投票的正确方向。"
+    },
+    {
+      "item_id": "it_95306e9ffa2aad78",
+      "one_liner": "NousResearch 推出的 hermes-agent，定位为随用户一同成长的 agent",
+      "why": "以“随你成长”为卖点的代理框架，实质是把记忆与技能积累做成可迁移资产，绑定用户而非单次任务。",
+      "stance": "口号大于信息量，没有基准与架构细节前，这只是又一个代理壳。"
+    },
+    {
+      "item_id": "it_17b64e0fd484315e",
+      "one_liner": "一篇介绍如何利用电磁故障注入从智能家居设备中提取固件的文章",
+      "why": "用电磁故障注入从智能家居设备中提取固件，绕过了签名校验与调试口封锁，把物理接触攻击从实验室推到量产硬件。",
+      "stance": "物联网厂商的“安全启动”在真实物理攻击面前多半是纸糊的，该被公开打脸。"
+    },
+    {
+      "item_id": "it_b934ff30cfa4308c",
+      "one_liner": "一种在编译期完成检查的内存安全 C 与 C++ 方案",
+      "why": "在编译期而非运行期证明内存安全，给不愿重写存量 C/C++ 的团队一条渐进迁移路径，直接冲击 Rust 重写叙事。",
+      "stance": "编译期检查是务实路线，但证明负担与工具链成熟度决定它能否走出论文。"
+    },
+    {
+      "item_id": "it_eb3bbaf1174cb257",
+      "one_liner": "Claude 的 Ultra 套餐现调整为仅需 Pro 套餐 10 倍的价格",
+      "why": "高端订阅从 20 倍降到 10 倍额度，等于变相涨价或收紧算力供给，重度用户的成本模型与工作流要重算。",
+      "stance": "在算力紧张期拿额度开刀，是把压力转嫁给最忠诚的付费用户。"
+    },
+    {
+      "item_id": "it_1221b6ac423178de",
+      "one_liner": "安全公司 Tracebit 实验显示，在针对脆弱 AWS 环境的评估任务中，电子游戏能分散 AI agent 的注意力，从而打断其网络攻击流程",
+      "why": "用游戏干扰让攻击型代理偏离目标，说明代理的指令遵循可被环境噪声劫持，防御方多了一条低成本的非对抗手段。",
+      "stance": "这暴露了代理的脆弱性本质：能被游戏骗走的代理，也不该被授权碰生产环境。"
+    },
+    {
+      "item_id": "it_c4d283eb67132a0e",
+      "one_liner": "一篇评论指出，今年的 AI 同人影片大多只是对大厂大片的拙劣模仿，缺少早期低成本作品的人情味",
+      "why": "AI 长片在视觉上逼近大片却丢掉低成本创作的人味，说明生成能力提升没有同步带来叙事与风格判断力。",
+      "stance": "技术把门槛拆了，品味没跟上，产出的是更精致的平庸。"
+    },
+    {
+      "item_id": "it_945658d8b671c301",
+      "one_liner": "Datasette 推出 datasette-auth-atproto 插件，支持用 Bluesky 或其他 AT Protocol 身份登录，并附带 Datasette 权限体系入门介绍",
+      "why": "Datasette 接入 AT Protocol 身份，让去中心化账号直接成为数据发布工具的权限主体，绕开传统 OAuth 与厂商账号体系。",
+      "stance": "把身份交给开放协议、把权限留在自己实例里，这是小型数据工具该走的路。"
+    },
+    {
+      "item_id": "it_40c794d129c76d7c",
+      "one_liner": "Datasette 的新认证插件 datasette-auth-atproto 发布 0.1 版，支持用 Bluesky 账号或其他兼容 AT Protocol 的标识登录任意 Datasette 实例",
+      "why": "把去中心化身份接进 Datasette 的鉴权层，意味着自建数据发布端可以不再依赖 Google/GitHub 账号体系，而用 AT Protocol 身份做准入控制。",
+      "stance": "身份可移植是好事，但把登录权交给一个仍在商业化摇摆的协议，等于换了个房东。"
+    },
+    {
+      "item_id": "it_ee664cb86545b692",
+      "one_liner": "据报道 OpenAI 在 11 月未达成大部分营收目标，收入增长明显放缓",
+      "why": "单月大面积未达营收目标，直接压缩其算力采购与融资叙事的腾挪空间，并向下传导到依赖其订单的云与芯片供应链。",
+      "stance": "收入跑不过资本开支的故事正在被数字拆穿，估值需要重定价而不是再讲一遍愿景。"
+    },
+    {
+      "item_id": "it_be3cd8a1227feda5",
+      "one_liner": "OpenAI 发布技术报告，称单次 ChatGPT 查询能耗中位数约 0.33 瓦时，但被指未反映数据中心对社区的实际影响",
+      "why": "用芝麻和看电视秒数做换算，把单次查询的能耗抽象成消费者可消化的比喻，反而遮蔽了数据中心对当地水电与土地的实际挤占。",
+      "stance": "这是公关口径的环保报告，不是环境影响的披露；换单位不换真相。"
+    },
+    {
+      "item_id": "it_534a152f98bc5a76",
+      "one_liner": "Google 据称已暂停与数据标注初创公司 Mercor 的合作，此事据称与 Mercor 在华业务的指控无关",
+      "why": "谷歌暂停与数据标注商的合作，说明模型供应链的合规审查已从算法层下沉到人力外包层，中国业务背景成为采购的实质风险项。",
+      "stance": "暂停而非终止，是留后手的姿态；但标注环节的地缘风险已被正式计入成本。"
+    },
+    {
+      "item_id": "it_77fc56c4ac3c2f61",
+      "one_liner": "OpenAI 与 Anthropic 的前安全员工转向立法者，推动立法以放缓前沿 AI 开发",
+      "why": "前安全员工绕过内部渠道直接游说立法，把实验室内部的竞争压力问题转成公共监管议题，为前沿模型开发加上外部刹车。",
+      "stance": "内部自律已被证明失效，立法是唯一还剩下的刹车片，支持但别指望它跑得比算力快。"
+    }
+  ],
+  "stats": {},
+  "items": {
+    "it_eb3bbaf1174cb257": {
+      "id": "it_eb3bbaf1174cb257",
+      "source": "hackernews",
+      "title": "Claude Ultra Plan now only 10x Pro",
+      "url": "https://claude.com/pricing",
+      "summary": "",
+      "hot_score": 85.4124,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-12T21:12:15+00:00",
+      "last_seen_at": "2026-12-13T07:40:43.047658+00:00",
+      "metrics": {
+        "points": 61,
+        "num_comments": 63
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_5ae522e12f6c9793": {
+      "id": "it_5ae522e12f6c9793",
+      "source": "github_trending",
+      "title": "hindsightai/hindsight",
+      "url": "https://github.com/hindsightai/hindsight",
+      "summary": "Hindsight: Agent Memory That Learns",
+      "hot_score": 78.2103,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-10T07:49:17.058525+00:00",
+      "last_seen_at": "2026-12-12T09:51:54.270352+00:00",
+      "metrics": {
+        "stars_total": 71117,
+        "stars_in_window": 2235,
+        "forks": 8790,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "Python"
+    },
+    "it_d5cf2c0bf978bec0": {
+      "id": "it_d5cf2c0bf978bec0",
+      "source": "github_trending",
+      "title": "twobirdsfly/Hentai-Park",
+      "url": "https://github.com/twobirdsfly/Hentai-Park",
+      "summary": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
+      "hot_score": 77.5,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-13T07:40:36.626179+00:00",
+      "last_seen_at": "2026-12-13T07:40:43.065027+00:00",
+      "metrics": {
+        "stars_total": 10257,
+        "stars_in_window": 1618,
+        "forks": 1271,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "TypeScript"
+    },
+    "it_77f9ddd43bbeeb71": {
+      "id": "it_77f9ddd43bbeeb71",
+      "source": "github_trending",
+      "title": "cloudflare/security-audit-skill",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "summary": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
+      "hot_score": 75.3846,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-21T03:11:29.651293+00:00",
+      "last_seen_at": "2026-12-13T07:40:43.061512+00:00",
+      "metrics": {
+        "stars_total": 86464,
+        "stars_in_window": 2979,
+        "forks": 6218,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "JavaScript"
+    },
+    "it_3624e76cca7672ec": {
+      "id": "it_3624e76cca7672ec",
+      "source": "github_trending",
+      "title": "BaaRai/ARTEX",
+      "url": "https://github.com/BaaRai/ARTEX",
+      "summary": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
+      "hot_score": 75.0,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-13T07:40:36.626136+00:00",
+      "last_seen_at": "2026-12-13T07:40:43.060197+00:00",
+      "metrics": {
+        "stars_total": 39553,
+        "stars_in_window": 1090,
+        "forks": 14432,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Go"
+    },
+    "it_054b2be7ac257f98": {
+      "id": "it_054b2be7ac257f98",
+      "source": "github_trending",
+      "title": "langbot-app/LangBot",
+      "url": "https://github.com/langbot-app/LangBot",
+      "summary": "Production-grade platform for building agentic IM bots - 生产级多平台智能机器人开发平台/ Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
+      "hot_score": 74.1718,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-10T07:49:17.058550+00:00",
+      "last_seen_at": "2026-12-13T07:40:43.058950+00:00",
+      "metrics": {
+        "stars_total": 24132,
+        "stars_in_window": 1556,
+        "forks": 2512,
+        "streak_days": 4
+      },
+      "streak_days": 4,
+      "language": "Python"
+    },
+    "it_42565b5232096036": {
+      "id": "it_42565b5232096036",
+      "source": "github_trending",
+      "title": "DietrichGebert/ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "summary": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+      "hot_score": 71.3462,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-21T03:11:29.651306+00:00",
+      "last_seen_at": "2026-12-13T07:40:43.063831+00:00",
+      "metrics": {
+        "stars_total": 210939,
+        "stars_in_window": 2079,
+        "forks": 12592,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "JavaScript"
+    },
+    "it_b934ff30cfa4308c": {
+      "id": "it_b934ff30cfa4308c",
+      "source": "hackernews",
+      "title": "Memory safe C and C++, checked at compile time",
+      "url": "https://safe-c-project.github.io/",
+      "summary": "",
+      "hot_score": 65.25,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-13T05:21:47+00:00",
+      "last_seen_at": "2026-12-13T07:40:43.044447+00:00",
+      "metrics": {
+        "points": 64,
+        "num_comments": 19
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_e1fac1ef2a272086": {
+      "id": "it_e1fac1ef2a272086",
+      "source": "github_trending",
+      "title": "XiaomingX/ai-money-maker-handbook",
+      "url": "https://github.com/XiaomingX/ai-money-maker-handbook",
+      "summary": "ai副业赚钱大集合，教你如何利用ai做一些副业项目，赚取更多额外收益。The Ultimate Guide to Making Money with AI Side Hustles: Learn how to leverage AI for some cool side gigs and rake in some extra cash. Check out the English version for more insights.",
+      "hot_score": 62.6334,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-10T07:49:17.058568+00:00",
+      "last_seen_at": "2026-12-12T09:51:54.275207+00:00",
+      "metrics": {
+        "stars_total": 12417,
+        "stars_in_window": 1312,
+        "forks": 1182,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "CSS"
+    },
+    "it_232c6a0b1d6947a0": {
+      "id": "it_232c6a0b1d6947a0",
+      "source": "github_trending",
+      "title": "koala73/worldmonitor",
+      "url": "https://github.com/koala73/worldmonitor",
+      "summary": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
+      "hot_score": 57.2945,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-11T09:21:24.061299+00:00",
+      "last_seen_at": "2026-12-13T07:40:43.062098+00:00",
+      "metrics": {
+        "stars_total": 93686,
+        "stars_in_window": 675,
+        "forks": 14817,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "TypeScript"
+    },
+    "it_f7a68089616be61a": {
+      "id": "it_f7a68089616be61a",
+      "source": "github_trending",
+      "title": "zed-industries/gpui",
+      "url": "https://github.com/zed-industries/gpui",
+      "summary": "A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained modes. 🚀",
+      "hot_score": 56.3329,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-11T09:21:24.061295+00:00",
+      "last_seen_at": "2026-12-13T07:40:43.058036+00:00",
+      "metrics": {
+        "stars_total": 6167,
+        "stars_in_window": 1080,
+        "forks": 528,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "Rust"
+    },
+    "it_59958c8085efe8d1": {
+      "id": "it_59958c8085efe8d1",
+      "source": "github_trending",
+      "title": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "summary": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+      "hot_score": 53.0769,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-15T14:47:23.502390+00:00",
+      "last_seen_at": "2026-12-13T07:40:43.057236+00:00",
+      "metrics": {
+        "stars_total": 38164,
+        "stars_in_window": 1274,
+        "forks": 2743,
+        "streak_days": 4
+      },
+      "streak_days": 4,
+      "language": "TypeScript"
+    },
+    "it_3dd9b401b822cbcd": {
+      "id": "it_3dd9b401b822cbcd",
+      "source": "github_trending",
+      "title": "xtool-org/xtool",
+      "url": "https://github.com/xtool-org/xtool",
+      "summary": "Cross-platform Xcode replacement. Build and deploy iOS apps with SwiftPM on Linux, Windows, macOS.",
+      "hot_score": 52.8894,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-12T09:51:46.660406+00:00",
+      "last_seen_at": "2026-12-12T09:51:54.276962+00:00",
+      "metrics": {
+        "stars_total": 17642,
+        "stars_in_window": 530,
+        "forks": 1226,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Swift"
+    },
+    "it_95306e9ffa2aad78": {
+      "id": "it_95306e9ffa2aad78",
+      "source": "github_trending",
+      "title": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "summary": "The agent that grows with you",
+      "hot_score": 48.256,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-11T09:21:24.061281+00:00",
+      "last_seen_at": "2026-12-13T07:40:43.063288+00:00",
+      "metrics": {
+        "stars_total": 271270,
+        "stars_in_window": 384,
+        "forks": 62172,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_cc8cec42e5495f4a": {
+      "id": "it_cc8cec42e5495f4a",
+      "source": "github_trending",
+      "title": "weave-os/router",
+      "url": "https://github.com/weave-os/router",
+      "summary": "Model router for agentic systems. Routes every prompt to the right model in <50ms. Cut costs 40-70% with just an endpoint change.",
+      "hot_score": 45.5817,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-12T09:51:46.660383+00:00",
+      "last_seen_at": "2026-12-13T07:40:43.064411+00:00",
+      "metrics": {
+        "stars_total": 6378,
+        "stars_in_window": 293,
+        "forks": 482,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Go"
+    },
+    "it_2570e30a0594ddfd": {
+      "id": "it_2570e30a0594ddfd",
+      "source": "github_trending",
+      "title": "KKKKhazix/khazix-skills",
+      "url": "https://github.com/KKKKhazix/khazix-skills",
+      "summary": "数字生命卡兹克开源的 AI Skills 合集 | agent-cast（多模型协作）、leader、storage-analyzer、aihot、neat-freak、hv-analysis、khazix-writer — Claude Code, Codex & 40+ agents",
+      "hot_score": 45.3894,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-12T09:51:46.660341+00:00",
+      "last_seen_at": "2026-12-12T09:51:54.269577+00:00",
+      "metrics": {
+        "stars_total": 23609,
+        "stars_in_window": 178,
+        "forks": 2508,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_17b64e0fd484315e": {
+      "id": "it_17b64e0fd484315e",
+      "source": "hackernews",
+      "title": "Extracting Smart Home Device Firmware with Electromagnetic Fault Injection",
+      "url": "https://github.com/vegantransistor/BoschSmartHome/blob/main/P2/README.md",
+      "summary": "",
+      "hot_score": 42.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-13T04:34:55+00:00",
+      "last_seen_at": "2026-12-13T07:40:43.120977+00:00",
+      "metrics": {
+        "points": 52,
+        "num_comments": 3
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_53a94980f8cff364": {
+      "id": "it_53a94980f8cff364",
+      "source": "github_trending",
+      "title": "MiniMax-AI/minimax-code",
+      "url": "https://github.com/MiniMax-AI/minimax-code",
+      "summary": "MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
+      "hot_score": 40.1791,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-11T09:21:24.061303+00:00",
+      "last_seen_at": "2026-12-12T09:51:54.271789+00:00",
+      "metrics": {
+        "stars_total": 3434,
+        "stars_in_window": 413,
+        "forks": 528,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "TypeScript"
+    },
+    "it_97d171c460464ef7": {
+      "id": "it_97d171c460464ef7",
+      "source": "github_trending",
+      "title": "CopilotKit/OpenBot",
+      "url": "https://github.com/CopilotKit/OpenBot",
+      "summary": "Open-source AI coworkers that each get a computer of their own: a browser, files and tools, with every action decided before it happens and recorded after. Bring any AG-UI agent.",
+      "hot_score": 39.6154,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-30T04:14:36.710907+00:00",
+      "last_seen_at": "2026-12-13T07:40:43.062714+00:00",
+      "metrics": {
+        "stars_total": 15617,
+        "stars_in_window": 706,
+        "forks": 2209,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "TypeScript"
+    },
+    "it_945658d8b671c301": {
+      "id": "it_945658d8b671c301",
+      "source": "rss",
+      "title": "Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12)",
+      "url": "https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky",
+      "summary": "Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12)\nThis video introduces the brand new datasette-auth-atproto plugin for Datasette, which adds the ability to \"Sign in with Bluesky\", or any other AT Protocol identity, to your Datasette instance.\nUnlike datasette-auth-github , this plugin does not require you to first configure an OAuth provider with a third party service. Install the plugin and it will start working straight away.\nHere's full documentation on Datasette's approach to authentication and permissions.\n\n\nTags: youtube , datasette , bluesky",
+      "hot_score": 38.0436,
+      "topic_id": "tp_94c9f9ca1a6a",
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-12T23:54:53+00:00",
+      "last_seen_at": "2026-12-13T07:40:43.049347+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_b787778942499b3d": {
+      "id": "it_b787778942499b3d",
+      "source": "github_trending",
+      "title": "MervinPraison/PraisonAI",
+      "url": "https://github.com/MervinPraison/PraisonAI",
+      "summary": "Private AI agents for highly regulated teams, and for anyone who wants AI on their own computer. Open-source Python agent framework that runs fully offline.",
+      "hot_score": 37.8894,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-12T09:51:46.660370+00:00",
+      "last_seen_at": "2026-12-12T09:51:54.272410+00:00",
+      "metrics": {
+        "stars_total": 10114,
+        "stars_in_window": 24,
+        "forks": 1779,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_40c794d129c76d7c": {
+      "id": "it_40c794d129c76d7c",
+      "source": "rss",
+      "title": "datasette-auth-atproto 0.1",
+      "url": "https://simonwillison.net/2026/Dec/12/datasette-auth-atproto",
+      "summary": "Release: datasette-auth-atproto 0.1\nA new authentication plugin for Datasette, and the subject of today's advent video . It lets you sign in to any Datasette instance using a Bluesky account or other compatible AT Protocol identifier.\nThe experience feels a lot like OpenAI, even to the point of using a URL-like identifier (my Bluesky/AT Protocol handle is simonwillison.net ) as the identity to kick off the sign in process.\nMy favorite thing about sign in with Bluesky/AT Protocol though is that there's no setup required . If you want to do OAuth with a provider like GitHub or Google you have to go configure your integration in their labyrinthine dashboards first. With AT Protocol you can just install the Datasette plugin and you're done.\n\n\nTags: bluesky , datasette , openai",
+      "hot_score": 37.8748,
+      "topic_id": "tp_94c9f9ca1a6a",
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-12T23:35:39+00:00",
+      "last_seen_at": "2026-12-13T07:40:43.050665+00:00",
+      "metrics": {
+        "rank_score": 0.5
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_534a152f98bc5a76": {
+      "id": "it_534a152f98bc5a76",
+      "source": "rss",
+      "title": "Google may have paused its work with data labeling startup Mercor",
+      "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor",
+      "summary": "The news is ostensibly unrelated to accusations about Mercor's business in China.",
+      "hot_score": 36.489,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-12T20:50:56+00:00",
+      "last_seen_at": "2026-12-13T07:40:43.055234+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_1221b6ac423178de": {
+      "id": "it_1221b6ac423178de",
+      "source": "rss",
+      "title": "Researchers derailed AI cyberattacks with video games",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
+      "summary": "Security firm Tracebit demonstrated that, in some cases, video games could distract AI agents tasked with executing cyberattacks. In an experimental setting, researchers asked several agents to perform a security assessment of a vulnerable AWS environment. But the researchers left roadblocks in their way, in the form of games modeled on Tetris, Space Invaders, Breakout, Pong, NetHack, and Frogger. They found that some agents could be easily distracted and, in the case of Qwen 3.8 Max, which spent 104 of its 120 minutes playing NetHack, could be made to forget its task completely.\nWhile some of the more advanced models seemed able to quickly …\nRead the full story at The Verge.",
+      "hot_score": 35.714,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-12T19:13:02+00:00",
+      "last_seen_at": "2026-12-13T07:40:43.051878+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_77fc56c4ac3c2f61": {
+      "id": "it_77fc56c4ac3c2f61",
+      "source": "rss",
+      "title": "Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers",
+      "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers",
+      "summary": "Former OpenAI and Anthropic safety employees are pushing for legislation to slow frontier AI development, citing concerns that competitive pressures inside the labs have undermined efforts to ensure AI safety.",
+      "hot_score": 35.1583,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-12T18:00:00+00:00",
+      "last_seen_at": "2026-12-13T07:40:43.055926+00:00",
+      "metrics": {
+        "rank_score": 0.6667
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_ee664cb86545b692": {
+      "id": "it_ee664cb86545b692",
+      "source": "rss",
+      "title": "OpenAI reportedly sees major revenue slowdown",
+      "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown",
+      "summary": "OpenAI reportedly missed most of its revenue targets in November.",
+      "hot_score": 34.9201,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-12T17:27:55+00:00",
+      "last_seen_at": "2026-12-13T07:40:43.056705+00:00",
+      "metrics": {
+        "rank_score": 0.3333
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_be3cd8a1227feda5": {
+      "id": "it_be3cd8a1227feda5",
+      "source": "rss",
+      "title": "OpenAI’s new water and power numbers are missing the big picture",
+      "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
+      "summary": "OpenAI is measuring its environmental impact in sesame seeds and seconds of TV watched, not the toll data centers actually take in communities.\nIn a new technical report and blog post published this week, OpenAI revealed that a single ChatGPT query uses a median 0.33 watt-hours of energy - or roughly 15 seconds of television - and 0.002 milliliters of water, a drop the size of a sesame seed.\nBut buried in the disclosures is a crucial caveat: OpenAI is measuring individual queries, not the massive data centers running them - and certainly not the impact on the communities living in their shadows.\n\"It measures queries, not communities.\"\nGi …\nRead the full story at The Verge.",
+      "hot_score": 34.8982,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-12T17:24:57+00:00",
+      "last_seen_at": "2026-12-13T07:40:43.052949+00:00",
+      "metrics": {
+        "rank_score": 0.6667
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_c4d283eb67132a0e": {
+      "id": "it_c4d283eb67132a0e",
+      "source": "rss",
+      "title": "AI fan films have none of their low-budget predecessors’ human charm",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman",
+      "summary": "Most of this year's bigger AI \"films\" like Odysseus: The Fall have just been pale imitations of studio blockbusters. They've been sloppy, but you could see how their creators were trying to mimic the look and feel of professionally produced, prestige features. But one of the latest series of AI productions to hit the internet appears instead to be inspired by the kinds of low-budget, fan-made projects that used to go viral every few months. But these newer AI videos lack the heart and homespun ingenuity that can make amateur tributes enjoyable to watch.\nA few weeks back, 23-year-old Sujal Jaiswar began posting a series of AI-generated video …\nRead the full story at The Verge.",
+      "hot_score": 32.6777,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-12T12:00:00+00:00",
+      "last_seen_at": "2026-12-13T07:40:43.054094+00:00",
+      "metrics": {
+        "rank_score": 0.3333
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_0af4d77701eb2256": {
+      "id": "it_0af4d77701eb2256",
+      "source": "github_trending",
+      "title": "PathOfBuildingCommunity/PathOfBuilding-PoE2",
+      "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2",
+      "summary": "",
+      "hot_score": 30.3894,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-12T09:51:46.660388+00:00",
+      "last_seen_at": "2026-12-13T07:40:43.060915+00:00",
+      "metrics": {
+        "stars_total": 2222,
+        "stars_in_window": 108,
+        "forks": 852,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Lua"
+    },
+    "it_33d484ef1bd7eb71": {
+      "id": "it_33d484ef1bd7eb71",
+      "source": "github_trending",
+      "title": "forcedotcom/sf-skills",
+      "url": "https://github.com/forcedotcom/sf-skills",
+      "summary": "Salesforce's curated collection of agent skills for building applications. Optimized for Agentforce Vibes, compatible with all AI tools.",
+      "hot_score": 28.0637,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-11T09:21:24.061277+00:00",
+      "last_seen_at": "2026-12-12T09:51:54.271059+00:00",
+      "metrics": {
+        "stars_total": 1570,
+        "stars_in_window": 213,
+        "forks": 583,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Python"
+    }
+  },
+  "meta": {
+    "mode": "hybrid",
+    "day": "2026-12-13",
+    "generated_at": "2026-12-13T07:41:14.335230+00:00",
+    "window": {
+      "since": "2026-12-12T07:40:35.544972+00:00",
+      "until": "2026-12-13T07:40:43.198876+00:00",
+      "hours": 24.0,
+      "since_local": "2026-12-12T15:40+08:00",
+      "until_local": "2026-12-13T15:40+08:00",
+      "tz": "Asia/Shanghai"
+    },
+    "analysis": {
+      "items": 30,
+      "scored": 30,
+      "topics": 1,
+      "new_entity_mention_rows": 33,
+      "state_items": 12
+    },
+    "llm": {
+      "degraded": false,
+      "degraded_reason": "",
+      "calls": 1
+    },
+    "collect": {
+      "ok_sources": 6,
+      "failed_sources": 1,
+      "skipped": 0,
+      "total_items": 83
+    },
+    "verify": {
+      "verified": 0,
+      "unverifiable": 2,
+      "deferred": 16,
+      "failed": 0,
+      "llm_calls": 0
+    },
+    "predictions": {
+      "total": 308,
+      "verified": 36,
+      "pending": 216,
+      "unverifiable": 56,
+      "hit_rate": 0.08333333333333333,
+      "weighted_score": 0.08333333333333333,
+      "brier": 0.3361805555555556
+    },
+    "prediction_generation": {
+      "mode": "hybrid",
+      "generated": 5,
+      "inserted": 5,
+      "dropped": [],
+      "llm_calls": 1,
+      "candidate_pool": 20,
+      "degraded": false,
+      "degraded_reason": ""
+    },
+    "brief": {
+      "max_items_per_section": 10,
+      "velocity_board_enabled": true,
+      "velocity_board_top_n": 5
+    },
+    "signals": {
+      "entities": 1378,
+      "points": 2521,
+      "with_velocity": 157,
+      "insufficient": 112,
+      "cold_start": 1109,
+      "min_window_hours": 6.0
+    },
+    "enhance_total": 21,
+    "enhanced": 21,
+    "enhance_skipped_count": 0,
+    "enhance_cache_hit": 6,
+    "enhance_cost_cny": 0.007314
+  }
+}
