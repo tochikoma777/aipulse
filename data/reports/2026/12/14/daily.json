@@ -1,0 +1,955 @@
+{
+  "date": "2026-12-14",
+  "headline": "AI 生成内容正以每 15 天一个公共互联网的速度膨胀，而年轻观众已经开始用脚投票——供给爆炸与注意力萎缩同时发生。",
+  "headline_item_id": "it_d80592ee5eb63a91",
+  "overview_bullets": [
+    {
+      "icon": "📉",
+      "topic": "供需错位",
+      "text": "一边是「AI 每 15 天写出一个公共互联网」的产能叙事，一边是年轻观众对 AI 内容失去兴趣，内容通胀正在稀释注意力价值。"
+    },
+    {
+      "icon": "🔐",
+      "topic": "智能体安全",
+      "text": "Cloudflare 推出多阶段安全审计技能、Shannon 做自动化渗透测试，同时「AI Hulud」恶意活动正在实际攻击 AI 智能体——攻防开始围绕 agent 本身展开。"
+    },
+    {
+      "icon": "🤖",
+      "topic": "机器人智能体",
+      "text": "今日论文密集指向机器人：Lento 用极简接口做实时通用机器人智能体、Echo-RoboWorld 用世界模型造数据、Robota-RSI 让编码智能体自改 harness，机器人栈正在被 agent 范式重写。"
+    },
+    {
+      "icon": "🛠️",
+      "topic": "上下文瘦身",
+      "text": "context-mode、llmfit、ponytail 等工具的共同主题是给智能体「减负」：把工具输出挤出上下文、按硬件选模型、让 agent 少写代码，工程优化已从模型转向管线。"
+    },
+    {
+      "icon": "📄",
+      "topic": "开源模型追赶",
+      "text": "Qwen-Image-2.1 主打通用开源图像生成、LingSante-3.1-flash 以 560B MoE 切医疗，开源阵营继续在垂直与通用两条线上逼近闭源。"
+    }
+  ],
+  "executive_summary": "今天真正的主线不是又出了几个模型，而是智能体从「能跑」进入「要审计、要减负、要实时」的工程化阶段，而内容侧的产能过剩已先于需求见顶。",
+  "editor_note": {
+    "core": "今天最该记住的是「AI Hulud」这类针对 AI 智能体的活跃恶意活动：当 agent 开始拥有工具调用、文件读写与网络权限，它就从生产力变成攻击面，安全审计技能（Cloudflare）与自动化渗透（Shannon）同日上榜不是巧合，而是市场对风险的即时定价。",
+    "cross_signal": "论文侧在拼命让机器人智能体实时化、可迁移（Lento、Robota-RSI），工程侧在给 agent 压缩上下文、限制工具输出（context-mode），安全侧在给它做审计——三条线共同说明智能体已从 demo 走进需要运维与防护的生产环境。",
+    "counterintuitive": "「AI 每 15 天写出一个公共互联网」被当作里程碑传播，但同一天 HN 上更高赞的是年轻观众对 AI 内容失去兴趣——产能越强、边际注意力越便宜，真正稀缺的不是生成能力而是可信度与筛选能力。",
+    "risk": "最值得警惕的盲点是：大量团队在给智能体开放工具与网络权限时，安全投入仍停留在「事后扫描」，而针对 agent 的攻击已经在真实发生；同时上下文压缩类工具若处理不当，可能把审计线索一并挤掉。"
+  },
+  "contradictions": [
+    "「AI 内容产能爆炸（每 15 天一个公共互联网）」与「年轻观众对 AI 生成内容失去兴趣」并存：供给端狂飙，需求端却在退潮。",
+    "开源工具一边强调隐私保护与零遥测（context-mode、Hentai-Park），一边智能体攻击活动正在利用这些开放能力扩散，隐私与安全并非同一件事。"
+  ],
+  "underrated": [
+    "SiliconCoder: Learning to Code Professionally across the Semiconductor Design Flow",
+    "CoWISE: Jointly Training LLM Agents and World Models to Express and Use World Information",
+    "ResiSight: Adapting Decoders to Visual Token Compression via On-Policy Self-Distillation",
+    "From My Robot to Yours: Turning Local Experience into Transferable Robot Skills",
+    "Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners",
+    "libredesk：单二进制自托管客服台",
+    "Kronos: A Foundation Model for the Language of Financial Markets"
+  ],
+  "sections": [
+    {
+      "name": "开源项目",
+      "summary": "GitHub 热榜被智能体周边工具占据：安全审计、上下文压缩、硬件选型、极简编码哲学，外加一个高热的成人内容聚合客户端。",
+      "item_ids": [
+        "it_77f9ddd43bbeeb71",
+        "it_42565b5232096036",
+        "it_e656342159212ffa",
+        "it_a5dad387b388be2f",
+        "it_59958c8085efe8d1",
+        "it_0e97d5fedd2edd47",
+        "it_95306e9ffa2aad78",
+        "it_232c6a0b1d6947a0",
+        "it_17fad6e5cdf85416",
+        "it_d3dba292c159325a",
+        "it_d5cf2c0bf978bec0"
+      ]
+    },
+    {
+      "name": "论文与研究",
+      "summary": "机器人智能体与世界模型是绝对重心，辅以医疗 MoE、开源图像生成、视频扩散加速与半导体代码模型等垂直突破。",
+      "item_ids": [
+        "it_e2109491df5e3299",
+        "it_b5c801cfd85bab96",
+        "it_aeefc6d0a5af502a",
+        "it_2ead14eb3eedd081",
+        "it_12c6b95e72ace348",
+        "it_3866bf53ed4c03ce",
+        "it_86ca639b5cea1ac8",
+        "it_d641a75524ae5922",
+        "it_6eaa73cb2b72fe47",
+        "it_c8b44e46f211df52",
+        "it_c5cfdb303c62d560",
+        "it_cb3b3c30ee9c75f6",
+        "it_ac2b9b3edbbd895a",
+        "it_c59ff83b67cba0c3",
+        "it_e82d52ef77bc26e2"
+      ]
+    },
+    {
+      "name": "社区舆论",
+      "summary": "HN 上两条高赞讨论构成一组对照：AI 内容产能爆炸与年轻观众流失，另有开发者离开 Canonical 赴纳米比亚做开源的个人叙事。",
+      "item_ids": [
+        "it_aa1b61e8b5e62ce3",
+        "it_d80592ee5eb63a91",
+        "it_2468dc43ad8e5750",
+        "it_9509cdd83ffcbd8a"
+      ]
+    },
+    {
+      "name": "产业与新闻",
+      "summary": "今日没有大厂发布，产业信号主要体现在安全事件与开源生态的人才流动上。",
+      "item_ids": []
+    }
+  ],
+  "comments": [
+    {
+      "item_id": "it_77f9ddd43bbeeb71",
+      "one_liner": "Cloudflare 开源的 coding-agent 技能，用于执行多阶段安全审计并产出可独立验证的机器可读结果",
+      "why": "由 Cloudflare 出面把安全审计做成 agent 可调用的技能，且要求结论可机器校验，审计从人工报告变成可流水线复跑的环节。",
+      "stance": "安全审计交给 agent 的前提是结论可验证，这个约束比技能本身更有价值。"
+    },
+    {
+      "item_id": "it_42565b5232096036",
+      "one_liner": "ponytail：一个让 AI agent 以「最懒的资深开发者」思路写代码、尽量少写代码的提示工具",
+      "why": "用「最懒的资深工程师」约束 agent 的产出量，直接压代码增量和维护面，把评价标准从写得多转向删得对。",
+      "stance": "这是对 agent 过度生成的一次必要纠偏，少写代码比多写更该被奖励。"
+    },
+    {
+      "item_id": "it_e656342159212ffa",
+      "one_liner": "一个命令行工具，可从数百个模型与提供商中筛出能在本机硬件上运行的模型",
+      "why": "把「哪个模型能跑在我的机器上」从查文档、试错变成一条命令，直接压缩了本地部署的选型成本，受益的是没有 GPU 预算做实验的独立开发者和小团队。",
+      "stance": "硬件适配查询被工具化，模型生态的竞争重心从参数规模转向「能不能落地跑起来」。"
+    },
+    {
+      "item_id": "it_a5dad387b388be2f",
+      "one_liner": "面向 Web 应用与 API 的 AI 渗透测试工具，通过分析源码定位攻击面并实际执行漏洞利用",
+      "why": "把渗透测试从人工排期变成读源码、找攻击面、真打漏洞的自动流程，让安全验证前移到提交代码阶段，代价是攻击能力也被同样低成本地交付出去。",
+      "stance": "自动渗透是净收益，但必须默认只跑在自有代码和授权环境里，否则就是给攻击者发工具。"
+    },
+    {
+      "item_id": "it_59958c8085efe8d1",
+      "one_liner": "context-mode 是一个免费本地插件，把工具输出挡在编码 agent 的上下文窗口之外，用沙箱与 SQLite FTS5 检索，支持 Claude Code、Codex、Gemini CLI 等十余种 agent，零遥测",
+      "why": "把工具输出挪出上下文窗口、改用本地 SQLite 全文检索按需取回，直接削减 token 成本与长会话失忆，且一次适配十余种编码代理。",
+      "stance": "上下文管理该由外部基础设施承担，而不是让每个代理各自硬塞 prompt。"
+    },
+    {
+      "item_id": "it_0e97d5fedd2edd47",
+      "one_liner": "以单个二进制文件自托管的开源客服工单系统，定位为 Intercom、Zendesk、Chatwoot 的轻量替代",
+      "why": "单二进制自托管的客服台把 Intercom、Zendesk 这类按坐席计费的 SaaS 变成一次部署，中小团队的数据留存和边际成本结构被直接改写。",
+      "stance": "客服 SaaS 的护城河正在被自托管方案从底部掏空，剩下的只有集成生态和迁移惰性。"
+    },
+    {
+      "item_id": "it_95306e9ffa2aad78",
+      "one_liner": "NousResearch 推出的 hermes-agent，定位为随用户一同成长的 agent",
+      "why": "以“随你成长”为卖点的代理框架，实质是把记忆与技能积累做成可迁移资产，绑定用户而非单次任务。",
+      "stance": "口号大于信息量，没有基准与架构细节前，这只是又一个代理壳。"
+    },
+    {
+      "item_id": "it_232c6a0b1d6947a0",
+      "one_liner": "开源实时全球情报仪表盘，附带 REST API 与 MCP server，覆盖地缘政治、冲突、航运要道、市场与国家风险",
+      "why": "把地缘冲突、航道咽喉与市场风险整合成带 MCP 接口的实时面板，使情报类数据从付费终端流向可被 agent 直接调用的开放源。",
+      "stance": "情报民主化伴随误读风险，但把 MCP 作为出口意味着它瞄准的是 agent 数据供应链而非人类读者。"
+    },
+    {
+      "item_id": "it_17fad6e5cdf85416",
+      "one_liner": "通过用户名和邮箱在社交网络中检索账号的 OSINT 工具",
+      "why": "按用户名和邮箱跨社交平台反查账号，把分散的公开信息聚合成一个人的画像，调查与威胁情报的效率提升，同时让普通人的账号关联变得可被批量挖掘。",
+      "stance": "OSINT 工具本身中性，但这类聚合能力应当默认假定被滥用，使用者需自证合法性。"
+    },
+    {
+      "item_id": "it_d3dba292c159325a",
+      "one_liner": "Kronos：面向金融市场语言的基础模型",
+      "why": "把金融行情当作一种语言来预训练基础模型，意味着时序预测开始复用 LLM 的规模化路径，量化研究的起点从特征工程转向基座微调。",
+      "stance": "方向有价值，但金融序列的低信噪比会让「基础模型」很容易变成过拟合的漂亮回测。"
+    },
+    {
+      "item_id": "it_e2109491df5e3299",
+      "one_liner": "LingSante-3.1-flash：总参数 560B、每 token 激活 25B 的开源 MoE 模型，侧重医疗推理与专业判断",
+      "why": "560B 总参、25B 激活的开放权重医疗 MoE，把接近前沿的医学推理能力从闭源 API 拉到可私有部署，医院和合规敏感场景第一次能自己托管模型。",
+      "stance": "开放权重进医疗是正确方向，但「保留通用能力」的宣称需要独立临床评测来兑现，不能靠论文自证。"
+    },
+    {
+      "item_id": "it_b5c801cfd85bab96",
+      "one_liner": "Lento 1.0：通过最小完备接口让机器人操作智能体实现实时控制",
+      "why": "用紧凑开源 VLM 加最小完备接口替代远程 API 和冗长思维链，把机器人代理的延迟从秒级压到实时控制可接受的范围，实时性不再是闭源大模型的专属。",
+      "stance": "机器人代理的瓶颈是延迟不是智商，砍掉 CoT 换实时是正确的取舍。"
+    },
+    {
+      "item_id": "it_aeefc6d0a5af502a",
+      "one_liner": "Echo-RoboWorld：将动作条件视频世界模型适配到头戴相机视角的机器人数据平台",
+      "why": "动作条件视频世界模型被改造成数据平台，把「有视频但没动作标注」的素材转成可训练数据，缓解了机器人学习最贵的瓶颈——带动作标签的真实轨迹。",
+      "stance": "合成数据平台是当下机器人规模化的现实解，但要警惕世界模型的物理偏差被当成真值喂进策略。"
+    },
+    {
+      "item_id": "it_2ead14eb3eedd081",
+      "one_liner": "研究用编码智能体把开发者的本地调试经验提炼为可迁移到新机器人本体的技能",
+      "why": "让编码代理把开发者调试经验蒸馏成可迁移的技能而非重训权重，换本体、换相机时不必从零采数据，迁移成本从训练转移到提示与代码层。",
+      "stance": "把经验存成代码而不是权重，是比再训练更务实的路线，但可迁移性的上限仍待验证。"
+    },
+    {
+      "item_id": "it_12c6b95e72ace348",
+      "one_liner": "提出 CollaParte 基准，评测机器人在协作伙伴节奏与示范不一致时的策略表现",
+      "why": "引入合作方节奏偏移的基准，暴露出示范学习策略在人机协作中一换节拍就失效的问题，把「与人配合」从演示场景变成可测量的鲁棒性指标。",
+      "stance": "这类基准比再刷一个成功率数字有用得多，协作机器人该按节奏鲁棒性而不是任务完成率排名。"
+    },
+    {
+      "item_id": "it_3866bf53ed4c03ce",
+      "one_liner": "SuperArt 提出一种基于一致 superquadrics 的铰接物体分解方法，可同时建模几何与运动",
+      "why": "把超二次曲面从逐实例优化推进到前馈一次性分解，关节物体的几何与运动建模从「每个物体单独拟合」变成可批量推理，机器人抓取与仿真资产管线能直接受益。",
+      "stance": "前馈化是这类表示真正落地的分水岭，逐实例优化路线会被挤压成离线标注工具。"
+    },
+    {
+      "item_id": "it_86ca639b5cea1ac8",
+      "one_liner": "CoWISE 联合训练 LLM agent 与世界模型，让世界模型表达并供 agent 使用世界信息",
+      "why": "让世界模型不再复现真实下一帧、而是只保留对决策有用的信息，等于把模型容量从像素细节转移到动作因果上，智能体的规划信号会更干净。",
+      "stance": "联合训练而非事后拼接是正确方向，追求精确重建的世界模型在智能体场景里是浪费。"
+    },
+    {
+      "item_id": "it_d641a75524ae5922",
+      "one_liner": "WaveRL 用强化学习把专用 TTS 的表达能力蒸馏进大型音频语言模型",
+      "why": "用强化学习把专用 TTS 的表现力蒸馏进音频大模型，绕开了逐帧监督对韵律的压制，语音助手的情感表达差距从架构问题降级为训练问题。",
+      "stance": "蒸馏加 RL 比继续堆数据更划算，但表现力提升若不可控，会先撞上滥用与拟人化争议。"
+    },
+    {
+      "item_id": "it_6eaa73cb2b72fe47",
+      "one_liner": "Qwen-Image-2.1 是一个通用、快速且能力较强的开源图像生成基础模型",
+      "why": "开源侧长期缺一个通用而非垂直专精的图像基座，闭源管线又黑又重，这一条把「通用+快+开放权重」当作竞争位，下游微调生态的起点会被重新分配。",
+      "stance": "开放通用基座的价值不在榜单分数，而在让中小团队不必从零训练；先看权重与许可是否真开放。"
+    },
+    {
+      "item_id": "it_c8b44e46f211df52",
+      "one_liner": "Robota-RSI 面向 robot-use agent，统一 harness 的预训练、整合与后训练流程",
+      "why": "在权重冻结的前提下让编码智能体反复改写工具与指令并跨任务沉淀共享策略，等于把「自我改进」从模型层挪到脚手架层，能力增长不再依赖重新训练。",
+      "stance": "脚手架层的递归自我改进比再训一版模型更现实，但也意味着能力来源更难审计、更难复现。"
+    },
+    {
+      "item_id": "it_aa1b61e8b5e62ce3",
+      "one_liner": "一则讨论称年轻观众对 AI 生成内容的兴趣正在下降",
+      "why": "年轻受众对 AI 生成内容的兴趣下滑，直接冲击以量为王的生成内容分发逻辑，平台靠 AI 填充时长与供给的策略会先在这批用户身上失效。",
+      "stance": "这是对「生成即增长」叙事的实证反驳，内容供给过剩的代价由平台而非模型厂商承担。"
+    },
+    {
+      "item_id": "it_d80592ee5eb63a91",
+      "one_liner": "一则观点称 AI 每 15 天生成的文本量相当于整个公开互联网",
+      "why": "合成文本产出速度已超过人类消费与索引能力，训练数据与公开语料的边界被彻底打乱，检索与数据授权体系面临的是供给结构变化而非增量。",
+      "stance": "把产出量当成绩是错位的，真正的瓶颈已从生成转向筛选、验证与版权归属。"
+    },
+    {
+      "item_id": "it_2468dc43ad8e5750",
+      "one_liner": "一位开发者宣布离开 Canonical，计划在纳米比亚支持开源软件",
+      "why": "资深开源维护者从大厂转向非洲本地生态，说明开源贡献的地理与组织重心在扩散，也暴露出发行版与上游社区之间的人才依附关系。",
+      "stance": "个人选择背后是开源治理资源分配不均，本地化生态需要的是长期投入而非一次性声援。"
+    },
+    {
+      "item_id": "it_9509cdd83ffcbd8a",
+      "one_liner": "名为 AI Hulud 的恶意活动正在传播，目标是 AI agent",
+      "why": "攻击面从人类用户转向具备工具调用与自主执行能力的智能体，一次投毒即可沿代理链路横向扩散，权限设计与工具白名单从最佳实践变成必需项。",
+      "stance": "给智能体开放写权限却不做供应链校验，是在把提示注入升级成可自动传播的感染链。"
+    }
+  ],
+  "stats": {},
+  "items": {
+    "it_aa1b61e8b5e62ce3": {
+      "id": "it_aa1b61e8b5e62ce3",
+      "source": "hackernews",
+      "title": "Young viewers are losing interest in AI-made content",
+      "url": "https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content",
+      "summary": "",
+      "hot_score": 87.4735,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-14T01:37:28+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.874155+00:00",
+      "metrics": {
+        "points": 458,
+        "num_comments": 535
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_d5cf2c0bf978bec0": {
+      "id": "it_d5cf2c0bf978bec0",
+      "source": "github_trending",
+      "title": "twobirdsfly/Hentai-Park",
+      "url": "https://github.com/twobirdsfly/Hentai-Park",
+      "summary": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
+      "hot_score": 83.7985,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-13T07:40:36.626179+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.889566+00:00",
+      "metrics": {
+        "stars_total": 13198,
+        "stars_in_window": 1646,
+        "forks": 1692,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "TypeScript"
+    },
+    "it_77f9ddd43bbeeb71": {
+      "id": "it_77f9ddd43bbeeb71",
+      "source": "github_trending",
+      "title": "cloudflare/security-audit-skill",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "summary": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
+      "hot_score": 77.1429,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-21T03:11:29.651293+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.888927+00:00",
+      "metrics": {
+        "stars_total": 87303,
+        "stars_in_window": 2979,
+        "forks": 6421,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "JavaScript"
+    },
+    "it_d80592ee5eb63a91": {
+      "id": "it_d80592ee5eb63a91",
+      "source": "hackernews",
+      "title": "AI is writing the equivalent of the public internet every 15 days",
+      "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+      "summary": "",
+      "hot_score": 72.9549,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-13T19:06:06+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.877183+00:00",
+      "metrics": {
+        "points": 406,
+        "num_comments": 259
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_42565b5232096036": {
+      "id": "it_42565b5232096036",
+      "source": "github_trending",
+      "title": "DietrichGebert/ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "summary": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+      "hot_score": 70.1948,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-21T03:11:29.651306+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.887960+00:00",
+      "metrics": {
+        "stars_total": 212553,
+        "stars_in_window": 2079,
+        "forks": 12837,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "JavaScript"
+    },
+    "it_e2109491df5e3299": {
+      "id": "it_e2109491df5e3299",
+      "source": "hf_papers",
+      "title": "LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence",
+      "url": "arxiv:2612.16318",
+      "summary": "We introduce LingSante-3.1-flash, an open-weight mixture-of-experts model with 560B total parameters and 25B activated parameters per token, designed to strengthen medical reasoning and professional judgment while retaining general capabilities. We target healthcare workflows in which models must interpret evolving evidence, decide what to query, and act in the environment to deliver results. To support this setting, we use a multi-stage pipeline that progressively moves from knowledge acquisition to clinical decision execution: (1) pretraining on mixed medical and general corpora for a broad knowledge foundation, including a curated 2.4T-token medical corpus, (2) midtraining connects clinical evidence, diagnostic reasoning, and agent interaction through diagnostic paths, case reports, and tool-use trajectories, and (3) post-training turns medical reasoning, behavior alignment, and long-horizon interaction into verifiable tasks. LingSante-3.1-flash thus learns evidence-grounded judgment and state-dependent action rather than isolated capabilities. We then integrate capabilities from specialized reinforcement learning into a single model using multi-teacher on-policy distillation (MOPD), addressing both imbalances across tasks and conflicts in teacher supervision, and introduce exploratory MOPD (E-MOPD) to preserve valid student solutions that differ from teacher-preferred formulations. Across extensive evaluations, LingSante-3.1-flash shows strong performance on complex reasoning and agentic tasks in both medical and general domains. Model weights are available at https://huggingface.co/inclusionAI/LingSante-3.1-flash.",
+      "hot_score": 69.6401,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-09T19:00:00+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.949680+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 71
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_b5c801cfd85bab96": {
+      "id": "it_b5c801cfd85bab96",
+      "source": "hf_papers",
+      "title": "Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces",
+      "url": "arxiv:2612.18627",
+      "summary": "Robot-use agents (RUAs) built on large proprietary vision-language models (VLMs) generalize beyond specialist visuomotor policies, yet remain too slow for real-time control due to remote APIs, verbose chain-of-thought (CoT) code, and growing visual histories. Compact open-weight VLMs run far faster but lag sharply on manipulation, while direct training over unconstrained coding obscures what drives generalist control. We study the action-and-feedback layer between a VLM and robot hardware, termed the Agent-Robot Interface (ARI), and uncover a bias-variance trade-off. Missing primitives or closed-loop feedback cause approximation bias, whereas redundant APIs and unconstrained coding inflate finite-data learning variance. Balancing both reveals an inverted-U effect of ARIs favoring a Minimal-Complete ARI (Min ARI) regime near expressivity saturation. Within this regime, manipulation reduces to core primitives governed by semantic-spatial grounding, 3D relative motion, and closed-loop self-correction, enabling zero-shot transfer to unseen benchmarks and physical robots. Guided by these findings, we introduce Lento 1.0, an open-weight RUA built on Qwen3.8-27B at a concrete Min ARI via pure-simulation closed-loop SFT on 6.6k trajectories without RL or real-robot data. Lento internalizes all three capabilities without explicit CoT over compact structured inputs and outputs. At runtime, RUAInfer combines cloud and cloud-edge acceleration to cut turn-to-turn latency. Across eight simulation benchmarks spanning four seen and six unseen splits, six general multimodal benchmarks, and three physical robots covering cluttered manipulation, disturbance recovery, and unseen tasks such as Sudoku, Lento outperforms open-weight RUAs and approaches GPT-6 Astra while preserving general knowledge, achieving 0.89s network-excluded real-world end-to-end latency, over 10x faster than GPT-6 Astra.",
+      "hot_score": 68.5778,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-10T19:00:00+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.950565+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 45
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_aeefc6d0a5af502a": {
+      "id": "it_aeefc6d0a5af502a",
+      "source": "hf_papers",
+      "title": "Action-Conditioned Video World Model as a Generalist Robotic Data Platform",
+      "url": "arxiv:2612.18985",
+      "summary": "A realistic robot video does not tell a learner which actions were commanded or whether task success was verified. We build Echo-RoboWorld, a robotic data platform that adapts an action-conditioned video world model to head-camera views and projects synchronized end-effector targets into each view to guide both arms. Each audited H-pack pairs the complete generated clip with its original commanded actions and source provenance, without assigning a task success label. On shared WorldArena scenes, Echo-RoboWorld achieves higher aesthetic quality (AQ) and lower FID and FVD than open baselines conditioned on text and an initial frame. In ERWBench's motion-focused evaluation, it outperforms DreamDojo with an Overall score of 75.32 versus 58.79. To probe action following, we hold or reverse the commanded trajectory and generate counterfactual futures from the same initial frame. During continued world-action pretraining at a fixed update count, expanding Mixture-H from 10k to 982k distinct windows monotonically reduces held-out action loss from 0.02561 to 0.00781. In a RoboTwin fine-tuning pilot, replacing 20% of simulator head views raises clean Elo by +52 over simulator-only training, whereas larger quotas hurt clean performance despite gains under randomization. Together, these results point to a single world model as a data platform for both pretraining and task fine-tuning.",
+      "hot_score": 67.1492,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-10T19:00:00+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.906956+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 24
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_2ead14eb3eedd081": {
+      "id": "it_2ead14eb3eedd081",
+      "source": "hf_papers",
+      "title": "From My Robot to Yours: Turning Local Experience into Transferable Robot Skills",
+      "url": "arxiv:2612.17072",
+      "summary": "Robot developers accumulate valuable experience when implementing and debugging tasks. To transfer this experience to a new embodiment, camera, or scene, learning-based approaches typically require new data and retraining of model weights. Instead, we investigate whether coding agents can distill this experience into explicit task skills, which another agent can adapt to a different robot without new data or retraining. To validate this possibility, we introduce OpenSauce, a framework and sharing platform that separates platform-agnostic task skills from platform-bound environment MCPs (interfaces that tell the agent how to operate each platform). We evaluate OpenSauce on sim-to-sim, sim-to-real, and real-to-real transfer across eight simulation platforms and two real robot embodiments. Relative to developing from scratch, skills reduce adaptation time by 33.5-46.5% and token use by 29.8-47.7%, and raise mean test success from 41.1% to 93.3% in sim-to-sim, from 30.0% to 89.4% in sim-to-real, and from 30.0% to 94.4% in real-to-real transfer. Compared with representative vision-language-action and world action models, OpenSauce transfers better across platforms (100% vs. at most 61.3% mean success) and generalizes better under scene perturbations (83.3% vs. at most 70.7%), without demonstrations or GPU training and at over 100x lower adaptation cost (0.88 vs. 192). Moreover, a low-cost open-weight model can adapt a distilled skill at 73.9% lower cost while largely maintaining test success. We also observe that choices familiar from model training, such as when to stop, joint learning across tasks, and example order, affect cost and transfer in distillation. These results suggest that explicit skills are a promising complement to model weights. We release OpenSauce as an open-source robot skill platform and encourage the community to explore this shift from weights to skills.",
+      "hot_score": 66.4349,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-10T19:00:00+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.951486+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 40
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_2468dc43ad8e5750": {
+      "id": "it_2468dc43ad8e5750",
+      "source": "hackernews",
+      "title": "I’m leaving Canonical and planning to support open source software in Namibia",
+      "url": "https://vurt.org/articles/leaving-canonical",
+      "summary": "",
+      "hot_score": 63.8546,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-13T23:31:19+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.878838+00:00",
+      "metrics": {
+        "points": 321,
+        "num_comments": 74
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_12c6b95e72ace348": {
+      "id": "it_12c6b95e72ace348",
+      "source": "hf_papers",
+      "title": "Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners",
+      "url": "arxiv:2612.17541",
+      "summary": "A robot arm that works with an uncontrolled partner, such as another robot or a person, must keep pace with that partner. We ask whether a policy learned from demonstrations can keep pace with a partner whose timing differs from that of its demonstrations. To find out, we introduce CollaParte, a benchmark built from bimanual demonstrations in which the two arms no longer share one policy. The learned policy controls only the left arm, and the right arm moves on its own as the partner. The partner keeps its role and trajectory but changes its timing by pausing or by moving slower or faster. We find that the success rates of current policies drop sharply under these changes. When the partner takes a long pause at a point where the left arm must wait for it, as in a handover, the success rate of π_{0.5} falls from 46% to 10%. Yet the same policy recovers its full 46% success if held still until the partner is ready. The policies know what to do, but not when. They follow the timing of their demonstrations rather than their partner's. We trace this to action leakage in action chunking. While a policy waits, the chunk of actions it learns to predict already contains the departure that follows the wait, so it learns to guess when to move on instead of waiting for its partner. We propose Fermata, three simple remedies that prevent early departures: they replace the leaked departure with the held waiting pose, mask it from the loss, or hold the left arm with a learned wait detector. Each remedy more than doubles the success rate of π_{0.5} under long pauses, from 10% to between 27% and 34%. On a physical bimanual robot, replacing this departure with the held waiting pose raises success under an 8 s pause from 22% to 50%.",
+      "hot_score": 63.2115,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-09T19:00:00+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.952390+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 32
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_e656342159212ffa": {
+      "id": "it_e656342159212ffa",
+      "source": "github_trending",
+      "title": "AlexsJones/llmfit",
+      "url": "https://github.com/AlexsJones/llmfit",
+      "summary": "Hundreds of models & providers. One command to find what runs on your hardware.",
+      "hot_score": 61.3636,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-14T08:07:24.131976+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.891677+00:00",
+      "metrics": {
+        "stars_total": 40416,
+        "stars_in_window": 202,
+        "forks": 2801,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Rust"
+    },
+    "it_3866bf53ed4c03ce": {
+      "id": "it_3866bf53ed4c03ce",
+      "source": "hf_papers",
+      "title": "SuperArt: Articulated Object Decomposition with Consistent Superquadrics",
+      "url": "arxiv:2612.10413",
+      "summary": "Superquadric decomposition provides compact and interpretable representations of 3D objects. Recent works have explored superquadrics for jointly modeling the geometry and motion of articulated objects through per-instance optimization. Meanwhile, current feed-forward methods process point clouds from each articulation state independently, making it difficult to obtain consistent decompositions and recover motion. To this end, we present SuperArt, a framework that jointly recovers a shared superquadric decomposition and articulated motion from multi-state point clouds. It alternates attention within and across states to predict shared geometry and groups superquadrics that move together. Each group is assigned a shared screw axis and state-specific joint parameters. On PartNet-Mobility, it achieves competitive L1 Chamfer errors with less variation across states than per-state decomposition methods. Beyond reconstruction, our superquadric representation yields more accurate articulation estimates than the baselines without primitive representations. We further demonstrate its applicability to robotic manipulation and rearticulable object generation.",
+      "hot_score": 57.94,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-06T19:00:00+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.954248+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 19
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_86ca639b5cea1ac8": {
+      "id": "it_86ca639b5cea1ac8",
+      "source": "hf_papers",
+      "title": "CoWISE: Jointly Training LLM Agents and World Models to Express and Use World Information",
+      "url": "arxiv:2612.18226",
+      "summary": "World models help large language model agents anticipate action outcomes, but are mostly trained to reproduce the real next observation. When guiding agent decisions, however, such exact predictions waste world-model capacity on irrelevant details that can also bury what the agent needs. We propose CoWISE, which learns the content and form of world-model predictions from the agent's task outcome. A cold start teaches the world model diverse text and code forms. During joint training, the agent keeps or revises each action based on world-model predictions, so the task outcome selects those that help the agent succeed. Unlike prior joint training, where the world model still reproduces the environment and gains only more training data from the improving agent, CoWISE lets it adapt what it expresses as the agent's abilities change. Since both roles share one backbone, the agent in turn internalizes the world model's abilities: beyond anticipating action outcomes, it also learns to locate important world information in real observations. With only 7B and 9B backbones, CoWISE outperforms all baselines and many frontier API-called models on four benchmarks. Analyses confirm both effects: the agent performs well alone and under noisy observations, and the world model's preferred forms vary across tasks but remain consistent across backbones, showing that task outcome indeed shapes them.",
+      "hot_score": 57.8635,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-10T19:00:00+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.955375+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 11
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_a5dad387b388be2f": {
+      "id": "it_a5dad387b388be2f",
+      "source": "github_trending",
+      "title": "KeygraphHQ/shannon",
+      "url": "https://github.com/KeygraphHQ/shannon",
+      "summary": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
+      "hot_score": 57.2727,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-14T08:07:24.131971+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.891068+00:00",
+      "metrics": {
+        "stars_total": 53666,
+        "stars_in_window": 83,
+        "forks": 6485,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "TypeScript"
+    },
+    "it_d641a75524ae5922": {
+      "id": "it_d641a75524ae5922",
+      "source": "hf_papers",
+      "title": "WaveRL: Reinforcement Learning for Expressive Speech Distillation in Large Audio Language Models",
+      "url": "arxiv:2612.18324",
+      "summary": "Large Audio Language Models (LALMs) must not only generate semantically correct responses but also produce natural, appropriate, and expressive speech. However, compared with specialized text-to-speech (TTS) models, current LALMs still lag in acoustic expressiveness. Transferring specialized TTS capabilities to LALMs is therefore an important direction for improving speech expressiveness. On-policy distillation (OPD) offers a promising approach to this transfer by leveraging teacher feedback on the student's outputs. However, conventional token-level OPD relies on compatible output representations between teacher and student models. Since LALMs and specialized TTS models often employ different speech tokenizers and codebook structures, directly matching their output distributions is challenging. We propose WaveRL, a reinforcement learning framework that uses waveforms as a common interface to distill expressive speech generation capabilities from specialized TTS models into LALMs without requiring shared speech vocabularies or explicit token alignment. Specifically, WaveRL decodes student-generated speech into waveforms and encodes them using a frozen TTS teacher. Given the response text and target expressive conditions, the teacher computes the candidate speech's conditional log likelihood as an acoustic reward. We combine this reward with semantic rewards and speech quality constraints, and employ Group Relative Policy Optimization (GRPO) to optimize the student policy. Experiments on Fun-Audio-Chat-8B and StepAudio2-mini show relative improvements of 8.4\\% and 9.1\\% in VStyle Overall, and 5.6\\% and 4.4\\% in EchoMind VES, respectively, over their respective base models. VoiceBench results further show that WaveRL largely preserves general speech understanding and interaction capabilities while improving speech expressiveness.",
+      "hot_score": 55.7207,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-10T19:00:00+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.956426+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 10
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_6eaa73cb2b72fe47": {
+      "id": "it_6eaa73cb2b72fe47",
+      "source": "hf_papers",
+      "title": "Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model",
+      "url": "arxiv:2612.18943",
+      "summary": "Existing open image generation models excel in specific verticals such as text rendering, portraits, and aesthetics. Although proprietary models demonstrate preliminary general-purpose generation capability, their pipelines are opaque, often agentic, and computationally heavy. This leaves the open-source community in need of a general, fast, and strong foundation model. To this end, we present Qwen-Image-2.1, a foundation model that unifies text-to-image generation, single- and multi-image editing, and transparent image generation in a single framework. To support general image generation, we use latent-aligned RGB and RGBA VAEs, allowing a model trained in the RGB latent space to adopt the RGBA decoder without retraining. Building on this alignment, we propose Decoupled RGB--RGBA Post-Training: raster-centric reinforcement learning and transparency-aware continual training proceed separately, and on-policy distillation unifies their capabilities, preserving RGB quality gains without RGBA-specific rewards. For fast inference, we design a hybrid-granularity causal attention: textual tokens follow a token-level causal mask to preserve semantic coherence, while image tokens use a chunk-level causal mask, which allows the input images and editing instructions to be pre-computed once as a static KV cache and reused across all denoising steps, thereby reducing inference latency. For 1024x1024 generation with eight same-resolution reference images, this yields a 6.70x end-to-end speedup over the full-attention baseline. The resulting model delivers strong performance, ranking first among open-source models on both text-to-image and single-image editing in LMArena.",
+      "hot_score": 55.3635,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-10T19:00:00+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.916385+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 7
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_59958c8085efe8d1": {
+      "id": "it_59958c8085efe8d1",
+      "source": "github_trending",
+      "title": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "summary": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+      "hot_score": 53.4416,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-15T14:47:23.502390+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.887152+00:00",
+      "metrics": {
+        "stars_total": 39609,
+        "stars_in_window": 1274,
+        "forks": 2811,
+        "streak_days": 5
+      },
+      "streak_days": 5,
+      "language": "TypeScript"
+    },
+    "it_0e97d5fedd2edd47": {
+      "id": "it_0e97d5fedd2edd47",
+      "source": "github_trending",
+      "title": "abhinavxd/libredesk",
+      "url": "https://github.com/abhinavxd/libredesk",
+      "summary": "Open-source, self-hosted customer support desk in a single binary. A lightweight alternative to Intercom, Zendesk, Chatwoot.",
+      "hot_score": 53.1818,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-14T08:07:24.132001+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.894355+00:00",
+      "metrics": {
+        "stars_total": 4449,
+        "stars_in_window": 134,
+        "forks": 580,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Go"
+    },
+    "it_c8b44e46f211df52": {
+      "id": "it_c8b44e46f211df52",
+      "source": "hf_papers",
+      "title": "Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents",
+      "url": "arxiv:2612.13193",
+      "summary": "Robota-RSI automates recursive self-improvement of robot-use harnesses. Coding agents revise harness instructions and executable tools using execution feedback while model weights remain fixed. Pre-training learns one shared strategy and executable library across source tasks. Consolidation packages tool compositions, checks, and recovery into skills exposed as native tools, producing Robota-Harness. Post-training adapts the strategy of a separate copy to each target task, retaining the inherited skills. On 34 RoboDojo configurations, Robota-Harness raises Opus 5.5 success from 9.1% to 49.4%. On jointly successful layouts, it runs 1.49 times faster and reduces model cost by 45.5% relative to the pretrained harness. The Opus-pretrained and consolidated harnesses transfer unchanged to PEAR and GPT-6.2 Astra. Direct reuse of Robota-Harness yields 24.4% and 65.3% success, respectively. With a platform adapter, the same strategy and tools also transfer to LIBERO-Long, raising Opus 5.5 success from 56% to 80% on unseen initial states. On ten RoboWild tasks, post-training from Robota-Harness reaches mean final task progress of 0.488 versus 0.293 from scratch after 30 updates per task. Post-training in a real-to-sim reconstruction of a dual-arm YAM cell transfers to the real robot for Mahjong Kong and Logo Assembly.",
+      "hot_score": 51.6577,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-07T19:00:00+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.957351+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 8
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_95306e9ffa2aad78": {
+      "id": "it_95306e9ffa2aad78",
+      "source": "github_trending",
+      "title": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "summary": "The agent that grows with you",
+      "hot_score": 51.4257,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-11T09:21:24.061281+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.892216+00:00",
+      "metrics": {
+        "stars_total": 271888,
+        "stars_in_window": 576,
+        "forks": 62488,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Python"
+    },
+    "it_9509cdd83ffcbd8a": {
+      "id": "it_9509cdd83ffcbd8a",
+      "source": "hackernews",
+      "title": "AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading",
+      "url": "https://www.air.security/blog-posts/ai-hulud",
+      "summary": "",
+      "hot_score": 50.3162,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-13T18:47:49+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.879465+00:00",
+      "metrics": {
+        "points": 98,
+        "num_comments": 62
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_232c6a0b1d6947a0": {
+      "id": "it_232c6a0b1d6947a0",
+      "source": "github_trending",
+      "title": "koala73/worldmonitor",
+      "url": "https://github.com/koala73/worldmonitor",
+      "summary": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
+      "hot_score": 50.192,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-11T09:21:24.061299+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.890457+00:00",
+      "metrics": {
+        "stars_total": 94493,
+        "stars_in_window": 675,
+        "forks": 14994,
+        "streak_days": 4
+      },
+      "streak_days": 4,
+      "language": "TypeScript"
+    },
+    "it_c5cfdb303c62d560": {
+      "id": "it_c5cfdb303c62d560",
+      "source": "hf_papers",
+      "title": "ResiSight: Adapting Decoders to Visual Token Compression via On-Policy Self-Distillation",
+      "url": "arxiv:2612.16368",
+      "summary": "Visual-token compression speeds up vision-language models, but the discarded tokens can hold evidence the model needs. Adapting the decoder to the retained tokens helps, yet supervised fine-tuning learns only from reference responses, not from the errors a compressed model makes in its own generations. On-policy self-distillation (OPSD) supervises these generations with a teacher that sees all visual tokens, but its targets can depend on evidence the student no longer has, which can teach the student to hallucinate. We present ResiSight, an OPSD framework that adapts one decoder across visual-token budgets while regulating this guidance. Our key idea is to query the same teacher on each student prefix with all visual tokens and with only the retained ones: since the two views differ only in visual input, their disagreement indicates reliance on removed evidence. A Cross-Budget Compatibility Gate (CBCG) turns this disagreement into a soft weight on full-view supervision, and Paired Hellinger Rescue (PHR) focuses distillation on response positions whose predictions the image stabilizes. On Qwen3.5-9B at 11.1% token retention, ResiSight outperforms the compressed model and six training-based baselines on four benchmarks, even with FastV and PyramidDrop rankings unseen in training. At 1% retention, it improves basic OPSD on three hallucination benchmarks and affirms absent objects less often.",
+      "hot_score": 49.283,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-09T19:00:00+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.958272+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 7
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_17fad6e5cdf85416": {
+      "id": "it_17fad6e5cdf85416",
+      "source": "github_trending",
+      "title": "antoniaci/blackbird",
+      "url": "https://github.com/antoniaci/blackbird",
+      "summary": "An OSINT tool to search for accounts by username and email in social networks.",
+      "hot_score": 49.0909,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-14T08:07:24.131997+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.893876+00:00",
+      "metrics": {
+        "stars_total": 11077,
+        "stars_in_window": 67,
+        "forks": 1703,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_d3dba292c159325a": {
+      "id": "it_d3dba292c159325a",
+      "source": "github_trending",
+      "title": "shiyu-coder/Kronos",
+      "url": "https://github.com/shiyu-coder/Kronos",
+      "summary": "Kronos: A Foundation Model for the Language of Financial Markets",
+      "hot_score": 43.6364,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-20T03:16:33.930548+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.892746+00:00",
+      "metrics": {
+        "stars_total": 49188,
+        "stars_in_window": 857,
+        "forks": 8237,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_cb3b3c30ee9c75f6": {
+      "id": "it_cb3b3c30ee9c75f6",
+      "source": "hf_papers",
+      "title": "Vibrics: Evaluating, Diagnosing, and Refining Video Generation Pipelines",
+      "url": "arxiv:2612.12662",
+      "summary": "Evaluating video generation pipelines requires assessing both the quality of generated videos and how user requirements are preserved and realized across pipeline stages. Existing evaluators focus largely on final outputs, often overlooking fine-grained requirements and offering limited insight into pipeline failures. We introduce Vibrics, a unified framework that constructs request-specific rubrics from original requests and reference media and freezes them before examining candidates for scoring. A Judge Agent adaptively gathers evidence to assess criteria across rewritten prompts, available process traces, and generated videos. Video assessments yield Fulfillment (request satisfaction), Craft (visual quality), and their combined Utility. Informed by our analysis of human aesthetic preferences, the agent integrates criterion-level findings and audiovisual evidence into holistic judgments. Cross-stage assessments distinguish requirements lost during rewriting from those retained in the prompt but unrealized in the video. We construct Vibrics-Bench, crossing five prompt sources with five video generators across 240 open-ended requests covering 6,000 videos. Across 120 requests, Vibrics achieves 74.7% mean ordering accuracy against expert judgments. Human preferences extend beyond aggregate attribute ratings. Rubric-guided evaluation reduces repeated-score standard deviation from 0.48 to 0.13. Human and automatic evaluations reveal generator-dependent rewriting gains and larger average changes in Fulfillment than Craft. Finally, Vibrics-Refine uses criterion-level diagnoses to revise production plans and prompts, targeting unmet requirements while aiming to preserve successful elements. In five-way expert comparisons of regenerated videos, it achieves a first-place share of 54.4%, more than three times the 17.1% achieved by VISTA.",
+      "hot_score": 43.0862,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-07T19:00:00+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.960159+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 6
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_ac2b9b3edbbd895a": {
+      "id": "it_ac2b9b3edbbd895a",
+      "source": "hf_papers",
+      "title": "SiliconCoder: Learning to Code Professionally across the Semiconductor Design Flow",
+      "url": "arxiv:2612.09384",
+      "summary": "Large language models (LLMs) are adept at generating general-purpose code but struggle in semiconductor engineering, where programs must follow the interfaces and conventions of specific industrial software, and such code is scarce in general training data. We present SiliconCoder, a 27B code LLM for semiconductor engineering that improves domain coding ability through a knowledge-tree-driven data flywheel and two-stage training. The flywheel maps industrial workflow stages to software packages and organizes each package's functions into a knowledge tree. Model performance on held-out tree-anchored tasks identifies evolving knowledge and capability gaps, guiding multiple rounds of targeted data collection and synthesis of automatically verifiable coding tasks with ground-truth answers. We first distill verified teacher responses, then train on the model's own verified responses once distillation gains plateau. When all samples for a task fail verification, its ground-truth answer guides error diagnosis and repair, yielding verified repair trajectories for training. Across 10 coding benchmarks spanning register-transfer-level (RTL) design, VHDL, Python hardware description languages (HDLs), SPICE netlists, and design-rule scripting, SiliconCoder scores higher than its base model on every benchmark, averaging 70.93% versus 52.47% while generating 37.2% fewer output tokens on average. With about 100times fewer parameters, it performs on par with its 2.8T-parameter distillation teacher Kimi K3 and beats it on five benchmarks, and outperforms Gemini 3.0 Flash and Claude Sonnet 5.0.",
+      "hot_score": 42.8649,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-05T19:00:00+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.959247+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 6
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_c59ff83b67cba0c3": {
+      "id": "it_c59ff83b67cba0c3",
+      "source": "hf_papers",
+      "title": "Harnessing Intact Semantic Representation for Discrete Visual Generation",
+      "url": "arxiv:2612.03282",
+      "summary": "Discrete diffusion for visual generation offers a promising path toward unified multimodal modeling through its compatibility with language models and efficient parallel sampling. However, its image generation quality still lags behind continuous diffusion models. Recent advances in continuous diffusion have leveraged semantic priors from pretrained visual encoders to improve generation quality, yet their potential remains underexploited in discrete diffusion. In this paper, we propose Intact Semantic Representation-Guided Discrete Diffusion (IRD), a framework that jointly generates semantic representations and reconstruction-oriented image latents, leveraging high-level semantic guidance while preserving low-level image details. We observe that vanilla joint modeling can predict meaningful semantic information even at early denoising stages, yet progressive unmasking in discrete diffusion retains only a subset of predicted tokens, preventing complete semantic information from being carried forward and hindering generation quality. To overcome the limitation of incomplete propagation, we introduce a dedicated self-conditioning mechanism, which reuses previous-step uncommitted predictions to provide intact semantic guidance throughout the denoising process. Experiments on class-conditional ImageNet 256x256 demonstrate that IRD achieves a state-of-the-art FID of 1.17 among discrete diffusion methods, delivering generation quality comparable to leading continuous diffusion models. Code will be publicly available at https://github.com/yuemingPAN/IRD.",
+      "hot_score": 42.7912,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-01T19:00:00+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.961008+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 6
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_e82d52ef77bc26e2": {
+      "id": "it_e82d52ef77bc26e2",
+      "source": "hf_papers",
+      "title": "Frame Attention: Frame-Aware Sparse Attention for Efficient Video Diffusion",
+      "url": "arxiv:2612.16349",
+      "summary": "Sparse attention accelerates video diffusion transformers by computing softmax attention on a small subset of key blocks, but the attention on the remaining blocks is either discarded or approximated from the current queries and keys. We view attention as a mixture of regional outputs, which separates how much attention each region receives from how this attention is distributed within the region. In video models, this distribution is highly regular. Once normalized within each key frame, the spatial attention of each head follows a head-specific pattern that recurs across frames and inputs, and a per-head template calibrated offline reduces the conditional KL divergence by 66.3% relative to a uniform pattern. Building on this structure, we propose Frame Attention, which computes exact attention on routed blocks and reconstructs the remaining blocks at low cost from the calibrated templates, weighted by attention masses estimated from pooled queries and keys. We evaluate Frame Attention on Wan2.1-1.3B and LTX-Video and further scale it to the 33B-parameter MiniMax-H3. With about 10% exact attention, it generates the videos closest to those of dense attention and achieves the highest overall VBench scores among the sparse methods, while running 5.3times faster than FlashAttention and 1.7times faster end to end. Code is available at https://github.com/JusenD/FrameAttention",
+      "hot_score": 39.6401,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-09T19:00:00+00:00",
+      "last_seen_at": "2026-12-14T08:07:31.961838+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 5
+      },
+      "streak_days": 0,
+      "language": "en"
+    }
+  },
+  "meta": {
+    "mode": "hybrid",
+    "day": "2026-12-14",
+    "generated_at": "2026-12-14T08:08:15.538907+00:00",
+    "window": {
+      "since": "2026-12-13T08:07:23.934696+00:00",
+      "until": "2026-12-14T08:07:31.999987+00:00",
+      "hours": 24.0,
+      "since_local": "2026-12-13T16:07+08:00",
+      "until_local": "2026-12-14T16:07+08:00",
+      "tz": "Asia/Shanghai"
+    },
+    "analysis": {
+      "items": 105,
+      "scored": 105,
+      "topics": 0,
+      "new_entity_mention_rows": 101,
+      "state_items": 12
+    },
+    "llm": {
+      "degraded": false,
+      "degraded_reason": "",
+      "calls": 1
+    },
+    "collect": {
+      "ok_sources": 6,
+      "failed_sources": 1,
+      "skipped": 0,
+      "total_items": 107
+    },
+    "verify": {
+      "verified": 0,
+      "unverifiable": 3,
+      "deferred": 16,
+      "failed": 0,
+      "llm_calls": 0
+    },
+    "predictions": {
+      "total": 313,
+      "verified": 36,
+      "pending": 218,
+      "unverifiable": 59,
+      "hit_rate": 0.08333333333333333,
+      "weighted_score": 0.08333333333333333,
+      "brier": 0.3361805555555556
+    },
+    "prediction_generation": {
+      "mode": "hybrid",
+      "generated": 5,
+      "inserted": 5,
+      "dropped": [],
+      "llm_calls": 1,
+      "candidate_pool": 20,
+      "degraded": false,
+      "degraded_reason": ""
+    },
+    "brief": {
+      "max_items_per_section": 10,
+      "velocity_board_enabled": true,
+      "velocity_board_top_n": 5
+    },
+    "signals": {
+      "entities": 1411,
+      "points": 2562,
+      "with_velocity": 159,
+      "insufficient": 112,
+      "cold_start": 1140,
+      "min_window_hours": 6.0
+    },
+    "enhance_total": 24,
+    "enhanced": 24,
+    "enhance_skipped_count": 0,
+    "enhance_cache_hit": 5,
+    "enhance_cost_cny": 0.00866
+  }
+}
