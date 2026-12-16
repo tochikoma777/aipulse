@@ -1,0 +1,909 @@
+{
+  "date": "2026-12-16",
+  "headline": "开源阵营开始把「开放权重」当作政治议题来打：联署国会请愿登上 HN 榜首，而同日 OpenAI 把 Chat/Work/Codex 的额度合并，开放与封闭的分野正从技术选择变成政策博弈。",
+  "headline_item_id": "it_99279744a8b41a7f",
+  "overview_bullets": [
+    {
+      "icon": "🏢",
+      "topic": "开源政治化",
+      "text": "一份呼吁美国国会保护开源与开放权重 AI 的联署在 Hacker News 冲到 86.6 分，说明社区已把「开放权重」视为需要立法防守的公共品，而非单纯的发布策略。"
+    },
+    {
+      "icon": "🤖",
+      "topic": "额度即产品",
+      "text": "ChatGPT 把 Chat、Work 与 Codex 的用量额度合并计算，本质是用配额把「对话—办公—编码」三条产品线绑成一个付费漏斗，而非能力升级。"
+    },
+    {
+      "icon": "📄",
+      "topic": "世界模型扎堆",
+      "text": "arXiv/HF 今日至少五篇世界模型与具身操作论文（JIT 世界、360°-JEPA、AuxGeoWAM、TAM、TouchAtlas），共同指向「用潜空间预测替代显式场景建模」这一路线收敛。"
+    },
+    {
+      "icon": "🔐",
+      "topic": "AI 攻击面",
+      "text": "「AI 攻击工具正在对技术债发出追加保证金通知」一帖点出：攻击成本下降后，最先爆雷的不是新系统，而是多年未修的旧代码与旧权限。"
+    },
+    {
+      "icon": "🛠️",
+      "topic": "视频与工具链",
+      "text": "HeyGen 开源 hyperframes（写 HTML 渲染 MP4 的 AI 视频编辑器）与 mattpocock/skills 同日上榜，说明「给 Claude Code/Codex 用的技能与素材层」正在成为新的开源竞争面。"
+    }
+  ],
+  "executive_summary": "今天最清晰的信号是：AI 的竞争重心正从「模型能力」滑向「配额、许可与攻击面」这些制度性变量，而研究侧则在为具身与世界模型补上可验证的物理与交互基准。",
+  "editor_note": {
+    "core": "🎯 今天最该记住的是「开放权重」第一次以立法请愿的形式出现在 HN 榜首——它标志着开源 AI 的争论已经从「该不该发权重」变成「法律是否允许发权重」，这比任何单篇论文都更能决定未来两年的模型供给格局。",
+    "cross_signal": "🔍 社区侧的开源请愿与产品侧的额度合并是同一天的两面：一边在争取「权重可自由分发」，一边在用配额把用户锁进单一订阅，两条信号合起来说明竞争焦点正从能力转向分发权与计费权；研究侧五篇世界模型论文同时收敛到潜空间预测，也印证「少依赖显式建模、多依赖可扩展预测」是当前唯一有共识的技术方向。",
+    "counterintuitive": "🔄 热度最高的开源条目是 AI 视频编辑器与工程师技能目录，而真正稀缺的是 OpenPhysics-Bench 这类「最优解未知」的科研评测——社区在为能立刻变现的工具投票，却几乎没人讨论如何衡量智能体是否真的做出了科学进展，热度与长期价值明显错位。",
+    "risk": "⚠️ 最值得警惕的盲点是「AI 攻击工具清算技术债」这条几乎无人展开：当攻击成本被模型压到接近零，风险不在新上线的 AI 系统，而在无人维护的旧代码与过宽权限；同时自进化框架（Sage Evolve、SENS）依赖评测持续暴露能力缺口，一旦评测被刷分，自我提升就会退化成自我欺骗。"
+  },
+  "contradictions": [
+    "社区高呼「保护开放权重」，但当日热度最高的开源项目多为应用层工具（视频编辑器、技能目录），真正涉及权重开放与许可的讨论反而缺少具体方案，诉求与行动不对齐。",
+    "研究侧普遍宣称世界模型「无需预先建模即可生长」，但 AuxGeoWAM 明确指出仅靠外观重建无法约束厘米级 3D 位置误差——生成逼真与物理可用之间存在尚未解决的张力。"
+  ],
+  "underrated": [
+    "OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics",
+    "PokeBot: Physics-Ready Digital Twins from a Phone and a Poke",
+    "NexTron: Next-Generation Training Engine for Frontier Models",
+    "AI attack tools are making margin calls on tech debt",
+    "OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems"
+  ],
+  "sections": [
+    {
+      "name": "开源项目",
+      "summary": "开源侧今日以「给智能体用的生产素材」为主：AI 视频编辑、工程师技能目录与 Rust 重写项目同时上榜，热度集中在可直接落地的工具层。",
+      "item_ids": [
+        "it_7250aa1785fb0905",
+        "it_81446f2462dee9e2",
+        "it_51c931c83d0892a1",
+        "it_d5cf2c0bf978bec0"
+      ]
+    },
+    {
+      "name": "论文与研究",
+      "summary": "研究侧几乎被世界模型与具身操作占满，同时出现自进化后训练与「AI 做科研」的评测基准，方向从生成逼真画面转向可验证的物理与能力缺口。",
+      "item_ids": [
+        "it_9258a0a2858392b5",
+        "it_f1df2ba8f3774856",
+        "it_81097b1bd5336d5b",
+        "it_9970cbfa5d670f9a",
+        "it_7489540cc058957e",
+        "it_7a31dec942171445",
+        "it_ff4f743aab54b2c0",
+        "it_542decb3ed15ac58",
+        "it_b07871edf4075fa7",
+        "it_bfb72891b7035cc2",
+        "it_5e49d060602548d6",
+        "it_762ff652e1f1c0f0",
+        "it_f3790ab232a37e04",
+        "it_905fb7a11f30071f",
+        "it_4a808e302993f6b2",
+        "it_cbe4190a74866171",
+        "it_d3b7db0d5b943aa5",
+        "it_31cbd479448648f6",
+        "it_f717fc759d1e3468",
+        "it_a6e0dcd45927f2e2"
+      ]
+    },
+    {
+      "name": "社区舆论",
+      "summary": "HN 今日的主线是「开放权重需要立法保护」与「AI 攻击工具正在清算技术债」，两条都指向同一个判断：AI 的外部性已经开始由社会与存量系统买单。",
+      "item_ids": [
+        "it_99279744a8b41a7f",
+        "it_69aa693c4a92cd92",
+        "it_ee80c8b267d0d138",
+        "it_1137d186a2f031a3",
+        "it_e61b92195f94ea2e",
+        "it_cb6abc3bd12f0986"
+      ]
+    },
+    {
+      "name": "产业与新闻",
+      "summary": "产品侧唯一实质动作是 OpenAI 把 Chat、Work、Codex 的用量额度合并，用配额而非新能力来重新划分付费层级。",
+      "item_ids": []
+    }
+  ],
+  "comments": [
+    {
+      "item_id": "it_7250aa1785fb0905",
+      "one_liner": "HeyGen 开源的 AI 视频编辑器，可编辑自有素材或用 Claude Code、Codex 与 Studio 应用生成视频，写 HTML 渲染成 MP4",
+      "why": "把视频剪辑从时间轴 GUI 换成「写 HTML 再渲染 MP4」，意味着剪辑能力被降维成代码资产，可版本化、可被编码代理批量生成与重做，直接冲击传统剪辑软件的工作流入口。",
+      "stance": "方向对，但「用 HTML 描述视频」的抽象层一旦被代理接管，人类剪辑师的价值会迅速被压缩到审美判断上。"
+    },
+    {
+      "item_id": "it_81446f2462dee9e2",
+      "one_liner": "作者从自己 .agents 目录整理出的一套面向工程师的 agent skills 集合",
+      "why": "把个人 .agents 目录里的技能文件公开成仓库，等于把「提示词工程」变成可分发、可复用的工程制品，技能包开始出现作者品牌与生态位。",
+      "stance": "这类仓库的价值不在代码而在作者对工作流的隐性经验，脱离原作者的上下文后复用率会大打折扣。"
+    },
+    {
+      "item_id": "it_51c931c83d0892a1",
+      "one_liner": "用 Rust 重写的 Minecraft 26.3 客户端",
+      "why": "用 Rust 重写 Minecraft 服务端，把 JVM 的内存与 GC 开销换成确定性性能，对自建服务器和高并发模组场景是实打实的成本下降。",
+      "stance": "重写类项目九成死在兼容性上，能否跟上原版协议与模组生态比性能数字更决定生死。"
+    },
+    {
+      "item_id": "it_d5cf2c0bf978bec0",
+      "one_liner": "跨平台成人内容聚合客户端，支持图集、视频、音声、小说与游戏的搜索、排行、播放、订阅与离线下载",
+      "why": "成人内容聚合客户端把搜索、订阅、离线与隐私控制做成跨平台产品，说明高敏感内容的分发正在从网页转向本地客户端，绕开平台审核与云端留存。",
+      "stance": "技术上平平无奇，但它暴露了内容平台治理的边界：只要客户端本地化，审核就形同虚设。"
+    },
+    {
+      "item_id": "it_9258a0a2858392b5",
+      "one_liner": "一种 agentic 世界模型，不预先构建场景，而是随用户移动即时生成并持续演化新区域",
+      "why": "把世界模型从「预先烘焙好的场景」改成随用户移动实时生长的区域，意味着生成式视频第一次要维护显式世界状态而非逐帧幻觉，这直接决定交互式内容与具身仿真能否共用一套引擎。",
+      "stance": "方向对，但「边走边长」的延迟与一致性预算才是真正的胜负手，别被演示视频骗了。"
+    },
+    {
+      "item_id": "it_f1df2ba8f3774856",
+      "one_liner": "一个评测全双工音视频对话交互动态的基准，考察助手在说话与静默时如何持续整合音视频流",
+      "why": "现有对话评测把「何时开口、何时闭嘴」当成附属指标，而真实全双工交互里沉默与打断才是核心能力，这个基准把音视频流的时间对齐变成可量化分数，会重排语音助手的产品路线。",
+      "stance": "该补的课，早该有；但基准分数与真人体验的落差仍需警惕。"
+    },
+    {
+      "item_id": "it_81097b1bd5336d5b",
+      "one_liner": "提出 360°-JEPA，用纯潜空间预测让预训练视觉编码器掌握全景球面几何",
+      "why": "证明普通预训练视觉编码器靠潜空间预测就能吃下球面全景几何，等于给 360° 内容与 VR 感知省掉专用几何监督，降低全景理解的门槛。",
+      "stance": "「潜预测就够了」这种结论要拿跨场景泛化来验，单数据集上的漂亮数字不算数。"
+    },
+    {
+      "item_id": "it_9970cbfa5d670f9a",
+      "one_liner": "为世界动作模型加入辅助几何去噪，以显式约束夹爪、物体与放置目标的相对 3D 位置",
+      "why": "把几何约束显式加进世界动作模型，等于承认纯外观重建无法保证夹爪与目标物的相对位置，几厘米深度误差就会让抓取失败；这会把具身模型的评测重心从生成逼真度转向三维空间精度。",
+      "stance": "方向正确：不约束几何的视觉预测只是好看的视频，不是可用的操作策略。"
+    },
+    {
+      "item_id": "it_7489540cc058957e",
+      "one_liner": "一个开源自演化后训练框架，通过黑盒动态观测持续暴露模型真实能力缺口",
+      "why": "自进化后训练的死穴是评测被刷穿，这套双循环用黑盒动态观测持续暴露真实能力缺口，把「评测即训练信号」做成开源框架，会改变后训练团队的工程重心。",
+      "stance": "评测驱动自进化是正路，但黑盒观测一旦被反向利用，就是新一轮刷榜军备竞赛。"
+    },
+    {
+      "item_id": "it_7a31dec942171445",
+      "one_liner": "一篇综述，梳理多指灵巧手操作中分层策略学习的现状与未来方向",
+      "why": "灵巧手是通用操作的最后一块硬件拼图，分层策略把长时序任务拆给高层规划、低层控制，综述梳理的瓶颈决定了人形机器人从演示走向产线的节奏。",
+      "stance": "分层是当前唯一现实解，但仿真到真机的触觉与摩擦差距仍是硬伤，别急着宣布通用操作。"
+    },
+    {
+      "item_id": "it_ff4f743aab54b2c0",
+      "one_liner": "一个包含 50 项物理研究任务的基准，用于衡量自主 AI 智能体在开放物理问题上的研究进展",
+      "why": "在最优解未知的开放物理问题上给自主研究智能体打分，把「AI 做科研」从演示变成可量化对照，直接决定这类系统能否被当作研究工具而非宣传素材。",
+      "stance": "这类基准的价值在于敢用没有标准答案的题，比刷已有题库的评测诚实得多。"
+    },
+    {
+      "item_id": "it_542decb3ed15ac58",
+      "one_liner": "把预训练的视频扩散 3D 点跟踪器改造成可泛化的机器人操作策略，从单帧 RGB-D 预测稠密 3D 场景运动",
+      "why": "把预训练视频扩散的点跟踪器直接改造成操作策略，绕开了从零训练机器人策略的数据瓶颈，让通用视频模型成为可迁移的操控底座，受益的是缺少大规模机器人数据的实验室。",
+      "stance": "复用视频先验比再堆一套机器人专用预训练更划算，这条路该被更多人抄。"
+    },
+    {
+      "item_id": "it_b07871edf4075fa7",
+      "one_liner": "基于 Qwen3.5-9B-Base 的 9B 稠密多模态模型，面向科学发现与工业场景",
+      "why": "9B 稠密多模态模型主打科学发现与工业场景，说明「小而专」正在挤压通用大模型的科研叙事，训练管线里数据筛选与指令合成的权重被摆到台面上。",
+      "stance": "9B 做科研助手是务实选择，但「科学发现」的宣称需要可复现的领域基准来兑现。"
+    },
+    {
+      "item_id": "it_bfb72891b7035cc2",
+      "one_liner": "开源通用 OCR 系统 OpenOCRv2 的技术报告，覆盖文本识别与定位及多场景、多语言部署",
+      "why": "通用视觉语言模型会幻觉文本、定位差、难上边缘设备，开源通用 OCR 系统把文本与坐标一起输出并压到可部署成本，直接冲击闭源 OCR 与文档处理流水线的采购决策。",
+      "stance": "OCR 是少数开源能正面打赢闭源的任务，继续押开源是理性选择。"
+    },
+    {
+      "item_id": "it_99279744a8b41a7f",
+      "one_liner": "一封呼吁美国国会保护开源与开放权重 AI 的公开信",
+      "why": "把开放权重写进立法议程，意味着监管焦点从模型能力转向分发权，闭源厂商与开源社区的合规成本将被重新分配。",
+      "stance": "支持保护开放权重，但反对把「开源」当免罪符，安全责任该跟着能力走。"
+    },
+    {
+      "item_id": "it_69aa693c4a92cd92",
+      "one_liner": "一篇讨论 AI 攻击工具如何让技术债付出代价的评论文章",
+      "why": "攻击工具把漏洞利用成本压到接近零，等于给所有积压技术债的团队发追加保证金通知，安全预算从「合规支出」变成「生存支出」。",
+      "stance": "技术债的利息终于由 AI 来收，拖延修复的组织这次没有缓冲期。"
+    },
+    {
+      "item_id": "it_ee80c8b267d0d138",
+      "one_liner": "一篇讨论 LLM 时代 Go 语言社区贡献变化的文章",
+      "why": "Go 社区在 LLM 时代讨论贡献模式，实质是问代码生成普及后人类维护者的角色与评审带宽如何重配，这会影响所有开源语言生态的治理。",
+      "stance": "AI 写的补丁越多，维护者的评审权越值钱，别把贡献量当健康度。"
+    },
+    {
+      "item_id": "it_1137d186a2f031a3",
+      "one_liner": "一种利用 LLM 实现更快无损压缩的方法",
+      "why": "用 LLM 做无损压缩把「模型即先验」变成可落地的存储收益，压缩率与推理成本的权衡会重新划定哪些数据值得用模型压、哪些该用传统编码器。",
+      "stance": "有真收益，但推理开销与解码延迟不摊平，就只是论文里的漂亮数字。"
+    },
+    {
+      "item_id": "it_e61b92195f94ea2e",
+      "one_liner": "一个对标 AWS Lambda 的无服务器计算平台，主打提供 root 权限、Docker 支持和超过 15 分钟的长时运行",
+      "why": "它把无服务器函数在 root 权限、容器镜像、15 分钟执行上限上的硬约束摆到台面，等于给「按需计费」的便利标出隐藏成本，让需要长时任务和自定义运行时的团队重新评估是否该回到常驻虚拟机。",
+      "stance": "无服务器不是万能解，把 EC2 的 E 拿回来是对「一切皆函数」叙事的必要纠偏。"
+    },
+    {
+      "item_id": "it_cb6abc3bd12f0986",
+      "one_liner": "ChatGPT 的 Chat、Work 与 Codex 三种模式改为共用同一份用量额度",
+      "why": "聊天、办公与代码三类负载共用同一配额，意味着重度使用编码代理会直接挤占日常对话额度，用户被迫在工具之间做取舍，也把订阅定价从「按产品」推向「按总消耗」的计量逻辑。",
+      "stance": "这是把配额当涨价工具的典型做法，用户拿到的不是整合而是更紧的天花板。"
+    }
+  ],
+  "stats": {
+    "total_items": 33,
+    "sections": 4,
+    "top_source": "hf_papers"
+  },
+  "items": {
+    "it_7250aa1785fb0905": {
+      "id": "it_7250aa1785fb0905",
+      "source": "github_trending",
+      "title": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "summary": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+      "hot_score": 92.1419,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-15T14:17:40.572909+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.152994+00:00",
+      "metrics": {
+        "stars_total": 107513,
+        "stars_in_window": 3193,
+        "forks": 10141,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "TypeScript"
+    },
+    "it_99279744a8b41a7f": {
+      "id": "it_99279744a8b41a7f",
+      "source": "hackernews",
+      "title": "We call upon Congress to protect open source and open-weight A.I.",
+      "url": "https://openintelligence.foundation/protect-open-models",
+      "summary": "https://web.archive.org/web/20261216004833/https://openintel...",
+      "hot_score": 86.5874,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-16T00:36:57+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.110693+00:00",
+      "metrics": {
+        "points": 748,
+        "num_comments": 257
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_9258a0a2858392b5": {
+      "id": "it_9258a0a2858392b5",
+      "source": "arxiv",
+      "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
+      "url": "arxiv:2612.22951",
+      "summary": "We aim for a world that is not authored in advance but grows wherever the user goes. Such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the current view. Video models generate realistic detail but keep no explicit world state to preserve such changes, whereas coding agents can build and update explicit worlds but cannot practically model every surface and motion in real time. Combining the two requires an interface that agents can construct fast enough to stay ahead of the user and video models can learn from, yet existing proxies such as coarse meshes are slow to build online and costly to pair with real videos for training. Our key insight is that agents only need to specify object-level spatial intent, leaving detailed geometry, appearance, and motion to video priors. Based on this insight, we propose JiT-World, an agentic world model that connects coding agents and a streaming video model through 2D boxes. Agents build 3D boxes and programs for NPCs on demand, and a world engine executes them and projects the boxes into 2D under the user's camera. The video model generates each clip from these 2D boxes together with past clips retrieved by camera pose. Because 2D boxes can be tracked from in-the-wild videos, the video model learns this without expensive 3D annotations or scene reconstruction. Experiments show that JiT-World brings on-demand world construction, persistent user and NPC interaction, and out-of-sight dynamics into one continuously explorable world, which neither video models nor coding agents achieve alone. By delegating world construction and behavior to coding agents and visual realization to video models, JiT-World can directly benefit from future progress in both, with stronger agents building richer and more interactive worlds and stronger video models rendering them more realistically.",
+      "hot_score": 80.271,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-14T18:59:05+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.211430+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 50
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_69aa693c4a92cd92": {
+      "id": "it_69aa693c4a92cd92",
+      "source": "hackernews",
+      "title": "AI attack tools are making margin calls on tech debt",
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt",
+      "summary": "",
+      "hot_score": 79.5682,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-16T03:26:39+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.114980+00:00",
+      "metrics": {
+        "points": 185,
+        "num_comments": 113
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_ee80c8b267d0d138": {
+      "id": "it_ee80c8b267d0d138",
+      "source": "hackernews",
+      "title": "Go Contributions in the LLM Era",
+      "url": "https://go.dev/blog/llm-era",
+      "summary": "",
+      "hot_score": 78.0394,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-15T14:53:47+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.113355+00:00",
+      "metrics": {
+        "points": 419,
+        "num_comments": 148
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_f1df2ba8f3774856": {
+      "id": "it_f1df2ba8f3774856",
+      "source": "hf_papers",
+      "title": "AV-DuplexBench: Benchmarking Interaction Dynamics in Full-Duplex Audio-Visual Dialogue",
+      "url": "arxiv:2612.11004",
+      "summary": "Natural human-AI interaction in real-world settings is inherently audio-visual and full-duplex: whether speaking or silent, an assistant must continuously integrate incoming audio and visual streams to determine when to change its behavior and when to preserve it. However, existing benchmarks capture only partial interaction dynamics and lack a unified evaluation of both behavioral change and preservation across assistant states and cue modalities. To address this gap, we introduce AV-DuplexBench, a unified benchmark for full-duplex audio-visual interaction. AV-DuplexBench organizes interactions along three orthogonal dimensions: assistant state (speaking vs. silent), cue modality (audio vs. visual), and expected behavior (change vs. preserve), forming a 2x2x2 taxonomy. These eight combinations are further instantiated into nine interaction tasks across 845 curated audio-video clips. Across these tasks, our benchmark employs task-specific metrics to evaluate whether an assistant appropriately changes or preserves its behavior, and aggregates paired change-and-preservation performance via harmonic means into an overall interaction score. Comprehensive evaluations of existing real-time audio-visual interaction systems reveal substantial performance gaps: current models struggle to ground interaction decisions in continuous visual streams, especially while they are speaking, and fail to balance timely behavior change with robust behavior preservation. We hope AV-DuplexBench facilitates the development of more natural and capable full-duplex audio-visual interaction assistants.",
+      "hot_score": 73.6166,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-14T19:00:00+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.212413+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 33
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_81097b1bd5336d5b": {
+      "id": "it_81097b1bd5336d5b",
+      "source": "hf_papers",
+      "title": "360°-JEPA: Latent Prediction Is All You Need",
+      "url": "arxiv:2612.22573",
+      "summary": "Can plain pretrained visual encoders master 360^circ panoramic geometry through latent prediction alone? On a sphere, 3D camera rotation neither occludes surfaces nor depends on scene depth: every viewing direction retains its physical identity while undergoing nonlinear deformation on the 2D equirectangular grid. Exploiting this exact ray correspondence, 360^circ-JEPA adapts unmodified visual encoders to unlabeled panoramas via a remarkably simple objective---predicting momentum-teacher representations along aligned physical rays, instantiated as either continuous embeddings or learned prototype distributions. One pass over 85k panoramas takes just 1.5 GPU-hours, leaves deployment inference cost unchanged, and more than doubles polar semantic retention while boosting depth accuracy by over 10 points on DINOv3-L. Disentangling target form from coordinate transport reveals that predicting already visible rays across rotated frames drives most of the gain by directly suppressing projection-induced feature drift. Without task priors or architectural customization, the same recipe improves rotated segmentation across 15 of 16 diverse pretrained backbones---and even upgrades task-distilled panoramic encoders---while scaling monotonically across six DINOv3 capacities from 21M to 6.7B parameters to reach 54.98 upright and 54.49 rotated mIoU, virtually closing the orientation gap. Finally, we introduce 360RepBench, evaluating frozen representations across 14 perception, geometric, and restoration tracks powered by our 30,000-pair PanoEnhance-10K dataset.",
+      "hot_score": 72.7483,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-13T19:00:00+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.210626+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 108
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_9970cbfa5d670f9a": {
+      "id": "it_9970cbfa5d670f9a",
+      "source": "hf_papers",
+      "title": "AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models",
+      "url": "arxiv:2612.21728",
+      "summary": "World action models (WAMs) learn robotic manipulation through joint visual prediction and action generation. Yet reconstructing scene appearance does not explicitly constrain the relative 3D positions of the gripper, the object, and the placement target. A depth error of just a few centimeters can lead to a missed grasp or a misplaced object. Geometry can provide complementary supervision, but studying it through estimated targets can conflate the effect of supervision with reconstruction errors. We build on high-quality geometric supervision to study its contribution to policy learning while limiting the influence of estimation errors. In simulation, we construct these targets from ground-truth depth. Our method, AuxGeoWAM, adds an auxiliary geometry diffusion transformer that denoises current and future XYZ point maps conditioned on the backbone's visual features. Fixed asymmetric attention allows geometry to read visual features but prevents the policy from reading geometry tokens throughout training. Geometric gradients thereby supervise the backbone without creating a forward dependency on the auxiliary branch. Removing the branch at inference preserves the original inputs and inference architecture, avoiding additional requirements for accurate geometric observations at deployment. AuxGeoWAM achieves 99.25% success on LIBERO and 93.17% on RoboTwin 2.0. On LIBERO-Plus, the LIBERO-trained policy outperforms Fast-WAM-Joint by 6.35 percentage points without adaptation. With Clean-only training on RoboTwin, the gains over the same baseline are 6.80 points on Random and 6.46 on Clean. Across four real-world pick-and-place tasks, AuxGeoWAM achieves 75.0% success, 22.5 percentage points above the strongest evaluated baseline. Ablations compare ground-truth XYZ and teacher features under head-only and three-view supervision.",
+      "hot_score": 71.1693,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-13T19:00:00+00:00",
+      "last_seen_at": "2026-12-15T14:17:49.263464+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 42
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_cb6abc3bd12f0986": {
+      "id": "it_cb6abc3bd12f0986",
+      "source": "hackernews",
+      "title": "ChatGPT: Chat, Work and Codex now share usage limits",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "summary": "",
+      "hot_score": 70.5183,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-15T16:30:49+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.115654+00:00",
+      "metrics": {
+        "points": 150,
+        "num_comments": 102
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_7489540cc058957e": {
+      "id": "it_7489540cc058957e",
+      "source": "hf_papers",
+      "title": "Sage Evolve: A Self-Evolving Framework Driven by Blackbox Dynamic Observation",
+      "url": "arxiv:2612.24800",
+      "summary": "Sustaining self-evolving post-training hinges less on training execution than on whether evaluation continuously surfaces genuine capability gaps, as static, exposed benchmarks saturate quickly and invite overfitting or rubric gaming. We present 1.0, an open-source framework built on a dual-loop architecture that pairs model optimization with dynamic capability observation. While observation continuously steers training priorities, its evaluation component, Sage Atlas, evolves independently of training feedback to prevent leakage and gaming. Specifically, Sage Atlas shifts evaluation from fixed tests to dynamic item banks, from single benchmarks to capability matrices, and from white-box exposure to black-box isolation, backed by causal consistency checks, fixed anchors, and versioned archival. On the execution side, turns diagnostics into iterative updates via experiment-tree memory, strict data gates, and cross-round skill distillation. Applied to a 35B-parameter MoE model (3B active), Sage-Evolve-35B-A3B outperforms multi-generation baselines, with gains transferring strongly to public benchmarks---reaching 97.8 on RULER 128K, 95.8 on MRCR v2 256K, and 84.2 on IFBench.",
+      "hot_score": 69.6693,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-14T19:00:00+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.214579+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 25
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_d5cf2c0bf978bec0": {
+      "id": "it_d5cf2c0bf978bec0",
+      "source": "github_trending",
+      "title": "twobirdsfly/Hentai-Park",
+      "url": "https://github.com/twobirdsfly/Hentai-Park",
+      "summary": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
+      "hot_score": 69.6018,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-13T07:40:36.626179+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.155000+00:00",
+      "metrics": {
+        "stars_total": 18023,
+        "stars_in_window": 2655,
+        "forks": 2107,
+        "streak_days": 4
+      },
+      "streak_days": 4,
+      "language": "TypeScript"
+    },
+    "it_81446f2462dee9e2": {
+      "id": "it_81446f2462dee9e2",
+      "source": "github_trending",
+      "title": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "summary": "Skills for Real Engineers. Straight from my .agents directory.",
+      "hot_score": 69.5,
+      "topic_id": "tp_dca65b1cbda3",
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-31T03:55:58.260523+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.157511+00:00",
+      "metrics": {
+        "stars_total": 348797,
+        "stars_in_window": 2071,
+        "forks": 29622,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Shell"
+    },
+    "it_7a31dec942171445": {
+      "id": "it_7a31dec942171445",
+      "source": "hf_papers",
+      "title": "Hierarchical Policy Learning for Dexterous Manipulation: Status and Future",
+      "url": "arxiv:2612.24999",
+      "summary": "Modeled on the human hand, multi-fingered dexterous hands can directly reuse the tools and manipulation strategies designed for human hands, and are therefore regarded as the key end effector for general-purpose embodied manipulation, whether mounted on humanoid robots or on robot arms. In recent years, simulation-based reinforcement learning, learning from demonstration, and foundation models such as vision-language-action (VLA) models and world action models (WAMs) have each driven the development of dexterous manipulation; however, these works act on different levels of the system, and existing surveys have rarely examined them from a system perspective. This survey divides a dexterous manipulation system into System~2 for task decision-making, System~1 for motion generation, and System~0 for contact execution. We review representative methods at each layer and the interfaces linking adjacent layers, then examine how task annotations, motion trajectories and contact data support training at each layer. On this basis, we put forward three views: a dexterous manipulation system should be layered by responsibility and feedback-loop structure, with System~1 and System~0 separated by the interaction-feedback loop and System~2 and System~1 separated by responsibility; the capability bottleneck of dexterous manipulation is moving down from task understanding at the upper layers to contact execution at the lowest layer; and contact data will become the key resource constraining further progress. Finally, we discuss the construction of a reusable contact-execution layer and the corresponding data and evaluation infrastructure, with the aim of informing future research.",
+      "hot_score": 68.7482,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-14T19:00:00+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.182630+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 12
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_ff4f743aab54b2c0": {
+      "id": "it_ff4f743aab54b2c0",
+      "source": "hf_papers",
+      "title": "OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics",
+      "url": "arxiv:2612.18501",
+      "summary": "Can autonomous AI agents make verifiable advances on open problems in physics? Answering this question requires measuring scientific progress when the optimal solution is unknown. We introduce OpenPhysics-Bench, a benchmark of 50 research tasks across seven subdomains of physics, including 41 open research problems. Each task establishes a research reference from the literature or verified results and uses a programmatic verifier to measure further progress. The benchmark is validated through domain-expert review, adversarial verifier testing, and trajectory audits. Using OpenPhysics-Bench, we evaluate 20 model-harness configurations across 1,200 autonomous research runs, with a six-hour budget per task. AI agents advance beyond established research references on 30 of the 41 open problems. Agents are more successful at advancing existing results through rigorous proofs and certified computations than through new constructions or optimization. Beyond benchmark performance, these experiments yield 35 new scientific results identified through independent verification and literature comparison. Among them, agents establish optimal distances for seven quantum error-correcting code-table entries, rigorously prove the existence of periodic three-body orbits, and construct a configuration of five equal positive charges with more equilibrium points than conjectured by Maxwell.",
+      "hot_score": 68.2855,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-10T19:00:00+00:00",
+      "last_seen_at": "2026-12-15T14:17:49.261003+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 85
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_542decb3ed15ac58": {
+      "id": "it_542decb3ed15ac58",
+      "source": "hf_papers",
+      "title": "Track Action Model: Repurposing a 3D Point Tracker as a Generalizable Manipulation Policy",
+      "url": "arxiv:2612.22942",
+      "summary": "We present Track Action Model (TAM), which repurposes a pretrained video-diffusion 3D point tracker into a manipulation policy. From a single RGB-D observation and an instruction, TAM forecasts dense 3D scene motion anchored to the initial scene, and its action head reads these motion latents at task-relevant points to predict a complete sequence of robot poses and gripper commands. Trained only on synthetic data, TAM transfers zero-shot to real-world tasks with occlusion, distractors, and pouring, outperforming a video-generation pipeline and a simulation-trained VLM-based policy. With ten demonstrations, it learns new tasks and adapts to layouts where all baselines fail. Keeping dense track supervision during action learning improves both forecasting accuracy and task success.",
+      "hot_score": 68.2746,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-13T19:00:00+00:00",
+      "last_seen_at": "2026-12-15T14:17:49.195148+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 21
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_b07871edf4075fa7": {
+      "id": "it_b07871edf4075fa7",
+      "source": "hf_papers",
+      "title": "InnovatorVL-v2: A Multimodal Large Language Model for Scientific Discovery and Industry",
+      "url": "arxiv:2612.21257",
+      "summary": "We introduce InnovatorVL-v2, a dense 9B-parameter multimodal model built on Qwen3.5-9B-Base that strengthens both general and scientific understanding through a training pipeline centred on systematic curation of public multimodal corpora. The training pipeline combines data selection, instruction synthesis, mixture optimisation, and token-level credit assignment. Recursive self-improvement guides data scoring and retention-range search for continued pre-training. For supervised fine-tuning, failure-guided synthesis creates evidence-grounded instructions for problem types identified from development-set errors. Accepted synthetic examples are combined with original instructions before joint selection using the same curation procedure. Rank-based mixture optimisation then adapts MergeMix's model-merging proxy to select proportions for the retained data using within-benchmark ranks. For reinforcement learning, we introduce Visual Evidence-Calibrated Reinforcement Learning (VEC-RL), which applies Outcome-Conditioned Visual Credit (OVC) to redistribute sequence-level advantages across tokens. Across 22 benchmarks, InnovatorVL-v2 achieves average scores of 80.18, 59.71, and 61.56 in general, scientific, and spatial understanding, respectively, leading all compared baselines in every category. Relative to Qwen3.5-9B, InnovatorVL-v2 improves general and scientific averages by 3.32 and 17.70 points, respectively, and outperforms it on 21 of the 22 benchmarks.",
+      "hot_score": 68.0115,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-13T19:00:00+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.213662+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 29
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_1137d186a2f031a3": {
+      "id": "it_1137d186a2f031a3",
+      "source": "hackernews",
+      "title": "Way faster lossless compression with LLMs",
+      "url": "https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms",
+      "summary": "",
+      "hot_score": 66.7106,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-16T01:42:12+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.116277+00:00",
+      "metrics": {
+        "points": 126,
+        "num_comments": 50
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_bfb72891b7035cc2": {
+      "id": "it_bfb72891b7035cc2",
+      "source": "hf_papers",
+      "title": "OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems",
+      "url": "arxiv:2612.19433",
+      "summary": "Practical optical character recognition (OCR) should return both the text in an image and its location accurately and efficiently across scenes, documents, and languages. General vision-language models (VLMs) can hallucinate text, struggle with text localization, and are difficult to deploy on edge devices. Dedicated OCR systems such as the first-generation OpenOCR read text more efficiently but remain limited by their model capabilities. General OCR should support multiple recognition paradigms, cover more languages, and maintain high accuracy and fast inference. Achieving these goals requires scalable data construction and efficient task-specific models to advance together. We develop OpenOCRv2, which combines advances in text detection and recognition with a large-scale automated data engine based on heterogeneous model predictions. The data engine aligns the predictions of three heterogeneous annotators at the text-instance level, selects consensus transcriptions while retaining valid text regions, and turns 12M+ diverse images into 60M+ recognition crops and 8M+ detection images. Adding existing open-source data brings the totals to 9M+ detection images and 90M+ recognition crops. OpenOCRv2 pairs a compact 9M-parameter low-rank contour detector with a 37M-parameter autoregressive (AR) recognizer or a 22M-parameter connectionist temporal classification (CTC) recognizer, both based on a strong visual encoder. We compare OpenOCRv2 with eight dedicated OCR systems and seven VLMs on 35 tasks covering end-to-end text spotting, multilingual text reading, short-text and full-page OCR, text grounding, and counting. The AR pipeline ranks among the top three on 29 tasks in the dedicated OCR comparison. With fewer than 50M parameters per pipeline, OpenOCRv2 achieves state-of-the-art general OCR performance while maintaining inference speed comparable to leading systems.",
+      "hot_score": 66.7065,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-10T19:00:00+00:00",
+      "last_seen_at": "2026-12-15T14:17:49.265013+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 34
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_5e49d060602548d6": {
+      "id": "it_5e49d060602548d6",
+      "source": "hf_papers",
+      "title": "Finding scientific opportunities for artificial intelligence",
+      "url": "arxiv:2612.23625",
+      "summary": "Artificial intelligence (AI) has advanced science largely by addressing predefined tasks, yet identifying where AI could further advance scientific knowledge remains challenging. We developed AI Science Navigator to identify research opportunities in the scientific literature. Across 24,349 question records in 24 fields, most research plans prioritized establishing conditions for learning and validation. Among 5,261 records that met our AI readiness criteria and showed limited AI progress, 47.2% showed substantial progress when all scientific methods were considered. Most literature-supported proposals for AI addressed specific scientific subgoals. Task-specific evidence assembled by AI Science Navigator improved ratings of model-generated research plans. Studies of four questions selected from its candidate list yielded measurable performance gains. Our approach makes scientific target selection a systematic, evidence-informed step in AI-driven discovery.",
+      "hot_score": 66.1166,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-14T19:00:00+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.216354+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 16
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_e61b92195f94ea2e": {
+      "id": "it_e61b92195f94ea2e",
+      "source": "hackernews",
+      "title": "Show HN: Dedalus Machines – Putting the E back in EC2",
+      "url": "https://news.ycombinator.com/item?id=50905886",
+      "summary": "When I was young and naïve, I was in love with AWS Lambda. Only billed when it's used. Super cheap when billed. Then I got older, lost the rosy glasses, and started asking it for things. No root access? Fine, I'll live. No Docker? Really?? Nothing can run longer than 15 minutes? Seriously!? I can't even write a file outside /tmp? Come on! And keeping that file around until tomorrow takes a VPC, a security group and a mount target? There's gotta be an easier way... So I went back to EC2. A real c",
+      "hot_score": 65.8794,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-15T15:10:39+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.116806+00:00",
+      "metrics": {
+        "points": 122,
+        "num_comments": 54
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_762ff652e1f1c0f0": {
+      "id": "it_762ff652e1f1c0f0",
+      "source": "hf_papers",
+      "title": "NexTron: Next-Generation Training Engine for Frontier Models",
+      "url": "arxiv:2612.20313",
+      "summary": "The cost of advancing frontier intelligence depends as much on software as on hardware. We present NexTron, Physion Labs' GPU-agnostic training engine, which introduces a new paradigm for model training by breaking the traditional dependence of model scale and training efficiency on GPU memory capacity through a RAM-centric architecture: persistent model states reside in host RAM, while GPU high-bandwidth memory (HBM) holds only the working set of computation. This separation enables larger batches, less recomputation, and longer contexts, while the runtime overlaps data movement and state updates with GPU execution. Across 14 open dense and Mixture-of-Experts (MoE) models spanning 4B to 2.8T parameters on 8 to 224 NVIDIA H100 GPUs, NexTron achieves up to 54.9% Model FLOPs Utilization (MFU) in BF16, scales MoE pre-training to 224 GPUs at 97.5% of linear throughput, and enables full-parameter training of the 2.8T-parameter Kimi-K3.1-Pro at a million-token context length. On the same models, NexTron achieves 1.13--6.6times the per-GPU throughput of NVIDIA's fastest published Megatron Bridge runs, including one using FP8 matrix multiplications, and 3.35--21.4times that of Megatron Core and DeepSpeed ZeRO-3. On eight AMD Instinct MI325X GPUs, the same engine achieves 45.6% MFU, up to 4.44times the throughput of ROCm + Megatron, and 1.22--1.67times its own throughput on eight NVIDIA H200 GPUs. In online reinforcement learning, NexTron achieves 1.3--3.3times the GRPO iteration throughput of veRL and Miles on Qwen3.8-27B using the same 16 GPUs, with GRPO and vLLM rollouts demonstrated across eight models on up to 96 GPUs. Within the same hardware budget, NexTron enables the training of far larger models while extracting substantially more computational performance from existing GPUs.",
+      "hot_score": 65.6725,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-11T19:00:00+00:00",
+      "last_seen_at": "2026-12-15T14:17:49.266268+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 31
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_f3790ab232a37e04": {
+      "id": "it_f3790ab232a37e04",
+      "source": "hf_papers",
+      "title": "SENS: Self-Evolving LLM via OPD for Needs-Driven Synthesis",
+      "url": "arxiv:2612.20551",
+      "summary": "Sustained LLM self-evolution depends on continually generating training data suited to the model's current state rather than relying on static corpora or manually escalating surface complexity. We introduce SENS (Self-Evolution via Needs-Driven Synthesis), which uses a model's post-RL copy to expose capability gaps via token-level KL divergence, synthesizes targeted problems within a fixed pipeline, and iterates self-evolution via on-policy distillation (OPD) and reinforcement learning (RL). Starting from a base model forked into student and teacher copies, SENS performs one cold-start RL update on 1,024 external math problems and then operates entirely without external problem banks under a fixed finite-integer interpreter. Each round trains a synthesizer to amplify teacher-student conditional divergence, transfers preferences via OPD, re-selects RL problems by combining divergence with verifiable accuracy advantage, and runs GRPO from a student copy to form the next teacher. Over nine self-generated rounds on Qwen3-4B, SENS raises the six-benchmark math average by 24.28 percentage points above the cold-start teacher to 68.05% (AIME2024: 28.96% to 60.42%), transferring across mathematical structures to geometry and continuous math (45.33% of AIME net gain) and zero-shot to coding. Mechanistic analysis explains why this loop works: same-architecture teachers allow small-budget synthetic OPD to reliably absorb policy preferences, outcome-advantage re-selection isolates residual gaps even when average token distributions are close, and each RL round introduces new update directions rather than repeating prior extrapolation.",
+      "hot_score": 64.3654,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-12T19:00:00+00:00",
+      "last_seen_at": "2026-12-15T14:17:49.268809+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 26
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_905fb7a11f30071f": {
+      "id": "it_905fb7a11f30071f",
+      "source": "hf_papers",
+      "title": "CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications",
+      "url": "arxiv:2612.18082",
+      "summary": "While research on multi-agent systems has shown their potential to handle increasingly complex tasks, we aim to provide a research infrastructure for finding the scaling laws of agents, which we hypothesize emerge from scaling the number of agents, environments, and evolution. Guided by this, we propose CAMEL, a multi-agent framework built on four core principles: evolvability, scalability, statefulness, and code-as-prompt. It provides a suite of plug-and-play modular components, with interfaces designed for both autonomous coding agents and human developers. We empirically evaluate the framework on 30+ benchmarks and applications across several domains, demonstrating its generality and effectiveness. CAMEL is open-sourced under the Apache-2.0 license and has received over 18,000 stars and 2,200 forks.",
+      "hot_score": 63.5486,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-10T19:00:00+00:00",
+      "last_seen_at": "2026-12-15T14:17:49.267513+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 28
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_51c931c83d0892a1": {
+      "id": "it_51c931c83d0892a1",
+      "source": "github_trending",
+      "title": "horizon-rust/horizon",
+      "url": "https://github.com/horizon-rust/horizon",
+      "summary": "Minecraft 26.3 rewritten in Rust.",
+      "hot_score": 63.1419,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-15T14:17:40.572922+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.154471+00:00",
+      "metrics": {
+        "stars_total": 14335,
+        "stars_in_window": 1216,
+        "forks": 2575,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Rust"
+    },
+    "it_4a808e302993f6b2": {
+      "id": "it_4a808e302993f6b2",
+      "source": "hf_papers",
+      "title": "Anneal: Hand Pose, Camera Trajectory, and Action Language from a Single World Model for Egocentric Video",
+      "url": "arxiv:2612.24835",
+      "summary": "Scaling dexterous robot manipulation from human egocentric video requires converting raw RGB recordings into frame-aligned supervision: metric 3D poses for both hands and the head camera, paired with per-hand action language on the same timeline. Existing multi-model pipelines chain independent detectors, SLAM, depth estimators, and VLMs that compound occlusion dropouts, scale drift, and cross-modal desynchronization. We present Anneal, a unified egocentric video annotator built by parameter-efficient adaptation of a single frozen Cosmos 3 Mixture-of-Transformers (MoT) world model to predict action language, bimanual 3D hand pose, and metric head-camera trajectory at once across monocular and synchronized stereo RGB streams. Processing a video clip at a time in one pass amortizes the 15.2B backbone into 6.7 s per 16-second clip on one GPU via deterministic single-forward action readout, while bidirectional temporal context and pretrained world priors provide implicit infilling against occlusion without any hand detector. The generation tower regresses continuous 3D hand skeletons and metric camera motion with camera-intrinsics conditioning; the understanding tower emits untimed macro activities interleaved with dual-slot per-hand timelines. Across ARCTIC, HOT3D, and EgoStandard, Anneal achieves 1.000 / 0.992 / 1.000 hand frame accuracy, 15.33 / 15.22 / 9.19 mm penalized 3D pose error (MP-p), and native metric camera trajectories (0.941 / 0.987 arc-length ratio; 14.4 and 13.3 mm translation RPE with lightweight KLT bundle adjustment). We introduce AnnealBench (49 egocentric manipulation clips), where Anneal scores 69.33 overall (+7.47 over unadapted Cosmos 3, comparable to GPT-6.3 Astra at 72.39, with top 0.820 transition precision). Scaling training data to 20,000 hours cuts wrist error by 61% (57.9 to 22.5 mm) and finger error by 48% (12.7 to 6.6 mm) log-linearly without saturation.",
+      "hot_score": 62.0377,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-14T19:00:00+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.199560+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 7
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_cbe4190a74866171": {
+      "id": "it_cbe4190a74866171",
+      "source": "hf_papers",
+      "title": "Touch in the Loop: Hierarchical Visuo-Tactile World Action Models for Contact-Rich Manipulation",
+      "url": "arxiv:2612.13532",
+      "summary": "We introduce TouchAtlas, a large-scale vision-tactile-language-action dataset of 32,081 multimodal trajectories across 105 tasks and 26 contact behaviors, capturing diverse within-task strategies, shared contact behaviors under different task constraints, and outcomes spanning success, recovery, partial success, and failure. We further propose TouchCompass, a hierarchical visuo-tactile world action modeling paradigm that closes the tactile feedback loop at both the execution and prediction levels. Specifically, touch is integrated across three timescales. A slow visuo-tactile world action model jointly predicts future visual observations, tactile signals, and actions. A fast module corrects current actions with live touch. An intermediate module aggregates live touch and the resulting corrections into an Interaction State that modulates the ongoing denoising of the next chunk. In real-world experiments, TouchCompass achieves an average task score of 73.75, outperforming the strongest baseline by 23 points, and additional pretraining on TouchAtlas further raises it to 79.75. Experiments show robustness to contact perturbations, as well as generalization to unseen objects and initial positions. Project Page (Data, Code & Models): https://bl9cksheep.github.io/touch-in-the-loop/",
+      "hot_score": 60.6831,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-07T19:00:00+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.215468+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 24
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_d3b7db0d5b943aa5": {
+      "id": "it_d3b7db0d5b943aa5",
+      "source": "arxiv",
+      "title": "ReSight: Agentic Tracking for Referring Video Object Segmentation",
+      "url": "arxiv:2612.25148",
+      "summary": "Referring video object segmentation aims to segment and follow the object described by a sentence throughout a video. A tracker must preserve the target's identity through motion, disappearance, and interactions with similar objects, since a mistaken association can persist across many frames. We present a training-free agentic framework that equips a multimodal large language model with tools to look, track, and reconsider. The agent combines visual inspection, point-based mask editing, track propagation, and editable written memory to follow the original referring expression. Current predictions and a short visual history inform its decisions, while its notes record observations, uncertainty, and plans for subsequent checks. It can review a corrected mask, reconsider its target choice, mark the target as absent, and choose when to inspect again. The tracker produces a mask for every frame between inspections. During inference, the agent uses only current and past observations, receives no annotations, and cannot revise predictions already emitted. Unlike approaches that select evidence from the complete video before answering, our framework allows the agent to reconsider its track as the video unfolds. We evaluate the framework on ReasonVOS, MeViS, and Long-RVOS. The framework achieves 79.6% J&F on ReasonVOS, 88.1% on MeViS, and 77.1% on Long-RVOS. In a controlled study on a set of ReasonVOS videos with Qwen3-VL-8B, later decisions yield an absolute J&F gain of 7.5 percentage points over propagating the same initial selection without further intervention. This result highlights the value of revisiting target identity and acting on new visual evidence throughout a video.",
+      "hot_score": 60.4131,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv"
+      ],
+      "published_at": "2026-12-15T18:59:39+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.159001+00:00",
+      "metrics": {},
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_31cbd479448648f6": {
+      "id": "it_31cbd479448648f6",
+      "source": "arxiv",
+      "title": "PokeBot: Physics-Ready Digital Twins from a Phone and a Poke",
+      "url": "arxiv:2612.25144",
+      "summary": "Visual reconstruction tools for real2sim recover object shapes, but appearance alone does not uniquely determine interaction physics properties like friction or mass distribution. We introduce PokeBot, a cheap and accessible framework which turns human-driven pokes with force reading and single-phone captures into simulator assets rich in interaction physics that are useful for real2sim2real manipulation. PokeBot provides the missing interaction measurements: a person pushing objects with a US$20 force probe and a phone/tablet with LiDAR depth. Our key insight is that foundation vision models can now recover object geometry and motion from a phone's color video and depth, while humans can choose informative pushes from our strong object interaction intuitions. Together, these enable system identification with a single force sensor, without motion capture, multi-axis force/torque sensors or robots. PokeBot scales to complex environments and objects. Paired with recent advances in monocular agentic scene-reconstruction methods, PokeBot identifies and produces entire structured scenes with sliding and articulated objects, such as a kitchen counter or an office desk. Across 404 held-out pokes on 35 objects and articulated parts, 21 of them in 3 scanned scenes, the fitted twins reduce the interaction motion prediction error on unseen pokes by 58-72% compared with assets whose physics come from VLM guesses. We also demonstrate sim2real transfer of PokeBot assets in 129 real robot rollouts across three different embodiments.",
+      "hot_score": 60.4085,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv"
+      ],
+      "published_at": "2026-12-15T18:59:02+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.159825+00:00",
+      "metrics": {},
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_f717fc759d1e3468": {
+      "id": "it_f717fc759d1e3468",
+      "source": "arxiv",
+      "title": "SafeUMM: Safety Alignment of Unified Multimodal Models with Learned Refinement and Utility-Aware Rewards",
+      "url": "arxiv:2612.25141",
+      "summary": "Unified multimodal models (UMMs) integrate multimodal understanding and image generation within a single model, but improving safety across both capabilities while preserving utility remains challenging. Our analysis shows that directly optimizing both tasks with GRPO and safety rewards improves understanding safety but does not improve image safety, whereas zero-shot prompt rewriting improves image safety but weakens generation quality on benign prompts. We propose SafeUMM, a safety alignment framework for UMMs that combines learned prompt refinement with utility-aware reward design. SafeUMM uses the model's understanding ability to rewrite harmful generation requests into safer alternatives before image synthesis, while leaving benign requests unchanged. To guide this process, we design rewards that balance safety with helpfulness, preservation of benign intent, and image faithfulness. These rewards discourage the model from achieving safety by discarding useful content. Understanding, refinement, and generation are jointly optimized with GRPO using separate advantages for each branch. Experiments on Janus-Pro and BAGEL show that SafeUMM improves safety in both understanding and generation while largely preserving their general capabilities.",
+      "hot_score": 60.4061,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv"
+      ],
+      "published_at": "2026-12-15T18:58:43+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.160765+00:00",
+      "metrics": {},
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_a6e0dcd45927f2e2": {
+      "id": "it_a6e0dcd45927f2e2",
+      "source": "arxiv",
+      "title": "Tour the World Using Internet Photos",
+      "url": "arxiv:2612.25140",
+      "summary": "Rendering smooth flythroughs from a few Internet photos is hard: the photos cover the scene sparsely and vary in lighting, weather, and transient content. Reconstruction methods are faithful to the observed views but require dense view coverage, while generative models produce sharp frames but can hallucinate. We present WorldTour, a method that generates long, camera-controlled videos in the appearance of a chosen reference photo, without per-scene optimization. We fine-tune a pretrained video world model to condition on the reference photo, the supporting photos, and its own generated frames, using both point-cloud projections and a spatial memory. The model takes scene structure from all photos, appearance from the reference, and temporal continuity from the generated frames. To learn these roles, we train on multiview captures, editing the supporting photos to vary lighting, weather, season, and transient objects while keeping the reference and target video unchanged. On MegaScenes, WorldTour produces coherent flythroughs, including full 360-degree orbits. On both the NeRF-OSR and Wild DL3DV datasets, WorldTour achieves favorable results compared with state-of-the-art methods.",
+      "hot_score": 60.4055,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv"
+      ],
+      "published_at": "2026-12-15T18:58:38+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.161722+00:00",
+      "metrics": {},
+      "streak_days": 0,
+      "language": "en"
+    }
+  },
+  "meta": {
+    "mode": "hybrid",
+    "day": "2026-12-16",
+    "generated_at": "2026-12-16T08:46:49.651139+00:00",
+    "window": {
+      "since": "2026-12-15T08:45:53.477873+00:00",
+      "until": "2026-12-16T08:46:18.254712+00:00",
+      "hours": 24.0,
+      "since_local": "2026-12-15T16:45+08:00",
+      "until_local": "2026-12-16T16:46+08:00",
+      "tz": "Asia/Shanghai"
+    },
+    "analysis": {
+      "items": 233,
+      "scored": 233,
+      "topics": 7,
+      "new_entity_mention_rows": 287,
+      "state_items": 11
+    },
+    "llm": {
+      "degraded": false,
+      "degraded_reason": "",
+      "calls": 1
+    },
+    "collect": {
+      "ok_sources": 6,
+      "failed_sources": 1,
+      "skipped": 0,
+      "total_items": 143
+    },
+    "verify": {
+      "verified": 0,
+      "unverifiable": 2,
+      "deferred": 19,
+      "failed": 0,
+      "llm_calls": 0
+    },
+    "predictions": {
+      "total": 323,
+      "verified": 36,
+      "pending": 226,
+      "unverifiable": 61,
+      "hit_rate": 0.08333333333333333,
+      "weighted_score": 0.08333333333333333,
+      "brier": 0.3361805555555556
+    },
+    "prediction_generation": {
+      "mode": "hybrid",
+      "generated": 5,
+      "inserted": 5,
+      "dropped": [],
+      "llm_calls": 1,
+      "candidate_pool": 20,
+      "degraded": false,
+      "degraded_reason": ""
+    },
+    "brief": {
+      "max_items_per_section": 10,
+      "velocity_board_enabled": true,
+      "velocity_board_top_n": 5
+    },
+    "signals": {
+      "entities": 1495,
+      "points": 2664,
+      "with_velocity": 163,
+      "insufficient": 112,
+      "cold_start": 1220,
+      "min_window_hours": 6.0
+    },
+    "enhance_total": 20,
+    "enhanced": 20,
+    "enhance_skipped_count": 0,
+    "enhance_cache_hit": 8,
+    "enhance_cost_cny": 0.006593
+  }
+}
