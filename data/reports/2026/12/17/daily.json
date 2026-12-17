@@ -1,0 +1,984 @@
+{
+  "date": "2026-12-17",
+  "headline": "AI 攻击工具已从演示走进生产事故：Allstate 遭近乎持续的攻击，安全债正在被集中清算",
+  "headline_item_id": "it_bc9e82c2ed0c54f0",
+  "overview_bullets": [
+    {
+      "icon": "🔐",
+      "topic": "AI 攻防",
+      "text": "Allstate 被 AI 工具近乎持续攻击，同时开源红队智能体 Decepticon 登上 GitHub 趋势，攻防两端都在被智能体化。"
+    },
+    {
+      "icon": "💬",
+      "topic": "开发者情绪",
+      "text": "HN 上「我不想看你的 Claude 输出」和「氛围是不是变紧张了」两帖同时上榜，说明 AI 生成内容泛滥已从效率问题变成社交摩擦。"
+    },
+    {
+      "icon": "🛠️",
+      "topic": "技能即产品",
+      "text": "GitHub 趋势被 agentic skills 类仓库占据（skills、superpowers、claude-code-best-practice），提示词工程正沉淀为可复用的工程资产。"
+    },
+    {
+      "icon": "📄",
+      "topic": "长上下文与几何",
+      "text": "Delta-Softmax 用选择性擦除实现无界召回，360°-JEPA 证明纯潜空间预测可掌握全景几何，注意力与表示学习仍在被重写。"
+    },
+    {
+      "icon": "🏢",
+      "topic": "开源立法",
+      "text": "公开信呼吁国会保护开源与开放权重 AI，与同日「AI 攻击工具」新闻形成政策与现实的正面碰撞。"
+    }
+  ],
+  "executive_summary": "今天的主线不是模型又强了多少，而是智能体开始承担真实攻防与工程职责，代价是安全债、内容污染和开发者情绪同时到期。",
+  "editor_note": {
+    "core": "今天最该记住的是 Allstate 被 AI 工具近乎持续攻击——这不是安全圈的内部话题，而是「AI 攻击成本骤降」第一次以企业级事故的形式出现在主流视野里；当攻击侧已经自动化，防守侧还停留在人工响应，差距就是损失。",
+    "cross_signal": "三条线互相印证：Allstate 的持续攻击、Decepticon 这类自主红队智能体开源、以及「AI 攻击工具正在对技术债发出追加保证金」的讨论，共同指向同一件事——过去十年被推迟的安全重构，正在被 AI 强制结算。",
+    "counterintuitive": "热度最高的是「我不想看你的 Claude 输出」，但真正的价值信号在低热度的 Delta-Softmax 和 360°-JEPA：社区在抱怨内容污染时，表示层与注意力机制正在被悄悄重写，而这两件事几乎没人讨论。",
+    "risk": "最大的盲点是「技能仓库」的虚假繁荣：skills、superpowers 这类仓库星标很高，但本质是个人 .agents 目录的公开化，缺乏版本与评测约束，一旦被当作工程标准采纳，会把不可复现的提示词习惯固化成团队负债。"
+  },
+  "contradictions": [
+    "同日既有公开信呼吁国会保护开源与开放权重 AI，又有开源自主红队智能体 Decepticon 登上趋势榜——开放权重既是创新前提，也是攻击工具的扩散渠道，两个诉求在同一天正面冲突。",
+    "GitHub 趋势把 agentic skills 类仓库推得很高，但 HN 社区同时在抱怨 Claude 生成内容泛滥，说明「智能体工程化」的产业热度与一线开发者的实际体验存在明显落差。"
+  ],
+  "underrated": [
+    "Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling",
+    "360°-JEPA: Latent Prediction Is All You Need",
+    "Elliptic Curve Discrete Logarithms in L[1/2] Time",
+    "Show HN: Undertone – Offline encrypted messaging using near-ultrasonic sound",
+    "Finding scientific opportunities for artificial intelligence"
+  ],
+  "sections": [
+    {
+      "name": "开源项目",
+      "summary": "GitHub 趋势几乎被「给智能体用的技能与框架」包场，工具层正在向方法论层迁移。",
+      "item_ids": [
+        "it_7250aa1785fb0905",
+        "it_81446f2462dee9e2",
+        "it_cf2c8fce15db3318",
+        "it_f859b2d15e1457f4",
+        "it_8495f8fc75336d24",
+        "it_6090339865c5a182",
+        "it_5575a43e3d16583e",
+        "it_51c931c83d0892a1",
+        "it_d5cf2c0bf978bec0"
+      ]
+    },
+    {
+      "name": "论文与研究",
+      "summary": "研究侧集中在长上下文注意力、全景/触觉世界模型与自我进化评测，机器人具身方向密度最高。",
+      "item_ids": [
+        "it_f1df2ba8f3774856",
+        "it_81097b1bd5336d5b",
+        "it_7489540cc058957e",
+        "it_b07871edf4075fa7",
+        "it_7a31dec942171445",
+        "it_5e49d060602548d6",
+        "it_cbe4190a74866171",
+        "it_4a808e302993f6b2",
+        "it_0ba53eaffa5f2a4e",
+        "it_8ad211e97fe3303b",
+        "it_dace49b7351cf922"
+      ]
+    },
+    {
+      "name": "社区舆论",
+      "summary": "HN 的情绪从「AI 真香」转向「AI 噪音」：内容泛滥、氛围紧张、对生成文本的公开抵触。",
+      "item_ids": [
+        "it_c2d84007833d23a2",
+        "it_1137d186a2f031a3",
+        "it_ae943c8f3d36a08c",
+        "it_66d967dc2143a128",
+        "it_7ae2946bb0aa9f2e",
+        "it_99279744a8b41a7f",
+        "it_bc9e82c2ed0c54f0",
+        "it_69aa693c4a92cd92",
+        "it_5a91fe1a5e5f12f0",
+        "it_34e4b3aaf7c67af6"
+      ]
+    },
+    {
+      "name": "产业与新闻",
+      "summary": "安全事件与密码学进展同日出现：AI 攻击已造成实际损失，而椭圆曲线离散对数的新算法值得密码学界立刻评估。",
+      "item_ids": []
+    }
+  ],
+  "comments": [
+    {
+      "item_id": "it_7250aa1785fb0905",
+      "one_liner": "HeyGen 开源的 AI 视频编辑器，可编辑自有素材或用 Claude Code、Codex 与 Studio 应用生成视频，写 HTML 渲染成 MP4",
+      "why": "把视频剪辑从时间轴 GUI 换成「写 HTML 再渲染 MP4」，意味着剪辑能力被降维成代码资产，可版本化、可被编码代理批量生成与重做，直接冲击传统剪辑软件的工作流入口。",
+      "stance": "方向对，但「用 HTML 描述视频」的抽象层一旦被代理接管，人类剪辑师的价值会迅速被压缩到审美判断上。"
+    },
+    {
+      "item_id": "it_81446f2462dee9e2",
+      "one_liner": "作者从自己 .agents 目录整理出的一套面向工程师的 agent skills 集合",
+      "why": "把个人 .agents 目录里的技能文件公开成仓库，等于把「提示词工程」变成可分发、可复用的工程制品，技能包开始出现作者品牌与生态位。",
+      "stance": "这类仓库的价值不在代码而在作者对工作流的隐性经验，脱离原作者的上下文后复用率会大打折扣。"
+    },
+    {
+      "item_id": "it_cf2c8fce15db3318",
+      "one_liner": "一个整理 Claude Code 最佳实践与 agentic engineering 工作流的 GitHub 仓库",
+      "why": "把「提示词技巧」沉淀成可复用的工程规范，意味着 Claude Code 的使用门槛从个人手感转向团队流程，新人上手成本被压低。",
+      "stance": "这类实践仓库的价值不在代码，而在于它把玄学变成了可交接的纪律。"
+    },
+    {
+      "item_id": "it_f859b2d15e1457f4",
+      "one_liner": "一个 agentic skills 框架与软件开发方法论",
+      "why": "把技能框架和软件开发方法论打包成一套可执行流程，试图解决代理「会写代码但不会按工程纪律干活」的问题，是代理从玩具走向生产的关键一环。",
+      "stance": "方法论仓库最容易变成自我感觉良好的文档堆，能否被真实项目验证才是分水岭。"
+    },
+    {
+      "item_id": "it_8495f8fc75336d24",
+      "one_liner": "面向红队场景的自主渗透测试 Agent",
+      "why": "自主红队代理把渗透测试的侦察、利用、报告串成无人值守链路，攻击方的边际成本被压到接近零，防守方靠人力响应的时间窗口被进一步压缩。",
+      "stance": "这是攻防不对称的又一次放大，安全团队必须默认「对手已经自动化」，否则连基线都守不住。"
+    },
+    {
+      "item_id": "it_6090339865c5a182",
+      "one_liner": "基于 Avalonia 的开源 C#/.NET 跨平台 IDE，内置 Roslyn 编辑器、调试器、性能分析器与 MCP server",
+      "why": "跨平台 .NET IDE 自带 Roslyn 编辑器、调试器、性能分析器和 MCP 服务，直接冲击 Rider/VS 的付费席位，也让编码代理第一次有了原生宿主。",
+      "stance": "开源 IDE 敢碰 .NET 这块最封闭的地盘，值得押注，但生态插件缺口是它真正的生死线。"
+    },
+    {
+      "item_id": "it_5575a43e3d16583e",
+      "one_liner": "一个面向生产环境的 agentic RAG 教学课程仓库",
+      "why": "把 RAG 从 demo 推到生产级课程，等于给「检索增强」这条已被唱衰的路线补上工程细节，降低团队自建知识库的试错成本。",
+      "stance": "课程类项目最容易沦为链接合集，没有可运行代码就是空壳。"
+    },
+    {
+      "item_id": "it_51c931c83d0892a1",
+      "one_liner": "用 Rust 重写的 Minecraft 26.3 客户端",
+      "why": "用 Rust 重写 Minecraft 服务端，把 JVM 的内存与 GC 开销换成确定性性能，对自建服务器和高并发模组场景是实打实的成本下降。",
+      "stance": "重写类项目九成死在兼容性上，能否跟上原版协议与模组生态比性能数字更决定生死。"
+    },
+    {
+      "item_id": "it_d5cf2c0bf978bec0",
+      "one_liner": "跨平台成人内容聚合客户端，支持图集、视频、音声、小说与游戏的搜索、排行、播放、订阅与离线下载",
+      "why": "成人内容聚合客户端把搜索、订阅、离线与隐私控制做成跨平台产品，说明高敏感内容的分发正在从网页转向本地客户端，绕开平台审核与云端留存。",
+      "stance": "技术上平平无奇，但它暴露了内容平台治理的边界：只要客户端本地化，审核就形同虚设。"
+    },
+    {
+      "item_id": "it_f1df2ba8f3774856",
+      "one_liner": "一个评测全双工音视频对话交互动态的基准，考察助手在说话与静默时如何持续整合音视频流",
+      "why": "现有对话评测把「何时开口、何时闭嘴」当成附属指标，而真实全双工交互里沉默与打断才是核心能力，这个基准把音视频流的时间对齐变成可量化分数，会重排语音助手的产品路线。",
+      "stance": "该补的课，早该有；但基准分数与真人体验的落差仍需警惕。"
+    },
+    {
+      "item_id": "it_81097b1bd5336d5b",
+      "one_liner": "提出 360°-JEPA，用纯潜空间预测让预训练视觉编码器掌握全景球面几何",
+      "why": "证明普通预训练视觉编码器靠潜空间预测就能吃下球面全景几何，等于给 360° 内容与 VR 感知省掉专用几何监督，降低全景理解的门槛。",
+      "stance": "「潜预测就够了」这种结论要拿跨场景泛化来验，单数据集上的漂亮数字不算数。"
+    },
+    {
+      "item_id": "it_7489540cc058957e",
+      "one_liner": "一个开源自演化后训练框架，通过黑盒动态观测持续暴露模型真实能力缺口",
+      "why": "自进化后训练的死穴是评测被刷穿，这套双循环用黑盒动态观测持续暴露真实能力缺口，把「评测即训练信号」做成开源框架，会改变后训练团队的工程重心。",
+      "stance": "评测驱动自进化是正路，但黑盒观测一旦被反向利用，就是新一轮刷榜军备竞赛。"
+    },
+    {
+      "item_id": "it_b07871edf4075fa7",
+      "one_liner": "基于 Qwen3.5-9B-Base 的 9B 稠密多模态模型，面向科学发现与工业场景",
+      "why": "9B 稠密多模态模型主打科学发现与工业场景，说明「小而专」正在挤压通用大模型的科研叙事，训练管线里数据筛选与指令合成的权重被摆到台面上。",
+      "stance": "9B 做科研助手是务实选择，但「科学发现」的宣称需要可复现的领域基准来兑现。"
+    },
+    {
+      "item_id": "it_7a31dec942171445",
+      "one_liner": "一篇综述，梳理多指灵巧手操作中分层策略学习的现状与未来方向",
+      "why": "灵巧手是通用操作的最后一块硬件拼图，分层策略把长时序任务拆给高层规划、低层控制，综述梳理的瓶颈决定了人形机器人从演示走向产线的节奏。",
+      "stance": "分层是当前唯一现实解，但仿真到真机的触觉与摩擦差距仍是硬伤，别急着宣布通用操作。"
+    },
+    {
+      "item_id": "it_5e49d060602548d6",
+      "one_liner": "提出 AI Science Navigator，用于从科学文献中识别 AI 可切入的研究机会",
+      "why": "让模型自己在文献里找「值得做的题」，把 AI 从执行既定任务推进到选题环节，科研分工的起点被前移。",
+      "stance": "选题自动化比解题自动化更危险也更值钱，评估标准必须公开，否则只是换个方式堆算力。"
+    },
+    {
+      "item_id": "it_cbe4190a74866171",
+      "one_liner": "发布 TouchAtlas 视触觉-语言-动作数据集，并配套分层视触觉世界动作模型用于接触密集操作",
+      "why": "三万余条视触觉轨迹覆盖成功、恢复与失败，补上了接触密集型操作最缺的失败样本，直接决定机器人能否学会「失手后怎么救」。",
+      "stance": "触觉数据长期被视觉压着打，这份数据集把触觉拉回主舞台，方向正确。"
+    },
+    {
+      "item_id": "it_4a808e302993f6b2",
+      "one_liner": "Anneal 用单一世界模型从第一人称视频中提取手部姿态、相机轨迹与动作语言标注",
+      "why": "用单一世界模型同时输出双手位姿、相机轨迹和动作语言，替代多模型串联，第一人称视频转机器人监督的标注成本被大幅压缩。",
+      "stance": "把人类视频当免费训练数据是唯一能规模化的路，单模型统一输出比堆管线更聪明。"
+    },
+    {
+      "item_id": "it_0ba53eaffa5f2a4e",
+      "one_liner": "Edge-Expert VLA 提出面向 VLA 模型的高效多视角融合方法，降低视觉编码开销",
+      "why": "多视角带来的视觉 token 膨胀是 VLA 上端侧部署的主要瓶颈，按视角分配专家能砍掉编码开销，让机械臂控制器跑在本地算力上。",
+      "stance": "端侧 VLA 的胜负手是 token 预算而非模型规模，这个思路踩在点上。"
+    },
+    {
+      "item_id": "it_8ad211e97fe3303b",
+      "one_liner": "Delta-Softmax Attention 通过键选择性擦除实现长上下文无界召回与常数内存扩展",
+      "why": "可选择性擦除键值并保持常数内存，让长上下文既能留住事实又能丢弃作废草稿，直接针对「追加式注意力内存线性膨胀」这一硬约束。",
+      "stance": "长上下文之争已从「塞多长」转向「忘得准不准」，这类机制比继续堆窗口更有前途。"
+    },
+    {
+      "item_id": "it_c2d84007833d23a2",
+      "one_liner": "一篇补充 Alpöge–Anon–Claude 所弃置 41 条结论之外更多定理的文章",
+      "why": "对已被 AI 筛掉的定理继续做形式化验证，等于给「模型能否独立产出数学」这场争论提供可复核的裁判样本。",
+      "stance": "把 AI 的失败案例做成公开题库，比任何能力榜单都更能说明问题。"
+    },
+    {
+      "item_id": "it_1137d186a2f031a3",
+      "one_liner": "一种利用 LLM 实现更快无损压缩的方法",
+      "why": "用 LLM 做无损压缩把「模型即先验」变成可落地的存储收益，压缩率与推理成本的权衡会重新划定哪些数据值得用模型压、哪些该用传统编码器。",
+      "stance": "有真收益，但推理开销与解码延迟不摊平，就只是论文里的漂亮数字。"
+    },
+    {
+      "item_id": "it_ae943c8f3d36a08c",
+      "one_liner": "一篇抱怨被大量 Claude 生成文本淹没的博客文章",
+      "why": "当生成成本趋近于零，收件箱里的大段文字失去信号价值，协作场景开始按「是否人写的」重新定价，评审与沟通流程被迫改造。",
+      "stance": "抱怨得对：把提示词当作品提交，是把读者当免费算力，这种输出该被直接退回。"
+    },
+    {
+      "item_id": "it_66d967dc2143a128",
+      "one_liner": "一位 Hacker News 用户发帖询问，AI 普及后软件开发氛围是否从轻松变得紧张。",
+      "why": "开发者社区把「AI 让写代码变紧张」从私下抱怨抬成公开议题，说明协作节奏与评审压力正在从个体体感变成群体共识，会倒逼团队重新定义交付预期与心理安全。",
+      "stance": "这种紧张不是错觉，是工具提速后把人的判断力变成瓶颈的必然结果，装作没发生只会让流失率上升。"
+    },
+    {
+      "item_id": "it_7ae2946bb0aa9f2e",
+      "one_liner": "一位 80 岁开发者展示自己用 AI 搭建的「智慧游乐场」项目。",
+      "why": "八十岁非技术背景者用 AI 做出可交付产品，把「谁能造软件」的门槛从工程能力挪到问题意识，直接冲击以年龄和学历筛人的招聘与投资逻辑。",
+      "stance": "这类案例比任何模型跑分都更能说明 AI 的真实价值：它把被排除在创造之外的人重新拉回牌桌。"
+    },
+    {
+      "item_id": "it_99279744a8b41a7f",
+      "one_liner": "一封呼吁美国国会保护开源与开放权重 AI 的公开信",
+      "why": "把开放权重写进立法议程，意味着监管焦点从模型能力转向分发权，闭源厂商与开源社区的合规成本将被重新分配。",
+      "stance": "支持保护开放权重，但反对把「开源」当免罪符，安全责任该跟着能力走。"
+    },
+    {
+      "item_id": "it_bc9e82c2ed0c54f0",
+      "one_liner": "报道称 Allstate 保险公司几乎持续不断地遭到 AI 工具的攻击。",
+      "why": "攻击从人工间歇式变成自动化持续式，防守方的成本结构被改写——告警疲劳与人力轮班不再够用，安全预算必须转向机器对机器的响应速度。",
+      "stance": "把 AI 当攻击面而不是当防御工具的公司，正在用旧预算打新战争，输的是响应时间。"
+    },
+    {
+      "item_id": "it_69aa693c4a92cd92",
+      "one_liner": "一篇讨论 AI 攻击工具如何让技术债付出代价的评论文章",
+      "why": "攻击工具把漏洞利用成本压到接近零，等于给所有积压技术债的团队发追加保证金通知，安全预算从「合规支出」变成「生存支出」。",
+      "stance": "技术债的利息终于由 AI 来收，拖延修复的组织这次没有缓冲期。"
+    },
+    {
+      "item_id": "it_5a91fe1a5e5f12f0",
+      "one_liner": "一篇关于在 L[1/2] 时间内求解椭圆曲线离散对数问题的研究。",
+      "why": "椭圆曲线离散对数若真进入亚指数时间，现有 ECC 密钥长度与证书体系的迁移时间表会被迫提前，影响所有依赖短密钥的移动与物联网部署。",
+      "stance": "先别急着换算法，但任何把 ECC 当作「长期安全」前提的架构文档都该立刻标注风险。"
+    },
+    {
+      "item_id": "it_34e4b3aaf7c67af6",
+      "one_liner": "一个在浏览器中运行的离线加密通讯工具，利用近超声波在设备间传输信息，无需额外硬件或安装。",
+      "why": "用近超声波在浏览器内完成设备间传输，等于把通信信道从可被运营商和蓝牙栈观测的层挪到物理声学层，为断网环境下的密钥交换与离线身份验证开出新路径。",
+      "stance": "声学信道带宽低、易被录音，但它绕开了所有需要授权的中间层，这种「不体面」的方案恰恰是审查环境里的刚需。"
+    }
+  ],
+  "stats": {
+    "total_items": 30,
+    "sections": 4,
+    "top_source": "hackernews"
+  },
+  "items": {
+    "it_bc9e82c2ed0c54f0": {
+      "id": "it_bc9e82c2ed0c54f0",
+      "source": "hackernews",
+      "title": "Allstate has been attacked almost continuously by AI tools",
+      "url": "https://www.allstate.com/serviceupdate",
+      "summary": "",
+      "hot_score": 92.1068,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-16T16:22:03+00:00",
+      "last_seen_at": "2026-12-17T00:29:11.197308+00:00",
+      "metrics": {
+        "points": 407,
+        "num_comments": 315
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_99279744a8b41a7f": {
+      "id": "it_99279744a8b41a7f",
+      "source": "hackernews",
+      "title": "We call upon Congress to protect open source and open-weight A.I.",
+      "url": "https://openintelligence.foundation/protect-open-models",
+      "summary": "https://web.archive.org/web/20261216004833/https://openintel...",
+      "hot_score": 89.9243,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-16T00:36:57+00:00",
+      "last_seen_at": "2026-12-17T00:29:11.194806+00:00",
+      "metrics": {
+        "points": 1165,
+        "num_comments": 393
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_ae943c8f3d36a08c": {
+      "id": "it_ae943c8f3d36a08c",
+      "source": "hackernews",
+      "title": "I don't want your goddamn Claude output",
+      "url": "https://news.ycombinator.com/item?id=50927814",
+      "summary": "Jesus H Christ the number of people bombarding me with walls of text generated by their Claude is burying me alive. No, the fact that you were able to string together a sentence or two and send it as a prompt does not make you an expert or useful at anything. I don’t want to see your fucking Claude output like you’re some two year-old proudly pointing to your poo poo in the toilet. “Does this make sense?” Fuck off. If you don’t understand what Claude wrote you shouldn’t even be part of the conve",
+      "hot_score": 88.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-16T23:28:40+00:00",
+      "last_seen_at": "2026-12-17T00:29:11.198580+00:00",
+      "metrics": {
+        "points": 366,
+        "num_comments": 128
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_7250aa1785fb0905": {
+      "id": "it_7250aa1785fb0905",
+      "source": "github_trending",
+      "title": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "summary": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+      "hot_score": 87.1397,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-15T14:17:40.572909+00:00",
+      "last_seen_at": "2026-12-17T00:29:11.228040+00:00",
+      "metrics": {
+        "stars_total": 108549,
+        "stars_in_window": 3193,
+        "forks": 10141,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "TypeScript"
+    },
+    "it_c2d84007833d23a2": {
+      "id": "it_c2d84007833d23a2",
+      "source": "hackernews",
+      "title": "Further theorems beyond the 41 dropped by Alpöge–Anon–Claude",
+      "url": "https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html",
+      "summary": "",
+      "hot_score": 79.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-16T19:15:05+00:00",
+      "last_seen_at": "2026-12-17T00:29:11.200236+00:00",
+      "metrics": {
+        "points": 125,
+        "num_comments": 78
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_69aa693c4a92cd92": {
+      "id": "it_69aa693c4a92cd92",
+      "source": "hackernews",
+      "title": "AI attack tools are making margin calls on tech debt",
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt",
+      "summary": "",
+      "hot_score": 77.4193,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-16T03:26:39+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.114980+00:00",
+      "metrics": {
+        "points": 185,
+        "num_comments": 113
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_d5cf2c0bf978bec0": {
+      "id": "it_d5cf2c0bf978bec0",
+      "source": "github_trending",
+      "title": "twobirdsfly/Hentai-Park",
+      "url": "https://github.com/twobirdsfly/Hentai-Park",
+      "summary": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
+      "hot_score": 73.5671,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-13T07:40:36.626179+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.155000+00:00",
+      "metrics": {
+        "stars_total": 18023,
+        "stars_in_window": 2655,
+        "forks": 2107,
+        "streak_days": 4
+      },
+      "streak_days": 4,
+      "language": "TypeScript"
+    },
+    "it_f1df2ba8f3774856": {
+      "id": "it_f1df2ba8f3774856",
+      "source": "hf_papers",
+      "title": "AV-DuplexBench: Benchmarking Interaction Dynamics in Full-Duplex Audio-Visual Dialogue",
+      "url": "arxiv:2612.11004",
+      "summary": "Natural human-AI interaction in real-world settings is inherently audio-visual and full-duplex: whether speaking or silent, an assistant must continuously integrate incoming audio and visual streams to determine when to change its behavior and when to preserve it. However, existing benchmarks capture only partial interaction dynamics and lack a unified evaluation of both behavioral change and preservation across assistant states and cue modalities. To address this gap, we introduce AV-DuplexBench, a unified benchmark for full-duplex audio-visual interaction. AV-DuplexBench organizes interactions along three orthogonal dimensions: assistant state (speaking vs. silent), cue modality (audio vs. visual), and expected behavior (change vs. preserve), forming a 2x2x2 taxonomy. These eight combinations are further instantiated into nine interaction tasks across 845 curated audio-video clips. Across these tasks, our benchmark employs task-specific metrics to evaluate whether an assistant appropriately changes or preserves its behavior, and aggregates paired change-and-preservation performance via harmonic means into an overall interaction score. Comprehensive evaluations of existing real-time audio-visual interaction systems reveal substantial performance gaps: current models struggle to ground interaction decisions in continuous visual streams, especially while they are speaking, and fail to balance timely behavior change with robust behavior preservation. We hope AV-DuplexBench facilitates the development of more natural and capable full-duplex audio-visual interaction assistants.",
+      "hot_score": 71.7048,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-14T19:00:00+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.212413+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 33
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_81097b1bd5336d5b": {
+      "id": "it_81097b1bd5336d5b",
+      "source": "hf_papers",
+      "title": "360°-JEPA: Latent Prediction Is All You Need",
+      "url": "arxiv:2612.22573",
+      "summary": "Can plain pretrained visual encoders master 360^circ panoramic geometry through latent prediction alone? On a sphere, 3D camera rotation neither occludes surfaces nor depends on scene depth: every viewing direction retains its physical identity while undergoing nonlinear deformation on the 2D equirectangular grid. Exploiting this exact ray correspondence, 360^circ-JEPA adapts unmodified visual encoders to unlabeled panoramas via a remarkably simple objective---predicting momentum-teacher representations along aligned physical rays, instantiated as either continuous embeddings or learned prototype distributions. One pass over 85k panoramas takes just 1.5 GPU-hours, leaves deployment inference cost unchanged, and more than doubles polar semantic retention while boosting depth accuracy by over 10 points on DINOv3-L. Disentangling target form from coordinate transport reveals that predicting already visible rays across rotated frames drives most of the gain by directly suppressing projection-induced feature drift. Without task priors or architectural customization, the same recipe improves rotated segmentation across 15 of 16 diverse pretrained backbones---and even upgrades task-distilled panoramic encoders---while scaling monotonically across six DINOv3 capacities from 21M to 6.7B parameters to reach 54.98 upright and 54.49 rotated mIoU, virtually closing the orientation gap. Finally, we introduce 360RepBench, evaluating frozen representations across 14 perception, geometric, and restoration tracks powered by our 30,000-pair PanoEnhance-10K dataset.",
+      "hot_score": 71.2456,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-13T19:00:00+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.210626+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 108
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_81446f2462dee9e2": {
+      "id": "it_81446f2462dee9e2",
+      "source": "github_trending",
+      "title": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "summary": "Skills for Real Engineers. Straight from my .agents directory.",
+      "hot_score": 71.1875,
+      "topic_id": "tp_dca65b1cbda3",
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-31T03:55:58.260523+00:00",
+      "last_seen_at": "2026-12-17T00:29:11.229042+00:00",
+      "metrics": {
+        "stars_total": 349583,
+        "stars_in_window": 2071,
+        "forks": 29648,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "Shell"
+    },
+    "it_1137d186a2f031a3": {
+      "id": "it_1137d186a2f031a3",
+      "source": "hackernews",
+      "title": "Way faster lossless compression with LLMs",
+      "url": "https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms",
+      "summary": "",
+      "hot_score": 67.7977,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-16T01:42:12+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.116277+00:00",
+      "metrics": {
+        "points": 126,
+        "num_comments": 50
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_7489540cc058957e": {
+      "id": "it_7489540cc058957e",
+      "source": "hf_papers",
+      "title": "Sage Evolve: A Self-Evolving Framework Driven by Blackbox Dynamic Observation",
+      "url": "arxiv:2612.24800",
+      "summary": "Sustaining self-evolving post-training hinges less on training execution than on whether evaluation continuously surfaces genuine capability gaps, as static, exposed benchmarks saturate quickly and invite overfitting or rubric gaming. We present 1.0, an open-source framework built on a dual-loop architecture that pairs model optimization with dynamic capability observation. While observation continuously steers training priorities, its evaluation component, Sage Atlas, evolves independently of training feedback to prevent leakage and gaming. Specifically, Sage Atlas shifts evaluation from fixed tests to dynamic item banks, from single benchmarks to capability matrices, and from white-box exposure to black-box isolation, backed by causal consistency checks, fixed anchors, and versioned archival. On the execution side, turns diagnostics into iterative updates via experiment-tree memory, strict data gates, and cross-round skill distillation. Applied to a 35B-parameter MoE model (3B active), Sage-Evolve-35B-A3B outperforms multi-generation baselines, with gains transferring strongly to public benchmarks---reaching 97.8 on RULER 128K, 95.8 on MRCR v2 256K, and 84.2 on IFBench.",
+      "hot_score": 67.4191,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-14T19:00:00+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.214579+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 25
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_b07871edf4075fa7": {
+      "id": "it_b07871edf4075fa7",
+      "source": "hf_papers",
+      "title": "InnovatorVL-v2: A Multimodal Large Language Model for Scientific Discovery and Industry",
+      "url": "arxiv:2612.21257",
+      "summary": "We introduce InnovatorVL-v2, a dense 9B-parameter multimodal model built on Qwen3.5-9B-Base that strengthens both general and scientific understanding through a training pipeline centred on systematic curation of public multimodal corpora. The training pipeline combines data selection, instruction synthesis, mixture optimisation, and token-level credit assignment. Recursive self-improvement guides data scoring and retention-range search for continued pre-training. For supervised fine-tuning, failure-guided synthesis creates evidence-grounded instructions for problem types identified from development-set errors. Accepted synthetic examples are combined with original instructions before joint selection using the same curation procedure. Rank-based mixture optimisation then adapts MergeMix's model-merging proxy to select proportions for the retained data using within-benchmark ranks. For reinforcement learning, we introduce Visual Evidence-Calibrated Reinforcement Learning (VEC-RL), which applies Outcome-Conditioned Visual Credit (OVC) to redistribute sequence-level advantages across tokens. Across 22 benchmarks, InnovatorVL-v2 achieves average scores of 80.18, 59.71, and 61.56 in general, scientific, and spatial understanding, respectively, leading all compared baselines in every category. Relative to Qwen3.5-9B, InnovatorVL-v2 improves general and scientific averages by 3.32 and 17.70 points, respectively, and outperforms it on 21 of the 22 benchmarks.",
+      "hot_score": 66.9599,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-13T19:00:00+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.213662+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 29
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_7a31dec942171445": {
+      "id": "it_7a31dec942171445",
+      "source": "hf_papers",
+      "title": "Hierarchical Policy Learning for Dexterous Manipulation: Status and Future",
+      "url": "arxiv:2612.24999",
+      "summary": "Modeled on the human hand, multi-fingered dexterous hands can directly reuse the tools and manipulation strategies designed for human hands, and are therefore regarded as the key end effector for general-purpose embodied manipulation, whether mounted on humanoid robots or on robot arms. In recent years, simulation-based reinforcement learning, learning from demonstration, and foundation models such as vision-language-action (VLA) models and world action models (WAMs) have each driven the development of dexterous manipulation; however, these works act on different levels of the system, and existing surveys have rarely examined them from a system perspective. This survey divides a dexterous manipulation system into System~2 for task decision-making, System~1 for motion generation, and System~0 for contact execution. We review representative methods at each layer and the interfaces linking adjacent layers, then examine how task annotations, motion trajectories and contact data support training at each layer. On this basis, we put forward three views: a dexterous manipulation system should be layered by responsibility and feedback-loop structure, with System~1 and System~0 separated by the interaction-feedback loop and System~2 and System~1 separated by responsibility; the capability bottleneck of dexterous manipulation is moving down from task understanding at the upper layers to contact execution at the lowest layer; and contact data will become the key resource constraining further progress. Finally, we discuss the construction of a reusable contact-execution layer and the corresponding data and evaluation infrastructure, with the aim of informing future research.",
+      "hot_score": 65.9905,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-14T19:00:00+00:00",
+      "last_seen_at": "2026-12-17T00:29:11.253854+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 12
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_8495f8fc75336d24": {
+      "id": "it_8495f8fc75336d24",
+      "source": "github_trending",
+      "title": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "summary": "Autonomous Hacking Agent for Red Team",
+      "hot_score": 64.7581,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-05T01:12:17.820125+00:00",
+      "last_seen_at": "2026-12-17T00:29:11.229587+00:00",
+      "metrics": {
+        "stars_total": 17921,
+        "stars_in_window": 2614,
+        "forks": 3086,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "Python"
+    },
+    "it_cf2c8fce15db3318": {
+      "id": "it_cf2c8fce15db3318",
+      "source": "github_trending",
+      "title": "shanraisshan/claude-code-best-practice",
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "summary": "from vibe coding to agentic engineering - practice makes claude perfect",
+      "hot_score": 64.6875,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-17T00:29:04.021353+00:00",
+      "last_seen_at": "2026-12-17T00:29:11.228619+00:00",
+      "metrics": {
+        "stars_total": 71276,
+        "stars_in_window": 753,
+        "forks": 7021,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "HTML"
+    },
+    "it_51c931c83d0892a1": {
+      "id": "it_51c931c83d0892a1",
+      "source": "github_trending",
+      "title": "horizon-rust/horizon",
+      "url": "https://github.com/horizon-rust/horizon",
+      "summary": "Minecraft 26.3 rewritten in Rust.",
+      "hot_score": 64.2647,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-15T14:17:40.572922+00:00",
+      "last_seen_at": "2026-12-17T00:29:11.230665+00:00",
+      "metrics": {
+        "stars_total": 14810,
+        "stars_in_window": 1216,
+        "forks": 2575,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "Rust"
+    },
+    "it_5a91fe1a5e5f12f0": {
+      "id": "it_5a91fe1a5e5f12f0",
+      "source": "hackernews",
+      "title": "Elliptic Curve Discrete Logarithms in L[1/2] Time",
+      "url": "https://github.com/kzoacn/math/tree/main/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026",
+      "summary": "",
+      "hot_score": 64.0526,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-16T03:48:24+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.229319+00:00",
+      "metrics": {
+        "points": 85,
+        "num_comments": 20
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_5e49d060602548d6": {
+      "id": "it_5e49d060602548d6",
+      "source": "hf_papers",
+      "title": "Finding scientific opportunities for artificial intelligence",
+      "url": "arxiv:2612.23625",
+      "summary": "Artificial intelligence (AI) has advanced science largely by addressing predefined tasks, yet identifying where AI could further advance scientific knowledge remains challenging. We developed AI Science Navigator to identify research opportunities in the scientific literature. Across 24,349 question records in 24 fields, most research plans prioritized establishing conditions for learning and validation. Among 5,261 records that met our AI readiness criteria and showed limited AI progress, 47.2% showed substantial progress when all scientific methods were considered. Most literature-supported proposals for AI addressed specific scientific subgoals. Task-specific evidence assembled by AI Science Navigator improved ratings of model-generated research plans. Studies of four questions selected from its candidate list yielded measurable performance gains. Our approach makes scientific target selection a systematic, evidence-informed step in AI-driven discovery.",
+      "hot_score": 63.1334,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-14T19:00:00+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.216354+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 16
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_f859b2d15e1457f4": {
+      "id": "it_f859b2d15e1457f4",
+      "source": "github_trending",
+      "title": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "summary": "An agentic skills framework & software development methodology that works.",
+      "hot_score": 60.375,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-15T14:47:23.502377+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.155814+00:00",
+      "metrics": {
+        "stars_total": 338818,
+        "stars_in_window": 2028,
+        "forks": 30227,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Shell"
+    },
+    "it_cbe4190a74866171": {
+      "id": "it_cbe4190a74866171",
+      "source": "hf_papers",
+      "title": "Touch in the Loop: Hierarchical Visuo-Tactile World Action Models for Contact-Rich Manipulation",
+      "url": "arxiv:2612.13532",
+      "summary": "We introduce TouchAtlas, a large-scale vision-tactile-language-action dataset of 32,081 multimodal trajectories across 105 tasks and 26 contact behaviors, capturing diverse within-task strategies, shared contact behaviors under different task constraints, and outcomes spanning success, recovery, partial success, and failure. We further propose TouchCompass, a hierarchical visuo-tactile world action modeling paradigm that closes the tactile feedback loop at both the execution and prediction levels. Specifically, touch is integrated across three timescales. A slow visuo-tactile world action model jointly predicts future visual observations, tactile signals, and actions. A fast module corrects current actions with live touch. An intermediate module aggregates live touch and the resulting corrections into an Interaction State that modulates the ongoing denoising of the next chunk. In real-world experiments, TouchCompass achieves an average task score of 73.75, outperforming the strongest baseline by 23 points, and additional pretraining on TouchAtlas further raises it to 79.75. Experiments show robustness to contact perturbations, as well as generalization to unseen objects and initial positions. Project Page (Data, Code & Models): https://bl9cksheep.github.io/touch-in-the-loop/",
+      "hot_score": 59.9789,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-07T19:00:00+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.215468+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 24
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_66d967dc2143a128": {
+      "id": "it_66d967dc2143a128",
+      "source": "hackernews",
+      "title": "Ask HN: Is the mood tense?",
+      "url": "https://news.ycombinator.com/item?id=50914832",
+      "summary": "Hello Hackernews, I know this is probably a very vague question but I just want to make sure I am not the only one who feels like this since the proliferation of AI, that software development in general has shifted from fairly relaxed to rather tense. I have feel the change across many open source projects, old and new, and even on HackerNews and elsewhere. I am not sure what I can attribute this to but it feels like people are generally being treated far more disposable and replaceable than I w",
+      "hot_score": 59.7526,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-16T04:20:38+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.120223+00:00",
+      "metrics": {
+        "points": 31,
+        "num_comments": 24
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_4a808e302993f6b2": {
+      "id": "it_4a808e302993f6b2",
+      "source": "hf_papers",
+      "title": "Anneal: Hand Pose, Camera Trajectory, and Action Language from a Single World Model for Egocentric Video",
+      "url": "arxiv:2612.24835",
+      "summary": "Scaling dexterous robot manipulation from human egocentric video requires converting raw RGB recordings into frame-aligned supervision: metric 3D poses for both hands and the head camera, paired with per-hand action language on the same timeline. Existing multi-model pipelines chain independent detectors, SLAM, depth estimators, and VLMs that compound occlusion dropouts, scale drift, and cross-modal desynchronization. We present Anneal, a unified egocentric video annotator built by parameter-efficient adaptation of a single frozen Cosmos 3 Mixture-of-Transformers (MoT) world model to predict action language, bimanual 3D hand pose, and metric head-camera trajectory at once across monocular and synchronized stereo RGB streams. Processing a video clip at a time in one pass amortizes the 15.2B backbone into 6.7 s per 16-second clip on one GPU via deterministic single-forward action readout, while bidirectional temporal context and pretrained world priors provide implicit infilling against occlusion without any hand detector. The generation tower regresses continuous 3D hand skeletons and metric camera motion with camera-intrinsics conditioning; the understanding tower emits untimed macro activities interleaved with dual-slot per-hand timelines. Across ARCTIC, HOT3D, and EgoStandard, Anneal achieves 1.000 / 0.992 / 1.000 hand frame accuracy, 15.33 / 15.22 / 9.19 mm penalized 3D pose error (MP-p), and native metric camera trajectories (0.941 / 0.987 arc-length ratio; 14.4 and 13.3 mm translation RPE with lightweight KLT bundle adjustment). We introduce AnnealBench (49 egocentric manipulation clips), where Anneal scores 69.33 overall (+7.47 over unadapted Cosmos 3, comparable to GPT-6.3 Astra at 72.39, with top 0.820 transition precision). Scaling training data to 20,000 hours cuts wrist error by 61% (57.9 to 22.5 mm) and finger error by 48% (12.7 to 6.6 mm) log-linearly without saturation.",
+      "hot_score": 59.562,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-14T19:00:00+00:00",
+      "last_seen_at": "2026-12-17T00:29:11.269249+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 7
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_6090339865c5a182": {
+      "id": "it_6090339865c5a182",
+      "source": "github_trending",
+      "title": "Zaneris/passenger",
+      "url": "https://github.com/Zaneris/passenger",
+      "summary": "An open-source IDE for C# and .NET, built with Avalonia, for Windows, macOS and Linux: a Roslyn-powered editor, its own debugger with Hot Reload, a CPU and memory profiler, XAML tooling for Avalonia and WPF, and an MCP server for coding agents.",
+      "hot_score": 56.25,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-17T00:29:04.021370+00:00",
+      "last_seen_at": "2026-12-17T00:29:11.230041+00:00",
+      "metrics": {
+        "stars_total": 1887,
+        "stars_in_window": 523,
+        "forks": 136,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "C#"
+    },
+    "it_34e4b3aaf7c67af6": {
+      "id": "it_34e4b3aaf7c67af6",
+      "source": "hackernews",
+      "title": "Show HN: Undertone – Offline encrypted messaging using near-ultrasonic sound",
+      "url": "https://sparkyniner.github.io/undertone",
+      "summary": "hey everyone, I built this tryin to explore different ways of devices communicating with each other. The webapp uses near ultrasonic waves to carry information between devices, it runs entirely in your browser wiht no extra hardware or installation. Once loaded you can turn off ble, wifi, data etc to test it between your devices for ex your laptop and your phone. It might take a bit extra time since transfer of information is slow. I have gotten a max range of 20 metres outdoors. it is fully ope",
+      "hot_score": 55.3977,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-16T04:43:43+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.118561+00:00",
+      "metrics": {
+        "points": 45,
+        "num_comments": 10
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_0ba53eaffa5f2a4e": {
+      "id": "it_0ba53eaffa5f2a4e",
+      "source": "hf_papers",
+      "title": "Edge-Expert VLA: Efficient Multi-View Integration for Vision-Language-Action Models",
+      "url": "arxiv:2612.15996",
+      "summary": "Vision-Language-Action (VLA) models benefit from complementary camera views that mitigate occlusions and limited visibility in robotic manipulation. However, conventional multi-view processing increases visual encoding costs and introduces numerous visual tokens into the large Vision-Language Model (VLM), substantially increasing computation during training and inference. We propose Edge-Expert VLA (EE-VLA), an efficient and scalable framework that preserves the host VLA's original vision--language pathway while assigning lightweight visual experts to additional cameras. Each expert extracts a single compact token that directly conditions action generation, reducing visual encoding and action-side costs while bypassing the large VLM. These decoupled experts can operate in parallel with the host VLA's vision--language processing or be deployed near their respective cameras to further reduce central computational load. Across three manipulation benchmarks using GR00T N1.7 and π_{0.5} models, EE-VLA achieves comparable or improved performance over conventional full multi-view processing. On RoboCasa-GR1-Tabletop-Tasks, five-camera EE-VLA achieves 66.3\\% success rate with GR00T N1.7, compared with 66.1\\% for conventional processing and 51.2\\% for the single-camera baseline. With π_{0.5}, EE-VLA achieves 59.2\\% versus 45.2\\% for conventional processing. Scaling from one to five cameras increases inference FLOPs by only 25.0\\% with EE-VLA, compared with 214.5\\% conventionally, while also reducing training costs and inference latency. Further analyses reveal how complementary viewpoints improve robustness to camera disruptions and policy learning efficiency, and characterize the contribution of individual views to action prediction. Overall, EE-VLA provides a scalable approach to leveraging multi-view perception in VLA models with substantially reduced computational overhead.",
+      "hot_score": 53.6908,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-09T19:00:00+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.217189+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 11
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_5575a43e3d16583e": {
+      "id": "it_5575a43e3d16583e",
+      "source": "github_trending",
+      "title": "jamwithai/production-agentic-rag-course",
+      "url": "https://github.com/jamwithai/production-agentic-rag-course",
+      "summary": "",
+      "hot_score": 53.4375,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-17T00:29:04.021386+00:00",
+      "last_seen_at": "2026-12-17T00:29:11.231205+00:00",
+      "metrics": {
+        "stars_total": 10888,
+        "stars_in_window": 173,
+        "forks": 2353,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_8ad211e97fe3303b": {
+      "id": "it_8ad211e97fe3303b",
+      "source": "hf_papers",
+      "title": "Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling",
+      "url": "arxiv:2612.20844",
+      "summary": "Long-context reasoning must keep persistent facts accessible while discarding overwritten states and closed drafts. Yet append-only attention grows memory linearly, fixed-size recurrences hit a strict rank ceiling, and decaying attention variants weaken persistent facts. We present Delta-Softmax Attention, equipping full attention with key-selective erasure via a thresholded cosine kernel. Its interference-free erasure capacity scales exponentially with dimension while co-aged persistent facts have zero decay. Page-aligned kernels and Survival-Time RoPE convert soft decay during parallel training into physical page removal at inference, unlocking 0.0 B/tok 3{:}1 hybrids and doubling the asymptotic log-slope of test-time compute scaling. Delta-Softmax solves 8times super-rank overwriting and removes outdated pages at zero perplexity gap in native pretraining. For frozen models, Zero-LoRA self-distillation and Reinforcement Learning for Selective Erasure (RLSE) adapt Qwen3.5-9B with 0.38% added parameters, outperforming full memory on LongBench v2 (54.87% vs.\\ 53.28% in 2048 MB) and compressing 262K-token state by 12.0times to 689 MB at 0.0 B/tok.",
+      "hot_score": 52.7668,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-12T19:00:00+00:00",
+      "last_seen_at": "2026-12-16T08:46:18.218045+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 8
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_7ae2946bb0aa9f2e": {
+      "id": "it_7ae2946bb0aa9f2e",
+      "source": "hackernews",
+      "title": "Show HN: I'm 80 and built a wisdom playground with AI",
+      "url": "https://wisdomtable.ai/",
+      "summary": "",
+      "hot_score": 52.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-16T23:02:25+00:00",
+      "last_seen_at": "2026-12-17T00:29:11.200825+00:00",
+      "metrics": {
+        "points": 46,
+        "num_comments": 7
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_dace49b7351cf922": {
+      "id": "it_dace49b7351cf922",
+      "source": "hf_papers",
+      "title": "Unlimited SVG Works: Trace On - Projection of Visual Worlds into SVG-Anything",
+      "url": "arxiv:2612.24780",
+      "summary": "We introduce Unlimited SVG, a 3B Mixture-of-Experts (MoE) model with 0.5B active parameters that projects complex visual worlds into structured SVG representations. To achieve this, our approach delivers two core capabilities: fine-grained visual perception and explicit visual logic. Through fine-grained visual perception, Unlimited SVG accurately localizes visual elements even in crowded scenes, capturing shapes, colors, text, and fine lines across the canvas. Building on this perception, explicit visual logic organizes visual elements into interpretable graphical primitives and compositional layers, making their attributes and spatial relationships explicit. To develop these capabilities, we employ a quality-guided recursive improvement framework that combines rendering-based verification, positive-negative feedback learning, and reinforcement learning. We further introduce Unlimited SVG Bench, covering 500 images across 15 visual categories with 22,796 fine-grained evaluation questions. Unlimited SVG achieves an overall score of 68.6, outperforming Claude Opus 5.5 (46.6) and Qwen4 Max (45.8) and ranking behind only GPT-6.2 Astra (77.7) and Gemini 4 Carbon (76.4). The project page is available at~https://unlimited-svg.github.io.",
+      "hot_score": 50.9905,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-14T19:00:00+00:00",
+      "last_seen_at": "2026-12-17T00:29:11.276345+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 4
+      },
+      "streak_days": 0,
+      "language": "en"
+    }
+  },
+  "meta": {
+    "mode": "hybrid",
+    "day": "2026-12-17",
+    "generated_at": "2026-12-17T00:29:57.017161+00:00",
+    "window": {
+      "since": "2026-12-16T00:29:03.834992+00:00",
+      "until": "2026-12-17T00:29:11.295239+00:00",
+      "hours": 24.0,
+      "since_local": "2026-12-16T08:29+08:00",
+      "until_local": "2026-12-17T08:29+08:00",
+      "tz": "Asia/Shanghai"
+    },
+    "analysis": {
+      "items": 142,
+      "scored": 142,
+      "topics": 3,
+      "new_entity_mention_rows": 163,
+      "state_items": 12
+    },
+    "llm": {
+      "degraded": false,
+      "degraded_reason": "",
+      "calls": 1
+    },
+    "collect": {
+      "ok_sources": 5,
+      "failed_sources": 2,
+      "skipped": 0,
+      "total_items": 113
+    },
+    "verify": {
+      "verified": 2,
+      "unverifiable": 4,
+      "deferred": 17,
+      "failed": 0,
+      "llm_calls": 2
+    },
+    "predictions": {
+      "total": 327,
+      "verified": 38,
+      "pending": 224,
+      "unverifiable": 65,
+      "hit_rate": 0.07894736842105263,
+      "weighted_score": 0.07894736842105263,
+      "brier": 0.33381578947368423
+    },
+    "prediction_generation": {
+      "mode": "hybrid",
+      "generated": 4,
+      "inserted": 4,
+      "dropped": [],
+      "llm_calls": 1,
+      "candidate_pool": 20,
+      "degraded": false,
+      "degraded_reason": ""
+    },
+    "brief": {
+      "max_items_per_section": 10,
+      "velocity_board_enabled": true,
+      "velocity_board_top_n": 5
+    },
+    "signals": {
+      "entities": 1506,
+      "points": 2682,
+      "with_velocity": 164,
+      "insufficient": 112,
+      "cold_start": 1230,
+      "min_window_hours": 6.0
+    },
+    "enhance_total": 29,
+    "enhanced": 29,
+    "enhance_skipped_count": 0,
+    "enhance_cache_hit": 14,
+    "enhance_cost_cny": 0.007495
+  }
+}
