@@ -1,0 +1,973 @@
+{
+  "date": "2026-12-20",
+  "headline": "Opus 5.5 拒写「生物邻近」代码，AI 安全护栏第一次直接撞上科研生产力",
+  "headline_item_id": "it_dbac23fc743de97b",
+  "overview_bullets": [
+    {
+      "icon": "🔐",
+      "topic": "科研护栏",
+      "text": "一位生物医学博士后公开称 Opus 5.5 拒绝处理任何「生物邻近」代码，安全策略正从内容过滤升级为对整类研究场景的硬性阻断。"
+    },
+    {
+      "icon": "🛠️",
+      "topic": "技能工程",
+      "text": "claude-code-best-practice、obra/superpowers、mattpocock/skills、gemini-skills 同日上榜，说明「给智能体写技能」已从个人技巧变成可复用的工程资产。"
+    },
+    {
+      "icon": "🤖",
+      "topic": "世界模型",
+      "text": "WorldAtlas 与 RoboForcing 把世界生成和动作条件视频模型推向统一基准，具身智能的竞争焦点正从策略转向可模拟的物理世界。"
+    },
+    {
+      "icon": "📄",
+      "topic": "基准转向",
+      "text": "ARC-AGI-3D 与 AutoCV-Bench 都不再考模型「答得对不对」，而是考它能否在 3D 环境里执行抽象目标、自主搭出可部署的视觉系统。"
+    },
+    {
+      "icon": "📉",
+      "topic": "成本焦虑",
+      "text": "Google 开源降低编码智能体 token 消耗的工具，与 ESPA 用分块推理把万亿参数塞进消费级设备，共同指向同一个焦虑：推理成本与隐私是落地瓶颈。"
+    }
+  ],
+  "executive_summary": "今天的信号很一致：智能体的瓶颈已不在能力，而在护栏、成本与可验证的工程方法——谁先解决这三件事，谁就拿到下一阶段的入场券。",
+  "editor_note": {
+    "core": "今天最该记住的是 Opus 5.5 对「生物邻近」代码的整类拒绝。这不是一次误判，而是安全护栏从「内容过滤」升级为「场景封禁」的分水岭——一旦模型开始按学科而非按请求判断，科研用户会最先用脚投票，护栏的边界将由流失的付费用户来重新划定。",
+    "cross_signal": "HN 上的科研拒答与 GitHub 上 claude-code-best-practice、superpowers、skills 等技能工程项目的集体走热互为印证：用户正在把「怎么让智能体听话」从提示词技巧沉淀为可版本化的工程资产，因为厂商的默认行为越来越不可预测。同时 Google 开源降 token 工具与 ESPA 的本地分块推理指向同一件事——成本与隐私正在取代能力成为采用门槛。",
+    "counterintuitive": "热度最高的是「模型拒绝干活」的抱怨，但真正被低估的是 AutoCV-Bench 和 ARC-AGI-3D 这类「让模型自己搭系统、自己执行目标」的基准：它们测的不是模型答得对不对，而是能不能独立交付，这恰恰是护栏收紧后唯一还能规模化落地的方向。另外 MIT+NO CLAUDE 这种「反 AI 许可」拿到 87.8 分，说明开源社区对 AI 训练数据的态度已经从讨论转向写进法律文本。",
+    "risk": "最大的盲点是护栏的不可见性：Opus 5.5 的拒答没有公开的判定规则，科研团队无法预判、无法申诉、无法复现，这会把合规成本转嫁给最没有议价能力的研究者。其次是 HexStrike AI 这类把 150+ 攻击工具直接接给智能体的 MCP 服务器，在护栏收紧的同时，攻击侧的自动化却在放开——攻防两侧的约束严重不对称。"
+  },
+  "contradictions": [
+    "同一天里，厂商在收紧模型对敏感领域的拒答（Opus 5.5 拒写生物邻近代码），而开源社区却在把 150+ 网络安全攻击工具通过 MCP 直接交给智能体自主调用（HexStrike AI），防御侧收紧、攻击侧放开。",
+    "MIT+NO CLAUDE License 以 87.8 的高分登顶 HN，与 GitHub 趋势榜上 claude-code-best-practice、gemini-skills 等 Claude/Gemini 生态项目集体走热并存：社区一边在许可证层面排斥 AI 厂商，一边在工具层面深度绑定它们。"
+  ],
+  "underrated": [
+    "AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?",
+    "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+    "ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices",
+    "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
+    "Recurva: Explicit Recursive Self-Improvement via Nested Loops",
+    "DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising",
+    "fastrepl/anarlog"
+  ],
+  "sections": [
+    {
+      "name": "开源项目",
+      "summary": "技能框架与智能体工具链占据 GitHub 趋势榜，开源生态正围绕「如何让编码智能体稳定干活」重组。",
+      "item_ids": [
+        "it_b28baddb35445566",
+        "it_cf2c8fce15db3318",
+        "it_81446f2462dee9e2",
+        "it_f859b2d15e1457f4",
+        "it_bfc85d018f9a4efc",
+        "it_723f872042e1efea",
+        "it_001110e87b4596a7",
+        "it_a6b10555bfa3c327",
+        "it_6cc7c243e016a520",
+        "it_ffe6e006d7dd0ca9",
+        "it_7f64f2fcecb773cd",
+        "it_4fa83e6a9f8f6ab0"
+      ]
+    },
+    {
+      "name": "论文与研究",
+      "summary": "世界模型、具身协作与自主工程基准集中发布，评测从「模型会不会」转向「系统能不能独立完成任务」。",
+      "item_ids": [
+        "it_f3666f5dd6bfe945",
+        "it_1a3e9df6559ab38d",
+        "it_851982ae585bf409",
+        "it_337d6ea0b1c57102",
+        "it_46e907d8e2116883",
+        "it_b9f7894f9bd6493b",
+        "it_3b1367ad67f4015f",
+        "it_6f3c01efb61a9c15",
+        "it_e94cf3f5f56c28f8",
+        "it_9c70e33ddf0694a0",
+        "it_9b6ca0ccf7a4b91d",
+        "it_be69dd597f3d49fa"
+      ]
+    },
+    {
+      "name": "社区舆论",
+      "summary": "HN 今日火气不小：模型拒绝科研代码、LinkedIn 卖会员的套路、车牌监控违法，三条都在质疑平台与厂商的边界。",
+      "item_ids": [
+        "it_ab24d4835589b21d",
+        "it_dbac23fc743de97b",
+        "it_d28a5b66f5ed3121",
+        "it_51792dbb71571bf7",
+        "it_2c39a11c4d8d5249",
+        "it_ee7ff6071cc594a6"
+      ]
+    },
+    {
+      "name": "产业与新闻",
+      "summary": "Google 开源降 token 工具、OpenAI 放出插件仓库，大厂在智能体基础设施层的卡位动作比模型发布更值得看。",
+      "item_ids": []
+    }
+  ],
+  "comments": [
+    {
+      "item_id": "it_b28baddb35445566",
+      "one_liner": "用代码生成电影级发布短片与动态设计的工具，由编码 agent 直接执导。",
+      "why": "把视频渲染管线交给编码代理直接产出，意味着「写代码」与「出成片」之间的中间环节被压缩，动效与广告制作的外包链条会被重新定价。",
+      "stance": "方向对，但生成式动效的审美一致性仍是硬伤，短期只适合做原型和片头。"
+    },
+    {
+      "item_id": "it_cf2c8fce15db3318",
+      "one_liner": "一份关于 Claude Code 最佳实践的仓库，主张从 vibe coding 走向 agentic engineering。",
+      "why": "把「提示词玄学」沉淀成可复用的工程实践清单，意味着 Claude Code 的使用门槛从个人手感转向团队规范，直接决定谁能在 agentic 工作流里稳定产出。",
+      "stance": "这类实践仓库比模型版本号更能决定实际生产力，值得团队当作内部基线抄一遍。"
+    },
+    {
+      "item_id": "it_81446f2462dee9e2",
+      "one_liner": "作者从自己 .agents 目录整理出的一套面向工程师的 agent skills 集合",
+      "why": "把个人 .agents 目录里的技能文件公开成仓库，等于把「提示词工程」变成可分发、可复用的工程制品，技能包开始出现作者品牌与生态位。",
+      "stance": "这类仓库的价值不在代码而在作者对工作流的隐性经验，脱离原作者的上下文后复用率会大打折扣。"
+    },
+    {
+      "item_id": "it_f859b2d15e1457f4",
+      "one_liner": "一套面向 agent 的技能框架与软件开发方法论。",
+      "why": "把开发方法论固化成可复用的技能包，等于给代理装上一套可移植的工作流，团队之间的差异从「谁的提示词好」变成「谁的技能库全」。",
+      "stance": "技能框架会像 dotfiles 一样成为个人资产，但缺乏版本治理的社区技能库很快会变成新的依赖地狱。"
+    },
+    {
+      "item_id": "it_bfc85d018f9a4efc",
+      "one_liner": "OpenAI 官方发布的插件仓库。",
+      "why": "官方亲自维护插件仓库，等于把第三方技能包收编进自家分发体系，生态入口一旦被官方掌握，外围工具的议价空间就被压缩。",
+      "stance": "官方收编插件是平台化的明确信号，第三方插件将被迫分层站队。"
+    },
+    {
+      "item_id": "it_723f872042e1efea",
+      "one_liner": "Google Gemini 官方开源的 Skills 集合，覆盖 Gemini API、SDK 及模型与 agent 交互用法",
+      "why": "官方把模型/Agent 交互的「技能」做成可复用包，等于给 Gemini 生态定下插件规范，第三方开发者从此要按这套接口对齐，否则被排除在调用链外。",
+      "stance": "这是平台收编动作，技能包会变成新的分发入口，早接入者吃红利。"
+    },
+    {
+      "item_id": "it_001110e87b4596a7",
+      "one_liner": "HexStrike AI 的 MCP server，让 AI agent 自主调用 150+ 安全工具做渗透测试与漏洞挖掘。",
+      "why": "把 150 多个攻击性安全工具通过 MCP 暴露给通用模型，等于把渗透测试的执行权从人手里移交给代理，漏洞发现的门槛和滥用门槛同时下降。",
+      "stance": "这是把双刃剑里更锋利的那一侧，缺少授权边界与审计日志的自动化攻击链不该被当作普通开源项目来推广。"
+    },
+    {
+      "item_id": "it_a6b10555bfa3c327",
+      "one_liner": "高性能的自托管照片与视频管理方案。",
+      "why": "自托管相册把家庭影像的存储与检索权从云厂商手里拿回来，配合本地人脸与语义搜索，直接冲击 iCloud 与 Google Photos 的订阅收入。",
+      "stance": "少数真正值得自建的服务之一，代价是你要自己承担备份与迁移的全部责任。"
+    },
+    {
+      "item_id": "it_6cc7c243e016a520",
+      "one_liner": "开源本地优先的 AI 会议笔记应用，无需机器人入会，数据存本地 SQLite，支持 BYOK。",
+      "why": "会议记录工具不再需要机器人入会、数据落在本地 SQLite 且自带密钥，把「录音合规」这个企业采购的最大阻力从产品里拆掉了。",
+      "stance": "本地优先加 BYOK 是会议类 AI 唯一站得住的形态，云端转写厂商的护城河正在被 Rust 客户端一点点削平。"
+    },
+    {
+      "item_id": "it_ffe6e006d7dd0ca9",
+      "one_liner": "commaai 的开源机器人操作系统，目前为 300 多款车型升级驾驶辅助功能。",
+      "why": "把驾驶辅助做成开源操作系统并覆盖 300+ 车型，让车企的封闭软件栈失去唯一性，也让端到端驾驶的迭代速度由社区而非供应商节奏决定。",
+      "stance": "开源驾驶栈是唯一能对车企软件垄断形成实质压力的路径，支持。"
+    },
+    {
+      "item_id": "it_f3666f5dd6bfe945",
+      "one_liner": "WorldAtlas：面向世界生成的统一大规模基准，评测跨视角与时间持久、物理合理且可控的世界合成",
+      "why": "把视频合成、3D/4D 生成与交互控制放进同一套持久世界评测，结束了各家自选指标互相比拼的局面，世界模型的进展从此有了可比刻度。",
+      "stance": "统一基准比再多单点 SOTA 更有价值，但「持久世界」的评分标准仍会被刷。"
+    },
+    {
+      "item_id": "it_1a3e9df6559ab38d",
+      "one_liner": "ARC-AGI-3D：在物理仿真 3D 环境中评测 agent 依据抽象目标执行任务的基准",
+      "why": "用抽象目标加视觉交互在物理仿真里考任务执行，把 Agent 评测从文本问答推进到「看懂场景再动手」，具身智能的短板被量化暴露。",
+      "stance": "抽象指令到动作的鸿沟远未填平，这类基准会持续打脸乐观叙事。"
+    },
+    {
+      "item_id": "it_851982ae585bf409",
+      "one_liner": "AutoCV-Bench：评测前沿模型能否自主完成计算机视觉工程、构建可部署视觉系统",
+      "why": "评测对象从「模型直接看图答题」换成「模型自己搭出可部署的视觉系统」，把前沿模型从预测器变成工程师，直接决定 CV 外包与标注岗位的存续。",
+      "stance": "这才是模型能力的真实落点，精度要求高的产线任务仍会卡在可靠性上。"
+    },
+    {
+      "item_id": "it_337d6ea0b1c57102",
+      "one_liner": "ESPA：通过输入 token 分块在消费级设备上运行万亿参数模型的本地个人助理方案",
+      "why": "靠分块输入把万亿参数级推理塞进消费级设备，云端推理的隐私与成本理由被削弱，个人助理的默认部署位置从机房挪回本机。",
+      "stance": "本地化是正确方向，但「万亿参数在手机上跑」的说法需要独立复现才作数。"
+    },
+    {
+      "item_id": "it_46e907d8e2116883",
+      "one_liner": "AASIST4 是一项大规模语音深度伪造检测研究，采用 W2V-BERT 2.0 前端与加深的 AASIST 图后端，考察跨生成器、语言和信道的泛化能力。",
+      "why": "语音伪造检测器在自家测试集上接近饱和，但换生成器、换语种、换信道就失效，而真实滥用恰恰发生在这些迁移场景；跨模型、跨数据、跨基准的大规模复现把「已解决」的假象拆穿，直接影响反欺诈与内容审核的采购判断。",
+      "stance": "任何只在单一基准上报高分的伪造检测结果都应视为未验证，泛化失败才是这个领域的真实基线。"
+    },
+    {
+      "item_id": "it_b9f7894f9bd6493b",
+      "one_liner": "Recurva：用嵌套循环显式实现递归自我改进的方法",
+      "why": "把「改进机制本身」显式建模为嵌套循环，使自我提升可被度量而非靠任务分数反推，RSI 从口号变成可检验的实验对象。",
+      "stance": "方向对，但嵌套循环带来的算力与失控风险，论文里通常写得比实际轻。"
+    },
+    {
+      "item_id": "it_3b1367ad67f4015f",
+      "one_liner": "PEAR-Go：让机器人使用 agent 更高效学习的强化学习方法",
+      "why": "用细粒度奖励替代二元成败信号，把机器人 Agent 的训练成本从「大量试错」压下来，真机数据稀缺的瓶颈被部分绕开。",
+      "stance": "奖励塑形是当下最务实的杠杆，但换来的策略泛化能力要打问号。"
+    },
+    {
+      "item_id": "it_6f3c01efb61a9c15",
+      "one_liner": "COOK-E 是一个面向长时程厨房任务的人机协作基准，联合评估机器人的操作、规划、沟通与延迟表现。",
+      "why": "现有具身智能基准都在无人环境里打分，把规划、沟通与延迟拆开评，导致模型在真实厨房里与人类共处时的失败被系统性隐藏；该基准把协作本身变成评测对象，直接改变机器人团队选型与安全验收的依据。",
+      "stance": "把「能否与人协作」当主指标，比再刷一遍单人操作分数有用得多，这类基准应当成为部署前的硬门槛。"
+    },
+    {
+      "item_id": "it_e94cf3f5f56c28f8",
+      "one_liner": "SubtleLens：面向双人互动中细微非语言变化的 agent 行为感知框架",
+      "why": "把双人对话中偏离个人基线的微表情与语调变化当作信号，行为感知从固定标签分类转向关系动态，客服、面试、心理评估的自动化边界被推开。",
+      "stance": "技术上有新意，但把「微表情」用于评判人，伦理与误判成本必须先讲清楚。"
+    },
+    {
+      "item_id": "it_9c70e33ddf0694a0",
+      "one_liner": "RoboForcing：跨不同具身形态的流式动作条件世界模型。",
+      "why": "让世界模型跨不同机器人本体学习并忠实执行动作指令，直接决定具身智能能否复用同一套策略，而不是每换一台机器就重训一遍。",
+      "stance": "跨本体泛化是具身智能的真问题，但「忠实跟随指令」在论文里成立和在真机上成立之间还隔着一条鸿沟。"
+    },
+    {
+      "item_id": "it_ab24d4835589b21d",
+      "one_liner": "一份在 MIT 许可基础上附加禁止使用 Claude 条款的许可证 MITNC-1.0。",
+      "why": "在 MIT 基础上加一条禁止用于训练 Claude 的条款，等于用许可证把「数据是否被拿去训练」变成可执行的法律约束，而不是行业默契。",
+      "stance": "这是对模型厂商数据攫取的一次正面反击，但条款的可执行性在跨境场景下几乎为零，象征意义大于实际约束。"
+    },
+    {
+      "item_id": "it_dbac23fc743de97b",
+      "one_liner": "一位生物医学博士后反映 Opus 5.5 拒绝处理任何「与生物学沾边」的代码。",
+      "why": "科研用户被模型的安全策略整体挡在门外，说明按领域关键词一刀切的拒答正在把最需要 AI 辅助的群体推回手工流程。",
+      "stance": "用「生物学邻近」这种模糊边界做拦截是懒惰的安全设计，最终只会训练用户去绕过它，而不是更安全。"
+    },
+    {
+      "item_id": "it_d28a5b66f5ed3121",
+      "one_liner": "一位用户称 LinkedIn 用欺诈手段推销 Premium 会员。",
+      "why": "把用户主动提交的服务请求包装成付费转化入口，说明平台在增长压力下开始把用户自己填写的信息反向变现，信任成本被转嫁给用户。",
+      "stance": "这是典型的暗黑模式，一旦被证实，用户对平台任何「免费功能」的默认信任都会再降一档。"
+    },
+    {
+      "item_id": "it_51792dbb71571bf7",
+      "one_liner": "Google 开源了一款可降低编码 agent token 消耗的工具。",
+      "why": "官方下场做 token 压缩工具，意味着上下文成本从「模型能力问题」变成「工程优化问题」，编码代理的单任务成本曲线会被重新拉低。",
+      "stance": "大厂开始卷 token 效率而不是卷上下文长度，这才是代理真正能规模化落地的前提。"
+    },
+    {
+      "item_id": "it_2c39a11c4d8d5249",
+      "one_liner": "一篇关于用计算机芯片技术呈现 Diné（纳瓦霍）传统织纹的报道",
+      "why": "把纳瓦霍织毯的经纬结构映射到芯片布线，说明非西方工艺知识能直接转化为硬件设计语言，给芯片架构教学与跨学科课程提供可复用的实物模型。",
+      "stance": "这类跨域类比比又一篇 AI 芯片综述更有价值，应当进入工程教育而非只停留在博客趣闻。"
+    },
+    {
+      "item_id": "it_ee7ff6071cc594a6",
+      "one_liner": "报道称车牌识别摄像头疑似违反宾夕法尼亚州的反监控法规",
+      "why": "车牌识别摄像头在宾州被指违反反监控法，意味着地方执法采购的自动识别设备缺乏法律依据，居民可据此质疑证据合法性并推动设备拆除或立法收紧。",
+      "stance": "无差别记录所有过路车辆的车牌就是大规模监控，执法便利不能成为绕开州法的理由。"
+    }
+  ],
+  "stats": {
+    "total_items": 30,
+    "sections": 4,
+    "top_entity": "智能体"
+  },
+  "items": {
+    "it_ab24d4835589b21d": {
+      "id": "it_ab24d4835589b21d",
+      "source": "hackernews",
+      "title": "MIT + NO CLAUDE License (MITNC-1.0)",
+      "url": "https://github.com/the-shop/mitnc",
+      "summary": "",
+      "hot_score": 87.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-19T16:14:51+00:00",
+      "last_seen_at": "2026-12-19T21:35:13.649471+00:00",
+      "metrics": {
+        "points": 1382,
+        "num_comments": 365
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_b28baddb35445566": {
+      "id": "it_b28baddb35445566",
+      "source": "github_trending",
+      "title": "Leonxlnx/cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "summary": "Cinematic launch films and motion design from code, directed by your coding agent.",
+      "hot_score": 83.3717,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-18T22:17:43.945454+00:00",
+      "last_seen_at": "2026-12-19T21:35:13.572573+00:00",
+      "metrics": {
+        "stars_total": 5173,
+        "stars_in_window": 1319,
+        "forks": 331,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "TypeScript"
+    },
+    "it_dbac23fc743de97b": {
+      "id": "it_dbac23fc743de97b",
+      "source": "hackernews",
+      "title": "Tell HN: Opus 5.5 refuses to work on any \"biology-adjacent\" code",
+      "url": "https://news.ycombinator.com/item?id=50968353",
+      "summary": "I'm a postdoc and work in biomedical research. Our group focuses on computational analysis of human blood cells and we routinely train deep learning models on our data. I've been using OpenAI and OpenCode for most of my code for some time now. Recently, we got a Claude For Science where scientific teams get a 100$ pro sub with a massive discount. It's a very good deal and it worked great for about two months. Many people in our institute signed up for the same package as well. The quality deteri",
+      "hot_score": 82.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-19T18:29:30+00:00",
+      "last_seen_at": "2026-12-19T21:35:13.542014+00:00",
+      "metrics": {
+        "points": 645,
+        "num_comments": 235
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_d28a5b66f5ed3121": {
+      "id": "it_d28a5b66f5ed3121",
+      "source": "hackernews",
+      "title": "Tell HN: LinkedIn is resorting to fraud to sell premium",
+      "url": "https://news.ycombinator.com/item?id=50968901",
+      "summary": "I offer \"services\" - a feature offered by LinkedIn to showcase the services on your profile that people can connect with you for, Eg. Consulting, Development, Designing. It's arbitrary. You can have multiple service offerings. And for each of these, people can \"request\" services. This goes into a request queue that you can view. Previously, you could see who requested which service in this queue. Recently, LinkedIn made this list available for only premium users. However, you still get notificat",
+      "hot_score": 77.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-19T19:18:21+00:00",
+      "last_seen_at": "2026-12-19T21:35:13.546023+00:00",
+      "metrics": {
+        "points": 188,
+        "num_comments": 31
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_cf2c8fce15db3318": {
+      "id": "it_cf2c8fce15db3318",
+      "source": "github_trending",
+      "title": "shanraisshan/claude-code-best-practice",
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "summary": "from vibe coding to agentic engineering - practice makes claude perfect",
+      "hot_score": 77.2989,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-17T00:29:04.021353+00:00",
+      "last_seen_at": "2026-12-18T22:17:50.075030+00:00",
+      "metrics": {
+        "stars_total": 73477,
+        "stars_in_window": 1270,
+        "forks": 7139,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "HTML"
+    },
+    "it_81446f2462dee9e2": {
+      "id": "it_81446f2462dee9e2",
+      "source": "github_trending",
+      "title": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "summary": "Skills for Real Engineers. Straight from my .agents directory.",
+      "hot_score": 76.6667,
+      "topic_id": "tp_dca65b1cbda3",
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-31T03:55:58.260523+00:00",
+      "last_seen_at": "2026-12-19T21:35:13.575488+00:00",
+      "metrics": {
+        "stars_total": 352967,
+        "stars_in_window": 2071,
+        "forks": 29924,
+        "streak_days": 6
+      },
+      "streak_days": 6,
+      "language": "Shell"
+    },
+    "it_f3666f5dd6bfe945": {
+      "id": "it_f3666f5dd6bfe945",
+      "source": "hf_papers",
+      "title": "WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence",
+      "url": "arxiv:2612.29238",
+      "summary": "World generation aims to synthesize persistent worlds whose states endure across viewpoints and time, evolve under physically plausible dynamics, and respond faithfully to camera and action control. Yet video synthesis, camera-conditioned video generation, explicit 3D and 4D generation, and interactive world models are evaluated with different tasks, interfaces, and metrics, obscuring whether visual quality reflects a consistent world. We present WorldAtlas, a unified benchmark with 5,000 core image-conditioned world specifications, 960 duration-specific memory inputs, and 4,961 evaluator-side reference videos. A shared next-state protocol maps each specification to a model's native interface, records unsupported controls, and evaluates all outputs as videos, enabling capability-level comparison across paradigms. WorldAtlas measures generative quality, spatiotemporal consistency, physical plausibility, and controllability, with additional long-horizon revisitation tests for memory. We audit metrics for discriminative power, robustness, redundancy, and agreement with human judgments, and introduce complementary measures where existing metrics leave gaps. Across 44 models/variants and 113 leaderboard runs, we find a recurring tension between perceptual fidelity and world consistency: strong visual quality often accompanies weak camera control or implausible dynamics. Interactive rollouts can remain locally smooth while losing action fidelity and scene recoverability. Among 19 models evaluated at both 30 and 60 seconds, strict action accuracy decreases for 18 and rendering recovery for 17. WorldAtlas reframes progress toward world intelligence as reconciling open-ended generation with the physical and causal constraints of a persistent world.",
+      "hot_score": 75.6144,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-17T12:43:42+00:00",
+      "last_seen_at": "2026-12-19T21:35:13.643961+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 56
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_51792dbb71571bf7": {
+      "id": "it_51792dbb71571bf7",
+      "source": "hackernews",
+      "title": "Google releases an open-source tool that reduces coding agent token usage",
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+      "summary": "",
+      "hot_score": 72.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-19T16:58:16+00:00",
+      "last_seen_at": "2026-12-19T21:35:13.550291+00:00",
+      "metrics": {
+        "points": 81,
+        "num_comments": 22
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_1a3e9df6559ab38d": {
+      "id": "it_1a3e9df6559ab38d",
+      "source": "hf_papers",
+      "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+      "url": "arxiv:2612.28817",
+      "summary": "How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks (L1-L4) along two complementary axes: two levels of instruction abstraction and two levels of robot control. Each task pairs a standard and an abstract prompt under matched starts and predicates (96 variants), probing rule discovery, planning, memory, and emergencies. Along the control axis, the High-Level track pairs dual views, discrete navigation, and pose-conditioned interact under an energy budget to isolate cognitive decision-making, whereas the Native track provides a standardized open interface exposing base, joint, gripper, and sensor control across five simulated robots under contact-rich physics. In High-Level evaluations across ten configurations and 20 humans, the top agent solves 45.8% of independent variants (44/96) versus 88.1% for humans (846/960); visual exploration narrows the initial abstraction gap yet leaves execution loss for stronger agents, transfer varies across harnesses, and emergencies remain largely unsolved (4/240). For the Native track, privileged-state replay on Quanta X1 Pro/G confirms 48/48 fixed-start task solvability, stability, and deformable-mesh soundness, leaving autonomous visuomotor benchmarking as an open track.",
+      "hot_score": 72.056,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-17T09:40:56+00:00",
+      "last_seen_at": "2026-12-18T22:17:50.157732+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 69
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_851982ae585bf409": {
+      "id": "it_851982ae585bf409",
+      "source": "hf_papers",
+      "title": "AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?",
+      "url": "arxiv:2612.29408",
+      "summary": "Frontier models show strong semantic understanding, yet direct visual inference remains unreliable on precision-demanding tasks and costly at scale. Instead of using them as predictors, we study autonomous computer vision engineering, where frontier models build deployable vision systems. We introduce AutoCV-Bench , 46 application-level computer vision problems across six domains, diverse visual inputs, and practical challenges, each with a human expert reference and compute budget. We evaluate four frontier models as an Independent CV Agent handling end-to-end development and as a CV Expert guiding a fixed coding agent. Across the benchmark, frontier models surpass the coding-agent baseline and reach human references on average, yet rankings depend on the setting: Claude Fable 5.2 leads Independent CV Agent, whereas Gemini 4 Neon performs best in CV Expert, with delegation lifting scores from 68.9 to 69.5 at 59% lower token cost. Although 75% of lower-performing runs select a suitable specialist family, quality hinges on problem formulation, visual representations, spatial decomposition, and adaptation, leaving hidden shifts, noisy labels, and trained multi-model pipelines hard. Models also use direct vision to inspect data, masks, and error overlays to refine pipelines, showing a new role: not replacing dedicated vision models, but autonomously building better ones.",
+      "hot_score": 71.6447,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-17T13:54:49+00:00",
+      "last_seen_at": "2026-12-19T21:35:13.600447+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 38
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_337d6ea0b1c57102": {
+      "id": "it_337d6ea0b1c57102",
+      "source": "hf_papers",
+      "title": "ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices",
+      "url": "arxiv:2612.29160",
+      "summary": "Personal AI assistants boost productivity, but cloud inference raises privacy concerns. Running frontier models locally on consumer laptops and phones remains challenging. Our key insight is that the effective inference capacity of local devices can be substantially enhanced by chunking input tokens and distributing model weights across the entire memory hierarchy, rather than relying solely on memory resources conventionally allocated for large-model inference. With systematic co-optimization of computation and memory access, inference throughput can be further improved by overlapping data movement with computation and proactively predicting cache reuse patterns. Building on this insight, we introduce ESPA, an efficient and secure on-device personal assistant that minimizes redundant data movement across the entire agent stack while enforcing user-authorized access to sensitive personal data through sandboxed execution. ESPA integrates three complementary innovations: LUMI, a hierarchical expert caching engine that enables bit-exact inference for models exceeding native device memory capacity; Log-Structured Context, which eliminates redundant context processing through incremental cache reuse; and FusedSearch, which consolidates multi-round information retrieval into a single bounded operation, reducing both context overhead and data movement. Notably, ESPA runs a 1.6T-parameter model on a laptop with a 24 GB GPU and a 748B-parameter model on a phone with 12 GB of memory, supporting models 2.1times and 16times larger than prior local systems, respectively. It achieves up to 15times faster decoding than oMLX, reduces follow-up time-to-first-token from 3 s to below 0.1 s, and reduces the volume of retrieved text returned to the model by 6.3times. These results show that large-scale personal AI can run locally while users retain control of their data.",
+      "hot_score": 71.4535,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-17T12:08:15+00:00",
+      "last_seen_at": "2026-12-18T22:17:50.159187+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 61
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_f859b2d15e1457f4": {
+      "id": "it_f859b2d15e1457f4",
+      "source": "github_trending",
+      "title": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "summary": "An agentic skills framework & software development methodology that works.",
+      "hot_score": 71.0833,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-15T14:47:23.502377+00:00",
+      "last_seen_at": "2026-12-18T22:17:50.075833+00:00",
+      "metrics": {
+        "stars_total": 340403,
+        "stars_in_window": 2028,
+        "forks": 30300,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Shell"
+    },
+    "it_bfc85d018f9a4efc": {
+      "id": "it_bfc85d018f9a4efc",
+      "source": "github_trending",
+      "title": "openai/plugins",
+      "url": "https://github.com/openai/plugins",
+      "summary": "OpenAI Plugins",
+      "hot_score": 69.5907,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-15T14:17:40.572964+00:00",
+      "last_seen_at": "2026-12-18T22:17:50.071873+00:00",
+      "metrics": {
+        "stars_total": 11961,
+        "stars_in_window": 1238,
+        "forks": 1400,
+        "streak_days": 5
+      },
+      "streak_days": 5,
+      "language": "JavaScript"
+    },
+    "it_46e907d8e2116883": {
+      "id": "it_46e907d8e2116883",
+      "source": "hf_papers",
+      "title": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
+      "url": "arxiv:2612.23279",
+      "summary": "Speech deepfake detectors that look solved on their own benchmark break down on audio from new generators, languages and channels, which is exactly where they are needed. We present AASIST4, a speech deepfake detector that generalises: a W2V-BERT 2.0 front-end with a scaled, deeper AASIST graph back-end, trained on 26,000 hours from 42 corpora in more than 40 languages. We evaluate it on 15 public test benchmarks, plus five new Arabic, Russian and dysarthric ones. On the 15, AASIST4 reaches a pooled EER of 4.05%, four times lower than the best released detector scored on all of them (16.3%), and it is the best system on 16 of the 20 test sets. It stays below 1% EER on ten benchmarks, and even under strong noise and time stretching it is more accurate than any released system on clean audio. A study of more than 80 trained models explains why: the front-end matters most; training data, not architecture, accounts for the gap to released systems; augmentation is essential (without it, pooled EER rises by 59%); and KAN layers do not help at scale. Transfer experiments and failure analysis locate what remains hard: unseen generator families, adversarial filtering, unit selection and commercial voices. To make progress measurable, we introduce the Speech Anti-Spoofing Arena, an open leaderboard of 76 systems on 34 datasets, and three new benchmarks: LRLspoof (66 languages), EchoOfDysarthria (dysarthric speech) and RuASD (Russian under realistic channels). We release the model, code, data and the Arena.",
+      "hot_score": 68.9027,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-13T19:00:00+00:00",
+      "last_seen_at": "2026-12-18T22:17:50.156306+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 334
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_b9f7894f9bd6493b": {
+      "id": "it_b9f7894f9bd6493b",
+      "source": "hf_papers",
+      "title": "Recurva: Explicit Recursive Self-Improvement via Nested Loops",
+      "url": "arxiv:2612.29132",
+      "summary": "Recursive self-improvement (RSI) promises AI systems that strengthen not only their task performance, but also the mechanism that produces subsequent improvements. In practice, however, this recursive effect is rarely explicit: task gains alone cannot distinguish a better system from a better improver, gains are hard to attribute when system states, tasks, and budgets vary, and feedback consumed during optimization can mask poor generalization. We introduce Recurva, an infrastructure for designing, executing, debugging, and auditing RSI algorithms. At its core is an algorithm-independent nested-loops protocol: each layer encapsulates a self-contained self-improvement loop, while an outer layer optimizes the improvement mechanism beneath it and evaluates each candidate by executing that inner loop. Recurva realizes this protocol through modular loop layers that separate method-visible feedback (X) from sealed held-out evaluation (Y), paired with cross-layer nesting policies, hierarchical resource accounting, immutable snapshots, and persistent event logs. As a case study, we instantiate Harness^2, a two-layer harness-improvement algorithm, on Recurva: it raises the reproduction rate on CyberGym from 28.47% to 42.87%, yet yields no significant gain on Harvey LAB, where objective online feedback is absent and baseline headroom is scarce. A/B testing a held-out retention rule reveals that the filtering threshold falls within measurement noise and inner-loop updates overfit visible feedback without generalizing to held-out tasks, illustrating how Recurva turns RSI from an implicit aspiration into an explicit, diagnosable experiment. Recurva will be open-sourced to support systematic and transparent RSI research.",
+      "hot_score": 68.6726,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-17T11:56:37+00:00",
+      "last_seen_at": "2026-12-18T22:17:50.161681+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 46
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_2c39a11c4d8d5249": {
+      "id": "it_2c39a11c4d8d5249",
+      "source": "hackernews",
+      "title": "Brilliant computer chip Diné weaving",
+      "url": "http://www.righto.com/2026/12/navajo-chip-weaving-lm100.html",
+      "summary": "",
+      "hot_score": 67.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-19T17:58:06+00:00",
+      "last_seen_at": "2026-12-19T21:35:13.549580+00:00",
+      "metrics": {
+        "points": 96,
+        "num_comments": 15
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_3b1367ad67f4015f": {
+      "id": "it_3b1367ad67f4015f",
+      "source": "hf_papers",
+      "title": "PEAR-Go: Learning to Use Robots Efficiently",
+      "url": "arxiv:2612.29072",
+      "summary": "Robot-use agents (RUAs) control robots with general-purpose reasoning models. Reinforcement learning with a binary success reward trains them well but at a high cost. We trace this cost to two limitations of the binary reward. It cannot separate failures that nearly succeed from those that make no progress. Nor can it separate successes with brief reasoning from those with long reasoning. To address both limitations, we propose PEAR-Go, an efficient post-training method that improves RUA capabilities while substantially reducing training costs. Specifically, Atomic-Task Training addresses the first limitation by splitting demonstrations into short and verifiable tasks. The Thinking Allowance Reward addresses the second by discounting a success only for thinking beyond a per-turn allowance. At inference, we propose Action-aware Context Dropping to keep the context short by removing the reasoning and images of finished subtasks. On LIBERO, PEAR-Go reduces training costs by over 80% and inference token costs by 78%, while improving success rates from 73.4% to 76.5%. On the zero-shot RoboLab benchmark, it reduces inference token costs by 80% while improving success rates from 20.4% to 26.8%.",
+      "hot_score": 67.6886,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-17T11:26:37+00:00",
+      "last_seen_at": "2026-12-18T22:17:50.162984+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 40
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_001110e87b4596a7": {
+      "id": "it_001110e87b4596a7",
+      "source": "github_trending",
+      "title": "0x4m4/hexstrike-ai",
+      "url": "https://github.com/0x4m4/hexstrike-ai",
+      "summary": "HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs with real-world offensive security capabilities.",
+      "hot_score": 67.5,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-19T21:35:06.778605+00:00",
+      "last_seen_at": "2026-12-19T21:35:13.579168+00:00",
+      "metrics": {
+        "stars_total": 15673,
+        "stars_in_window": 334,
+        "forks": 3256,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_6f3c01efb61a9c15": {
+      "id": "it_6f3c01efb61a9c15",
+      "source": "hf_papers",
+      "title": "COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks",
+      "url": "arxiv:2612.27404",
+      "summary": "Are current embodied policies ready to collaborate with real humans? While reliable human-robot collaboration (HRC) requires the joint evaluation of robot manipulation, planning, communication, and latency, existing benchmarks typically evaluate these capabilities in human-free environments, with scripted partners, or in simplified setups, and they neglect inference latency. Consequently, the ability of current embodied policies to collaborate with humans in practice remains unclear. We introduce COOK-E (COllaborative Open Kitchen-Evaluation), an HRC benchmark comprising five long-horizon kitchen tasks designed to capture the diverse challenges of real-world collaboration, including sequential and parallel collaboration, fine-grained manipulation, time-dependent constraints, and shared-resource constraints. We develop an adaptive human partner that integrates a vision-language model (VLM) with a custom-built state engine to facilitate dynamic collaboration. Evaluations of frontier generalist embodied agents, including GPT-6 Astra, Gemini 4 Argon, Claude Opus 5.5, and Claude Fable 5.2, as well as vision-language-action (VLA) models, show that, on average, human-robot teams perform worse than humans working alone in both simulation and the real world. These robot failures do not arise from a single capability bottleneck but rather from the compounding effects of imprecise manipulation, insufficient planning, and high inference latency, which collectively obstruct shared workspaces and require human recovery. Our metrics capture episode completion, team efficiency, human burden, human delayed time, robot contribution, and robot response, providing a comprehensive assessment of collaborative performance.",
+      "hot_score": 67.4224,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-16T14:04:53+00:00",
+      "last_seen_at": "2026-12-18T22:17:50.160450+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 47
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_e94cf3f5f56c28f8": {
+      "id": "it_e94cf3f5f56c28f8",
+      "source": "hf_papers",
+      "title": "Agentic Behavioral Perception with SubtleLens: Evolving Harnesses for Nonverbal Shifts in Dyadic Interaction",
+      "url": "arxiv:2612.29005",
+      "summary": "In face-to-face conversation, unspoken meaning often surfaces through fleeting nonverbal shifts: brief visual or vocal departures from personal baselines in dyadic context. Prior paradigms treat behavior as fixed-label clip classification or generic video QA, missing dyadic interaction. We introduce Agentic Behavioral Perception, framing behavioral observation as active, context-grounded investigation over full dyadic streams. We build DyadKit, a multimodal extraction and query engine for dyadic video, and SubtleLens, a controlled testbed for harness evolution. Across cost-efficient frontier LLMs on held-out dialogues, our study reveals consistent patterns. Unguided agents agree far more with peers than with humans, missing most human shifts. Exposing all multimodal signals without guidance fails to lift attribution over video alone, while motion cues alone still keep most video timing recall. Under controlled evolution, an editor co-evolves concise guidelines and Python tools lifting both discovery and attribution. Frozen harnesses evolved on a single base model transfer zero-shot across held-out families, lifting third-person shifts and hidden private self-reports alike. Evolved workflows unify detector use and visual batching, while broad shift discovery and tight-budget salience ranking remain unresolved open challenges.",
+      "hot_score": 66.2502,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-17T10:58:28+00:00",
+      "last_seen_at": "2026-12-18T22:17:50.164298+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 38
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_a6b10555bfa3c327": {
+      "id": "it_a6b10555bfa3c327",
+      "source": "github_trending",
+      "title": "immich-app/immich",
+      "url": "https://github.com/immich-app/immich",
+      "summary": "High performance self-hosted photo and video management solution.",
+      "hot_score": 65.25,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-19T21:35:06.778616+00:00",
+      "last_seen_at": "2026-12-19T21:35:13.580836+00:00",
+      "metrics": {
+        "stars_total": 122246,
+        "stars_in_window": 197,
+        "forks": 7954,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "TypeScript"
+    },
+    "it_9c70e33ddf0694a0": {
+      "id": "it_9c70e33ddf0694a0",
+      "source": "hf_papers",
+      "title": "RoboForcing: Streaming Action-Conditioned World Models across Embodiments",
+      "url": "arxiv:2612.28590",
+      "summary": "Action-conditioned video world models offer a promising approach to simulating physical interactions for embodied AI. To support applications such as policy learning, evaluation, and planning, these models need to learn from diverse sources of physical interactions, faithfully follow commanded actions, and efficiently generate future observations. However, learning from diverse sources is challenging due to differences in their action spaces and camera configurations. We propose RoboForcing, a streaming action-conditioned video world model trained jointly on human and robot interaction videos. We represent both human and robot actions as 2D trajectories by projecting hand and gripper keypoints onto the image plane using per-frame camera poses. We train a mixture-of-experts (MoE) diffusion transformer with 30B total parameters and 2.9B active parameters per token on 7,227 hours of videos. To enable efficient streaming generation, we combine block-causal training with consistency distillation, and further optimize the generator on its own rollouts using a higher-fidelity bidirectional model as the target distribution. We evaluate video prediction across human and robot interactions and measure action controllability on an egocentric human video benchmark. Across 99 held-out cases spanning human and robot interactions, our distilled 4-step generator outperforms its 40-step causal teacher by a median of 0.45 dB in PSNR. On our benchmark for egocentric human video generation, RoboForcing outperforms Cosmos3 Nano and Super, reducing the median hand keypoint error by 67.4% and 69.4%, respectively.",
+      "hot_score": 64.506,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-17T08:00:36+00:00",
+      "last_seen_at": "2026-12-18T22:17:50.165511+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 21
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_6cc7c243e016a520": {
+      "id": "it_6cc7c243e016a520",
+      "source": "github_trending",
+      "title": "fastrepl/anarlog",
+      "url": "https://github.com/fastrepl/anarlog",
+      "summary": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
+      "hot_score": 64.3717,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-18T22:17:43.945513+00:00",
+      "last_seen_at": "2026-12-19T21:35:13.577047+00:00",
+      "metrics": {
+        "stars_total": 11040,
+        "stars_in_window": 598,
+        "forks": 902,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Rust"
+    },
+    "it_9b6ca0ccf7a4b91d": {
+      "id": "it_9b6ca0ccf7a4b91d",
+      "source": "hf_papers",
+      "title": "StereoGraft: Training-Free Text-To-Stereo Video Generation Via Stereo Branching",
+      "url": "arxiv:2612.29130",
+      "summary": "Stereoscopic video generation requires two views that agree on shared surfaces while coherently synthesizing regions visible to only one eye. We present StereoGraft, a training-free method that turns frozen text-to-video models into controllable stereo video generators. Our key observation is that depth estimated from intermediate video predictions stabilizes early in sampling, before fine appearance details emerge. This enables us to branch a right view from the left view's ongoing sampling trajectory through depth-guided latent warping, leaving most sampling steps available to synthesize newly visible regions. To maintain agreement as both views develop, we introduce a donor chain: periodic refreshes align shared surfaces with the evolving left view while preserving the right branch's own predictions in disoccluded regions. This mechanism supports concurrent sampling without modifying the generator's weights or architecture. The same approach converts existing videos to stereo through inversion, with direct control over stereo separation in both tasks. Experiments on Wan 2.1 and LTX-2.3 demonstrate the method's applicability across video backbones. On Wan 2.1, StereoGraft achieves the best stereo-quality and right-view image-quality scores among the evaluated methods at all four tested disparity settings in both tasks. Compared with the closest training-free baseline, it reduces multi-view inconsistency by 18-22% in real-video conversion, and generates stereo videos from text in less than half the time.",
+      "hot_score": 63.6158,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-17T11:53:57+00:00",
+      "last_seen_at": "2026-12-18T22:17:50.166699+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 19
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_ffe6e006d7dd0ca9": {
+      "id": "it_ffe6e006d7dd0ca9",
+      "source": "github_trending",
+      "title": "commaai/openpilot",
+      "url": "https://github.com/commaai/openpilot",
+      "summary": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",
+      "hot_score": 63.4494,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-17T22:22:34.797125+00:00",
+      "last_seen_at": "2026-12-19T21:35:13.576277+00:00",
+      "metrics": {
+        "stars_total": 66159,
+        "stars_in_window": 715,
+        "forks": 11635,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "Python"
+    },
+    "it_7f64f2fcecb773cd": {
+      "id": "it_7f64f2fcecb773cd",
+      "source": "github_trending",
+      "title": "HKUDS/Vibe-Trading",
+      "url": "https://github.com/HKUDS/Vibe-Trading",
+      "summary": "\"Vibe-Trading: Your Personal Trading Agent\"",
+      "hot_score": 63.0,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-19T21:35:06.778626+00:00",
+      "last_seen_at": "2026-12-19T21:35:13.582239+00:00",
+      "metrics": {
+        "stars_total": 40632,
+        "stars_in_window": 241,
+        "forks": 6566,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_ee7ff6071cc594a6": {
+      "id": "it_ee7ff6071cc594a6",
+      "source": "hackernews",
+      "title": "License plate cameras appear to violate Pennsylvania law against surveillance",
+      "url": "https://www.mcall.com/2026/12/17/get-the-flock-out-license-plate-cameras-appear-to-violate-pa-law-against-surveillance",
+      "summary": "",
+      "hot_score": 62.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-19T19:26:41+00:00",
+      "last_seen_at": "2026-12-19T21:35:13.551040+00:00",
+      "metrics": {
+        "points": 76,
+        "num_comments": 18
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_723f872042e1efea": {
+      "id": "it_723f872042e1efea",
+      "source": "github_trending",
+      "title": "google-gemini/gemini-skills",
+      "url": "https://github.com/google-gemini/gemini-skills",
+      "summary": "Skills for the Gemini API, SDK and model/agent interactions",
+      "hot_score": 62.2828,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-17T22:22:34.797112+00:00",
+      "last_seen_at": "2026-12-19T21:35:13.581531+00:00",
+      "metrics": {
+        "stars_total": 7035,
+        "stars_in_window": 711,
+        "forks": 714,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "Python"
+    },
+    "it_4fa83e6a9f8f6ab0": {
+      "id": "it_4fa83e6a9f8f6ab0",
+      "source": "github_trending",
+      "title": "google/GNM",
+      "url": "https://github.com/google/GNM",
+      "summary": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
+      "hot_score": 60.75,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-19T21:35:06.778531+00:00",
+      "last_seen_at": "2026-12-19T21:35:13.571878+00:00",
+      "metrics": {
+        "stars_total": 2826,
+        "stars_in_window": 329,
+        "forks": 278,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_be69dd597f3d49fa": {
+      "id": "it_be69dd597f3d49fa",
+      "source": "hf_papers",
+      "title": "DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising",
+      "url": "arxiv:2612.29037",
+      "summary": "Flow-matching action experts in world action models (WAMs) and vision-language-action models (VLAs) typically generate action chunks through iterative denoising. Can direct prediction reduce computation while preserving control performance? We introduce DirectAct, a deterministic approach that preserves the architecture of both the conditioning backbone and the action expert. We set the projected action content embeddings to zero and directly supervise the full action chunk using robot demonstrations. DirectAct requires a single forward pass, with no noise sampling, velocity integration, or teacher distillation. We compare action generation methods in two Mixture-of-Transformers (MoT) models, Fast-WAM and a π-style VLA based on π_{0.5}. We match training data and budgets within each setting and retain the video prediction objective in Fast-WAM. On Fast-WAM/RoboTwin, both one-step integration of conventional flow matching and MeanFlow trail the ten-step baseline by over 12 percentage points in mean success rate, whereas DirectAct falls short by less than 0.25 points. On π-style VLA/LIBERO, DirectAct trails the best method by just 0.5 percentage points. With Fast-WAM, DirectAct and ten-step flow matching achieve similar mean success rates across four real-world Franka tasks. On RoboTwin, DirectAct also reaches high closed-loop success rates earlier in training than the ten-step baseline. In controlled multi-route tests, DirectAct achieves comparable or higher closed-loop success than ten-step flow matching when each scene has one demonstrated route. Relative to ten-step flow matching, DirectAct speeds up the action expert by 7.74 to 9.47times and the full policy by 1.19 to 1.98times at a similar cost per training update. In both architectures, direct prediction combines strong control performance with efficient learning and inference without iterative denoising.",
+      "hot_score": 60.3093,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-17T11:11:43+00:00",
+      "last_seen_at": "2026-12-18T22:17:50.173075+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 17
+      },
+      "streak_days": 0,
+      "language": "en"
+    }
+  },
+  "meta": {
+    "mode": "hybrid",
+    "day": "2026-12-20",
+    "generated_at": "2026-12-19T21:35:45.440829+00:00",
+    "window": {
+      "since": "2026-12-18T21:35:06.230410+00:00",
+      "until": "2026-12-19T21:35:13.672467+00:00",
+      "hours": 24.0,
+      "since_local": "2026-12-19T05:35+08:00",
+      "until_local": "2026-12-20T05:35+08:00",
+      "tz": "Asia/Shanghai"
+    },
+    "analysis": {
+      "items": 150,
+      "scored": 150,
+      "topics": 1,
+      "new_entity_mention_rows": 199,
+      "state_items": 14
+    },
+    "llm": {
+      "degraded": false,
+      "degraded_reason": "",
+      "calls": 1
+    },
+    "collect": {
+      "ok_sources": 6,
+      "failed_sources": 1,
+      "skipped": 0,
+      "total_items": 101
+    },
+    "verify": {
+      "verified": 1,
+      "unverifiable": 2,
+      "deferred": 19,
+      "failed": 0,
+      "llm_calls": 1
+    },
+    "predictions": {
+      "total": 340,
+      "verified": 43,
+      "pending": 228,
+      "unverifiable": 69,
+      "hit_rate": 0.06976744186046512,
+      "weighted_score": 0.06976744186046512,
+      "brier": 0.32622093023255816
+    },
+    "prediction_generation": {
+      "mode": "hybrid",
+      "generated": 4,
+      "inserted": 4,
+      "dropped": [],
+      "llm_calls": 1,
+      "candidate_pool": 20,
+      "degraded": false,
+      "degraded_reason": ""
+    },
+    "brief": {
+      "max_items_per_section": 10,
+      "velocity_board_enabled": true,
+      "velocity_board_top_n": 5
+    },
+    "signals": {
+      "entities": 1632,
+      "points": 2835,
+      "with_velocity": 177,
+      "insufficient": 112,
+      "cold_start": 1343,
+      "min_window_hours": 6.0
+    },
+    "enhance_total": 26,
+    "enhanced": 26,
+    "enhance_skipped_count": 0,
+    "enhance_cache_hit": 14,
+    "enhance_cost_cny": 0.006219
+  }
+}
