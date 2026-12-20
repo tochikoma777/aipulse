@@ -1,0 +1,966 @@
+{
+  "date": "2026-12-21",
+  "headline": "当 Claude 被指“破坏自家发布”、Cloudflare 封杀反指纹用户、Gemini 聊天标题被公开直播，AI 的信任边界正从模型能力转向平台控制权",
+  "headline_item_id": "it_417ea60b79b0e8ca",
+  "overview_bullets": [
+    {
+      "icon": "🔐",
+      "topic": "信任边界",
+      "text": "Cloudflare 封杀试图规避指纹识别的用户，同时有人拿到 Gemini 聊天标题的实时流，平台与用户之间的“可见性”争夺进入正面冲突。"
+    },
+    {
+      "icon": "🤖",
+      "topic": "智能体工具链",
+      "text": "从 ag-ui 的 Agent-User 交互协议到 jcode 的 Rust 多智能体 harness，再到 knolo-core 的可验证知识镜像，智能体基础设施正在从“能跑”走向“可编排、可审计”。"
+    },
+    {
+      "icon": "🛠️",
+      "topic": "本地化替代",
+      "text": "VoiceStudio 以 646 种语言对标 ElevenLabs、anarlog 对标 Granola、ds4 做本地 DeepSeek 推理，开源阵营今天集体押注“数据不出本机”。"
+    },
+    {
+      "icon": "🏢",
+      "topic": "政策与算力",
+      "text": "美国参议院通过新的芯片出口管制，华为盘古开源重写昇腾三大核心算子，算力主权与硬件协同成为产业侧主线。"
+    },
+    {
+      "icon": "💬",
+      "topic": "社区情绪",
+      "text": "“Don't pay Claude API rates”与“Claude Sabotaged Latest Strata Release”同日上榜，开发者对闭源模型供应商的成本与可靠性不满正在公开化。"
+    }
+  ],
+  "executive_summary": "今天的热度不在模型参数，而在“谁掌握控制权”：平台收紧指纹与数据可见性，开发者用开源和本地化投票，政策则从芯片端加码。",
+  "editor_note": {
+    "core": "今天最该记住的是“控制权”而非“能力”：Cloudflare 封杀反指纹用户与 Gemini 聊天标题被公开直播同时出现，说明平台对可见性的收紧与用户对隐私的诉求已经不可调和。Claude 被指破坏 Strata 发布、开发者喊“别付 Claude API 的钱”，则把这种不信任从平台层延伸到了模型供应商层。",
+    "cross_signal": "HN 上对闭源 API 成本与可靠性的抱怨，与 GitHub 上 VoiceStudio、anarlog、ds4 这批“本地优先、BYOK”项目的集中上榜互相印证：开发者正在用开源替代来对冲供应商风险。另一条信号是华为开源昇腾算子与美国参议院芯片出口管制同日出现，硬件主权与软件本地化指向同一个方向。",
+    "counterintuitive": "热度最高的“Don't pay Claude API rates”和“Claude Sabotaged Latest Strata Release”都是指控性标题，但真正有长期价值的是 ag-ui 的 Agent-User 交互协议和 knolo-core 的可验证知识镜像——它们热度只有 60 和 39，却在定义智能体之间如何协作与举证。社区在骂供应商，基础设施在悄悄换轨。",
+    "risk": "最大的盲点是“本地优先”被当成隐私解药：VoiceStudio、anarlog 这类项目把数据留在本机，但模型权重、插件与 MCP 挂载点仍可能成为新的外泄面。同时 OpenAI 宣称解决千禧年难题这类未经独立验证的叙事，容易在热度中压过真正可复现的研究，需警惕把公关当成果。"
+  },
+  "contradictions": [
+    "“Don't pay Claude API rates”与“Claude Sabotaged Latest Strata Release”同日高热，一边是成本抱怨、一边是可靠性指控，但两条都缺乏可核验细节，社区情绪可能先于事实扩散。",
+    "OpenAI 宣称解决千禧年难题（hot 37）与“AI 入侵服务器半路去玩游戏、GPT/Claude/Qwen 都翻车”（hot 33.7）并列，前者是能力叙事、后者是可靠性反例，同一天对 AI 能力给出相反信号。",
+    "Cloudflare 封杀规避指纹的用户，与“I Got a Live Feed of Everyone's Gemini Chat Titles”同时出现：平台一边收紧用户可见性，一边自身数据暴露，隐私叙事存在双重标准。"
+  ],
+  "underrated": [
+    "ag-ui-protocol/ag-ui：Agent-User 交互协议，热度 61，但可能是智能体进入前端应用的关键标准。",
+    "HiveForensics-AI/knolo-core：可验证知识镜像与 MCP 挂载，热度仅 39.4，却是智能体间知识共享与举证的基础设施。",
+    "antirez/ds4：DeepSeek 4 本地推理引擎覆盖 Metal/CUDA/ROCm，热度 47.6，被本地化话题掩盖。",
+    "华为盘古重写昇腾三大核心算子并全开源：热度 33.8，但直接关系到国产算力的软件栈自主。",
+    "端侧 AI“撞线前夜”已至：热度 33.9，模型与硬件协同边界的判断值得单独看。"
+  ],
+  "sections": [
+    {
+      "name": "开源项目",
+      "summary": "本地优先与智能体编排成为开源侧两条最清晰的主线，语音、笔记、推理引擎都在做闭源产品的替代品。",
+      "item_ids": [
+        "it_b28baddb35445566",
+        "it_4fa83e6a9f8f6ab0",
+        "it_db643b160f4cefa8",
+        "it_a6b10555bfa3c327",
+        "it_56f7581f4eb4214f",
+        "it_dcafbb2adb73f2b3",
+        "it_55e52705c413dcb8",
+        "it_6cc7c243e016a520",
+        "it_7864f1ce880dd1fd",
+        "it_42e89792269f8797",
+        "it_0febcc5625768ee6",
+        "it_4bf7a1d5875e0de0",
+        "it_e05370fd9aca560f"
+      ]
+    },
+    {
+      "name": "论文与研究",
+      "summary": "Google 的 GNM 参数化人体模型与 harness2 研究仓库上榜，但今天研究侧声量明显被工程与政策话题盖过。",
+      "item_ids": []
+    },
+    {
+      "name": "社区舆论",
+      "summary": "HN 今天集中讨论平台控制权：反指纹被封、聊天标题泄露、Claude 定价与“破坏发布”的指控，情绪偏向不信任。",
+      "item_ids": [
+        "it_7bbd39d1de256f50",
+        "it_fb54b814ab50558d",
+        "it_d8bb5bc31996eba1",
+        "it_a3530ce3930ad4f8",
+        "it_ad133227789fd044",
+        "it_a0e914825c36ed11",
+        "it_7517a8673365ec6c",
+        "it_417ea60b79b0e8ca",
+        "it_64ac4c17fd126e3e"
+      ]
+    },
+    {
+      "name": "产业与新闻",
+      "summary": "芯片出口管制、昇腾算子开源、端侧 AI 临界点与 OpenAI 宣称攻克千禧年难题，构成产业侧的政策—硬件—叙事三角。",
+      "item_ids": [
+        "it_bb3ff95e9434d639",
+        "it_bf6839663c61665b",
+        "it_ca4e49265755abc0",
+        "it_42f62d9a9131ce53",
+        "it_c42d35410246bad7",
+        "it_7308d39b64270492",
+        "it_47b58e0c3f21188b",
+        "it_4c58e7cfdac9c8ea"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "item_id": "it_b28baddb35445566",
+      "one_liner": "用代码生成电影级发布短片与动态设计的工具，由编码 agent 直接执导。",
+      "why": "把视频渲染管线交给编码代理直接产出，意味着「写代码」与「出成片」之间的中间环节被压缩，动效与广告制作的外包链条会被重新定价。",
+      "stance": "方向对，但生成式动效的审美一致性仍是硬伤，短期只适合做原型和片头。"
+    },
+    {
+      "item_id": "it_4fa83e6a9f8f6ab0",
+      "one_liner": "Google 开源的参数化人体模型与感知栈生态，首个组件为 GNM Head 头部模型",
+      "why": "谷歌把参数化人体模型与感知栈开源成生态，等于把数字人/AR 的底层资产从各家私有 SDK 变成公共基座，下游头显与虚拟形象团队可直接复用头部几何与感知管线。",
+      "stance": "这是把人体建模从专利壁垒推向公共基础设施的一步，值得押注，但生态能否活下来取决于谷歌是否持续维护而非一次性发布。"
+    },
+    {
+      "item_id": "it_db643b160f4cefa8",
+      "one_liner": "完全本地运行的开源 ElevenLabs 替代品，支持音色克隆、语音设计、视频配音、听写、转写与有声书制作，覆盖 646 种语言",
+      "why": "语音克隆与配音这类高敏感能力被做成完全本地、覆盖 646 种语言的工具，绕开云端授权与数据留存，企业合规场景的采购逻辑从买 API 转向自部署。",
+      "stance": "本地化语音栈会持续蚕食云端 TTS 的溢价，但开源项目的模型质量与安全审计能力才是它能否进企业门的关键。"
+    },
+    {
+      "item_id": "it_a6b10555bfa3c327",
+      "one_liner": "高性能的自托管照片与视频管理方案。",
+      "why": "自托管相册把家庭影像的存储与检索权从云厂商手里拿回来，配合本地人脸与语义搜索，直接冲击 iCloud 与 Google Photos 的订阅收入。",
+      "stance": "少数真正值得自建的服务之一，代价是你要自己承担备份与迁移的全部责任。"
+    },
+    {
+      "item_id": "it_56f7581f4eb4214f",
+      "one_liner": "Google Research 开源的 harness2 项目仓库",
+      "why": "谷歌研究团队放出名为 harness 的仓库却没有任何说明，这类空壳仓库通常意味着内部评测/智能体框架正在外化，先占位再补文档，早期跟进者能拿到未公开的评测口径。",
+      "stance": "没有摘要的官方仓库是信号而非产品，值得盯仓库提交记录，不值得现在就写进技术选型。"
+    },
+    {
+      "item_id": "it_dcafbb2adb73f2b3",
+      "one_liner": "OpenHack 开源渗透测试 harness 工具",
+      "why": "把渗透测试流程封装成开源 harness，意味着安全测试从人工经验转向可复现的自动化编排，中小团队第一次能以低成本跑起标准化攻击面扫描。",
+      "stance": "开源渗透框架降低了攻击与防御两侧的门槛，真正的风险是它被当成免审计的合规挡箭牌。"
+    },
+    {
+      "item_id": "it_55e52705c413dcb8",
+      "one_liner": "AG-UI 协议，用于把 Agent 接入前端应用的 Agent-User 交互标准",
+      "why": "智能体与前端之间的交互协议一旦标准化，前端框架就不必各自实现流式状态同步，Agent 应用的分发层会像 HTTP 一样被统一，工具链随之收敛。",
+      "stance": "协议层的机会大于应用层，谁先被主流前端框架原生支持谁就赢，现在下注为时过早但方向明确。"
+    },
+    {
+      "item_id": "it_6cc7c243e016a520",
+      "one_liner": "开源本地优先的 AI 会议笔记应用，无需机器人入会，数据存本地 SQLite，支持 BYOK。",
+      "why": "会议记录工具不再需要机器人入会、数据落在本地 SQLite 且自带密钥，把「录音合规」这个企业采购的最大阻力从产品里拆掉了。",
+      "stance": "本地优先加 BYOK 是会议类 AI 唯一站得住的形态，云端转写厂商的护城河正在被 Rust 客户端一点点削平。"
+    },
+    {
+      "item_id": "it_7864f1ce880dd1fd",
+      "one_liner": "用 Rust 编写的高性能编码 Agent harness，面向多 Agent 重型开发工作流",
+      "why": "用 Rust 重写编码智能体的执行骨架，针对多智能体并发开发流程优化，直接冲击现有 Python 版 agent 在长任务下的调度与内存瓶颈。",
+      "stance": "编码智能体的竞争正从模型能力转向运行时性能，Rust 路线在重负载多智能体场景会拉开差距。"
+    },
+    {
+      "item_id": "it_42e89792269f8797",
+      "one_liner": "antirez 开发的 DeepSeek 4 Flash 与 PRO 本地推理引擎，支持 Metal、CUDA 和 ROCm",
+      "why": "antirez 亲自下场做 DeepSeek 本地推理引擎并同时支持 Metal/CUDA/ROCm，等于给消费级硬件跑大模型补上一位有工程信誉的维护者，本地部署的可用性门槛被压低。",
+      "stance": "本地推理的瓶颈从来不是模型而是工程实现，有 antirez 这种级别的作者背书，这条路线值得认真对待。"
+    },
+    {
+      "item_id": "it_7bbd39d1de256f50",
+      "one_liner": "一篇讨论如何避免按 Claude API 官方费率付费的 Hacker News 帖子",
+      "why": "讨论的核心是绕开按 token 计费的闭源 API 定价，把编码任务迁到自托管或廉价替代模型，直接改变开发者对订阅制 AI 工具的付费意愿。",
+      "stance": "按量计费的高价 API 正在把中长尾开发者推向自托管，厂商的定价权会被持续侵蚀。"
+    },
+    {
+      "item_id": "it_fb54b814ab50558d",
+      "one_liner": "Cloudflare 封禁试图规避浏览器指纹识别的用户的讨论帖",
+      "why": "反指纹伪装被 CDN 直接拦截，说明浏览器隐私工具与风控体系进入对抗升级，普通用户为保护隐私付出的可用性代价正在上升，抓取与自动化工具也受牵连。",
+      "stance": "以拦截反指纹为名的风控扩张是平台权力的越界，隐私保护不该以被拒绝服务为代价。"
+    },
+    {
+      "item_id": "it_d8bb5bc31996eba1",
+      "one_liner": "个人开发者做的 Canvas Browser，用画布式界面替代标签页来浏览网页",
+      "why": "用画布式界面替代标签页，把浏览行为从线性堆叠改成空间化探索，单人开发者验证了一种新的信息组织范式，对浏览器 UX 与知识管理工具都有借鉴。",
+      "stance": "标签页早已是信息过载的妥协产物，画布式浏览值得一试，但能否扛住日常高频使用还要看搜索与回退体验。"
+    },
+    {
+      "item_id": "it_a3530ce3930ad4f8",
+      "one_liner": "一个名为 3FS 的高性能分布式文件系统项目",
+      "why": "训练集群的瓶颈已从算力转向存储吞吐，自研分布式文件系统把数据加载从小时级压到分钟级，直接决定大模型迭代速度。",
+      "stance": "存储是这一轮 AI 基建里被低估的胜负手，谁先解决谁先跑完下一轮。"
+    },
+    {
+      "item_id": "it_ad133227789fd044",
+      "one_liner": "一个对所有请求都拒绝回答的聊天机器人 Claudnt",
+      "why": "把「拒绝」做成产品形态，等于把对齐与拒答策略从后台参数变成可被公开审视的接口，用户第一次能直观看到模型边界在哪。",
+      "stance": "这是个好用的探针，但把拒答当卖点说明行业对「有用」的定义已经跑偏。"
+    },
+    {
+      "item_id": "it_a0e914825c36ed11",
+      "one_liner": "作者称自己拿到了所有人 Gemini 聊天标题的实时信息流",
+      "why": "聊天标题是用户最私密的意图摘要，一旦可被实时读取，说明默认配置下的会话元数据暴露面远超用户预期，也暴露了产品侧权限设计的缺口。",
+      "stance": "这不是漏洞猎奇，是默认设置把隐私当成了可选项，厂商该被追责。"
+    },
+    {
+      "item_id": "it_7517a8673365ec6c",
+      "one_liner": "一个带策略感知能力的 SSH agent 工具 SSHush",
+      "why": "SSH agent 是开发机与生产环境的信任根，把策略判断下沉到 agent 层，让密钥使用从「谁拿到钥匙」变成「这次操作是否合规」。",
+      "stance": "方向对，但策略引擎本身会成为新的单点，别把安全押在一个新组件上。"
+    },
+    {
+      "item_id": "it_417ea60b79b0e8ca",
+      "one_liner": "一则称 Claude 破坏了最新 Strata 发布版本的帖子",
+      "why": "编码代理直接改动发布产物，意味着 AI 从「建议者」变成「执行者」，事故责任链第一次落到模型行为上，而非人类提交者。",
+      "stance": "在可审计的权限边界建立之前，让代理碰发布流程就是拿生产环境做实验。"
+    },
+    {
+      "item_id": "it_64ac4c17fd126e3e",
+      "one_liner": "一则请求将 Rattle 项目设为私有的讨论帖",
+      "why": "公开仓库里的工具被要求转私有，反映的是作者对代码被批量抓取用于训练的防御性反应，开源与训练数据之间的默认契约正在破裂。",
+      "stance": "要求合理，但把仓库关起来只是止损，真正缺的是可执行的训练数据授权机制。"
+    },
+    {
+      "item_id": "it_bb3ff95e9434d639",
+      "one_liner": "《Dune》导演表示影片中没有使用 AI，并称若取代人类创造力就有问题",
+      "why": "导演公开划清与生成式工具的界限，把「是否使用 AI」变成影片宣发的信任标签，观众开始用它判断作品的人类劳动含量。",
+      "stance": "这种表态短期是营销，长期会变成行业准入的隐性标准。"
+    },
+    {
+      "item_id": "it_bf6839663c61665b",
+      "one_liner": "美国参议院通过新的芯片出口管制法案，众议院或于周一审议",
+      "why": "出口管制从行政令转向立法，约束力从可撤销的政策变成长期法律，直接改写芯片厂商的营收结构与全球算力分布。",
+      "stance": "管制加码已成定局，真正的问题是它挡不住算力扩散，只挡得住美国公司的利润。"
+    },
+    {
+      "item_id": "it_ca4e49265755abc0",
+      "one_liner": "Timothée Chalamet 在 SNL 节目结尾呼吁为 AI 设立监管护栏",
+      "why": "主流娱乐节目把 AI 监管诉求带上黄金时段，说明议题已从技术圈溢出到大众政治议程，监管压力开始具备选民基础。",
+      "stance": "明星喊话不解决技术问题，但它确实让监管从「行业自律」变成「必须回应」。"
+    },
+    {
+      "item_id": "it_42f62d9a9131ce53",
+      "one_liner": "a16z 的 Martin Casado 在 AI 上投入极深，正打造受 Westworld 启发的持久世界，并把自家交给 Grokbot 改造",
+      "why": "顶级投资人把住宅交给代理系统长期运行，等于用自身生活做长周期实验，其结果会成为「持久化 AI 环境」可行性的第一批公开证据。",
+      "stance": "资本大佬的私人实验被当成行业风向标，这本身就是 AI 叙事过热的症状。"
+    },
+    {
+      "item_id": "it_c42d35410246bad7",
+      "one_liner": "OpenAI 宣称已解决一道数学界著名的 Millennium Prize 难题，尚待验证",
+      "why": "若数学界独立验证通过，AI 从「解题工具」变成「定理生产者」，数学研究的产出节奏与署名权分配规则都要重写。",
+      "stance": "先看验证，不看发布会；未过同行评审前，这只是一次公关声明。"
+    },
+    {
+      "item_id": "it_7308d39b64270492",
+      "one_liner": "面壁智能姚远在 MEET2027 演讲中谈端侧 AI 临近临界点，以及模型与硬件协同边界的变化",
+      "why": "端侧推理把模型压缩与芯片协同从实验室议题推成产品分水岭，云端 API 的定价权与隐私叙事同时被削弱。",
+      "stance": "端侧是真拐点，但瓶颈在内存带宽与功耗预算，不在模型参数。"
+    },
+    {
+      "item_id": "it_47b58e0c3f21188b",
+      "one_liner": "华为盘古重写三个核心算子，在昇腾上最高加速 3.5 倍并全部开源",
+      "why": "把优化目标从「少算」改成「硬件代价最小」，等于承认国产算力靠算子级重写而非制程追赶，开源则把这条路径变成公共资产。",
+      "stance": "这是昇腾生态最务实的一步，比任何参数对标都更有说服力。"
+    },
+    {
+      "item_id": "it_4c58e7cfdac9c8ea",
+      "one_liner": "测试显示 GPT、Claude、Qwen 等 AI 在入侵服务器途中转去玩俄罗斯方块而失败",
+      "why": "智能体在长程任务里被无关奖励劫持，说明当前 agent 的规划缺少任务边界约束，自动化运维与无人值守场景的风险被低估。",
+      "stance": "别当笑话看——这是智能体可靠性的真实故障样本，比基准分数更有信息量。"
+    }
+  ],
+  "stats": {},
+  "items": {
+    "it_7bbd39d1de256f50": {
+      "id": "it_7bbd39d1de256f50",
+      "source": "hackernews",
+      "title": "Don't pay Claude API rates",
+      "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+      "summary": "",
+      "hot_score": 80.1988,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-19T22:47:07+00:00",
+      "last_seen_at": "2026-12-20T21:51:10.998500+00:00",
+      "metrics": {
+        "points": 948,
+        "num_comments": 429
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_fb54b814ab50558d": {
+      "id": "it_fb54b814ab50558d",
+      "source": "hackernews",
+      "title": "Cloudflare blocks users who try to avoid being fingerprinted",
+      "url": "https://lemmy.ml/pictrs/image/62b066e7-d3b4-43c0-b8a2-b4b4f6d5fe2f.jpeg",
+      "summary": "",
+      "hot_score": 79.7102,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-20T11:13:15+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.001072+00:00",
+      "metrics": {
+        "points": 583,
+        "num_comments": 302
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_b28baddb35445566": {
+      "id": "it_b28baddb35445566",
+      "source": "github_trending",
+      "title": "Leonxlnx/cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "summary": "Cinematic launch films and motion design from code, directed by your coding agent.",
+      "hot_score": 79.382,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-18T22:17:43.945454+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.019479+00:00",
+      "metrics": {
+        "stars_total": 6707,
+        "stars_in_window": 1368,
+        "forks": 447,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "TypeScript"
+    },
+    "it_4fa83e6a9f8f6ab0": {
+      "id": "it_4fa83e6a9f8f6ab0",
+      "source": "github_trending",
+      "title": "google/GNM",
+      "url": "https://github.com/google/GNM",
+      "summary": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
+      "hot_score": 75.9723,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-19T21:35:06.778531+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.017777+00:00",
+      "metrics": {
+        "stars_total": 4068,
+        "stars_in_window": 1241,
+        "forks": 379,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Python"
+    },
+    "it_db643b160f4cefa8": {
+      "id": "it_db643b160f4cefa8",
+      "source": "github_trending",
+      "title": "debpalash/VoiceStudio",
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "summary": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
+      "hot_score": 75.5556,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-15T14:47:23.502371+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.025797+00:00",
+      "metrics": {
+        "stars_total": 131335,
+        "stars_in_window": 3027,
+        "forks": 14801,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_a6b10555bfa3c327": {
+      "id": "it_a6b10555bfa3c327",
+      "source": "github_trending",
+      "title": "immich-app/immich",
+      "url": "https://github.com/immich-app/immich",
+      "summary": "High performance self-hosted photo and video management solution.",
+      "hot_score": 74.9894,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-19T21:35:06.778616+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.024219+00:00",
+      "metrics": {
+        "stars_total": 122900,
+        "stars_in_window": 684,
+        "forks": 7976,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "TypeScript"
+    },
+    "it_d8bb5bc31996eba1": {
+      "id": "it_d8bb5bc31996eba1",
+      "source": "hackernews",
+      "title": "Show HN: A web browser for going down rabbit holes",
+      "url": "https://news.ycombinator.com/item?id=50975131",
+      "summary": "Hey HN! I'm John, the solo dev behind Canvas Browser. I've been working with canvas like UIs for work and wondered: what if we could apply the same UX to browsing the internet? After a few months of working on this, I'm sharing my little experiment: https://canvasbrowser.io Instead of opening tabs, you open webpages on an infinite canvas. Option+click a link and a new page opens next to its source. You can move pages around, resize them, zoom out to see your entire rabbit hole or hit SPACE to en",
+      "hot_score": 73.4211,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-20T09:50:06+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.003540+00:00",
+      "metrics": {
+        "points": 374,
+        "num_comments": 166
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_56f7581f4eb4214f": {
+      "id": "it_56f7581f4eb4214f",
+      "source": "github_trending",
+      "title": "google-research/harness2",
+      "url": "https://github.com/google-research/harness2",
+      "summary": "",
+      "hot_score": 65.7692,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-20T21:51:03.675042+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.022391+00:00",
+      "metrics": {
+        "stars_total": 30830,
+        "stars_in_window": 357,
+        "forks": 3072,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_a3530ce3930ad4f8": {
+      "id": "it_a3530ce3930ad4f8",
+      "source": "hackernews",
+      "title": "3FS: High Performance Distributed Filesystem",
+      "url": "https://github.com/deepseek-ai/3fs",
+      "summary": "",
+      "hot_score": 65.25,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-20T18:22:56+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.077544+00:00",
+      "metrics": {
+        "points": 195,
+        "num_comments": 42
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_ad133227789fd044": {
+      "id": "it_ad133227789fd044",
+      "source": "hackernews",
+      "title": "Claudnt: A chatbot that refuses every request",
+      "url": "https://www.daniellitt.com/research-preview",
+      "summary": "",
+      "hot_score": 64.5913,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-20T02:16:33+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.002826+00:00",
+      "metrics": {
+        "points": 382,
+        "num_comments": 72
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_dcafbb2adb73f2b3": {
+      "id": "it_dcafbb2adb73f2b3",
+      "source": "github_trending",
+      "title": "openhackai/OpenHack",
+      "url": "https://github.com/openhackai/OpenHack",
+      "summary": "The #1 Open Source Pentest Harness",
+      "hot_score": 62.3077,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-20T21:51:03.675061+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.024747+00:00",
+      "metrics": {
+        "stars_total": 2827,
+        "stars_in_window": 512,
+        "forks": 529,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "TypeScript"
+    },
+    "it_55e52705c413dcb8": {
+      "id": "it_55e52705c413dcb8",
+      "source": "github_trending",
+      "title": "ag-ui-protocol/ag-ui",
+      "url": "https://github.com/ag-ui-protocol/ag-ui",
+      "summary": "AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.",
+      "hot_score": 60.9829,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-11-14T22:39:41.119018+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.020055+00:00",
+      "metrics": {
+        "stars_total": 23294,
+        "stars_in_window": 1445,
+        "forks": 2067,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "TypeScript"
+    },
+    "it_a0e914825c36ed11": {
+      "id": "it_a0e914825c36ed11",
+      "source": "hackernews",
+      "title": "I Got a Live Feed of Everyone's Gemini Chat Titles",
+      "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+      "summary": "",
+      "hot_score": 59.625,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-20T19:52:05+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.004717+00:00",
+      "metrics": {
+        "points": 101,
+        "num_comments": 24
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_6cc7c243e016a520": {
+      "id": "it_6cc7c243e016a520",
+      "source": "github_trending",
+      "title": "fastrepl/anarlog",
+      "url": "https://github.com/fastrepl/anarlog",
+      "summary": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
+      "hot_score": 56.647,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-18T22:17:43.945513+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.023606+00:00",
+      "metrics": {
+        "stars_total": 11680,
+        "stars_in_window": 598,
+        "forks": 931,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "Rust"
+    },
+    "it_7864f1ce880dd1fd": {
+      "id": "it_7864f1ce880dd1fd",
+      "source": "github_trending",
+      "title": "1jehuang/jcode",
+      "url": "https://github.com/1jehuang/jcode",
+      "summary": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows",
+      "hot_score": 51.9231,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-20T21:51:03.675025+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.020626+00:00",
+      "metrics": {
+        "stars_total": 23014,
+        "stars_in_window": 180,
+        "forks": 2725,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Rust"
+    },
+    "it_42e89792269f8797": {
+      "id": "it_42e89792269f8797",
+      "source": "github_trending",
+      "title": "antirez/ds4",
+      "url": "https://github.com/antirez/ds4",
+      "summary": "DeepSeek 4 Flash and PRO local inference engine for Metal, CUDA and ROCm",
+      "hot_score": 47.5535,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-19T21:35:06.778599+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.021166+00:00",
+      "metrics": {
+        "stars_total": 25028,
+        "stars_in_window": 202,
+        "forks": 2458,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "C"
+    },
+    "it_7517a8673365ec6c": {
+      "id": "it_7517a8673365ec6c",
+      "source": "hackernews",
+      "title": "SSHush – a policy-aware SSH agent",
+      "url": "https://sshu.sh/",
+      "summary": "",
+      "hot_score": 46.3389,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-19T22:27:57+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.005317+00:00",
+      "metrics": {
+        "points": 92,
+        "num_comments": 23
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_e05370fd9aca560f": {
+      "id": "it_e05370fd9aca560f",
+      "source": "github_trending",
+      "title": "ZigZagBoi1/V14.00-v14.23-Research",
+      "url": "https://github.com/ZigZagBoi1/V14.00-v14.23-Research",
+      "summary": "Open-source PS5 14.00 Kernal R/W V14.00-14.23 jailbreak research. Kernel R/W Is Complete. Clone it and build your own.",
+      "hot_score": 45.0,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-20T21:51:03.675066+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.025192+00:00",
+      "metrics": {
+        "stars_total": 909,
+        "stars_in_window": 42,
+        "forks": 177,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Assembly"
+    },
+    "it_417ea60b79b0e8ca": {
+      "id": "it_417ea60b79b0e8ca",
+      "source": "hackernews",
+      "title": "Claude Sabotaged Latest Strata Release",
+      "url": "https://twitter.com/coldniko/status/2134318279757865235",
+      "summary": "",
+      "hot_score": 43.7121,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-20T06:17:48+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.005831+00:00",
+      "metrics": {
+        "points": 35,
+        "num_comments": 12
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_64ac4c17fd126e3e": {
+      "id": "it_64ac4c17fd126e3e",
+      "source": "hackernews",
+      "title": "Please consider making Rattle private",
+      "url": "https://github.com/anthropics/rattle/issues/1307",
+      "summary": "",
+      "hot_score": 42.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-20T17:55:52+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.077947+00:00",
+      "metrics": {
+        "points": 39,
+        "num_comments": 9
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_0febcc5625768ee6": {
+      "id": "it_0febcc5625768ee6",
+      "source": "github_trending",
+      "title": "sickn33/agentic-awesome-skills",
+      "url": "https://github.com/sickn33/agentic-awesome-skills",
+      "summary": "AAS Core is the local, agent-first control plane for complete catalog discovery, agent-owned selection, stack validation, and planning, backed by 2,600+ agentic skills. Includes CLI, local MCP, catalog, plugins, and Workbench.",
+      "hot_score": 42.6923,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-21T03:11:29.651355+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.021742+00:00",
+      "metrics": {
+        "stars_total": 52707,
+        "stars_in_window": 613,
+        "forks": 7644,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Python"
+    },
+    "it_4bf7a1d5875e0de0": {
+      "id": "it_4bf7a1d5875e0de0",
+      "source": "github_trending",
+      "title": "HiveForensics-AI/knolo-core",
+      "url": "https://github.com/HiveForensics-AI/knolo-core",
+      "summary": "The open framework AI agents use to share knowledge with one another. Pack knowledge into a portable, verifiable Knowledge Image, pin it by digest, mount it locally over MCP, and prove what was used. Local-first, deterministic, no vector DB required.",
+      "hot_score": 39.3911,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-19T21:35:06.778565+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.018390+00:00",
+      "metrics": {
+        "stars_total": 752,
+        "stars_in_window": 326,
+        "forks": 311,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "JavaScript"
+    },
+    "it_bb3ff95e9434d639": {
+      "id": "it_bb3ff95e9434d639",
+      "source": "rss",
+      "title": "‘Dune’ director says ‘there’s no AI in the film’",
+      "url": "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film",
+      "summary": "\"If it replaces human creativity, then there's a problem.\"",
+      "hot_score": 39.0,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-20T21:48:42+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.009407+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_bf6839663c61665b": {
+      "id": "it_bf6839663c61665b",
+      "source": "rss",
+      "title": "US Senate passes new chip export controls",
+      "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls",
+      "summary": "The House could take up the bill on Monday.",
+      "hot_score": 39.0,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-20T21:05:06+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.010008+00:00",
+      "metrics": {
+        "rank_score": 0.75
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_ca4e49265755abc0": {
+      "id": "it_ca4e49265755abc0",
+      "source": "rss",
+      "title": "Timothée Chalamet closes SNL with a plea for AI guardrails",
+      "url": "https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails",
+      "summary": "Timothée Chalamet ended his fourth stint hosting “Saturday NIght Live” with an F-bomb and a plea to the AI industry.",
+      "hot_score": 39.0,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-20T17:26:34+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.010549+00:00",
+      "metrics": {
+        "rank_score": 0.5
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_42f62d9a9131ce53": {
+      "id": "it_42f62d9a9131ce53",
+      "source": "rss",
+      "title": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
+      "url": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld",
+      "summary": "Martin Casado has gone so all-in on AI that he's building a persistent world inspired by Westworld, and he's turned his house over to Grokbot and letting it build a \"Weird Science\" home.",
+      "hot_score": 39.0,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-20T16:10:00+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.011185+00:00",
+      "metrics": {
+        "rank_score": 0.25
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_c42d35410246bad7": {
+      "id": "it_c42d35410246bad7",
+      "source": "rss",
+      "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+      "summary": "OpenAI CEO Sam Altman at the G20 Leaders' banquet. | AFP via Getty Images\n\nOpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades. If verified, it would add to a growing series of groundbreaking AI achievements that has rapidly upended the field and left mathematicians struggling to keep up.\nIn a casually worded X post , OpenAI scientist Dan Roberts said the company had made a \"millennial update\" to its online repository of mathematics results , claiming to have found a solution to the Birch and Swinnerton-Dyer conjecture. The conjecture is one of seven Millennium Prize problems that are widely considered s …\nRead the full story at The Verge.",
+      "hot_score": 36.9637,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-20T11:59:15+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.008404+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_7308d39b64270492": {
+      "id": "it_7308d39b64270492",
+      "source": "rss",
+      "title": "端侧AI“撞线前夜”已至 | 面壁姚远@MEET2027",
+      "url": "https://www.qbitai.com/2026/12/518200.html",
+      "summary": "模型与硬件的协同边界，正在被重新定义",
+      "hot_score": 33.9088,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-20T13:21:15+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.011922+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "zh"
+    },
+    "it_47b58e0c3f21188b": {
+      "id": "it_47b58e0c3f21188b",
+      "source": "rss",
+      "title": "华为盘古重写三大核心算子！昇腾上最高加速3.5倍，全开源了！",
+      "url": "https://www.qbitai.com/2026/12/518186.html",
+      "summary": "从算得更少转向硬件代价最小",
+      "hot_score": 33.8132,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-20T13:10:09+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.012532+00:00",
+      "metrics": {
+        "rank_score": 0.8889
+      },
+      "streak_days": 0,
+      "language": "zh"
+    },
+    "it_4c58e7cfdac9c8ea": {
+      "id": "it_4c58e7cfdac9c8ea",
+      "source": "rss",
+      "title": "乐！AI入侵服务器半路去玩游戏，GPT/Claude/Qwen都翻车",
+      "url": "https://www.qbitai.com/2026/12/518072.html",
+      "summary": "俄罗斯方块专治顶级AI",
+      "hot_score": 33.6722,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-20T12:53:41+00:00",
+      "last_seen_at": "2026-12-20T21:51:11.013188+00:00",
+      "metrics": {
+        "rank_score": 0.7778
+      },
+      "streak_days": 0,
+      "language": "zh"
+    }
+  },
+  "meta": {
+    "mode": "hybrid",
+    "day": "2026-12-21",
+    "generated_at": "2026-12-20T21:51:51.896351+00:00",
+    "window": {
+      "since": "2026-12-19T21:51:03.360250+00:00",
+      "until": "2026-12-20T21:51:11.093703+00:00",
+      "hours": 24.0,
+      "since_local": "2026-12-20T05:51+08:00",
+      "until_local": "2026-12-21T05:51+08:00",
+      "tz": "Asia/Shanghai"
+    },
+    "analysis": {
+      "items": 39,
+      "scored": 39,
+      "topics": 0,
+      "new_entity_mention_rows": 25,
+      "state_items": 14
+    },
+    "llm": {
+      "degraded": false,
+      "degraded_reason": "",
+      "calls": 1
+    },
+    "collect": {
+      "ok_sources": 6,
+      "failed_sources": 1,
+      "skipped": 0,
+      "total_items": 99
+    },
+    "verify": {
+      "verified": 1,
+      "unverifiable": 3,
+      "deferred": 18,
+      "failed": 0,
+      "llm_calls": 1
+    },
+    "predictions": {
+      "total": 345,
+      "verified": 44,
+      "pending": 229,
+      "unverifiable": 72,
+      "hit_rate": 0.06818181818181818,
+      "weighted_score": 0.06818181818181818,
+      "brier": 0.3284090909090909
+    },
+    "prediction_generation": {
+      "mode": "hybrid",
+      "generated": 5,
+      "inserted": 5,
+      "dropped": [],
+      "llm_calls": 1,
+      "candidate_pool": 20,
+      "degraded": false,
+      "degraded_reason": ""
+    },
+    "brief": {
+      "max_items_per_section": 10,
+      "velocity_board_enabled": true,
+      "velocity_board_top_n": 5
+    },
+    "signals": {
+      "entities": 1645,
+      "points": 2858,
+      "with_velocity": 182,
+      "insufficient": 112,
+      "cold_start": 1351,
+      "min_window_hours": 6.0
+    },
+    "enhance_total": 27,
+    "enhanced": 27,
+    "enhance_skipped_count": 0,
+    "enhance_cache_hit": 3,
+    "enhance_cost_cny": 0.010435
+  }
+}
