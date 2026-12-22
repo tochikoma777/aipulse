@@ -1,0 +1,75 @@
+{
+  "mode": "hybrid",
+  "day": "2026-12-22",
+  "generated_at": "2026-12-22T00:56:59.088289+00:00",
+  "window": {
+    "since": "2026-12-21T00:56:11.944473+00:00",
+    "until": "2026-12-22T00:56:20.366671+00:00",
+    "hours": 24.0,
+    "since_local": "2026-12-21T08:56+08:00",
+    "until_local": "2026-12-22T08:56+08:00",
+    "tz": "Asia/Shanghai"
+  },
+  "analysis": {
+    "items": 129,
+    "scored": 129,
+    "topics": 4,
+    "new_entity_mention_rows": 142,
+    "state_items": 15
+  },
+  "llm": {
+    "degraded": false,
+    "degraded_reason": "",
+    "calls": 1
+  },
+  "collect": {
+    "ok_sources": 5,
+    "failed_sources": 2,
+    "skipped": 0,
+    "total_items": 129
+  },
+  "verify": {
+    "verified": 1,
+    "unverifiable": 2,
+    "deferred": 19,
+    "failed": 0,
+    "llm_calls": 1
+  },
+  "predictions": {
+    "total": 350,
+    "verified": 45,
+    "pending": 231,
+    "unverifiable": 74,
+    "hit_rate": 0.06666666666666667,
+    "weighted_score": 0.06666666666666667,
+    "brier": 0.32561111111111113
+  },
+  "prediction_generation": {
+    "mode": "hybrid",
+    "generated": 5,
+    "inserted": 5,
+    "dropped": [],
+    "llm_calls": 1,
+    "candidate_pool": 20,
+    "degraded": false,
+    "degraded_reason": ""
+  },
+  "brief": {
+    "max_items_per_section": 10,
+    "velocity_board_enabled": true,
+    "velocity_board_top_n": 5
+  },
+  "signals": {
+    "entities": 1664,
+    "points": 2888,
+    "with_velocity": 185,
+    "insufficient": 112,
+    "cold_start": 1367,
+    "min_window_hours": 6.0
+  },
+  "enhance_total": 23,
+  "enhanced": 23,
+  "enhance_skipped_count": 0,
+  "enhance_cache_hit": 5,
+  "enhance_cost_cny": 0.007698
+}

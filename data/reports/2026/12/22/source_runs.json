@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T00:56:59.088355+00:00",
+  "collected": true,
+  "sources": [
+    {
+      "source": "github_trending",
+      "status": "ok",
+      "item_count": 15,
+      "started_at": "2026-12-22T00:56:12.033764+00:00",
+      "finished_at": "2026-12-22T00:56:12.173662+00:00",
+      "error": null
+    },
+    {
+      "source": "arxiv",
+      "status": "ok",
+      "item_count": 60,
+      "started_at": "2026-12-22T00:56:12.063254+00:00",
+      "finished_at": "2026-12-22T00:56:13.847366+00:00",
+      "error": null
+    },
+    {
+      "source": "hf_papers",
+      "status": "failed",
+      "item_count": 0,
+      "started_at": "2026-12-22T00:56:12.064105+00:00",
+      "finished_at": "2026-12-22T00:56:12.175605+00:00",
+      "error": "CollectorError: [hf_papers] 全部端点不可用（最后错误：HTTP 400）"
+    },
+    {
+      "source": "hackernews",
+      "status": "ok",
+      "item_count": 15,
+      "started_at": "2026-12-22T00:56:12.064681+00:00",
+      "finished_at": "2026-12-22T00:56:16.258895+00:00",
+      "error": null
+    },
+    {
+      "source": "reddit",
+      "status": "failed",
+      "item_count": 0,
+      "started_at": "2026-12-22T00:56:12.065274+00:00",
+      "finished_at": "2026-12-22T00:56:12.196555+00:00",
+      "error": "CollectorError: [reddit] 全部 subreddit 均失败（最后：HTTP 404）"
+    },
+    {
+      "source": "rss",
+      "status": "degraded",
+      "item_count": 39,
+      "started_at": "2026-12-22T00:56:12.065740+00:00",
+      "finished_at": "2026-12-22T00:56:19.650220+00:00",
+      "error": null
+    },
+    {
+      "source": "inbox",
+      "status": "degraded",
+      "item_count": 0,
+      "started_at": "2026-12-22T00:56:12.065953+00:00",
+      "finished_at": "2026-12-22T00:56:12.173894+00:00",
+      "error": null
+    }
+  ]
+}
