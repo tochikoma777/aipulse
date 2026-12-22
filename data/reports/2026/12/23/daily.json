@@ -1,0 +1,988 @@
+{
+  "date": "2026-12-23",
+  "headline": "Anthropic 的信任危机正在变成开发者迁移潮：默认数据留存与护栏收紧，让 Claude 从“最可信”变成 HN 上被集体讨论“换掉”的对象。",
+  "headline_item_id": "it_7b480c91428fe5a7",
+  "overview_bullets": [
+    {
+      "icon": "💬",
+      "topic": "信任崩塌",
+      "text": "HN 上多条高赞帖子集中讨论取消 Claude 订阅、迁移到其他 agentic coding 工具，核心导火索是 Opus 5.6 默认数据留存与护栏变更。"
+    },
+    {
+      "icon": "🤖",
+      "topic": "智能体工程化",
+      "text": "NVIDIA NOCA、Intellect-4、自管理 agent 团队等条目显示，竞争焦点正从模型能力转向 harness、环境与 RL 基础设施的协同设计。"
+    },
+    {
+      "icon": "🔐",
+      "topic": "安全与合规",
+      "text": "OpenRouter 推出“Verified ZDR”、NVIDIA garak 与 CyberPlayground 同日出圈，隐私与漏洞发现正在成为 agent 落地的硬门槛。"
+    },
+    {
+      "icon": "🛠️",
+      "topic": "开源替代",
+      "text": "VoiceStudio 以 646 种语言对标 ElevenLabs、OpenHack 做开源渗透测试 harness，本地化与开源替代在多个垂直场景同时加速。"
+    },
+    {
+      "icon": "📄",
+      "topic": "评测反思",
+      "text": "Hidden Positives 指出代码检索基准把合法替代实现当负例，ProgramBench Pro 追问 agent 能否重建真实 GUI 应用，评测体系本身正在被重审。"
+    }
+  ],
+  "executive_summary": "今天的主线不是某个模型又强了多少，而是开发者开始用脚投票：当信任与合规成本上升，agent 生态的重心会从单一厂商转向可替换的 harness 与开源栈。",
+  "editor_note": {
+    "core": "今天最该记住的是 Anthropic 的信任折价：默认数据留存与护栏收紧不是小改动，它直接触发了开发者对“可替换性”的重新定价。当 HN 上同时出现“取消订阅”和“迁移到哪”两类帖子，说明迁移已经从情绪变成行动。",
+    "cross_signal": "社区舆论里的迁移讨论，与开源板块的 ECC、Skills、OpenHack 以及产业侧的 Verified ZDR 相互印证：开发者要的不是更强的模型，而是可审计、可替换、数据可控的 agent 栈。论文侧 Intellect-4 强调 harness 与 RL 基础设施协同设计，正好说明“模型之外的部分”才是当前瓶颈。",
+    "counterintuitive": "热度最高的 Claude 相关条目几乎全是负面，但真正被低估的是 NVIDIA NOCA 和 Google GNM 这类“基础设施型”开源发布——它们不制造话题，却在悄悄定义 agent 与感知栈的默认接口。另一个错位是 Opus 5.6 的“不能写 tokenizer”被当成笑谈，但它暴露的是基准与真实工程能力之间的鸿沟。",
+    "risk": "最大的盲点是“迁移潮”的样本偏差：HN 上发声的是高度敏感的开发者群体，企业 API 消费未必同步流失，若据此判断 Anthropic 收入受损会误判。更实际的风险是，开发者仓促换栈时往往低估新 harness 的安全与数据留存条款，把信任问题从一个厂商转移到另一个厂商。"
+  },
+  "contradictions": [
+    "社区在讨论取消 Claude 订阅并迁移，但同一批帖子也承认 Anthropic 收入正转向企业 API 消费——个人流失与企业留存可能同时成立，舆论热度不等于收入信号。",
+    "Opus 5.6 一方面因数据留存与护栏被质疑“不可信”，另一方面又被拿来讨论“连 tokenizer 都写不好”，信任问题与能力问题被混为一谈，指向的结论并不一致。",
+    "DeepSeek 价格被指“导致 Anthropic 影响政府监管”，这一因果链缺乏直接证据，与同日 OpenRouter 强调“Verified ZDR”的合规叙事形成方向相反的解读。"
+  ],
+  "underrated": [
+    "NVIDIA/NOCA：计算机使用 agent 与 CLI，覆盖桌面、浏览器、终端，热度不低但讨论远少于 Claude 争议。",
+    "google/GNM：参数化人体模型与感知栈的开源生态，属于长期基础设施，短期话题性弱。",
+    "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality：直接质疑代码检索基准的有效性，影响所有代码智能系统的横向比较。",
+    "CyberPlayground：可控制的仓库级 agent 漏洞发现基准，安全评测里少见的“可控”设计。",
+    "ProgramBench Pro：追问编码 agent 能否独立重建真实 GUI 应用，比常规 bug-fix 基准更接近真实交付。"
+  ],
+  "sections": [
+    {
+      "name": "开源项目",
+      "summary": "NVIDIA 与 Google 同日放出 agent 与人体感知栈，开源工具在语音、渗透测试、设计技能等垂直场景密集补位。",
+      "item_ids": [
+        "it_f57e70fd4b9b285a",
+        "it_4fa83e6a9f8f6ab0",
+        "it_db643b160f4cefa8",
+        "it_b28baddb35445566",
+        "it_245cbcc26d824cb9",
+        "it_f57e6ede8abef23e",
+        "it_b02b6b38ee45f34c",
+        "it_dcafbb2adb73f2b3",
+        "it_cb5a2887ce5af8c2",
+        "it_a7673049ff4dbf06"
+      ]
+    },
+    {
+      "name": "论文与研究",
+      "summary": "多智能体组织、长时程 agent 后训练、空间智能与机器人 real-to-sim-to-real 构成今日研究主线，评测方法本身也受到质疑。",
+      "item_ids": [
+        "it_c878c23fd92c5ad8",
+        "it_7e87a09455a56fb9",
+        "it_7414ff09f2adaea2",
+        "it_8da19f39c62ab8d9",
+        "it_a7e821592e49ccb4",
+        "it_d886fef722603608",
+        "it_b671ed1e7a5aa151",
+        "it_12bf16250133b5e8",
+        "it_5ae8e1e2a9f4d972",
+        "it_2f88babce4412639",
+        "it_7784e7ecc0635821"
+      ]
+    },
+    {
+      "name": "社区舆论",
+      "summary": "HN 今日几乎被 Claude 信任问题刷屏：取消订阅、迁移工具、质疑数据留存，同时夹杂对 Opus 5.6 实际编码能力的嘲讽。",
+      "item_ids": [
+        "it_a3020c32e9040e65",
+        "it_73ecc1a3f7292093",
+        "it_4df21df891e249af",
+        "it_817f3317d116ac41",
+        "it_7b480c91428fe5a7",
+        "it_93b81fb35a5e4aab",
+        "it_7a891dd55c2fb066",
+        "it_cec3d1baed062eae",
+        "it_3af358c9e8894f02"
+      ]
+    },
+    {
+      "name": "产业与新闻",
+      "summary": "OpenRouter 的 Verified ZDR 与 DeepSeek 价格—监管传闻，把隐私合规和价格竞争推到了产业叙事的前台。",
+      "item_ids": []
+    }
+  ],
+  "comments": [
+    {
+      "item_id": "it_f57e70fd4b9b285a",
+      "one_liner": "NVIDIA 开源的计算机操作智能体 NOCA，提供 CLI，可在隔离的目标机器上执行桌面、浏览器和终端工作流",
+      "why": "芯片厂商亲自下场做桌面/浏览器/终端通用操作代理，等于把「电脑使用」这一层从第三方框架收进自家栈，隔离目标机设计也让企业敢把它放进生产环境。",
+      "stance": "硬件巨头做代理层是必然，第三方 computer-use 框架的窗口期正在关闭。"
+    },
+    {
+      "item_id": "it_4fa83e6a9f8f6ab0",
+      "one_liner": "Google 开源的参数化人体模型与感知栈生态，首个组件为 GNM Head 头部模型",
+      "why": "谷歌把参数化人体模型与感知栈开源成生态，等于把数字人/AR 的底层资产从各家私有 SDK 变成公共基座，下游头显与虚拟形象团队可直接复用头部几何与感知管线。",
+      "stance": "这是把人体建模从专利壁垒推向公共基础设施的一步，值得押注，但生态能否活下来取决于谷歌是否持续维护而非一次性发布。"
+    },
+    {
+      "item_id": "it_db643b160f4cefa8",
+      "one_liner": "完全本地运行的开源 ElevenLabs 替代品，支持音色克隆、语音设计、视频配音、听写、转写与有声书制作，覆盖 646 种语言",
+      "why": "语音克隆与配音这类高敏感能力被做成完全本地、覆盖 646 种语言的工具，绕开云端授权与数据留存，企业合规场景的采购逻辑从买 API 转向自部署。",
+      "stance": "本地化语音栈会持续蚕食云端 TTS 的溢价，但开源项目的模型质量与安全审计能力才是它能否进企业门的关键。"
+    },
+    {
+      "item_id": "it_b28baddb35445566",
+      "one_liner": "用代码生成电影级发布影片与动态设计的工具，由编码智能体负责导演",
+      "why": "把宣传片和动效从设计师工时变成编码代理的一条指令，营销素材的生产成本被压到接近零，最先被冲击的是中小型动效外包。",
+      "stance": "这是把创意外包变成提示词外包，短期炫技、长期同质化。"
+    },
+    {
+      "item_id": "it_245cbcc26d824cb9",
+      "one_liner": "面向设计师与开发者的 agent skills 合集，适用于 Codex、Claude、Cursor 等 AI 编程工具。",
+      "why": "面向设计师的技能包把编码代理的使用门槛压到课程级，非工程人群开始直接产出应用，开发者的稀缺性被重新定价。",
+      "stance": "这是把 AI 编程从工程师工具变成设计流程插件的一步。"
+    },
+    {
+      "item_id": "it_f57e6ede8abef23e",
+      "one_liner": "NVIDIA 开源的 LLM 漏洞扫描工具 garak。",
+      "why": "由芯片厂商自己维护的 LLM 漏洞扫描器，把模型安全测试纳入供应商工具链，评测标准的话语权向硬件侧转移。",
+      "stance": "让卖铲子的人定义安全基线，动机可疑但比无人负责好。"
+    },
+    {
+      "item_id": "it_b02b6b38ee45f34c",
+      "one_liner": "面向 Claude Code、Codex、Cursor 等 agent 框架的性能优化系统，涵盖 skills、memory 与安全等模块。",
+      "why": "把技能、记忆与安全打包成跨 Claude Code、Codex、Cursor 的通用层，等于在模型之上抢占编排入口，模型厂商的差异化被中间层稀释。",
+      "stance": "谁掌握 harness，谁就掌握用户对模型的选择权。"
+    },
+    {
+      "item_id": "it_dcafbb2adb73f2b3",
+      "one_liner": "开源渗透测试 harness 项目 OpenHack。",
+      "why": "把渗透测试流程做成开源 harness，攻击性安全从专家手工活变成可复用的自动化流水线，防守方的暴露面评估节奏被迫加快。",
+      "stance": "开源攻击工具扩散的速度，永远快于防守方的补丁节奏。"
+    },
+    {
+      "item_id": "it_cb5a2887ce5af8c2",
+      "one_liner": "一个为跨平台专业 UI/UX 构建提供设计智能的 AI skill",
+      "why": "把 UI/UX 设计判断封装成可被代理调用的技能包，意味着「审美」开始以可分发资产的形式流通，前端交付的瓶颈从写代码转到设计决策。",
+      "stance": "设计规范一旦技能化，平庸界面会更快被淘汰，但也会批量产出模板味。"
+    },
+    {
+      "item_id": "it_a7673049ff4dbf06",
+      "one_liner": "只需单张图片即可实现实时换脸与一键视频 deepfake 的开源工具",
+      "why": "单张照片即可实时换脸并一键生成视频，伪造门槛降到消费级，身份验证与内容溯源的压力全部转移到平台侧。",
+      "stance": "这类项目每涨一次星，实名与溯源的成本就再涨一截，平台不能再装看不见。"
+    },
+    {
+      "item_id": "it_c878c23fd92c5ad8",
+      "one_liner": "研究语言模型智能体团队如何通过自我管理分工实现集体智能的论文",
+      "why": "把「如何组织工作」而非「如何执行工作」交给代理团队自行分配，直接决定多代理系统能否在同等算力下跑出单代理做不到的产出。",
+      "stance": "多代理的胜负手在调度不在模型，谁先解决自组织谁先拿到集体智能的红利。"
+    },
+    {
+      "item_id": "it_7e87a09455a56fb9",
+      "one_liner": "一篇综述空间智能基础、架构、方法、应用与挑战的论文",
+      "why": "把感知、表征、推理、行动串成一条主线做综述，等于给具身与世界模型方向划出统一坐标系，后续论文的引用与立项都绕不开它。",
+      "stance": "空间智能是通往通用智能最硬的一段路，这类综述比又一篇刷榜论文更有用。"
+    },
+    {
+      "item_id": "it_7414ff09f2adaea2",
+      "one_liner": "INTELLECT-4：基于 DeepSeek-V4-Flash-Base 后训练的 284B 参数 MoE 模型，面向长时程智能体任务",
+      "why": "284B 开源 MoE 把后训练数据、环境、代理脚手架与 RL 基建一起协同设计，说明长时程代理能力的门槛已从模型权重转向整套训练流水线。",
+      "stance": "开源阵营开始拼工程体系而非单点权重，闭源厂商的护城河正在被系统性削薄。"
+    },
+    {
+      "item_id": "it_8da19f39c62ab8d9",
+      "one_liner": "Ichnia：面向医学领域的深度研究智能体，可评估证据强度与适用性",
+      "why": "医疗深研代理被要求评估证据强度并判断何时该改写临床认知，把「检索报告」升级为「证据裁决」，直接触及医疗决策的责任边界。",
+      "stance": "医疗场景里代理可以查、可以写，但裁决权必须留在人手里，这条线不能松。"
+    },
+    {
+      "item_id": "it_a7e821592e49ccb4",
+      "one_liner": "探讨视觉语言模型作为机器人操作智能体时如何持续运动的研究",
+      "why": "同步循环里机器人每步都要等观测，延迟直接吃掉可用性；让 VLM 代理在运动中持续下发末端指令，是把机器人从「走一步看一步」推向连续控制的关键改动。",
+      "stance": "机器人代理的瓶颈是节拍不是智力，先解决等待问题再谈通用操作。"
+    },
+    {
+      "item_id": "it_d886fef722603608",
+      "one_liner": "LLScenes：由智能体从真实扫描重建的高保真可编辑 3D 场景数据集，含 1000 个室外与 1000 个室内场景",
+      "why": "用代理从真实扫描重建可编辑 3D 场景并保留物理仿真起点，补上了具身智能最缺的高保真训练环境，数据供给从人工建模转向自动生成。",
+      "stance": "谁掌握可仿真的场景数据，谁就掌握具身智能的入场券，这类数据集比模型更稀缺。"
+    },
+    {
+      "item_id": "it_b671ed1e7a5aa151",
+      "one_liner": "一篇论文指出代码检索基准把合法的替代实现当作负样本，导致跨模型比较不稳定并低估模型实际水平",
+      "why": "代码检索基准把功能等价的替代实现一律标为负例，等于给所有模型人为压低分数，跨模型排名因此不可比；这直接影响团队选型与论文结论的可信度。",
+      "stance": "这是评测体系的系统性缺陷，不是模型能力问题，任何引用这类榜单做采购决策的做法都应先打折扣。"
+    },
+    {
+      "item_id": "it_12bf16250133b5e8",
+      "one_liner": "CoSiT 是一个 real-to-sim-to-real 机器人操作框架，让策略在仿真中反复试错演化后再迁移到真实机器人",
+      "why": "把真机试错搬到仿真里批量演化策略、再把试错记录迁回真机，直接压低了机器人数据采集的成本门槛，让没有大规模真机集群的团队也能积累操作经验。",
+      "stance": "real-to-sim-to-real 是当下最务实的路线，但仿真到真机的迁移误差仍是决定成败的命门。"
+    },
+    {
+      "item_id": "it_5ae8e1e2a9f4d972",
+      "one_liner": "CyberPlayground 是一个可控的仓库级 LLM agent 漏洞发现基准，用于规避 CVE 预训练污染并提升合成语料真实性",
+      "why": "用已知 CVE 做评测会被预训练污染，合成语料又缺乏真实仓库结构，导致智能体漏洞挖掘的能力被高估；可控的仓库级基准把「能不能发现」和「是不是背过答案」分开了。",
+      "stance": "安全评测必须先解决污染问题再谈分数，否则所有 agentic 审计的宣称都是自说自话。"
+    },
+    {
+      "item_id": "it_2f88babce4412639",
+      "one_liner": "SyncStream 是一个隐式少步模型，可在约一秒内流式生成同步的双视角视频，并支持文本生成双视角与视频重打角度",
+      "why": "四步去噪就能同时流式生成同一场景的两个视角，首帧约一秒出图，把多视角视频从离线渲染推向实时交互，直接改变重打光与视角编辑的工作流。",
+      "stance": "少步流式双视角是视频生成里少见的工程性突破，比堆参数量的模型更值得投入。"
+    },
+    {
+      "item_id": "it_a3020c32e9040e65",
+      "one_liner": "Hacker News 上一条讨论：用户因 Claude 的反开发者行为取消个人订阅，并询问是否会在工作中停用 Claude",
+      "why": "个人订阅退订潮与企业在 API 侧的议价能力形成剪刀差，说明开发者用脚投票的杠杆正在从个人账户转移到企业采购，这会重塑各家模型的定价与条款。",
+      "stance": "个人用户的抗议只有转化成企业采购谈判才有分量，否则只是情绪出口。"
+    },
+    {
+      "item_id": "it_73ecc1a3f7292093",
+      "one_liner": "一条 Hacker News 讨论帖，标题称 DeepSeek 的低价可能促使 Anthropic 影响政府监管",
+      "why": "把低价竞争与监管游说挂钩，指向的是模型厂商用政策手段对冲价格劣势的路径；一旦成立，合规成本会转嫁给所有下游使用者。",
+      "stance": "这类指控目前证据薄弱，但「打不过就改规则」的动机链条值得持续盯防。"
+    },
+    {
+      "item_id": "it_4df21df891e249af",
+      "one_liner": "Hacker News 上一条提问：用户因 Claude Code 的护栏变更而迁移，询问大家转向了哪些 agentic 编码工具与计费方式",
+      "why": "用户因护栏变化而不再信任模型写安全代码，转而迁移到其他 agentic 编码工具，说明模型层的策略调整会直接引发工具链与订阅模式的迁移。",
+      "stance": "护栏收紧若以牺牲可用性为代价，用户迁移是理性的，厂商应把变更做成可配置而非一刀切。"
+    },
+    {
+      "item_id": "it_817f3317d116ac41",
+      "one_liner": "一条 Hacker News 帖子，称 Claude Opus 5.6 默认要求数据留存",
+      "why": "默认开启数据留存意味着企业代码与提示词进入厂商侧存储，合规审查与数据主权要求会因此卡住一批采购，也把「隐私优先」变成差异化卖点。",
+      "stance": "默认留存而非默认不留存，是把合规成本推给客户，企业采购应把这一项列为硬性否决条件。"
+    },
+    {
+      "item_id": "it_7b480c91428fe5a7",
+      "one_liner": "一篇 Hacker News 评论文章，讨论 Anthropic 正在快速消耗用户信任的问题",
+      "why": "从「反 OpenAI 的道德标杆」到被质疑信任透支，说明品牌叙事一旦与产品条款脱节，早期积累的开发者好感会以远快于建立的速度流失。",
+      "stance": "信任是 Anthropic 唯一的护城河，条款上的每一次妥协都在直接消耗它。"
+    },
+    {
+      "item_id": "it_93b81fb35a5e4aab",
+      "one_liner": "有人指出 Opus 5.6 无法写出一个 tokenizer。",
+      "why": "分词器是边界条件密集、规格明确的经典任务，顶级模型在这里翻车，暴露的是长尾精确性而非能力上限，直接影响把模型放进编译、协议解析这类硬约束场景的信心。",
+      "stance": "能写架构不能写分词器，说明「会写代码」和「能交付正确代码」还差一整个测试体系。"
+    },
+    {
+      "item_id": "it_7a891dd55c2fb066",
+      "one_liner": "Hacker News 上一条关于名为 Blood 的编程语言的帖子",
+      "why": "新语言在 HN 出现通常意味着有人试图把系统级性能与内存安全从编译器选项变成语言默认，这会改变底层工具链的选型逻辑。",
+      "stance": "语言战争里活下来的从来不是最优雅的，而是能借到现有生态的那一个，先看它怎么接 C 与 Rust。"
+    },
+    {
+      "item_id": "it_cec3d1baed062eae",
+      "one_liner": "Hacker News 上的一则提醒：读者可通过 /newest 页面的 upvote 按钮为早期故事投票，从而影响首页内容。",
+      "why": "首页排序由早期投票决定，而 /newest 是唯一能提前介入的入口；这条提醒把「谁先看到」的权力交回给愿意翻新帖的少数人，直接改变小作者作品能否进入主流视野。",
+      "stance": "支持：与其抱怨算法喂什么，不如自己去 /newest 投票，这是社区治理里成本最低的杠杆。"
+    },
+    {
+      "item_id": "it_3af358c9e8894f02",
+      "one_liner": "OpenRouter 推出「Verified ZDR」功能。",
+      "why": "零数据留存从各家自说自话变成可验证的第三方标签，企业采购 LLM 网关时终于有了可审计的合规依据，也让不合规的路由商在 B 端被筛掉。",
+      "stance": "看好：把隐私承诺做成可验证凭证，比任何隐私政策文案都更有约束力。"
+    }
+  ],
+  "stats": {
+    "total_items": 30,
+    "sections_count": 4,
+    "top_entity": "智能体",
+    "top_entity_count": 52
+  },
+  "items": {
+    "it_f57e70fd4b9b285a": {
+      "id": "it_f57e70fd4b9b285a",
+      "source": "github_trending",
+      "title": "NVIDIA/NOCA",
+      "url": "https://github.com/NVIDIA/NOCA",
+      "summary": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+      "hot_score": 88.125,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-22T23:26:57.275355+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.129542+00:00",
+      "metrics": {
+        "stars_total": 8618,
+        "stars_in_window": 2494,
+        "forks": 771,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_a3020c32e9040e65": {
+      "id": "it_a3020c32e9040e65",
+      "source": "hackernews",
+      "title": "Ask HN: Are you going to stop using Claude at work?",
+      "url": "https://news.ycombinator.com/item?id=51010756",
+      "summary": "It seems like lots of people are cancelling personal subscriptions due to Claude's anti-developer behavior. If more of Anthropic's revenue comes from Enterprise consumption by API, though, it seems like switching to use Neon or Astra at work could give nice leverage. If you've cancelled Claude for yourself, are you planning to try this out, too?",
+      "hot_score": 82.125,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-22T18:13:58+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.101078+00:00",
+      "metrics": {
+        "points": 462,
+        "num_comments": 462
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_73ecc1a3f7292093": {
+      "id": "it_73ecc1a3f7292093",
+      "source": "hackernews",
+      "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
+      "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic",
+      "summary": "",
+      "hot_score": 80.8804,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-22T02:18:16+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.097640+00:00",
+      "metrics": {
+        "points": 1180,
+        "num_comments": 623
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_4df21df891e249af": {
+      "id": "it_4df21df891e249af",
+      "source": "hackernews",
+      "title": "Ask HN: Where did you move to from Claude Code",
+      "url": "https://news.ycombinator.com/item?id=51002896",
+      "summary": "For the past year I’ve been paying Anthropic for a max subscription, and was very happy with the results. With the recent guardrails changes, I no longer trust the model to write secure code. Where did you move your agentic coding to? Do you pay subscription or per token? What harness do you use? Thanks!",
+      "hot_score": 80.0466,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-22T07:21:28+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.094746+00:00",
+      "metrics": {
+        "points": 1248,
+        "num_comments": 509
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_817f3317d116ac41": {
+      "id": "it_817f3317d116ac41",
+      "source": "hackernews",
+      "title": "Claude Opus 5.6 requires data retention by default",
+      "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+      "summary": "",
+      "hot_score": 79.2601,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-22T17:21:32+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.100389+00:00",
+      "metrics": {
+        "points": 605,
+        "num_comments": 265
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_4fa83e6a9f8f6ab0": {
+      "id": "it_4fa83e6a9f8f6ab0",
+      "source": "github_trending",
+      "title": "google/GNM",
+      "url": "https://github.com/google/GNM",
+      "summary": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
+      "hot_score": 77.4109,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-19T21:35:06.778531+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.130066+00:00",
+      "metrics": {
+        "stars_total": 8172,
+        "stars_in_window": 2300,
+        "forks": 734,
+        "streak_days": 4
+      },
+      "streak_days": 4,
+      "language": "Python"
+    },
+    "it_db643b160f4cefa8": {
+      "id": "it_db643b160f4cefa8",
+      "source": "github_trending",
+      "title": "debpalash/VoiceStudio",
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "summary": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
+      "hot_score": 76.25,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-15T14:47:23.502371+00:00",
+      "last_seen_at": "2026-12-22T00:56:20.066865+00:00",
+      "metrics": {
+        "stars_total": 133158,
+        "stars_in_window": 3027,
+        "forks": 14967,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Python"
+    },
+    "it_c878c23fd92c5ad8": {
+      "id": "it_c878c23fd92c5ad8",
+      "source": "hf_papers",
+      "title": "Self-Managing Agent Teams Achieve Collective Intelligence",
+      "url": "arxiv:2612.34628",
+      "summary": "Teams of language model agents promise Collective Intelligence: achieving together what independent agents cannot at the same cost. For a team, intelligence lies as much in organizing the work as in doing it. Yet most multi-agent systems hand the work to the whole team but leave the organizing to a single mind: a designer who fixes roles, team size, or information flow in advance, or an orchestrator who decides for everyone. In long-horizon tasks, organizing outgrows a single mind just as the work does: the right organization shifts with progress that no designer can foresee and no orchestrator can follow. We introduce Self-Managing Agent Teams (SMAT), in which organizing, like the work itself, belongs to the whole team. Every member holds equal authority to shape the team, deciding when members join, pause, resume, and leave. Every member can also change what the team knows, curating shared context to keep it current. Across ProgramBench, SWE-sweep, and Terminal-Bench 4.1, SMAT surpasses independent runs in aggregate as well as orchestrator-led and fixed-size decentralized teams at no greater cost, beating 32-agent teams by 8.9 points at 43% lower cost on ProgramBench. To test whether agent teams can surpass in hours what human experts build over years, we tasked SMAT with building an SMT solver from scratch: in three hours, it outscored all five SMT-COMP 2026 track winners with up to 147 active agents. As members reorganize the team to fit the work and in turn reshape the work to fit the team, SMAT shows that collective intelligence emerges when organizing becomes as collective as the work itself.",
+      "hot_score": 74.0034,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-20T19:00:00+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.194939+00:00",
+      "metrics": {
+        "num_comments": 7,
+        "upvotes": 174
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_7b480c91428fe5a7": {
+      "id": "it_7b480c91428fe5a7",
+      "source": "hackernews",
+      "title": "Anthropic is speedrunning the \"trust\" problem",
+      "url": "https://news.ycombinator.com/item?id=51010557",
+      "summary": "Anthropic was once the golden child; the antithesis to OpenAI. I’ve read Empire of AI and the various literature that covered the infamous formation of OpenAI and split by the founders. “Claude” has become both a household and professional term, and for most of the modern era with their custom harness in Claude Code and combination of powerful models (Opus in particular, also Fable/Mythos) they’ve been dominating. While there were some grumblers when the guardrails first came out, the security a",
+      "hot_score": 73.6875,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-22T18:00:00+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.103611+00:00",
+      "metrics": {
+        "points": 241,
+        "num_comments": 125
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_7e87a09455a56fb9": {
+      "id": "it_7e87a09455a56fb9",
+      "source": "arxiv",
+      "title": "Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges",
+      "url": "arxiv:2612.31362",
+      "summary": "The pursuit of spatial intelligence, i.e., enabling agents to perceive, represent, reason about, and act within complex environments, is a foundational pillar on the path toward Artificial General Intelligence (AGI). From embodied perception to multimodal understanding and interactive world modeling, spatial intelligence spans a broad range of research domains and applications. This handbook offers a systematic and forward-looking overview of spatial intelligence, bridging insights across computer vision, natural language processing, 3D/4D modeling, robotics, and cognitive reasoning. We organize it into five parts. Part I motivates why spatial intelligence matters now, traces how the representation of space has evolved, and gives a working definition. Part II lays the groundwork in Spatially Aware Representation, where we study representations across single modalities (2D, 3D, 4D, language, audio, etc.) and their cross-modal alignment. Part III follows the full pipeline from Perception to Generation, including perception (e.g., detection, segmentation), reasoning (e.g., symbolic, geometric, LLM-driven), and generation (e.g., scene, video, world synthesis). Part IV turns to Applications, spanning embodied agents, virtual/augmented realities, geo-spatial systems, biomedical domains, intelligent assistants, and further fields such as construction, sports, and cultural heritage. Finally, Part V, Discussions and Futures, examines what spatial intelligence requires and discusses research gaps, benchmarking, and directions for real-world deployment. By synthesizing principles from AI, cognitive science, and spatial computing, this handbook aims to serve as both a reference for researchers and a practical guide for developers. We hope it inspires work toward building agents and systems that are spatially aware, robustly generalizable, and deeply grounded in real-world interactions.",
+      "hot_score": 73.4506,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-18T18:59:52+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.202119+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 29
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_b28baddb35445566": {
+      "id": "it_b28baddb35445566",
+      "source": "github_trending",
+      "title": "Leonxlnx/cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "summary": "Cinematic launch films and motion design from code, directed by your coding agent.",
+      "hot_score": 72.8397,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-18T22:17:43.945454+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.140492+00:00",
+      "metrics": {
+        "stars_total": 10387,
+        "stars_in_window": 1932,
+        "forks": 643,
+        "streak_days": 5
+      },
+      "streak_days": 5,
+      "language": "TypeScript"
+    },
+    "it_7414ff09f2adaea2": {
+      "id": "it_7414ff09f2adaea2",
+      "source": "hf_papers",
+      "title": "Intellect-4",
+      "url": "arxiv:2612.35428",
+      "summary": "How well open-weight models handle long-running agentic work depends on co-designing post-training data, environments, agent harnesses, and reinforcement learning (RL) infrastructure. We present INTELLECT-4, a 284B-parameter Mixture-of-Experts model post-trained from DeepSeek-V4-Flash-Base on a single unified stack spanning data generation, supervised fine-tuning, asynchronous RL (1,130 steps, 9.5 days on 456 B200 GPUs), and evaluation. We open-source the model weights on Hugging Face alongside the core stack: prime-rl, verifiers, and prime-agent. We train INTELLECT-4 in prime-agent, so it operates natively as a recursive language model (RLM): writing Python in a persistent kernel, calling tools from code, compacting context beyond the context window, and delegating subtasks to sub-agents. Across 14 agentic benchmarks covering coding, knowledge work, and frontier environments, INTELLECT-4 outperforms DeepSeek-V4-Flash-0731 (post-trained from the same base model) on 13 of 14 suites, ranks first overall and on seven individual suites among six evaluated open-weight models, and defines the overall score-versus-inference-cost Pareto frontier. In cross-harness evaluations holding INTELLECT-4 weights fixed, model-harness co-training pays off directly: running natively as an RLM inside prime-agent places INTELLECT-4 at the top of the pass-rate versus cost frontier over external harnesses.",
+      "hot_score": 71.8443,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-20T19:00:00+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.164784+00:00",
+      "metrics": {
+        "num_comments": 3,
+        "upvotes": 25
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_8da19f39c62ab8d9": {
+      "id": "it_8da19f39c62ab8d9",
+      "source": "hf_papers",
+      "title": "Ichnia: From General to Medical Deep Research",
+      "url": "arxiv:2612.34550",
+      "summary": "Deep research agents search iteratively to answer factual questions or synthesize evidence from multiple sources into reports. In medicine, these agents must assess the strength and applicability of evidence and determine when new findings warrant revising scientific understanding or clinical recommendations. We introduce Ichnia, a family of 35B-A3B agents for general (Ichnia-base) and medical (Ichnia-med) deep research. To preserve key information across context compression, both agents maintain a structured research state that records candidate answers, supporting and conflicting evidence, and open questions. Each state update is checked against tool outputs to maintain consistency and source traceability. Training combines supervised fine-tuning and reinforcement learning on multi-step research tasks, with trajectories selected for factual accuracy, evidence support, and search quality. Ichnia-med additionally draws on medical literature curated for relevance and timeliness and receives specialized training in medical evidence synthesis. Ichnia-base led agents below 40B parameters across six general benchmarks, scoring 88.1% on BrowseComp and 63.5% on the text-only subset of Humanity's Last Exam with tools. Ichnia-med scored 52.4/100 on MedProbeBench for guideline generation and 20.8/100 on GuideEvo-Bench for guideline revision, leading compact agents and outperforming two of three larger open-weight models on each benchmark. Analysis of execution traces showed that Ichnia reformulated queries in response to new clues and adjusted the balance between search and reading across tasks. We will open-source Ichnia-base and release a subset of our training data to support further research on medical evidence synthesis and guideline updates, helping connect emerging medical evidence with clinical practice.",
+      "hot_score": 70.9352,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-20T19:00:00+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.197626+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 44
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_3af358c9e8894f02": {
+      "id": "it_3af358c9e8894f02",
+      "source": "hackernews",
+      "title": "OpenRouter Introduces \"Verified ZDR\"",
+      "url": "https://openrouter.ai/blog/announcements/verified-zdr",
+      "summary": "",
+      "hot_score": 70.875,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-22T20:33:31+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.103046+00:00",
+      "metrics": {
+        "points": 266,
+        "num_comments": 99
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_245cbcc26d824cb9": {
+      "id": "it_245cbcc26d824cb9",
+      "source": "github_trending",
+      "title": "MengTo/Skills",
+      "url": "https://github.com/MengTo/Skills",
+      "summary": "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.",
+      "hot_score": 69.5159,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-22T00:56:12.173554+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.135586+00:00",
+      "metrics": {
+        "stars_total": 13135,
+        "stars_in_window": 918,
+        "forks": 1396,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "HTML"
+    },
+    "it_f57e6ede8abef23e": {
+      "id": "it_f57e6ede8abef23e",
+      "source": "github_trending",
+      "title": "NVIDIA/garak",
+      "url": "https://github.com/NVIDIA/garak",
+      "summary": "the LLM vulnerability scanner",
+      "hot_score": 69.5159,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-22T00:56:12.173511+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.133292+00:00",
+      "metrics": {
+        "stars_total": 12501,
+        "stars_in_window": 1024,
+        "forks": 1876,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Python"
+    },
+    "it_a7e821592e49ccb4": {
+      "id": "it_a7e821592e49ccb4",
+      "source": "hf_papers",
+      "title": "Keep Moving, Robot",
+      "url": "arxiv:2612.35234",
+      "summary": "Vision-language models (VLMs) have emerged as native robot-use agents (RUAs). Given camera views, robot states, and a language instruction, an RUA can directly generate one end-effector (EEF) command per inference. In a typical synchronous loop, the robot observes the effect of each motion and waits for the VLM to decode the next command, disrupting motion continuity. Even if the VLM responds instantly, conventional controllers may still require the robot to stop at intermediate targets, compromising motion smoothness. To keep the robot moving, we propose AsyncRUA, an asynchronous framework for native RUAs that improves both motion continuity and smoothness. With Speculative Forecasting, the VLM drafts the next command while the robot executes the current one. The robot can thus start executing the forecast command while the VLM processes the new observation, reducing or even eliminating the wait between motions. Since the forecast may be misaligned with the required command, Command Correction uses the new observation to revise the forecast as needed. Reusing the forecast as a draft for speculative decoding accelerates this correction. Furthermore, Motion Blending uses the same forecast to switch targets early, enabling smoother transitions between nearly aligned motions. Together, these three components of AsyncRUA turn a native RUA's synchronous loop into an asynchronous one. Experiments on LIBERO, LIBERO-Plus, and LIBERO-PRO show that AsyncRUA enables faster and smoother robot execution while maintaining comparable success rates. The project page is available at https://suhzhang.github.io/AsyncRUA/.",
+      "hot_score": 69.4011,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-20T19:00:00+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.198441+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 40
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_d886fef722603608": {
+      "id": "it_d886fef722603608",
+      "source": "hf_papers",
+      "title": "LLScenes: A Dataset of High-Fidelity 3D Scenes Modeled Agentically from Real-World Scans",
+      "url": "arxiv:2612.34577",
+      "summary": "We present LLScenes, a collection of editable 3D scenes reconstructed from images of real environments. The models reproduce the captured views and provide a starting point for physical simulation. The first release includes 1,000 outdoor scenes from DL3DV and 1,000 indoor scenes from ScanNet++. For each scene, a coding agent estimates the layout from multiple views and writes Python code to construct the geometry, assign materials, and set up lighting. It then renders the scene from the original camera viewpoints and compares the results with the source images to guide further revisions. We review every scene manually before release. Each Blender project preserves the camera trajectory alongside the geometry, materials, and lighting. Users can edit individual objects, add joints and physical properties, and render the resulting changes from the original viewpoints.",
+      "hot_score": 69.4011,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-20T19:00:00+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.199307+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 40
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_b671ed1e7a5aa151": {
+      "id": "it_b671ed1e7a5aa151",
+      "source": "hf_papers",
+      "title": "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality",
+      "url": "arxiv:2612.33656",
+      "summary": "Text-code embeddings underpin modern code intelligence systems, but progress in this area is held back by a systemic problem: code retrieval benchmarks routinely treat valid alternative implementations as negatives, making cross-model comparison unstable and depressing measured performance. In a six-benchmark audit of 11{,}861 sampled query-code pairs, between 58.9% and 92.6% of candidates marked as relevant by GPT-5.4 are absent from the original positive labels. To address this evaluation inconsistency, we adopt a unified protocol in which a single LLM judge re-annotates the top-10 retrieved candidates for every model under a fixed prompt, replacing heterogeneous annotation protocols with a consistent semantic standard. Applying a related idea at training time, we use a smaller LLM-supervised reranker to construct MegaCode, the largest semantically curated dataset for code search to date, with 193M positive (text, code) pairs, roughly an order of magnitude larger than prior curated corpora, and train a family of embedding models on it at four scales (0.5B-7B) with contrastive learning. Under the unified LLM-judged protocol, our fine-tuned 0.5B model achieves a higher average MRR@10 than the evaluated prior open code-retrieval embeddings with up to 8B parameters, while the fine-tuned 7B model outperforms the strongest baseline by 4.6 points.",
+      "hot_score": 69.2801,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-19T19:00:00+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.196705+00:00",
+      "metrics": {
+        "num_comments": 4,
+        "upvotes": 75
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_b02b6b38ee45f34c": {
+      "id": "it_b02b6b38ee45f34c",
+      "source": "github_trending",
+      "title": "affaan-m/ECC",
+      "url": "https://github.com/affaan-m/ECC",
+      "summary": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+      "hot_score": 68.75,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-15T14:47:23.502401+00:00",
+      "last_seen_at": "2026-12-22T00:56:20.069886+00:00",
+      "metrics": {
+        "stars_total": 326316,
+        "stars_in_window": 1165,
+        "forks": 47659,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "JavaScript"
+    },
+    "it_93b81fb35a5e4aab": {
+      "id": "it_93b81fb35a5e4aab",
+      "source": "hackernews",
+      "title": "Opus 5.6 can't write a tokenizer",
+      "url": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
+      "summary": "",
+      "hot_score": 68.6707,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-21T23:34:20+00:00",
+      "last_seen_at": "2026-12-22T00:56:20.026221+00:00",
+      "metrics": {
+        "points": 449,
+        "num_comments": 132
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_dcafbb2adb73f2b3": {
+      "id": "it_dcafbb2adb73f2b3",
+      "source": "github_trending",
+      "title": "openhackai/OpenHack",
+      "url": "https://github.com/openhackai/OpenHack",
+      "summary": "The #1 Open Source Pentest Harness",
+      "hot_score": 68.4569,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-20T21:51:03.675061+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.135064+00:00",
+      "metrics": {
+        "stars_total": 4941,
+        "stars_in_window": 1134,
+        "forks": 769,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "TypeScript"
+    },
+    "it_7a891dd55c2fb066": {
+      "id": "it_7a891dd55c2fb066",
+      "source": "hackernews",
+      "title": "Blood – Programming Language",
+      "url": "https://github.com/anomalyco/blood",
+      "summary": "",
+      "hot_score": 68.0625,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-22T20:37:35+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.236392+00:00",
+      "metrics": {
+        "points": 236,
+        "num_comments": 116
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_12bf16250133b5e8": {
+      "id": "it_12bf16250133b5e8",
+      "source": "hf_papers",
+      "title": "CoSiT: Construct, Simulate, and Transfer for Real-to-Sim-to-Real Robot Manipulation",
+      "url": "arxiv:2612.34071",
+      "summary": "Real-world trial and error is costly, limiting opportunities for robots to acquire experience. We present CoSiT, a real-to-sim-to-real framework in which an agent policy evolves through varied simulated trials and uses the resulting trial record to act on the real robot. At the core of CoSiT is a simulation system that combines physical fidelity with photorealistic rendering. A vision-language agent writes code to construct a 3D scene from a visual observation of the real world. A physics engine simulates robot-object interactions, which we render as physical proxy videos using simplified geometry and materials. To make these proxy videos photorealistic, we curate 3,944 paired real and simulated episodes to train and evaluate an autoregressive video diffusion renderer. On the test set of 191 episodes, CoSiT outperforms all four baselines on all six metrics for autoregressive rollouts. In our ablation, including robot-object interactions in the physical proxy improves video prediction fidelity, reducing LPIPS by 10.4% relative to a proxy that shows only robot motion. To test whether experience gained in CoSiT improves real-robot execution, we deploy the same fixed policy on four tasks with and without its simulation trial record. Using the record reduced the total number of action segments by 62.0% and total active execution time by 39.7%.",
+      "hot_score": 67.867,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-20T19:00:00+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.200223+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 37
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_cb5a2887ce5af8c2": {
+      "id": "it_cb5a2887ce5af8c2",
+      "source": "github_trending",
+      "title": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "summary": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "hot_score": 67.5,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-22T23:26:57.275442+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.137215+00:00",
+      "metrics": {
+        "stars_total": 167267,
+        "stars_in_window": 415,
+        "forks": 17497,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_5ae8e1e2a9f4d972": {
+      "id": "it_5ae8e1e2a9f4d972",
+      "source": "hf_papers",
+      "title": "CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery",
+      "url": "arxiv:2612.18102",
+      "summary": "LLM agents are increasingly used to audit software repositories, yet benchmarking agentic vulnerability discovery is limited by its data sources: evaluations on known CVEs risk pre-training contamination, and existing synthetic corpora often lack realism. More fundamentally, with inflexible designs and outcome-only evaluation, prior benchmarks mostly reveal which models find more vulnerabilities, while providing limited insight into why auditing agents find some and miss others. We introduce CyberPlayground, a controllable, realistic, and challenging benchmark to systematically evaluate repository-level agentic vulnerability discovery. CyberPlayground comprises 178 audit tasks and 501 synthesized vulnerabilities across 90 real-world open-source projects. Rather than transplanting known CVEs, which is constrained by their limited portability and fixed patterns, CyberPlayground synthesizes novel vulnerabilities, from local flaws to project-level flaws that require agents to connect clues scattered across the codebase, and systematically verifies their realism. This synthesis offers considerable flexibility in where vulnerabilities reside, what patterns they exhibit, and how coexisting ones interact, enabling us to curate a multi-dimensional benchmark to analyze how each of these factors shapes agentic auditing behavior. Evaluating 9 frontier models on CyberPlayground shows that it remains unsaturated, with even the strongest model scoring only 61.7% verified recall. Our multi-dimensional analysis exposes key structural bottlenecks across exploration scaling, vulnerability identification, and audit exhaustiveness, revealing that current agentic auditing paradigms still leave substantial model capability untapped.",
+      "hot_score": 67.4843,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-10T19:00:00+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.195872+00:00",
+      "metrics": {
+        "num_comments": 3,
+        "upvotes": 165
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_2f88babce4412639": {
+      "id": "it_2f88babce4412639",
+      "source": "hf_papers",
+      "title": "SyncStream: Implicit Two-View Video Streaming",
+      "url": "arxiv:2612.35477",
+      "summary": "We introduce SyncStream, an implicit few-step model that streams synchronised two-view video: two views of one dynamic scene, generated jointly in four denoising steps per chunk, with the first frames ready in about a second. One network streams both text-to-two-view generation and video re-angling, which existing streaming methods treat separately. It reconstructs no scene geometry at inference: a 3D network is used only in training, to reward the relative pose of the generated views. Training combines DMD distillation from a bidirectional two-view teacher with GRPO on the relative pose reward. With fixed cameras, the student has lower pose error than its teacher and produces an 81-frame two-view video 24x faster, and the reward, although defined on the first frame only, improves pose accuracy over the whole video. On text-to-multi-view generation, SyncStream is more pose-accurate than the reconstruction-based MV-Forcing at two and a half times its steady-state frame rate, also on videos twice its training length. For video re-angling, SyncStream is fully auto-regressive, is not conditioned on future source-view frames, and has the lowest camera error and processing time of the compared implicit methods.",
+      "hot_score": 66.7306,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-20T19:00:00+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.152375+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 14
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_a7673049ff4dbf06": {
+      "id": "it_a7673049ff4dbf06",
+      "source": "github_trending",
+      "title": "hacksider/Deep-Live-Cam",
+      "url": "https://github.com/hacksider/Deep-Live-Cam",
+      "summary": "real time face swap and one-click video deepfake with only a single image",
+      "hot_score": 65.625,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-22T23:26:57.275467+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.141067+00:00",
+      "metrics": {
+        "stars_total": 100614,
+        "stars_in_window": 412,
+        "forks": 14733,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_7784e7ecc0635821": {
+      "id": "it_7784e7ecc0635821",
+      "source": "hf_papers",
+      "title": "ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?",
+      "url": "arxiv:2612.33947",
+      "summary": "Coding agents have made substantial progress in bug fixing and feature development, yet their ability to independently build complete, real-world software remains insufficiently evaluated. Existing benchmarks either rely on predefined codebases and specifications, restrict black-box reconstruction to CLI tools, or evaluate isolated UI rendering rather than complete end-to-end workflows. To close this gap, we introduce ProgramBench Pro, a benchmark of 37 mature applications spanning 5 categories: full-stack web, browser front-end, desktop document, desktop media, and terminal TUI. Agents explore reference software through a black-box interface and build an independent implementation within eight hours, without access to source code, feature lists, or hidden tests. Evaluation is organized into episodes, each covering one complete usage scenario: an agentic verifier judges frontend behavior, deterministic scripts check backend state, and an episode earns credit only if all of its checkpoints pass. Across 21 model-effort combinations of 11 frontier models, the best score is 69.1, and 7 models score below 35 at their best configurations, indicating that current models still fall well short of independently developing complete software. Further trajectory analysis and ablations show that models overlook complex behavioral variants, struggle to develop desktop applications that rely on visual interaction, and frequently misjudge remaining time and completion. Multi-agent orchestration that combines parallel exploration, distributed implementation, and differential verification improves behavioral coverage. Overall, ProgramBench Pro provides a unified benchmark for studying real-world application development, long-horizon planning, and reliable self-verification.",
+      "hot_score": 64.7988,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-20T19:00:00+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.204146+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 16
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_cec3d1baed062eae": {
+      "id": "it_cec3d1baed062eae",
+      "source": "hackernews",
+      "title": "Tell HN: Upvote interesting stories on /newest",
+      "url": "https://news.ycombinator.com/item?id=51008888",
+      "summary": "Friendly reminder: You can influence what appears on the HN frontpage. Use the \"upvote\" triangle button next to any story to boost its points. The /newest page is the best place to catch stories early. [0] https://news.ycombinator.com/newest There are no \"downvote\" buttons on stories, but you can promote content that you personally prefer. If there are no interesting stories on /newest, consider sharing some on /submit. [1] https://news.ycombinator.com/submit",
+      "hot_score": 64.6016,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-22T16:16:01+00:00",
+      "last_seen_at": "2026-12-22T23:27:12.102048+00:00",
+      "metrics": {
+        "points": 317,
+        "num_comments": 36
+      },
+      "streak_days": 0,
+      "language": "en"
+    }
+  },
+  "meta": {
+    "mode": "hybrid",
+    "day": "2026-12-23",
+    "generated_at": "2026-12-22T23:28:05.321468+00:00",
+    "window": {
+      "since": "2026-12-21T23:26:55.563388+00:00",
+      "until": "2026-12-22T23:27:12.276404+00:00",
+      "hours": 24.0,
+      "since_local": "2026-12-22T07:26+08:00",
+      "until_local": "2026-12-23T07:27+08:00",
+      "tz": "Asia/Shanghai"
+    },
+    "analysis": {
+      "items": 230,
+      "scored": 230,
+      "topics": 2,
+      "new_entity_mention_rows": 265,
+      "state_items": 19
+    },
+    "llm": {
+      "degraded": false,
+      "degraded_reason": "",
+      "calls": 1
+    },
+    "collect": {
+      "ok_sources": 6,
+      "failed_sources": 1,
+      "skipped": 0,
+      "total_items": 168
+    },
+    "verify": {
+      "verified": 1,
+      "unverifiable": 2,
+      "deferred": 20,
+      "failed": 0,
+      "llm_calls": 1
+    },
+    "predictions": {
+      "total": 354,
+      "verified": 46,
+      "pending": 232,
+      "unverifiable": 76,
+      "hit_rate": 0.06521739130434782,
+      "weighted_score": 0.06521739130434782,
+      "brier": 0.3229347826086957
+    },
+    "prediction_generation": {
+      "mode": "hybrid",
+      "generated": 4,
+      "inserted": 4,
+      "dropped": [],
+      "llm_calls": 1,
+      "candidate_pool": 20,
+      "degraded": false,
+      "degraded_reason": ""
+    },
+    "brief": {
+      "max_items_per_section": 10,
+      "velocity_board_enabled": true,
+      "velocity_board_top_n": 5
+    },
+    "signals": {
+      "entities": 1737,
+      "points": 2973,
+      "with_velocity": 189,
+      "insufficient": 112,
+      "cold_start": 1436,
+      "min_window_hours": 6.0
+    },
+    "enhance_total": 29,
+    "enhanced": 29,
+    "enhance_skipped_count": 0,
+    "enhance_cache_hit": 7,
+    "enhance_cost_cny": 0.011244
+  }
+}
