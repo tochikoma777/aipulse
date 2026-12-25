@@ -1,0 +1,958 @@
+{
+  "date": "2026-12-26",
+  "headline": "「智能体外壳」正在成为新的模型层：RSIBench、RSI-Galaxy、Multivac-RSI 同日出炉，递归自我改进的战场从权重转向 harness，而 Anthropic 的隐私条款争议提醒我们，这套外壳的训练数据来源仍不透明。",
+  "headline_item_id": "it_c4c72a400f684516",
+  "overview_bullets": [
+    {
+      "icon": "📄",
+      "topic": "外壳即模型",
+      "text": "RSIBench、RSI-Galaxy、Multivac-RSI 三篇同日出现，把「让智能体自己改自己的 harness」从口号变成可评测的工程问题，意味着提示、工具、记忆与上下文工程正被当作可进化的参数层。"
+    },
+    {
+      "icon": "🛠️",
+      "topic": "手机遥控智能体",
+      "text": "dsh-Go、orca、t3code 等一批项目把 Claude Code、Codex 等编码智能体塞进手机与远程运行时，竞争焦点从「模型多强」转向「谁能把订阅额度变成可随身调度的舰队」。"
+    },
+    {
+      "icon": "🔐",
+      "topic": "训练数据边界",
+      "text": "Ask HN 追问 Anthropic 隐私政策中「排除模型训练」与「训练并改进模型」两节的口径冲突，opt-out 用户的对话是否被用于构建 RL 环境，目前没有明确答案。"
+    },
+    {
+      "icon": "🤖",
+      "topic": "能力与安全同修",
+      "text": "Agent-Venus 直指小模型智能体的「安全税」——对齐带来的过度拒答与能力回退，说明安全不再是事后补丁，而是与长程任务能力绑定的同一道工程题。"
+    },
+    {
+      "icon": "📉",
+      "topic": "反工具叙事",
+      "text": "《AI Is an Anti-Tool》与一批「用 Claude 造小工具」的 Show HN 同日出现，社区对 AI 的态度正在从「提效工具」分裂为「工具性本身被消解」的两种判断。"
+    }
+  ],
+  "executive_summary": "今天最清晰的信号是：智能体的竞争力正在从模型权重迁移到围绕它的那层外壳，而谁能定义这层外壳的评测标准与数据来源，谁就掌握了下一轮递归改进的入口。",
+  "editor_note": {
+    "core": "今天最该记住的是「harness 正在变成模型的一部分」。RSIBench 提出智能体能否改进自己的外壳，RSI-Galaxy 与 Multivac-RSI 直接给出进化框架——这三篇同时出现不是巧合，而是说明递归自我改进的近期可行路径不在权重，而在提示、工具、记忆与上下文工程这层可编程外壳。谁先建立这层外壳的评测标准，谁就定义了下一阶段的竞争规则。",
+    "cross_signal": "论文侧的「外壳进化」与开源侧的「手机遥控智能体舰队」互相印证：dsh-Go、orca、t3code 都在把 Claude Code/Codex 的调度层抽出来独立产品化，而 NVIDIA NOCA 直接以官方 CLI 形态交付计算机使用智能体。研究在问「外壳能不能自己变好」，工程在问「外壳能不能随身调度」，两边指向同一层价值。",
+    "counterintuitive": "热度最高的是「用 Claude 造小工具」的 Show HN 和手机遥控智能体，但真正稀缺的是评测：WebsiteBench 给智能体 16 小时重建整站、3DGameAgentBench 处理需求变更，这些冷门 benchmark 才是决定外壳进化是否可信的标尺。另一个错位是《AI Is an Anti-Tool》——当所有人都在把 AI 塞进工具链时，社区最高赞的反思恰恰在质疑「工具」这个框架本身。",
+    "risk": "最大的盲点是数据来源：Anthropic 隐私政策里「排除模型训练」与「训练并改进模型」两节口径不一，而今天所有关于智能体外壳进化的讨论，都默认训练信号是干净可用的。如果 opt-out 用户的对话真被用于构建 RL 环境，那么「递归自我改进」的燃料本身就带着合规与信任的隐患，且目前没有任何评测能检测这一点。"
+  },
+  "contradictions": [
+    "Anthropic 隐私政策第 10 节称输入输出用于「改进服务与研究（排除模型训练）」，第 2 节又称用于「训练和改进模型，除非账户 opt-out」——两节对同一批数据的用途表述互相冲突，社区据此质疑 opt-out 对话是否被用于构建 RL 环境。",
+    "《AI Is an Anti-Tool》主张 AI 消解了工具性，而同日多个 Show HN 项目（Kiri 编辑器、Pixel Art harness）明确以「用 Claude 帮我造工具」为卖点，社区对 AI 与工具关系的判断正面对立。"
+  ],
+  "underrated": [
+    "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?——16 小时重建整站的评测，比多数智能体 demo 更能暴露长程任务的真实短板。",
+    "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM——混合模型长上下文服务的重复循环问题，直接影响推理成本叙事。",
+    "Concentrated Gradients Amplify Forgetting——LoRA 多模态持续微调的遗忘机制，被「模型合并」热潮掩盖的底层问题。",
+    "WAM Beats VLA on Most Tasks in a Controlled Comparison——在控制变量下世界动作模型胜过 VLA，与当前 VLA 主流叙事相反。",
+    "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations——把智能体研究从个体能力转向组织记忆与规则，视角冷门但切中要害。"
+  ],
+  "sections": [
+    {
+      "name": "论文与研究",
+      "summary": "研究侧集体转向「智能体外壳的自我进化」与「能力-安全同修」，同时补上网站重建、3D 游戏、浏览器探索等长程任务的评测缺口。",
+      "item_ids": [
+        "it_c4c72a400f684516",
+        "it_cddec89a2f721dba",
+        "it_a95f1d2bce4004ed",
+        "it_b58ae285fd6002ea",
+        "it_9311168b9032816f",
+        "it_a451c65e27d25a1b",
+        "it_501fbb811e679cee",
+        "it_744ac65d8d3f7d1d",
+        "it_256104ad9f459300",
+        "it_d1c1d53004a7f6de",
+        "it_05fa84d7e8268a41",
+        "it_34d3636eaf487124",
+        "it_8cb83a9c26dd1366",
+        "it_4068750c508988c6",
+        "it_977a431264511a43"
+      ]
+    },
+    {
+      "name": "开源项目",
+      "summary": "开源侧的主线是把编码智能体做成可随身携带、可远程调度的「舰队」，并配套逆向、UI 设计等垂直技能包。",
+      "item_ids": [
+        "it_514200dab9f2a5da",
+        "it_940ae4b9591d1f09",
+        "it_f57e70fd4b9b285a",
+        "it_cb5a2887ce5af8c2",
+        "it_d12395c2145ab2bb",
+        "it_6792a6a02d851e59",
+        "it_12ad193049600505"
+      ]
+    },
+    {
+      "name": "社区舆论",
+      "summary": "社区在追问两件事：训练数据到底怎么用，以及 AI 究竟是工具还是反工具。",
+      "item_ids": [
+        "it_11efaa36c28f711b",
+        "it_d7697a0aff29647c",
+        "it_9c1b25bd9b638775",
+        "it_4f2ac1f041582053",
+        "it_7b550a9586f2112b",
+        "it_b6e88a239882bbe1",
+        "it_df397f7f5b0a1921",
+        "it_b10eee39ed43a75b"
+      ]
+    },
+    {
+      "name": "产业与新闻",
+      "summary": "NVIDIA 把计算机使用智能体做成官方 CLI，Google 放出 Gemini 演示复现脚本，大厂开始把「智能体外壳」当产品交付。",
+      "item_ids": []
+    }
+  ],
+  "comments": [
+    {
+      "item_id": "it_c4c72a400f684516",
+      "one_liner": "一个评测基准，用来检验 AI Agent 能否改进自身的 harness（提示、工具与反馈脚手架）。",
+      "why": "把递归自我改进的落点从模型权重挪到 harness 上，意味着能力增长可以靠脚手架迭代而非重训实现，评测基准随之从「模型多强」转向「脚手架能否自改」。",
+      "stance": "这是当前最务实的 RSI 路径，但基准一旦被 harness 自改刷分，就会退化成新的过拟合战场。"
+    },
+    {
+      "item_id": "it_cddec89a2f721dba",
+      "one_liner": "RSI-Galaxy：通过演化、扩展并内化 agent harness，提升通用 Agent 的长程工具使用能力。",
+      "why": "长程工具调用任务的成败被归因到提示、规划、记忆、上下文工程这套脚手架，等于宣告「换模型」的边际收益让位于「换 harness」的工程收益。",
+      "stance": "方向对，但把 harness 内化进模型后，可解释性与可审计性会被一并吞掉，这笔账没人算。"
+    },
+    {
+      "item_id": "it_a95f1d2bce4004ed",
+      "one_liner": "Multivac-RSI：一个通用递归自我改进平台，用统一的 Loop 与 Gate 驱动任意对象朝多目标演化。",
+      "why": "把改进算法与实验环境解耦成统一循环加统一闸门，使 RSI 从单点论文变成可插拔平台，任何对象都能被纳入自改进流水线。",
+      "stance": "平台化是好事，但「统一闸门」的判据由谁定义，决定了这套东西是科研工具还是失控加速器。"
+    },
+    {
+      "item_id": "it_b58ae285fd6002ea",
+      "one_liner": "一篇提出「组织化 AGI」构想的论文，主张从自主 Agent 走向具备角色、共享记忆与规则的自演化组织。",
+      "why": "把角色、共享记忆、运行规则这些组织要素当作超越单个智能体的能力来源，等于把 AGI 的瓶颈从模型能力转移到组织架构设计。",
+      "stance": "这是被低估的转向：单体智能体再强也做不出跨代积累，但「自演化组织」目前还只是隐喻，缺少可证伪的度量。"
+    },
+    {
+      "item_id": "it_9311168b9032816f",
+      "one_liner": "Agent-Venus 面向紧凑规模模型，研究 agent 能力与安全执行之间的前沿平衡问题。",
+      "why": "指出小模型上能力提升不自动带来安全执行、对齐又常以过度拒答和能力回退为代价，把「安全税」从口号变成需要在紧凑模型上实测的工程权衡。",
+      "stance": "安全税必须被量化并计入选型，任何宣称零代价对齐的说法都该被质疑。"
+    },
+    {
+      "item_id": "it_a451c65e27d25a1b",
+      "one_liner": "3DGameAgentBench：在需求不断变更的多轮对话下评测编程 Agent 生成 3D 游戏的能力。",
+      "why": "需求在多轮对话中被追加、修改、撤回，使「跑通最新请求」与「不破坏旧功能」直接冲突，测试集本身成为需要被维护的对象。",
+      "stance": "这个评测戳中了编码智能体的真实痛点，但把需求变更的判定交给基准，等于用固定剧本替代了真实用户的反复无常。"
+    },
+    {
+      "item_id": "it_501fbb811e679cee",
+      "one_liner": "WebsiteBench 是一个包含 70 个全栈网站的基准，考察 AI agent 能否仅通过浏览器探索参考网站并在 16 小时内重建离线复刻版。",
+      "why": "用 70 个专家构建的全栈站点、给 agent 16 小时浏览器探索来复刻，把「看网页写代码」从演示变成可量化的长时程任务，暴露的是规划与状态保持而非生成能力。",
+      "stance": "这类基准比刷分榜有用得多，但 16 小时预算下的复刻成功离真实工程交付还差一截。"
+    },
+    {
+      "item_id": "it_744ac65d8d3f7d1d",
+      "one_liner": "WorldVerse：从任意稀疏视角合成并遍历一致 3D 世界的生成式世界模型方法。",
+      "why": "在稀疏视角与连续轨迹之间做取舍，决定生成式世界模型能否支撑真正的漫游式交互，而不是拼贴式的视角幻灯片。",
+      "stance": "世界模型的价值在可遍历性而非单帧画质，这条路线选对了矛盾点，但「一致」的验收标准仍然模糊。"
+    },
+    {
+      "item_id": "it_256104ad9f459300",
+      "one_liner": "DESA：面向强化学习微调专家的模型合并方法，按「交付能量谱」分配合并权重。",
+      "why": "现有合并方法建立在监督微调的结构假设上，而 RL 训练出的专家权重分布不同，直接套用会把强化学习得到的偏好抹平。",
+      "stance": "这是被忽视的工程债：多专家合并的论文大多没验证 RL 场景，谁先补上这块，谁就拿到部署侧的话语权。"
+    },
+    {
+      "item_id": "it_d1c1d53004a7f6de",
+      "one_liner": "PixRenderer：无需 VAE 的流式生成式参考渲染器，把引擎粗渲染结果实时转为照片级视频。",
+      "why": "去掉 VAE 并做流式分块，把生成式渲染从离线出片推向交互帧率，同时保留从深度图到粗框的多种控制输入，直接决定它能否进游戏管线。",
+      "stance": "延迟和控制粒度才是这类渲染器的生死线，画质榜单没有意义。"
+    },
+    {
+      "item_id": "it_514200dab9f2a5da",
+      "one_liner": "dsh-go：把 DeepSeek Harness、Claude Code、Codex 等 Agent 装进手机，可本机运行并远程操控电脑。",
+      "why": "把多家编码智能体的 harness 塞进手机本机运行并反向遥控桌面，等于把 Agent 的执行环境从云端迁到个人设备，凭证与代码不再离开本地。",
+      "stance": "本地化方向正确，但手机端跑 harness 的功耗与权限边界几乎没人认真测过，先别急着装。"
+    },
+    {
+      "item_id": "it_940ae4b9591d1f09",
+      "one_liner": "Orca 是一个统一管理多个编码 agent（如 Claude Code、Grok Bot）的平台，支持桌面端、移动端和远程运行时，并可使用自己的订阅运行任意 agent。",
+      "why": "把多个编码 agent 收进一个统一调度台，并允许用个人订阅而非按 token 计费，直接冲击厂商按用量收费的商业模式，也让个人开发者第一次能像管集群一样管 agent。",
+      "stance": "方向对：agent 的瓶颈已从模型能力转到编排与计费，谁掌握调度层谁掌握议价权。"
+    },
+    {
+      "item_id": "it_f57e70fd4b9b285a",
+      "one_liner": "NVIDIA 开源的计算机使用 Agent 与 CLI，可在隔离目标机上操作桌面、浏览器和终端。",
+      "why": "厂商官方下场做计算机使用智能体并配 CLI，把桌面、浏览器、终端的操作统一到隔离目标机上，等于给企业部署提供了可审计的执行边界。",
+      "stance": "官方收编意味着 computer-use 从演示走向运维工具，第三方同类项目会被挤到垂直场景里。"
+    },
+    {
+      "item_id": "it_cb5a2887ce5af8c2",
+      "one_liner": "一个为跨平台专业 UI/UX 设计提供设计智能的 AI skill",
+      "why": "把 UI/UX 设计能力封装成可被 agent 调用的技能包，意味着前端产出的质量门槛从「人会不会设计」转移到「技能包写得好不好」，独立开发者与小团队直接受益。",
+      "stance": "技能包化是 AI 编码工具真正拉开差距的地方，比再卷一轮模型参数更有价值。"
+    },
+    {
+      "item_id": "it_d12395c2145ab2bb",
+      "one_liner": "t3code 是一个可从任意电脑或手机远程操控 Claude Code、Codex 等编码 agent 的工具。",
+      "why": "把 Claude Code、Codex 这类只能在终端跑的 agent 变成可从任意设备远程操控的服务，等于把 agent 从开发机解放出来，长时任务不再绑定单机在线。",
+      "stance": "实用主义胜利，但远程接管本地 agent 的权限边界必须同步收紧，否则便利即风险。"
+    },
+    {
+      "item_id": "it_6792a6a02d851e59",
+      "one_liner": "Google Gemini 团队公开的 demolab 仓库，包含构建和复现 Gemini 模型演示所用的技能、提示词与脚本。",
+      "why": "把模型 demo 背后的提示词与脚本公开，等于把「演示效果如何复现」从营销黑箱变成可审计资产，竞品与客户都能逐条比对真实能力边界。",
+      "stance": "透明是好事，但 demo 可复现不等于生产可用，别把脚本仓库当成能力证明。"
+    },
+    {
+      "item_id": "it_12ad193049600505",
+      "one_liner": "把任意网站逆向成带类型定义的 API 客户端，兼容 Claude Code、Codex、Cursor 与 OpenCode",
+      "why": "把任意站点逆向成带类型的 API 客户端并接入主流编码代理，等于把「没有公开接口」这一壁垒拆掉，抓取与集成成本从数天压到分钟级。",
+      "stance": "工具本身很实用，但站点方会加速上反自动化与法律条款，攻防会同步升级。"
+    },
+    {
+      "item_id": "it_11efaa36c28f711b",
+      "one_liner": "开源像素风游戏开发框架，含 Rust 引擎、Lua 逻辑、一键发布与插件商店",
+      "why": "用 AI 自动识别并隐藏克隆作品，把「原创性」变成发布流程里的硬约束，这会改变小游戏社区的内容供给结构——抄袭者拿不到曝光，原创者获得分发优势。",
+      "stance": "用算法给创意打分并公开惩罚，方向对，但误判的申诉机制必须跟上，否则会误伤合法借鉴。"
+    },
+    {
+      "item_id": "it_d7697a0aff29647c",
+      "one_liner": "Kiri：支持 SSH、GB 级大文件和实时 Markdown 预览的 macOS 轻量文本编辑器",
+      "why": "一个人靠 Claude 就能做出支持 SSH、GB 级文件与实时预览的编辑器，说明「小而专的本地工具」重新变得划算，IDE 的臃肿不再是唯一选项。",
+      "stance": "这类由 AI 辅助产出的单点工具正在蚕食大厂 IDE 的边缘场景，别再用「不是 IDE」来贬低它。"
+    },
+    {
+      "item_id": "it_9c1b25bd9b638775",
+      "one_liner": "hyperbox：面向 Linux、macOS 和 Windows 的超高速邮件客户端",
+      "why": "邮件客户端长期被网页端和 Electron 拖慢，一个主打极致速度的跨平台实现把「本地原生性能」重新变成可竞争的卖点。",
+      "stance": "速度本身就是功能，愿意为它重写客户端的项目值得给一次机会。"
+    },
+    {
+      "item_id": "it_4f2ac1f041582053",
+      "one_liner": "一个讨论：Anthropic 是否会用用户选择退出的 Claude 对话记录来构建 RL 环境",
+      "why": "隐私政策里「改进服务」与「模型训练」两段措辞的缝隙，直接决定退出训练的用户数据是否仍被用于构建 RL 环境，这关系到所有付费用户的信任边界。",
+      "stance": "条款写得含糊就是问题本身，Anthropic 应当给出可验证的、按用途分层的退出机制。"
+    },
+    {
+      "item_id": "it_7b550a9586f2112b",
+      "one_liner": "一篇题为「AI 是一种反工具」的文章",
+      "why": "把 AI 定义为「反工具」而非工具，触及的是工具哲学的核心：工具放大人的意图，而生成式系统替人决定意图，这会改变工作流里谁掌握判断权。",
+      "stance": "这个框架比「AI 会不会取代人」的争论更有解释力，值得当作讨论的起点而非结论。"
+    },
+    {
+      "item_id": "it_b6e88a239882bbe1",
+      "one_liner": "一个名为 Inference Cooperative 的条目",
+      "why": "推理算力从「按 token 计费的云服务」转向合作社式的共享池，改变的是中小团队获取算力的成本结构与议价能力。",
+      "stance": "算力合作社是对集中化定价的合理反制，但治理与调度成本会决定它是不是又一个乌托邦。"
+    },
+    {
+      "item_id": "it_df397f7f5b0a1921",
+      "one_liner": "Jev 1.16 版本的发布条目",
+      "why": "版本迭代本身信息量有限，但它标记的是某个工具仍在活跃维护，对依赖它的用户来说，这决定了要不要继续押注。",
+      "stance": "没有上下文的小版本号不该占据日报版面，除非能说清这次改了什么。"
+    },
+    {
+      "item_id": "it_b10eee39ed43a75b",
+      "one_liner": "一个提问帖：2026 年大家在读哪些虚构类书籍",
+      "why": "技术社区长期只谈非虚构，虚构阅读清单的缺口暴露的是从业者把「有用」当作唯一阅读标准，这会反过来收窄做产品的想象力。",
+      "stance": "工程师读小说不是消遣，是训练对人和叙事的建模能力，这类帖子该多来点。"
+    }
+  ],
+  "stats": {},
+  "items": {
+    "it_4f2ac1f041582053": {
+      "id": "it_4f2ac1f041582053",
+      "source": "hackernews",
+      "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+      "url": "https://news.ycombinator.com/item?id=51050528",
+      "summary": "Just read through Anthropic’s privacy policy https://www.anthropic.com/legal/privacy Section 10 says about my inputs and outputs:\nTo improve the Services and conduct research (excluding model training) Section 2 says:\n...to train and improve Anthropic AI models, unless you opt out through your account settings. Q: If I opt out, can they still use my traces to build RL environments to solve problems that are \"alike\" to mine? That would explain these subsidized $20/$200 subscriptions.",
+      "hot_score": 86.8993,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-25T15:34:21+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.726670+00:00",
+      "metrics": {
+        "points": 229,
+        "num_comments": 159
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_514200dab9f2a5da": {
+      "id": "it_514200dab9f2a5da",
+      "source": "github_trending",
+      "title": "ccch1mneyyy/dsh-Go",
+      "url": "https://github.com/ccch1mneyyy/dsh-Go",
+      "summary": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
+      "hot_score": 86.087,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-25T23:08:05.945738+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.742795+00:00",
+      "metrics": {
+        "stars_total": 77547,
+        "stars_in_window": 2386,
+        "forks": 3220,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Dart"
+    },
+    "it_b6e88a239882bbe1": {
+      "id": "it_b6e88a239882bbe1",
+      "source": "hackernews",
+      "title": "Inference Cooperative",
+      "url": "https://docs.inference.coop/",
+      "summary": "",
+      "hot_score": 83.8234,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-25T15:49:54+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.724012+00:00",
+      "metrics": {
+        "points": 250,
+        "num_comments": 94
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_df397f7f5b0a1921": {
+      "id": "it_df397f7f5b0a1921",
+      "source": "hackernews",
+      "title": "Jev 1.16",
+      "url": "https://typesafe.ai/blog/jev-1-16",
+      "summary": "",
+      "hot_score": 81.3214,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-25T19:15:02+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.728894+00:00",
+      "metrics": {
+        "points": 118,
+        "num_comments": 68
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_940ae4b9591d1f09": {
+      "id": "it_940ae4b9591d1f09",
+      "source": "github_trending",
+      "title": "stablyai/orca",
+      "url": "https://github.com/stablyai/orca",
+      "summary": "Orca is the place for working with a fleet of agents (e.g. Grok Bot, Claude Code). Run any coding agent with your own subscription. Available on desktop, mobile and remote runtime.",
+      "hot_score": 78.6667,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-17T14:54:44.860455+00:00",
+      "last_seen_at": "2026-12-24T23:10:37.437949+00:00",
+      "metrics": {
+        "stars_total": 210673,
+        "stars_in_window": 3015,
+        "forks": 13673,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "TypeScript"
+    },
+    "it_c4c72a400f684516": {
+      "id": "it_c4c72a400f684516",
+      "source": "hf_papers",
+      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "url": "arxiv:2612.41450",
+      "summary": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help? To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed. If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science. We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks. However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out tasks. Overall, RSIBench provides an empirical testbed for a concrete step toward RSI: whether a model can revise its own harness under an inherited loop and generalize those gains to unseen tasks. Code and data are available on the project page: https://rsigym.org/",
+      "hot_score": 78.4675,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-23T19:00:00+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.756418+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 100
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_b10eee39ed43a75b": {
+      "id": "it_b10eee39ed43a75b",
+      "source": "hackernews",
+      "title": "Ask HN: What fiction books have you been reading in 2026?",
+      "url": "https://news.ycombinator.com/item?id=51053147",
+      "summary": "Other book threads lean heavily, almost exclusively, towards non-fiction. However I'm interested in fiction novels hackers are reading. Whether they be ancient classics, 19th century authors, recently published novels, serious literary works or lighthearted fun summer readings. What have you read this year? As for myself, I've finally read A Tale of Two Cities, by Charles Dickens. The Power of the Dog, followed by The Cartel and finally The Border, which all three of them constitute The Cartel s",
+      "hot_score": 78.1071,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-25T19:53:20+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.733231+00:00",
+      "metrics": {
+        "points": 52,
+        "num_comments": 104
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_a451c65e27d25a1b": {
+      "id": "it_a451c65e27d25a1b",
+      "source": "hf_papers",
+      "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+      "url": "arxiv:2612.41291",
+      "summary": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested. We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. For each saved build, the request history determines which behaviors to test and what each test should expect. We rank agents on the delivered games and replay selected tests across builds to determine when failures first appear and whether requested changes persist. Among 25 agent configurations, the top two switched places when we added tests for earlier requirements still in force. We evaluated 1,525 builds with both earlier and final-turn tests. Of the 53 that passed every final-turn test, 25 failed at least one earlier test. In a separate study of 19 rule changes, 72 of 76 runs met the new rule when it took effect. All 72 met it at every subsequent check through delivery.",
+      "hot_score": 77.8831,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-23T19:00:00+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.788643+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 96
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_744ac65d8d3f7d1d": {
+      "id": "it_744ac65d8d3f7d1d",
+      "source": "arxiv",
+      "title": "WorldVerse: Any Views To Compose, One World To Traverse",
+      "url": "arxiv:2612.39578",
+      "summary": "Generative world modeling transforms limited observations into a coherent 3D world for traversal across sparse views, continuous trajectories, and multiple routes. View-based models synthesize separated views without guaranteeing trajectory smoothness, whereas trajectory-based video models waste computation on transition frames and weaken consistency across routes and revisits. We introduce WorldVerse, a versatile video-diffusion world model unifying precise camera control, flexible view organization, and consistent cross-view synthesis through three designs. First, frame-wise VAE latents and bidirectional joint attention decouple views from sequential clips to compose discrete, continuous, and hybrid layouts in one pass. Second, Rank-Based Rotary Positional Encoding (RankRoPE) replaces frame indices with pose ranks for trajectory smoothness, permutation invariance, and spatial memory across revisits. Third, unified 3D rendering guidance injects point-cloud or 3D Gaussian Splatting (3DGS) priors alongside Plücker rays and camera-only training to preserve generative priors across unobserved and corrupted regions. We further adapt WorldVerse into a 4-step autoregressive variant for streaming, long-horizon exploration. Experiments show that WorldVerse excels in single-image exploration with precise camera control and spatial memory, sparse-view novel view synthesis, and 3DGS enhancement. Our project page is available at https://world-verse.github.io.",
+      "hot_score": 77.3321,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-23T17:32:44+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.806349+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 36
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_256104ad9f459300": {
+      "id": "it_256104ad9f459300",
+      "source": "arxiv",
+      "title": "DESA: Delivered-Energy Spectral Allocation for Merging Reinforced Experts",
+      "url": "arxiv:2612.39741",
+      "summary": "Model merging provides a practical way to combine multiple experts into a single model without retraining or increasing inference cost. However, existing merging methods are largely developed for supervised fine-tuning and do not account for the distinctive structure of reinforcement learning with verifiable rewards (RLVR) updates. We show that RLVR task vectors exhibit two properties that are especially important for merging: \\textit{(i)} apparent sparsity under low-precision representation, and \\textit{(ii)} substantial heterogeneity in update energy across experts. These properties make sparsification-based heuristics unreliable and cause existing spectral methods to impose an uneven, supply-determined allocation of delivered energy, which strongly affects axis-wise recovery after merging. Motivated by this observation, we propose DESA (\\textbf{D}elivered-\\textbf{E}nergy \\textbf{S}pectral \\textbf{A}llocation), a spectral merging method that explicitly reallocates expert-level delivered energy while preserving a shared spectral frame. DESA introduces controlled budget equalization across experts together with retention floors that prevent under-allocation to experts whose capabilities are sensitive to reduced budget. Across both language and vision-language RLVR expert pools, DESA consistently outperforms strong baselines in average accuracy and recovery. Our results identify explicit delivered-energy allocation as a key ingredient for merging RL-trained experts. Code has been released at https://github.com/bjzhb666/DESA.",
+      "hot_score": 77.098,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-23T18:53:21+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.820663+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 7
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_501fbb811e679cee": {
+      "id": "it_501fbb811e679cee",
+      "source": "hf_papers",
+      "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+      "url": "arxiv:2612.39766",
+      "summary": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code. We evaluate reconstructions using 46,916 hidden tests covering page responses, visual fidelity, multi-step interactions, and state persistence across restarts. Across eight frontier models, overall test pass rates range from 7.3% to 26.1%. The best-performing model, Claude Opus 5.5, passes 71.2% of tests for individual page responses but only 21.8% of tests for interactive workflows. Our trajectory analysis reveals three failure modes: (1) underexploration, (2) failure to implement observed behavior, and (3) early stopping despite substantial time remaining. Agents fail to reproduce 89.7% of the stateful workflows they explore on the reference websites. In a separate experiment on 18 websites, providing Grok 4.6 with human exploration traces increases its mean per-site score from 2.8% to 9.8%. These findings suggest that both discovering how a website works and translating that understanding into working code remain significant challenges for current AI agents. Code and data are available on the project page: https://website-bench.com/",
+      "hot_score": 76.3504,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "last_seen_at": "2026-12-24T23:10:37.448970+00:00",
+      "metrics": {
+        "num_comments": 7,
+        "upvotes": 193
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_f57e70fd4b9b285a": {
+      "id": "it_f57e70fd4b9b285a",
+      "source": "github_trending",
+      "title": "NVIDIA/NOCA",
+      "url": "https://github.com/NVIDIA/NOCA",
+      "summary": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+      "hot_score": 75.3993,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-22T23:26:57.275355+00:00",
+      "last_seen_at": "2026-12-24T23:10:37.436773+00:00",
+      "metrics": {
+        "stars_total": 12235,
+        "stars_in_window": 2976,
+        "forks": 1033,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "Python"
+    },
+    "it_cb5a2887ce5af8c2": {
+      "id": "it_cb5a2887ce5af8c2",
+      "source": "github_trending",
+      "title": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "summary": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "hot_score": 74.6892,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-22T23:26:57.275442+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.745853+00:00",
+      "metrics": {
+        "stars_total": 171691,
+        "stars_in_window": 1963,
+        "forks": 17860,
+        "streak_days": 4
+      },
+      "streak_days": 4,
+      "language": "Python"
+    },
+    "it_d12395c2145ab2bb": {
+      "id": "it_d12395c2145ab2bb",
+      "source": "github_trending",
+      "title": "pingdotgg/t3code",
+      "url": "https://github.com/pingdotgg/t3code",
+      "summary": "The best way to control Claude Code, Codex and more from any computer or phone",
+      "hot_score": 74.0435,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-31T03:55:58.260529+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.751356+00:00",
+      "metrics": {
+        "stars_total": 112195,
+        "stars_in_window": 3229,
+        "forks": 18489,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "TypeScript"
+    },
+    "it_9311168b9032816f": {
+      "id": "it_9311168b9032816f",
+      "source": "hf_papers",
+      "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+      "url": "arxiv:2612.39625",
+      "summary": "As LLM-based agents take on long-horizon tasks in real-world environments, advancing the capability-safety frontier at compact model scales remains challenging. Stronger competence does not ensure safe execution, while safety alignment often incurs a safety tax of over-refusal and capability regressions. We introduce Agent-Venus, a family of intrinsically safe Mixture-of-Experts agents (Agent-Venus-125BA6B and Agent-Venus-35BA3B) spanning diverse agentic domains alongside corresponding execution and content safety. For capability construction, a tri-engine recursive self-improvement loop uses recurring failures and costly successes to co-evolve verifiable environments, execution harnesses, and process-audited supervision. On the same executable environments, counterfactual controls over intent, evidence, and permission under a unified safety taxonomy train agents to enforce risk and authorization boundaries while completing safe work. We consolidate these signals through three-stage post-training combining early safety exposure, turn-level loss masking, and compact safety annealing, supported by a 256K-context multimodal stack on domestic AI accelerators. Across 20 capability benchmarks, Agent-Venus-125BA6B outperforms all evaluated baselines on 18 with 6B active parameters while cutting generated tokens on 12 of 16 matched-harness benchmarks versus its backbone (up to 61.7%). On safety, both Agent-Venus models outperform all evaluated baselines on the 10-benchmark agentic behavioral safety aggregate while preserving high task utility, and lead all evaluated open-weight models on our locally reproduced Artificial Analysis Safety Index v1.",
+      "hot_score": 72.2595,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "last_seen_at": "2026-12-24T23:10:37.472806+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 54
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_11efaa36c28f711b": {
+      "id": "it_11efaa36c28f711b",
+      "source": "hackernews",
+      "title": "Show HN: Open-source Pixel Art games harness",
+      "url": "https://pixelart.studio/",
+      "summary": "visual reciepes, fast rust game engine, logic in lua, publish on click, plugin store, free, no-license model. The AI is instructed to label the game and check if the game is a clone and mark it. Clones are hidden on the community page. The idea is incentivize uniqueness.",
+      "hot_score": 72.0298,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-25T11:34:31+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.730651+00:00",
+      "metrics": {
+        "points": 73,
+        "num_comments": 51
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_cddec89a2f721dba": {
+      "id": "it_cddec89a2f721dba",
+      "source": "hf_papers",
+      "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+      "url": "arxiv:2612.41368",
+      "summary": "Reliable execution of long-horizon LLM agents in complex tool-use environments depends decisively on the surrounding agent harness - the scaffold governing prompts, planning, tools, memory, and context engineering. We address this in RSI-Galaxy (Evolve, Scale and Internalize Harness for General Agents), a recursive self-improvement framework unifying three coupled stages. First, Evolve pins invariant mechanics in a plug-and-play Fixed Main Loop and optimizes five selectively activated modules - Prompt, Plan, Tool, Memory, and Compact - per task via a bounded Generate $\\to$ Analyze $\\to$ Evolve loop. Second, Scale aggregates 1,000+ open-source Model Context Protocol (MCP) services into the verifiable RSI-Task Galaxy (10,000+ tasks) and grows a combinatorially diverse RSI-Harness Galaxy. Third, Internalize performs train-time harness distillation, converting diverse, high-efficiency passing traces - including hard cases unreachable by static retries - into one general agent via supervised fine-tuning. At test time on DeepSeek-V4.1-Flash-1017, plug-and-play evolution atop ReAct lifts AutomationBench (+6.33 pp), MCPMark Verified (+5.51 pp), and SkillsBench (+4.79 pp), and reproduces gains on Codex (avg. +4.48 pp), concentrated on non-Easy tasks. At collection scale, bounded evolution lifts training-pool coverage from 52.4% at $h_0$ to 79.5% (+27.1 pp across $h_1$--$h_5$, vs. 47.8% for static harness pass@4; 65.4% on 0/4 hard cases), cutting median turns 1.67$\\times$ (40 $\\to$ 24) and SFT length (155.9k $\\to$ 126.6k). Internalized into Qwen3.6-27B, task-by-harness scaling beats Static Pass@4 across all three benchmarks - MCPMark 79.53 (vs. 73.23), AutomationBench 52.33 (vs. 47.17), and SkillsBench 62.92 (vs. 49.26; avg. 64.93 vs. 56.55) - under native harnesses.",
+      "hot_score": 71.7467,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-23T19:00:00+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.775874+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 30
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_b58ae285fd6002ea": {
+      "id": "it_b58ae285fd6002ea",
+      "source": "hf_papers",
+      "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
+      "url": "arxiv:2612.31967",
+      "summary": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member. By contrast, modern AI research still concentrates capability inside standalone foundation models or wires prompted agents into temporary chat pipelines with fixed roles. While effective on short tasks, static pipelines break down over long horizons: context disappears across sessions, unchecked edits to shared files or databases trigger cascading errors, and replacing one agent erases unwritten teamwork habits. Bridging organization-centered multi-agent design with foundation models, this paper formulates Organizational AGI, shifting the target of general intelligence from a single model to a persistent, self-evolving agent organization that adapts its roles, communication structure, shared memory, and collaboration rules under strict safety controls. We formalize five organizational work levels, a two-axis maturity framework separating organizational autonomy from operational assurance, a four-module reference architecture covering collective cognition, environment execution, organization coordination, and safety governance, and a cost-benefit self-evolution objective ensuring structural updates earn back communication and human review costs. Quantitative analysis across 210 agent architectures and benchmarks shows that adapting communication structures, updating coordination code from past runs, and storing shared collaboration rules help teams outperform fixed pipelines and retain performance when agents are replaced. Even so, sharp accuracy drops on complex enterprise tasks and multi-year simulations show that building reliable long-lived agent organizations remains a major open challenge.",
+      "hot_score": 71.7143,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-23T19:00:00+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.803837+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 77
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_d7697a0aff29647c": {
+      "id": "it_d7697a0aff29647c",
+      "source": "hackernews",
+      "title": "Show HN: Kiri – macOS text editor with SSH, GB files, and live Markdown preview",
+      "url": "https://github.com/ErikHellman/kiri",
+      "summary": "I wanted a text editor that was lightweight and could support my need for doing small edits in all my various projects. This is not a replacement for an IDE, but an editor that lets me read all sorts of files and make quick edits when necessary. I created Kiri with the help of Claude. It can open remote files over SSH, do fast search in huge log files, and it launches in half a second on my MacBook M1. It is macOS 26+ only, as I wanted an editor with a great native feel. Free and open source. Le",
+      "hot_score": 71.6786,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-25T17:15:56+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.834039+00:00",
+      "metrics": {
+        "points": 50,
+        "num_comments": 45
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_d1c1d53004a7f6de": {
+      "id": "it_d1c1d53004a7f6de",
+      "source": "hf_papers",
+      "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+      "url": "arxiv:2612.41443",
+      "summary": "Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and for controllability, since a reference can be anything from a precise depth map to a few coarse boxes. The 3D VAE in current renderers works against both: it slows down the input, tints the output with the colours of the reference, and takes longer to decode a chunk than few-step denoising takes to generate it. We present PixRenderer, a 5B VAE-free streaming generative renderer that runs entirely without one at inference. For the input, VAE-Free In-Context Structure Conditioning learns geometry from references with randomly changed colours and reuses the encoded structure across denoising steps, while a user-set adherence strength decides how closely each reference is followed, even after distillation to four steps. For the output, a Feature-Coupled Streaming Decoder maps the internal features of the frozen backbone straight to pixels with 2D convolutions and fuses them over time to keep motion smooth. At the same overall quality as an otherwise identical model with the 3D VAE, PixRenderer runs twice as fast on a single GPU, needs nearly half the peak memory, and responds 2.3x sooner. On two workstation GPUs, it reaches real time at 25.65 FPS. It also outperforms streaming renderers of similar size in general rendering, long-horizon rollouts, and geometry-conflict control, showing that speed need not come at the expense of quality or control.",
+      "hot_score": 69.7013,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-23T19:00:00+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.759048+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 24
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_05fa84d7e8268a41": {
+      "id": "it_05fa84d7e8268a41",
+      "source": "hf_papers",
+      "title": "Parallelizing Flows for One-Pass Action Generation",
+      "url": "arxiv:2612.37079",
+      "summary": "Flow-based robot policies generate high-quality actions, yet iterative denoising bottlenecks their closed-loop responsiveness. Existing methods accelerate generation by reducing computation, sacrificing either generality or quality. We instead scale test-time computation within a single forward pass, denoising multiple timesteps in parallel. Such parallelism, however, conflicts with the sequential nature of denoising. Our key insight is to amortize the sequential denoising process across replanning steps, enabling the parallel computation of successive action chunks within each forward pass. In this paper, we present OneFlow, a universal framework for one-pass action generation of any pretrained flow-based robot policy. Specifically, OneFlow maintains a rolling pipeline of action chunks at staggered noise levels. At each replanning step, it advances the chunks in parallel with a single forward pass, fully denoising the final chunk for execution. As execution progresses, OneFlow introduces streaming alignment to slide the chunks along the advancing action horizon and parallel reconstruction to update them with the latest observation. To further accelerate inference, we introduce a system-level execution engine optimized for our parallel denoising pipeline. Experiments on RoboTwin, SimplerEnv, and RoboMimic demonstrate that OneFlow matches or exceeds multi-step task performance with a single forward pass across flow-matching policies, vision--language--action models, and world action models. With the execution engine, OneFlow+ delivers up to 30times end-to-end action-generation speedups relative to native implementations, reducing latency to 9.77 ms for GR00T N1.7 and 16.62 ms for Fast-WAM.",
+      "hot_score": 68.2102,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-21T19:00:00+00:00",
+      "last_seen_at": "2026-12-24T23:10:37.503742+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 92
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_7b550a9586f2112b": {
+      "id": "it_7b550a9586f2112b",
+      "source": "hackernews",
+      "title": "AI Is an Anti-Tool",
+      "url": "https://jairajdevadiga.com/ai-is-an-anti-tool",
+      "summary": "",
+      "hot_score": 68.0319,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-25T16:21:01+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.732627+00:00",
+      "metrics": {
+        "points": 53,
+        "num_comments": 36
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_a95f1d2bce4004ed": {
+      "id": "it_a95f1d2bce4004ed",
+      "source": "hf_papers",
+      "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
+      "url": "arxiv:2612.39353",
+      "summary": "We present Multivac-RSI, a platform for general recursive self-improvement aimed at evolving arbitrary objects toward diverse objectives. Acting as a mediated bridge between improvement algorithms and experimental environments, the platform pairs a Unified Loop with a Unified Gate. The Unified Loop supports flexible composition and dynamic rewriting of evolutionary algorithms. Its self-similar recursive nesting further enables agents to iterate on their own improvement methods. The Unified Gate provides controlled access to heterogeneous devices and operating environments. This standardized boundary guarantees safe execution and reliable evaluation across diverse tasks. We validate Multivac-RSI across multimodal channels (text, image, video, and audio) and heterogeneous devices (CPUs, GPUs, KVM desktops, containers, and 3D simulators). Experiments spanning scientific discovery, computer use, embodied manipulation, and network optimization demonstrate both live self-adjustment of evolutionary algorithms and seamless integration of diverse scenarios.",
+      "hot_score": 66.6751,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.805509+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 47
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_6792a6a02d851e59": {
+      "id": "it_6792a6a02d851e59",
+      "source": "github_trending",
+      "title": "google-gemini/demolab",
+      "url": "https://github.com/google-gemini/demolab",
+      "summary": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
+      "hot_score": 65.9112,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-24T23:10:27.119916+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.743777+00:00",
+      "metrics": {
+        "stars_total": 10151,
+        "stars_in_window": 882,
+        "forks": 635,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "JavaScript"
+    },
+    "it_34d3636eaf487124": {
+      "id": "it_34d3636eaf487124",
+      "source": "hf_papers",
+      "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
+      "url": "arxiv:2612.32186",
+      "summary": "Hybrid language models interleave fixed-size linear recurrence with softmax attention to bound long-context KV-cache memory during serving. Yet evicting historical KV entries while retaining valid recurrent states drives hybrid models into severe repetition loops, whereas pure-attention controls remain stable. Across nine hybrid families, we find that a zero initial linear state maps any boundary word to a shared sink key and a non-zero sink value. Carrying either short-convolution or recurrent state across an eviction seam erases this trigger and strips the boundary sink across layers. Because downstream recurrent layers also depend on that non-zero sink value, zero-value virtual sinks that work on pure Transformers still induce state drift in hybrid models. This diagnosis leads directly to ReSink, a training-free rule that evaluates only the boundary token from a zero linear state while passing prefix states to all subsequent tokens. ReSink uses no extra KV slots or special tokens, avoids RoPE drift on pinned sinks, and adds under 0.7% latency overhead. Across seven KV eviction policies, three sparse routers, long-video QA, and mid-CoT reasoning, ReSink consistently outperforms prior sink remedies without extra KV slots. It maintains stable perplexity and loop-free generation up to 1M tokens, and integrates directly into unmodified vLLM and SGLang to substantially improve valid goodput.",
+      "hot_score": 65.776,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-18T19:00:00+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.804641+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 72
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_9c1b25bd9b638775": {
+      "id": "it_9c1b25bd9b638775",
+      "source": "hackernews",
+      "title": "Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows",
+      "url": "https://github.com/daedlock/hyperbox",
+      "summary": "",
+      "hot_score": 65.25,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-25T20:26:59+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.833127+00:00",
+      "metrics": {
+        "points": 72,
+        "num_comments": 16
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_8cb83a9c26dd1366": {
+      "id": "it_8cb83a9c26dd1366",
+      "source": "hf_papers",
+      "title": "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning",
+      "url": "arxiv:2612.32044",
+      "summary": "Multimodal Large Language Models (MLLMs) trained on sequential tasks suffer from catastrophic forgetting. We study this problem in LoRA-based multimodal continual instruction tuning. By analyzing the diagonal Fisher information of LoRA parameters, we find that forgetting is amplified not merely by shared high-sensitivity parameters across tasks, but by the concentration of updates on those shared parameters, i.e., some tasks distribute their change uniformly across parameters, while others pack most of it into a narrow subset, causing disproportionate interference on the parameters that prior tasks depend on. We further observe that this concentration manifests in the dominant directions of recent gradients. Based on this insight, we propose Dominant-direction Gradient Projection (DiGPro), which maintains a short buffer of recent gradient directions, extracts their dominant subspace with adaptive rank selection, and attenuates the parallel component for each optimizer step. Crucially, DiGPro requires no prior-task data or stored subspaces, operating on the current gradient history. Experiments on cross-modal and vision-centric continual learning benchmarks show DiGPro consistently reduces forgetting and attains competitive final results. Project repository: https://github.com/AMAP-ML/DiGPro.",
+      "hot_score": 65.1916,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-18T19:00:00+00:00",
+      "last_seen_at": "2026-12-24T23:10:37.504976+00:00",
+      "metrics": {
+        "num_comments": 3,
+        "upvotes": 61
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_4068750c508988c6": {
+      "id": "it_4068750c508988c6",
+      "source": "hf_papers",
+      "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+      "url": "arxiv:2612.41454",
+      "summary": "Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, and training data. We present a controlled comparison built on two pretrained backbones of comparable scale: Qwen3-VL-8B, and Wan2.2-TI2V-5B with its frozen 5.7B UMT5-XXL text encoder. We pair each backbone with an independently trained 638M-parameter flow-matching action expert of identical design, and train the resulting policies, Q-VLA and W-WAM, on the same robot demonstrations and training schedules. Following Fast-WAM, W-WAM predicts future frames only during training, so both policies generate actions directly from the current observation at inference. W-WAM beats Q-VLA on most tasks: it wins 62 of 114 tasks across LIBERO, RoboTwin, and RoboCasa, with 20 ties, and achieves higher overall success on all three benchmarks. Under perturbations, it wins 29 of 40 tasks on LIBERO-Plus and 32 of 40 on LIBERO-Pro, and its lead in overall success grows from 1.05 percentage points on LIBERO to 6.43 and 9.08, respectively. Across four real-world tasks, W-WAM completes 78% of standard trials versus 72% for Q-VLA, and 40% versus 26.67% with distractors. The gap also widens with more data: on RoboCasa, doubling the demonstrations while halving the epochs raises W-WAM success from 60.25% to 64.92%, while Q-VLA declines from 57.25% to 51.50%. The advantage comes from video supervision: it raises success by 10.65-16.00 points across six benchmark and data-scale settings, and without it W-WAM trails Q-VLA in all six. Letting W-WAM's action expert also attend to future video tokens during both training and inference adds a further 0.50-4.67 points over standard W-WAM. Code repository: https://github.com/iPPLab/WAM-vs-VLA",
+      "hot_score": 65.0259,
+      "topic_id": "tp_a1638185da2a",
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-23T19:00:00+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.754642+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 12
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_12ad193049600505": {
+      "id": "it_12ad193049600505",
+      "source": "github_trending",
+      "title": "kalil0321/reverse-api-engineer",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "summary": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+      "hot_score": 64.1964,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-22T23:26:57.275381+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.746442+00:00",
+      "metrics": {
+        "stars_total": 11446,
+        "stars_in_window": 1522,
+        "forks": 1063,
+        "streak_days": 4
+      },
+      "streak_days": 4,
+      "language": "Python"
+    },
+    "it_977a431264511a43": {
+      "id": "it_977a431264511a43",
+      "source": "hf_papers",
+      "title": "Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation",
+      "url": "arxiv:2612.37032",
+      "summary": "Human egocentric video captures dexterous manipulation at scale. Robots learning from it need supervision for hand-object approach, contact onset, and changes in tactile response during contact. Touch-AoE unifies this supervision using measured geometry and touch. We define the Ego Hand Interface (EHI) to represent hand pose, a surface interaction field (SIF), contact, and relative tactile response on a shared hand mesh. We introduce FeelFormer, a model that jointly predicts these fields for both hands from four consecutive RGB frames and camera intrinsics. We train it using hand poses, object motion capture, and tactile glove measurements synchronized with egocentric video. Our public evaluation spans 14 datasets. Bidirectional appearance pairing and regional contrastive learning reduce aligned joint error by 2.0 mm on real gloved video and raise response cIoU by 9.0 percentage points on edited bare-hand video. FeelFormer improves response vIoU over tactile specialists. Two high-precision systems provide geometry and touch for Touch-AoE GT. Qualitative examples on in-the-wild egocentric video show FeelFormer generalizing to novel objects in unseen scenes. We validate the transferability and scaling effects of FeelFormer Annotations for tactile forecasting on a physical dexterous hand. We publicly release FeelFormer, Touch-AoE GT, and FeelFormer Annotations.",
+      "hot_score": 64.1193,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-21T19:00:00+00:00",
+      "last_seen_at": "2026-12-24T23:10:37.506871+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 32
+      },
+      "streak_days": 0,
+      "language": "en"
+    }
+  },
+  "meta": {
+    "mode": "hybrid",
+    "day": "2026-12-26",
+    "generated_at": "2026-12-25T23:08:51.867844+00:00",
+    "window": {
+      "since": "2026-12-24T23:08:05.818932+00:00",
+      "until": "2026-12-25T23:08:13.868517+00:00",
+      "hours": 24.0,
+      "since_local": "2026-12-25T07:08+08:00",
+      "until_local": "2026-12-26T07:08+08:00",
+      "tz": "Asia/Shanghai"
+    },
+    "analysis": {
+      "items": 232,
+      "scored": 232,
+      "topics": 4,
+      "new_entity_mention_rows": 284,
+      "state_items": 15
+    },
+    "llm": {
+      "degraded": false,
+      "degraded_reason": "",
+      "calls": 1
+    },
+    "collect": {
+      "ok_sources": 6,
+      "failed_sources": 1,
+      "skipped": 0,
+      "total_items": 134
+    },
+    "verify": {
+      "verified": 1,
+      "unverifiable": 3,
+      "deferred": 21,
+      "failed": 0,
+      "llm_calls": 1
+    },
+    "predictions": {
+      "total": 367,
+      "verified": 50,
+      "pending": 234,
+      "unverifiable": 83,
+      "hit_rate": 0.06,
+      "weighted_score": 0.06,
+      "brier": 0.3261999999999999
+    },
+    "prediction_generation": {
+      "mode": "hybrid",
+      "generated": 4,
+      "inserted": 4,
+      "dropped": [],
+      "llm_calls": 1,
+      "candidate_pool": 20,
+      "degraded": false,
+      "degraded_reason": ""
+    },
+    "brief": {
+      "max_items_per_section": 10,
+      "velocity_board_enabled": true,
+      "velocity_board_top_n": 5
+    },
+    "signals": {
+      "entities": 1934,
+      "points": 3203,
+      "with_velocity": 202,
+      "insufficient": 112,
+      "cold_start": 1620,
+      "min_window_hours": 6.0
+    },
+    "enhance_total": 25,
+    "enhanced": 25,
+    "enhance_skipped_count": 0,
+    "enhance_cache_hit": 6,
+    "enhance_cost_cny": 0.008821
+  }
+}
