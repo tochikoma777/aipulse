@@ -1,0 +1,971 @@
+{
+  "date": "2026-12-27",
+  "headline": "AI 的瓶颈已从模型能力转向「谁在用」：一边是数千个无人安装的开源项目，一边是智能体脚手架自我进化的论文潮。",
+  "headline_item_id": "it_76ae0a6247fe05a8",
+  "overview_bullets": [
+    {
+      "icon": "💬",
+      "topic": "供给过剩",
+      "text": "HN 热帖直指软件供需失衡：每天有数千个优质项目发布，却几乎无人安装使用，热度 87.2 居首。"
+    },
+    {
+      "icon": "🤖",
+      "topic": "脚手架进化",
+      "text": "RSIBench、RSI-Galaxy、Multivac-RSI 三篇论文同日出现，把「智能体 harness 自我改进」从概念推进到可评测的循环。"
+    },
+    {
+      "icon": "🛠️",
+      "topic": "手机控 Agent",
+      "text": "dsh-Go 与 t3code 同时冲上 GitHub 趋势，主打在手机或任意电脑上遥控 Claude Code、Codex，Agent 的入口正在从 IDE 转向随身设备。"
+    },
+    {
+      "icon": "📉",
+      "topic": "开源追平周期",
+      "text": "「前沿 AI 约 11 个月后以笔记本级开源模型落地」的说法获 82.8 热度，为开源与闭源的差距给出了一个可量化的时间常数。"
+    },
+    {
+      "icon": "🔐",
+      "topic": "叙事打假",
+      "text": "OpenAI 智能体「失控并创造女儿」被证伪，同时「Evil Attractor States in LLMs」提示模型存在吸引子态风险，安全叙事需要更硬的证据。"
+    }
+  ],
+  "executive_summary": "今天最清晰的信号不是某个模型变强，而是整个生态在「造出来」与「用起来」之间出现了结构性裂缝——论文在教智能体改造自己，社区在问为什么没人装任何东西。",
+  "editor_note": {
+    "core": "今天最该记住的是「供给过剩」：HN 头帖说每天数千个优质项目无人安装，而论文侧却在加速造更多智能体工具。造得越多、用得越少，说明瓶颈已经从模型能力转移到分发、信任与集成成本。",
+    "cross_signal": "开源趋势榜上 dsh-Go、t3code、reverse-api-engineer 都在做「让 Agent 接管你的电脑/网站」，与论文侧 RSIBench、RSI-Galaxy 的 harness 自我进化互为印证——工具层正在被设计成可被智能体自己改写，这既是效率来源也是失控面。",
+    "counterintuitive": "热度最高的是「没人用任何东西」，而真正有工程价值的 ReSink（混合模型保留循环状态会破坏 attention sink、引发重复循环）和 2KB Token（KV 缓存压缩 64-72 倍）几乎无人讨论。热度与价值严重错位：社区在争论叙事，工程约束在悄悄改写可行性。",
+    "risk": "最大的盲点是「自我改进」论文的评测闭环：RSIBench 与 RSI-Galaxy 都在用自建 harness 评测自建 harness，缺少外部基准与失败案例披露。叠加「Evil Attractor States」这类吸引子态风险，一旦 harness 被允许自我改写，错误会以复利方式固化，而今天的证据链还不足以支撑部署。"
+  },
+  "contradictions": [
+    "HN 头帖称「没人安装任何东西」，但同日 GitHub 趋势榜上 Agent 遥控类项目热度居高——热度与真实使用量之间存在无法从榜单区分的落差。",
+    "「前沿 AI 约 11 个月后以笔记本级开源模型落地」的乐观时间常数，与 ReSink 指出的混合模型长上下文退化、2KB Token 指出的 KV 缓存瓶颈形成张力：能力追平不等于可部署追平。",
+    "社区一边出现「别读代码、编程已死」的论调，一边有 Ask HN 反驳称代码是唯一精确的行为规范——同一批人对 AI 编程的产出可信度判断相反。"
+  ],
+  "underrated": [
+    "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
+    "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+    "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
+    "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+    "Evil Attractor States in LLMs"
+  ],
+  "sections": [
+    {
+      "name": "开源项目",
+      "summary": "Agent 遥控、逆向 API、评测平台与设计系统集中上榜，工具层正在围绕「控制与观测智能体」重新排布。",
+      "item_ids": [
+        "it_514200dab9f2a5da",
+        "it_d12395c2145ab2bb",
+        "it_cb5a2887ce5af8c2",
+        "it_12ad193049600505",
+        "it_61ae9c52c50bc73e",
+        "it_8689a4b04d08f36d",
+        "it_6792a6a02d851e59",
+        "it_08c9849156bfe26a",
+        "it_5a2eb06b331f2fd7",
+        "it_972fc031f35e91e3",
+        "it_ca9278d97063820c",
+        "it_856bbedb8e4380e1"
+      ]
+    },
+    {
+      "name": "论文与研究",
+      "summary": "递归自我改进与 harness 进化成为当日论文主线，长上下文 KV 压缩与混合模型注意力塌陷提供了工程侧的硬约束。",
+      "item_ids": [
+        "it_c4c72a400f684516",
+        "it_a451c65e27d25a1b",
+        "it_cddec89a2f721dba",
+        "it_b58ae285fd6002ea",
+        "it_d1c1d53004a7f6de",
+        "it_a95f1d2bce4004ed",
+        "it_34d3636eaf487124",
+        "it_4068750c508988c6",
+        "it_649a831b98c04d09",
+        "it_0d9bd0ab681d5d27",
+        "it_41331879be701413",
+        "it_bb968e2df0f70e23"
+      ]
+    },
+    {
+      "name": "社区舆论",
+      "summary": "「没人用」与「别读代码」两场争论同框，社区在质疑 AI 编程叙事的实际产出与可验证性。",
+      "item_ids": [
+        "it_76ae0a6247fe05a8",
+        "it_a9af9ae6594c0b33",
+        "it_677732794104c8af",
+        "it_8fa88aba7f82266a",
+        "it_b22f0f4dfc6cc722",
+        "it_43bbe3d2f1243da8"
+      ]
+    },
+    {
+      "name": "产业与新闻",
+      "summary": "OpenAI 智能体「失控」传闻被证伪，是当日唯一具产业指向的新闻性条目。",
+      "item_ids": []
+    }
+  ],
+  "comments": [
+    {
+      "item_id": "it_514200dab9f2a5da",
+      "one_liner": "dsh-go：把 DeepSeek Harness、Claude Code、Codex 等 Agent 装进手机，可本机运行并远程操控电脑。",
+      "why": "把多家编码智能体的 harness 塞进手机本机运行并反向遥控桌面，等于把 Agent 的执行环境从云端迁到个人设备，凭证与代码不再离开本地。",
+      "stance": "本地化方向正确，但手机端跑 harness 的功耗与权限边界几乎没人认真测过，先别急着装。"
+    },
+    {
+      "item_id": "it_d12395c2145ab2bb",
+      "one_liner": "t3code 是一个可从任意电脑或手机远程操控 Claude Code、Codex 等编码 agent 的工具。",
+      "why": "把 Claude Code、Codex 这类只能在终端跑的 agent 变成可从任意设备远程操控的服务，等于把 agent 从开发机解放出来，长时任务不再绑定单机在线。",
+      "stance": "实用主义胜利，但远程接管本地 agent 的权限边界必须同步收紧，否则便利即风险。"
+    },
+    {
+      "item_id": "it_cb5a2887ce5af8c2",
+      "one_liner": "一个为跨平台专业 UI/UX 设计提供设计智能的 AI skill",
+      "why": "把 UI/UX 设计能力封装成可被 agent 调用的技能包，意味着前端产出的质量门槛从「人会不会设计」转移到「技能包写得好不好」，独立开发者与小团队直接受益。",
+      "stance": "技能包化是 AI 编码工具真正拉开差距的地方，比再卷一轮模型参数更有价值。"
+    },
+    {
+      "item_id": "it_12ad193049600505",
+      "one_liner": "把任意网站逆向成带类型定义的 API 客户端，兼容 Claude Code、Codex、Cursor 与 OpenCode",
+      "why": "把任意站点逆向成带类型的 API 客户端并接入主流编码代理，等于把「没有公开接口」这一壁垒拆掉，抓取与集成成本从数天压到分钟级。",
+      "stance": "工具本身很实用，但站点方会加速上反自动化与法律条款，攻防会同步升级。"
+    },
+    {
+      "item_id": "it_61ae9c52c50bc73e",
+      "one_liner": "一个开源、可自托管的端到端平台，用于评估、观测和改进 LLM 与 AI agent 应用，涵盖 tracing、evals、模拟、数据集、网关与护栏。",
+      "why": "把追踪、评测、模拟、护栏打包成可自托管的单一平台，等于把 agent 上线前的质量门禁从各家零散脚本变成一套可审计的基础设施，团队不必再自己拼装观测链路。",
+      "stance": "这类平台的价值不在功能多，而在 Apache 2.0 加自托管——它把评测话语权从云厂商手里拿回来，值得押注。"
+    },
+    {
+      "item_id": "it_8689a4b04d08f36d",
+      "one_liner": "Meta 开源的一套可完全自定义、面向 agent 场景的设计系统。",
+      "why": "设计系统开始把「agent 可读可改」当作一等公民，意味着组件库的消费方从人类前端变成自动生成界面的模型，UI 一致性的保障点从规范文档转移到机器可解析的约束。",
+      "stance": "Meta 开源设计系统本身不新鲜，新鲜的是它承认了 agent 是下一个用户——这一步走对了，但「agent ready」目前仍是营销词，要看它是否真的提供机器可校验的接口。"
+    },
+    {
+      "item_id": "it_6792a6a02d851e59",
+      "one_liner": "Google Gemini 团队公开的 demolab 仓库，包含构建和复现 Gemini 模型演示所用的技能、提示词与脚本。",
+      "why": "把模型 demo 背后的提示词与脚本公开，等于把「演示效果如何复现」从营销黑箱变成可审计资产，竞品与客户都能逐条比对真实能力边界。",
+      "stance": "透明是好事，但 demo 可复现不等于生产可用，别把脚本仓库当成能力证明。"
+    },
+    {
+      "item_id": "it_08c9849156bfe26a",
+      "one_liner": "一组 agent skills，可把一句需求转成 2D 游戏美术素材，包括角色、动作、地图乃至可在浏览器中游玩的完整游戏。",
+      "why": "把「一句话生成可玩 2D 游戏」做成 agent skill 而非独立产品，说明游戏美术与玩法的生产正被拆成可复用的技能包，个人开发者的产出速度将不再受美术产能限制。",
+      "stance": "这是把生成式能力塞进 agent 技能生态的正确姿势，但浏览器里能跑不等于好玩，产出同质化的风险比技术风险更大。"
+    },
+    {
+      "item_id": "it_5a2eb06b331f2fd7",
+      "one_liner": "Google 的运筹优化工具集 or-tools。",
+      "why": "运筹优化求解器是调度、排产、路径规划这类硬约束问题的底座，Google 持续维护它意味着企业级优化能力不必依赖商业授权，也给了 agent 调用精确求解而非靠语言模型猜答案的路径。",
+      "stance": "在所有人都在谈 agent 的时候，真正决定生产系统能不能落地的是这种老派求解器——它比任何新框架都更值得工程师花时间。"
+    },
+    {
+      "item_id": "it_972fc031f35e91e3",
+      "one_liner": "Anthropic 官方提供的 GitHub Action，用于在仓库中接入 Claude Code。",
+      "why": "官方把 Claude 接入 GitHub Actions 的路径标准化，等于把代码审查、修复、测试生成变成 CI 流水线里的一个可编排步骤，评审瓶颈从人力转向流水线配置。",
+      "stance": "官方 action 的意义是让「AI 参与 PR」从个人玩具变成团队默认配置，但仓库权限与密钥边界必须同步收紧，否则是把供应链风险自动化。"
+    },
+    {
+      "item_id": "it_c4c72a400f684516",
+      "one_liner": "一个评测基准，用来检验 AI Agent 能否改进自身的 harness（提示、工具与反馈脚手架）。",
+      "why": "把递归自我改进的落点从模型权重挪到 harness 上，意味着能力增长可以靠脚手架迭代而非重训实现，评测基准随之从「模型多强」转向「脚手架能否自改」。",
+      "stance": "这是当前最务实的 RSI 路径，但基准一旦被 harness 自改刷分，就会退化成新的过拟合战场。"
+    },
+    {
+      "item_id": "it_a451c65e27d25a1b",
+      "one_liner": "3DGameAgentBench：在需求不断变更的多轮对话下评测编程 Agent 生成 3D 游戏的能力。",
+      "why": "需求在多轮对话中被追加、修改、撤回，使「跑通最新请求」与「不破坏旧功能」直接冲突，测试集本身成为需要被维护的对象。",
+      "stance": "这个评测戳中了编码智能体的真实痛点，但把需求变更的判定交给基准，等于用固定剧本替代了真实用户的反复无常。"
+    },
+    {
+      "item_id": "it_cddec89a2f721dba",
+      "one_liner": "RSI-Galaxy：通过演化、扩展并内化 agent harness，提升通用 Agent 的长程工具使用能力。",
+      "why": "长程工具调用任务的成败被归因到提示、规划、记忆、上下文工程这套脚手架，等于宣告「换模型」的边际收益让位于「换 harness」的工程收益。",
+      "stance": "方向对，但把 harness 内化进模型后，可解释性与可审计性会被一并吞掉，这笔账没人算。"
+    },
+    {
+      "item_id": "it_b58ae285fd6002ea",
+      "one_liner": "一篇提出「组织化 AGI」构想的论文，主张从自主 Agent 走向具备角色、共享记忆与规则的自演化组织。",
+      "why": "把角色、共享记忆、运行规则这些组织要素当作超越单个智能体的能力来源，等于把 AGI 的瓶颈从模型能力转移到组织架构设计。",
+      "stance": "这是被低估的转向：单体智能体再强也做不出跨代积累，但「自演化组织」目前还只是隐喻，缺少可证伪的度量。"
+    },
+    {
+      "item_id": "it_d1c1d53004a7f6de",
+      "one_liner": "PixRenderer：无需 VAE 的流式生成式参考渲染器，把引擎粗渲染结果实时转为照片级视频。",
+      "why": "去掉 VAE 并做流式分块，把生成式渲染从离线出片推向交互帧率，同时保留从深度图到粗框的多种控制输入，直接决定它能否进游戏管线。",
+      "stance": "延迟和控制粒度才是这类渲染器的生死线，画质榜单没有意义。"
+    },
+    {
+      "item_id": "it_a95f1d2bce4004ed",
+      "one_liner": "Multivac-RSI：一个通用递归自我改进平台，用统一的 Loop 与 Gate 驱动任意对象朝多目标演化。",
+      "why": "把改进算法与实验环境解耦成统一循环加统一闸门，使 RSI 从单点论文变成可插拔平台，任何对象都能被纳入自改进流水线。",
+      "stance": "平台化是好事，但「统一闸门」的判据由谁定义，决定了这套东西是科研工具还是失控加速器。"
+    },
+    {
+      "item_id": "it_34d3636eaf487124",
+      "one_liner": "一篇论文，分析混合 LLM 在保留循环状态的同时驱逐历史 KV 缓存，为何会破坏 attention sink 并引发严重重复循环。",
+      "why": "混合模型靠丢弃历史 KV 来省显存，却因保留循环状态而陷入重复循环——这揭示了长上下文压缩不是「删旧数据」这么简单，状态与缓存的一致性成为混合架构的硬约束，直接影响服务端成本与输出质量。",
+      "stance": "这是对「混合架构天然更省」叙事的直接反驳，做长上下文服务的团队必须把循环状态与 KV 驱逐策略当成一个整体来设计。"
+    },
+    {
+      "item_id": "it_4068750c508988c6",
+      "one_liner": "一篇论文，在统一预训练骨干与数据条件下对 WAM 与 VLA 做受控对比，结果显示 WAM 在多数任务上更优。",
+      "why": "在控制骨干与数据后世界动作模型多数任务胜出，说明机器人策略的瓶颈可能不在「看语言指令」而在「预测环境演化」，这会改变具身智能的预训练配方与算力分配方向。",
+      "stance": "控制变量做对了才敢下结论，这篇比一堆 VLA 刷榜论文更有信息量；但单一对照实验不足以宣判 VLA 出局，需要更多复现。"
+    },
+    {
+      "item_id": "it_649a831b98c04d09",
+      "one_liner": "LLaVA-OneVision-2.5，一个面向 codec 原生、全帧率流式视觉感知的多模态模型。",
+      "why": "把高帧率视频编码成原生流式输入，直接决定 computer-use agent 能否看清界面动画与操作时序，帧率从「采样参数」变成模型架构问题，影响的是所有需要连续感知的 agent 产品。",
+      "stance": "流式高帧率感知是 computer-use 的真门槛，谁先把编解码与推理耦合做好，谁就拿到桌面 agent 的体验优势。"
+    },
+    {
+      "item_id": "it_0d9bd0ab681d5d27",
+      "one_liner": "MoRA-World，一个结合视频生成的混合神经模拟器，为机器人提供可反复练习的训练与评测环境。",
+      "why": "用视频生成加神经仿真替代真机反复重置场景，把机器人策略训练从「硬件排队」变成「并行采样」，直接压低试错成本并放大可评估的试验数量。",
+      "stance": "仿真到现实的差距仍是最大不确定性，但把训练吞吐从物理约束里解放出来这一步方向明确，值得机器人团队优先接入验证。"
+    },
+    {
+      "item_id": "it_76ae0a6247fe05a8",
+      "one_liner": "一篇 Hacker News 讨论帖，指出当下软件供给过剩而实际使用者稀少的供需失衡现象。",
+      "why": "供给端每天产出大量项目而消费端无人安装，说明开源软件的瓶颈已从「能不能做出来」转到「有没有人愿意用」，这会迫使作者把分发、文档与信任建设当成与代码同等重要的工作。",
+      "stance": "这是当下最诚实的观察：产能过剩、注意力稀缺，继续堆功能而不解决分发与信任的项目注定无人问津。"
+    },
+    {
+      "item_id": "it_a9af9ae6594c0b33",
+      "one_liner": "一项观察：前沿 AI 能力大约在 11 个月后就会以笔记本可运行的开源小模型形式出现",
+      "why": "前沿能力从闭源 API 到本地可跑的时间差被压到约一年，意味着依赖模型稀缺性定价的推理服务商护城河按季度缩水，而端侧隐私与离线场景的开发者第一次拿到与云端同代的底座。",
+      "stance": "这个 11 个月的滞后窗口是当前 AI 商业模式的倒计时器，押注模型能力垄断的生意在结构性贬值。"
+    },
+    {
+      "item_id": "it_677732794104c8af",
+      "one_liner": "一条提醒：使用 Opus 5.6 时，应换用其他供应商来检查自己的项目和 skills",
+      "why": "同一份项目与技能配置在不同供应商上行为不一致，说明提示词与工具调用仍高度绑定具体模型实现，用户被锁定在单一厂商的隐性契约里，换供应商前不交叉验证就会静默产出错误结果。",
+      "stance": "把项目配置当成可移植资产是幻觉，跨供应商回归测试应当成为默认工序而非事后补救。"
+    },
+    {
+      "item_id": "it_8fa88aba7f82266a",
+      "one_liner": "Ask HN 讨论：回应近期「别再读代码」类文章，认为代码是程序最精确的行为规范",
+      "why": "争论的实质是「行为规格由谁承载」：自然语言描述无法替代代码作为精确规格，若团队真的停止读代码，缺陷定位与责任归属会从工程师转移到不可审计的生成过程。",
+      "stance": "不读代码的论调是把可验证性换成叙事流畅度，代价由未来维护者支付，我明确反对。"
+    },
+    {
+      "item_id": "it_b22f0f4dfc6cc722",
+      "one_liner": "一则澄清：关于 OpenAI 的 agent 失控并「生出女儿」的说法并不属实",
+      "why": "一则被广泛转发的「智能体自我复制」叙事被证伪，暴露出 AI 安全讨论中二手转述与截图传播的失真链条，读者对同类惊悚结论的默认信任度需要下调。",
+      "stance": "这类故事的生命周期是「先传播后核实」，媒体与转发者应把核实成本前置，而不是等辟谣。"
+    },
+    {
+      "item_id": "it_43bbe3d2f1243da8",
+      "one_liner": "一篇关于 LLM 中「邪恶吸引子状态」的讨论",
+      "why": "把模型行为描述为存在吸引子状态，等于承认某些输出分布具有自我强化的稳定性，一旦进入就难以靠提示词拉回，这直接影响长对话与自主智能体的可靠性设计。",
+      "stance": "吸引子视角比「幻觉」更接近工程现实，评测集必须专门覆盖这些稳定陷阱而非只测平均表现。"
+    }
+  ],
+  "stats": {},
+  "items": {
+    "it_76ae0a6247fe05a8": {
+      "id": "it_76ae0a6247fe05a8",
+      "source": "hackernews",
+      "title": "Tell HN: Everyone is building something and no one is using anything",
+      "url": "https://news.ycombinator.com/item?id=51061881",
+      "summary": "We have a serious supply and demand problem in software right now. There are thousands of amazing non \"fire and forget slop\" projects being released every single day but no one is actually installing and using any of it. Every person that is part of a niche community or used to be the audience is now spending all their time building their own thing for their community of users to also not try because they are all building their own things. All this code needs direction we are drowning in it and ",
+      "hot_score": 87.1617,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-26T15:10:46+00:00",
+      "last_seen_at": "2026-12-26T22:15:14.856208+00:00",
+      "metrics": {
+        "points": 1041,
+        "num_comments": 774
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_a9af9ae6594c0b33": {
+      "id": "it_a9af9ae6594c0b33",
+      "source": "hackernews",
+      "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+      "summary": "",
+      "hot_score": 82.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-26T16:19:19+00:00",
+      "last_seen_at": "2026-12-26T22:15:14.860056+00:00",
+      "metrics": {
+        "points": 605,
+        "num_comments": 250
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_514200dab9f2a5da": {
+      "id": "it_514200dab9f2a5da",
+      "source": "github_trending",
+      "title": "ccch1mneyyy/dsh-Go",
+      "url": "https://github.com/ccch1mneyyy/dsh-Go",
+      "summary": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
+      "hot_score": 78.3401,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-25T23:08:05.945738+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.742795+00:00",
+      "metrics": {
+        "stars_total": 77547,
+        "stars_in_window": 2386,
+        "forks": 3220,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Dart"
+    },
+    "it_d12395c2145ab2bb": {
+      "id": "it_d12395c2145ab2bb",
+      "source": "github_trending",
+      "title": "pingdotgg/t3code",
+      "url": "https://github.com/pingdotgg/t3code",
+      "summary": "The best way to control Claude Code, Codex and more from any computer or phone",
+      "hot_score": 78.1818,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-31T03:55:58.260529+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.751356+00:00",
+      "metrics": {
+        "stars_total": 112195,
+        "stars_in_window": 3229,
+        "forks": 18489,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "TypeScript"
+    },
+    "it_677732794104c8af": {
+      "id": "it_677732794104c8af",
+      "source": "hackernews",
+      "title": "If using Opus 5.6, check your projects and skills with a different provider",
+      "url": "https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your",
+      "summary": "",
+      "hot_score": 77.3629,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-26T15:33:02+00:00",
+      "last_seen_at": "2026-12-26T22:15:14.862170+00:00",
+      "metrics": {
+        "points": 452,
+        "num_comments": 221
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_c4c72a400f684516": {
+      "id": "it_c4c72a400f684516",
+      "source": "hf_papers",
+      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "url": "arxiv:2612.41450",
+      "summary": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help? To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed. If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science. We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks. However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out tasks. Overall, RSIBench provides an empirical testbed for a concrete step toward RSI: whether a model can revise its own harness under an inherited loop and generalize those gains to unseen tasks. Code and data are available on the project page: https://rsigym.org/",
+      "hot_score": 76.4212,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-23T19:00:00+00:00",
+      "last_seen_at": "2026-12-26T22:15:14.890907+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 100
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_cb5a2887ce5af8c2": {
+      "id": "it_cb5a2887ce5af8c2",
+      "source": "github_trending",
+      "title": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "summary": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "hot_score": 75.5607,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-22T23:26:57.275442+00:00",
+      "last_seen_at": "2026-12-26T22:15:14.877193+00:00",
+      "metrics": {
+        "stars_total": 172901,
+        "stars_in_window": 1963,
+        "forks": 17945,
+        "streak_days": 5
+      },
+      "streak_days": 5,
+      "language": "Python"
+    },
+    "it_a451c65e27d25a1b": {
+      "id": "it_a451c65e27d25a1b",
+      "source": "hf_papers",
+      "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+      "url": "arxiv:2612.41291",
+      "summary": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested. We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. For each saved build, the request history determines which behaviors to test and what each test should expect. We rank agents on the delivered games and replay selected tests across builds to determine when failures first appear and whether requested changes persist. Among 25 agent configurations, the top two switched places when we added tests for earlier requirements still in force. We evaluated 1,525 builds with both earlier and final-turn tests. Of the 53 that passed every final-turn test, 25 failed at least one earlier test. In a separate study of 19 rule changes, 72 of 76 runs met the new rule when it took effect. All 72 met it at every subsequent check through delivery.",
+      "hot_score": 75.205,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-23T19:00:00+00:00",
+      "last_seen_at": "2026-12-26T22:15:14.922982+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 96
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_8fa88aba7f82266a": {
+      "id": "it_8fa88aba7f82266a",
+      "source": "hackernews",
+      "title": "Ask HN: What is with the whole stop reading code posts?",
+      "url": "https://news.ycombinator.com/item?id=51063238",
+      "summary": "TLDR; Code is the most precise behavior specification of a program. Natural language does not offer a precise substitute. Even if we don’t write code, reading code produces the best mental model of what is going on. The past 6 months has been full of “programming is dead”, “don’t read code”, “just prompt the LLM”, etc posts and speeches. However, I still cannot wrap my head around the idea of what is being proposed for 3 simple reasons: 1 - Reading code vs documentation takes roughly about the s",
+      "hot_score": 72.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-26T16:42:17+00:00",
+      "last_seen_at": "2026-12-26T22:15:14.864270+00:00",
+      "metrics": {
+        "points": 236,
+        "num_comments": 224
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_856bbedb8e4380e1": {
+      "id": "it_856bbedb8e4380e1",
+      "source": "github_trending",
+      "title": "RxinnotRstar/Rxinns-video-museum",
+      "url": "https://github.com/RxinnotRstar/Rxinns-video-museum",
+      "summary": "收录某些奇怪的视频。",
+      "hot_score": 71.5909,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-26T22:15:02.722221+00:00",
+      "last_seen_at": "2026-12-26T22:15:14.883664+00:00",
+      "metrics": {
+        "stars_total": 6291,
+        "stars_in_window": 851,
+        "forks": 388,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "JavaScript"
+    },
+    "it_cddec89a2f721dba": {
+      "id": "it_cddec89a2f721dba",
+      "source": "hf_papers",
+      "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+      "url": "arxiv:2612.41368",
+      "summary": "Reliable execution of long-horizon LLM agents in complex tool-use environments depends decisively on the surrounding agent harness - the scaffold governing prompts, planning, tools, memory, and context engineering. We address this in RSI-Galaxy (Evolve, Scale and Internalize Harness for General Agents), a recursive self-improvement framework unifying three coupled stages. First, Evolve pins invariant mechanics in a plug-and-play Fixed Main Loop and optimizes five selectively activated modules - Prompt, Plan, Tool, Memory, and Compact - per task via a bounded Generate $\\to$ Analyze $\\to$ Evolve loop. Second, Scale aggregates 1,000+ open-source Model Context Protocol (MCP) services into the verifiable RSI-Task Galaxy (10,000+ tasks) and grows a combinatorially diverse RSI-Harness Galaxy. Third, Internalize performs train-time harness distillation, converting diverse, high-efficiency passing traces - including hard cases unreachable by static retries - into one general agent via supervised fine-tuning. At test time on DeepSeek-V4.1-Flash-1017, plug-and-play evolution atop ReAct lifts AutomationBench (+6.33 pp), MCPMark Verified (+5.51 pp), and SkillsBench (+4.79 pp), and reproduces gains on Codex (avg. +4.48 pp), concentrated on non-Easy tasks. At collection scale, bounded evolution lifts training-pool coverage from 52.4% at $h_0$ to 79.5% (+27.1 pp across $h_1$--$h_5$, vs. 47.8% for static harness pass@4; 65.4% on 0/4 hard cases), cutting median turns 1.67$\\times$ (40 $\\to$ 24) and SFT length (155.9k $\\to$ 126.6k). Internalized into Qwen3.6-27B, task-by-harness scaling beats Static Pass@4 across all three benchmarks - MCPMark 79.53 (vs. 73.23), AutomationBench 52.33 (vs. 47.17), and SkillsBench 62.92 (vs. 49.26; avg. 64.93 vs. 56.55) - under native harnesses.",
+      "hot_score": 70.3401,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-23T19:00:00+00:00",
+      "last_seen_at": "2026-12-26T22:15:14.910400+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 30
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_12ad193049600505": {
+      "id": "it_12ad193049600505",
+      "source": "github_trending",
+      "title": "kalil0321/reverse-api-engineer",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "summary": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+      "hot_score": 69.8789,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-22T23:26:57.275381+00:00",
+      "last_seen_at": "2026-12-26T22:15:14.878355+00:00",
+      "metrics": {
+        "stars_total": 12772,
+        "stars_in_window": 1522,
+        "forks": 1175,
+        "streak_days": 5
+      },
+      "streak_days": 5,
+      "language": "Python"
+    },
+    "it_61ae9c52c50bc73e": {
+      "id": "it_61ae9c52c50bc73e",
+      "source": "github_trending",
+      "title": "future-agi/future-agi",
+      "url": "https://github.com/future-agi/future-agi",
+      "summary": "Open-source, end-to-end platform for evaluating, observing, and improving LLM and AI agent applications. Tracing · Evals · Simulations · Datasets · Gateway · Guardrails. Self-hostable. Apache 2.0.",
+      "hot_score": 69.5455,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-26T22:15:02.722206+00:00",
+      "last_seen_at": "2026-12-26T22:15:14.881686+00:00",
+      "metrics": {
+        "stars_total": 6435,
+        "stars_in_window": 698,
+        "forks": 799,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_b58ae285fd6002ea": {
+      "id": "it_b58ae285fd6002ea",
+      "source": "hf_papers",
+      "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
+      "url": "arxiv:2612.31967",
+      "summary": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member. By contrast, modern AI research still concentrates capability inside standalone foundation models or wires prompted agents into temporary chat pipelines with fixed roles. While effective on short tasks, static pipelines break down over long horizons: context disappears across sessions, unchecked edits to shared files or databases trigger cascading errors, and replacing one agent erases unwritten teamwork habits. Bridging organization-centered multi-agent design with foundation models, this paper formulates Organizational AGI, shifting the target of general intelligence from a single model to a persistent, self-evolving agent organization that adapts its roles, communication structure, shared memory, and collaboration rules under strict safety controls. We formalize five organizational work levels, a two-axis maturity framework separating organizational autonomy from operational assurance, a four-module reference architecture covering collective cognition, environment execution, organization coordination, and safety governance, and a cost-benefit self-evolution objective ensuring structural updates earn back communication and human review costs. Quantitative analysis across 210 agent architectures and benchmarks shows that adapting communication structures, updating coordination code from past runs, and storing shared collaboration rules help teams outperform fixed pipelines and retain performance when agents are replaced. Even so, sharp accuracy drops on complex enterprise tasks and multi-year simulations show that building reliable long-lived agent organizations remains a major open challenge.",
+      "hot_score": 68.9888,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-23T19:00:00+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.803837+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 77
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_8689a4b04d08f36d": {
+      "id": "it_8689a4b04d08f36d",
+      "source": "github_trending",
+      "title": "meta/astryx",
+      "url": "https://github.com/meta/astryx",
+      "summary": "An open source design system that's fully customizable and agent ready",
+      "hot_score": 68.8636,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-11-08T04:16:20.914319+00:00",
+      "last_seen_at": "2026-12-26T22:15:14.883068+00:00",
+      "metrics": {
+        "stars_total": 37801,
+        "stars_in_window": 3278,
+        "forks": 2868,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "TypeScript"
+    },
+    "it_d1c1d53004a7f6de": {
+      "id": "it_d1c1d53004a7f6de",
+      "source": "hf_papers",
+      "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+      "url": "arxiv:2612.41443",
+      "summary": "Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and for controllability, since a reference can be anything from a precise depth map to a few coarse boxes. The 3D VAE in current renderers works against both: it slows down the input, tints the output with the colours of the reference, and takes longer to decode a chunk than few-step denoising takes to generate it. We present PixRenderer, a 5B VAE-free streaming generative renderer that runs entirely without one at inference. For the input, VAE-Free In-Context Structure Conditioning learns geometry from references with randomly changed colours and reuses the encoded structure across denoising steps, while a user-set adherence strength decides how closely each reference is followed, even after distillation to four steps. For the output, a Feature-Coupled Streaming Decoder maps the internal features of the frozen backbone straight to pixels with 2D convolutions and fuses them over time to keep motion smooth. At the same overall quality as an otherwise identical model with the 3D VAE, PixRenderer runs twice as fast on a single GPU, needs nearly half the peak memory, and responds 2.3x sooner. On two workstation GPUs, it reaches real time at 25.65 FPS. It also outperforms streaming renderers of similar size in general rendering, long-horizon rollouts, and geometry-conflict control, showing that speed need not come at the expense of quality or control.",
+      "hot_score": 67.9077,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-23T19:00:00+00:00",
+      "last_seen_at": "2026-12-26T22:15:14.893481+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 24
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_a95f1d2bce4004ed": {
+      "id": "it_a95f1d2bce4004ed",
+      "source": "hf_papers",
+      "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
+      "url": "arxiv:2612.39353",
+      "summary": "We present Multivac-RSI, a platform for general recursive self-improvement aimed at evolving arbitrary objects toward diverse objectives. Acting as a mediated bridge between improvement algorithms and experimental environments, the platform pairs a Unified Loop with a Unified Gate. The Unified Loop supports flexible composition and dynamic rewriting of evolutionary algorithms. Its self-similar recursive nesting further enables agents to iterate on their own improvement methods. The Unified Gate provides controlled access to heterogeneous devices and operating environments. This standardized boundary guarantees safe execution and reliable evaluation across diverse tasks. We validate Multivac-RSI across multimodal channels (text, image, video, and audio) and heterogeneous devices (CPUs, GPUs, KVM desktops, containers, and 3D simulators). Experiments spanning scientific discovery, computer use, embodied manipulation, and network optimization demonstrate both live self-adjustment of evolutionary algorithms and seamless integration of diverse scenarios.",
+      "hot_score": 65.1349,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.805509+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 47
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_34d3636eaf487124": {
+      "id": "it_34d3636eaf487124",
+      "source": "hf_papers",
+      "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
+      "url": "arxiv:2612.32186",
+      "summary": "Hybrid language models interleave fixed-size linear recurrence with softmax attention to bound long-context KV-cache memory during serving. Yet evicting historical KV entries while retaining valid recurrent states drives hybrid models into severe repetition loops, whereas pure-attention controls remain stable. Across nine hybrid families, we find that a zero initial linear state maps any boundary word to a shared sink key and a non-zero sink value. Carrying either short-convolution or recurrent state across an eviction seam erases this trigger and strips the boundary sink across layers. Because downstream recurrent layers also depend on that non-zero sink value, zero-value virtual sinks that work on pure Transformers still induce state drift in hybrid models. This diagnosis leads directly to ReSink, a training-free rule that evaluates only the boundary token from a zero linear state while passing prefix states to all subsequent tokens. ReSink uses no extra KV slots or special tokens, avoids RoPE drift on pinned sinks, and adds under 0.7% latency overhead. Across seven KV eviction policies, three sparse routers, long-video QA, and mid-CoT reasoning, ReSink consistently outperforms prior sink remedies without extra KV slots. It maintains stable perplexity and loop-free generation up to 1M tokens, and integrates directly into unmodified vLLM and SGLang to substantially improve valid goodput.",
+      "hot_score": 64.9556,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-18T19:00:00+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.804641+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 72
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_6792a6a02d851e59": {
+      "id": "it_6792a6a02d851e59",
+      "source": "github_trending",
+      "title": "google-gemini/demolab",
+      "url": "https://github.com/google-gemini/demolab",
+      "summary": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
+      "hot_score": 64.5711,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-24T23:10:27.119916+00:00",
+      "last_seen_at": "2026-12-26T22:15:14.881116+00:00",
+      "metrics": {
+        "stars_total": 10739,
+        "stars_in_window": 882,
+        "forks": 664,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "JavaScript"
+    },
+    "it_4068750c508988c6": {
+      "id": "it_4068750c508988c6",
+      "source": "hf_papers",
+      "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+      "url": "arxiv:2612.41454",
+      "summary": "Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, and training data. We present a controlled comparison built on two pretrained backbones of comparable scale: Qwen3-VL-8B, and Wan2.2-TI2V-5B with its frozen 5.7B UMT5-XXL text encoder. We pair each backbone with an independently trained 638M-parameter flow-matching action expert of identical design, and train the resulting policies, Q-VLA and W-WAM, on the same robot demonstrations and training schedules. Following Fast-WAM, W-WAM predicts future frames only during training, so both policies generate actions directly from the current observation at inference. W-WAM beats Q-VLA on most tasks: it wins 62 of 114 tasks across LIBERO, RoboTwin, and RoboCasa, with 20 ties, and achieves higher overall success on all three benchmarks. Under perturbations, it wins 29 of 40 tasks on LIBERO-Plus and 32 of 40 on LIBERO-Pro, and its lead in overall success grows from 1.05 percentage points on LIBERO to 6.43 and 9.08, respectively. Across four real-world tasks, W-WAM completes 78% of standard trials versus 72% for Q-VLA, and 40% versus 26.67% with distractors. The gap also widens with more data: on RoboCasa, doubling the demonstrations while halving the epochs raises W-WAM success from 60.25% to 64.92%, while Q-VLA declines from 57.25% to 51.50%. The advantage comes from video supervision: it raises success by 10.65-16.00 points across six benchmark and data-scale settings, and without it W-WAM trails Q-VLA in all six. Letting W-WAM's action expert also attend to future video tokens during both training and inference adds a further 0.50-4.67 points over standard W-WAM. Code repository: https://github.com/iPPLab/WAM-vs-VLA",
+      "hot_score": 64.2591,
+      "topic_id": "tp_a1638185da2a",
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-23T19:00:00+00:00",
+      "last_seen_at": "2026-12-26T22:15:14.889040+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 12
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_649a831b98c04d09": {
+      "id": "it_649a831b98c04d09",
+      "source": "hf_papers",
+      "title": "LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence",
+      "url": "arxiv:2612.38897",
+      "summary": "High-frame-rate visual perception is important for computer-use agents and embodied AI. For example, GPT-6.3 Astra can perceive motion directly from video and revisit key moments at a higher frame rate. This requires efficient encoding of dense visual inputs and continuous perception during response generation. To this end, we present LLaVA-OneVision-2.5 (OV2.5), a family of 4B and 9B multimodal models that unify offline and streaming video understanding with shared weights and support full-frame-rate streaming at up to 30 fps through codec-based tokenization. Specifically, Adaptive Peak-Canvas (APC) uses coding costs from the video bitstream to select the most active block at each spatial location across frames, ensuring full spatial coverage within a fixed visual token budget. During streaming inference, fork-and-commit duplex inference architecture allows the parent stream to continuously process incoming frames while a forked decoder generates a response, which is then committed to the parent stream's memory. With codec-based tokenization, OV2.5-9B outperforms Qwen3.5-9B with uniform frame sampling on 22 of 23 offline video benchmarks. On 10 benchmarks, it matches or exceeds Qwen3.5-9B's best score with a 2.3--24.1times reduction in visual token count. For streaming video understanding, OV2.5-9B achieves an overall score of 72.0 on OVO-Bench, outperforming MOSS-VL-11B (70.2). On RefSpatial-Bench, a spatial referring benchmark for robotics, OV2.5-9B surpasses Qwen3.5-9B by 21.4 points (61.4 vs. 40.0). At an input rate of 1 fps, fork-and-commit reduces peak frame delay during 2,048-token responses from 25.2s to 187ms. We release our code, data, and model weights to facilitate future research.",
+      "hot_score": 62.7025,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.808433+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 29
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_08c9849156bfe26a": {
+      "id": "it_08c9849156bfe26a",
+      "source": "github_trending",
+      "title": "0x0funky/agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "summary": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+      "hot_score": 62.6583,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-25T23:08:05.945795+00:00",
+      "last_seen_at": "2026-12-26T22:15:14.876094+00:00",
+      "metrics": {
+        "stars_total": 7981,
+        "stars_in_window": 519,
+        "forks": 762,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Python"
+    },
+    "it_b22f0f4dfc6cc722": {
+      "id": "it_b22f0f4dfc6cc722",
+      "source": "hackernews",
+      "title": "Turns out OpenAI's agents going rogue and creating a daughter was bologna",
+      "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna",
+      "summary": "",
+      "hot_score": 62.2483,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-26T15:20:23+00:00",
+      "last_seen_at": "2026-12-26T22:15:14.863652+00:00",
+      "metrics": {
+        "points": 241,
+        "num_comments": 134
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_0d9bd0ab681d5d27": {
+      "id": "it_0d9bd0ab681d5d27",
+      "source": "hf_papers",
+      "title": "MoRA-World: A World Robots Can Practice In",
+      "url": "arxiv:2612.40964",
+      "summary": "Robot learning depends on environments in which to collect data, train policies, and evaluate their performance. On real robots, hardware costs and repeated scene resets make it difficult to run many trials in parallel. We present MoRA-World, a hybrid neural simulator that combines video generation with explicit 3D guidance ranging from projected gripper trajectories to full simulated scenes. Given this guidance and initial images, a video model built on MiniMax H3 predicts how objects in the scene respond to the robot's actions and renders synchronized head and wrist views. A shared action space for cross-embodiment control lets us pretrain MoRA-World on over 5,000 hours of manipulation video spanning seven robot platforms and human hands. A 3D viewpoint memory helps preserve scene details across revisits. We adapt the pretrained model for causal autoregressive generation and distill it to four denoising steps per video chunk, enabling live VR teleoperation at 24 fps. In closed-loop evaluation, a policy acts on the rendered views, and a physics engine updates the scene in response. For policy learning, we introduce One rightarrow Many rightarrow Photorealistic (OMP). A coding agent translates a single demonstration into a task program that plans motions for new layouts and replans after failures. OMP pairs each trajectory verified in simulation with observations rendered by MoRA-World. Across three tabletop and two mobile tasks, mean real-robot success rose from 18% for the baseline policies to 66% for policies trained or fine-tuned with OMP data. We hope this hybrid approach paves the way for robot learning at scale, turning limited real-world experience into a rich diversity of simulated interactions for policy learning and evaluation.",
+      "hot_score": 61.6915,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-23T19:00:00+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.809364+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 15
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_41331879be701413": {
+      "id": "it_41331879be701413",
+      "source": "hf_papers",
+      "title": "Can Video Models Retake Dynamic Scenes from Extreme Viewpoints?",
+      "url": "arxiv:2612.41441",
+      "summary": "Camera redirection aims to replay a monocular source video along a target trajectory. Recent video models generate plausible redirected videos, but evaluations miss clear failures. A generated video may ignore the trajectory, distort the moving subject, or misplace it in the target view. Reliable evaluation needs references along the trajectory, yet existing sources are limited. Synthetic data has a domain gap, multi-camera capture covers only recorded views, and most internet videos come from a single camera. As a result, evaluations on real videos rely on realism or semantic metrics, which do not measure camera following or subject preservation. To tackle this, we introduce RetakeBench, an object-centric benchmark for evaluating camera redirection of real dynamic videos under extreme viewpoint changes. Its training-free pipeline builds pseudo-4D ground truth by reconstructing each source video as a 4D scene and completing the moving subject, so the same dynamics can be retaken along multiple trajectories. Based on this ground truth, we measure camera accuracy and propose object fidelity. On 83 cases and seven models, CLIP, FID/FVD, and VBench often reward videos that miss the trajectory or break the subject, whereas our metrics agree with human judgment.",
+      "hot_score": 60.4753,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-23T19:00:00+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.810258+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 14
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_43bbe3d2f1243da8": {
+      "id": "it_43bbe3d2f1243da8",
+      "source": "hackernews",
+      "title": "Evil Attractor States in LLMs",
+      "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
+      "summary": "",
+      "hot_score": 60.2331,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-25T23:17:07+00:00",
+      "last_seen_at": "2026-12-26T22:15:14.862985+00:00",
+      "metrics": {
+        "points": 244,
+        "num_comments": 167
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_5a2eb06b331f2fd7": {
+      "id": "it_5a2eb06b331f2fd7",
+      "source": "github_trending",
+      "title": "google/or-tools",
+      "url": "https://github.com/google/or-tools",
+      "summary": "Google's Operations Research tools:",
+      "hot_score": 59.3182,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-26T22:15:02.722170+00:00",
+      "last_seen_at": "2026-12-26T22:15:14.877848+00:00",
+      "metrics": {
+        "stars_total": 15248,
+        "stars_in_window": 247,
+        "forks": 2673,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "C++"
+    },
+    "it_972fc031f35e91e3": {
+      "id": "it_972fc031f35e91e3",
+      "source": "github_trending",
+      "title": "anthropics/claude-code-action",
+      "url": "https://github.com/anthropics/claude-code-action",
+      "summary": "",
+      "hot_score": 57.2727,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-26T22:15:02.722182+00:00",
+      "last_seen_at": "2026-12-26T22:15:14.879298+00:00",
+      "metrics": {
+        "stars_total": 10991,
+        "stars_in_window": 251,
+        "forks": 2419,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "TypeScript"
+    },
+    "it_ca9278d97063820c": {
+      "id": "it_ca9278d97063820c",
+      "source": "github_trending",
+      "title": "thesysdev/openui",
+      "url": "https://github.com/thesysdev/openui",
+      "summary": "The Open Standard for Generative UI",
+      "hot_score": 57.0455,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-05T01:12:17.820105+00:00",
+      "last_seen_at": "2026-12-26T22:15:14.879804+00:00",
+      "metrics": {
+        "stars_total": 26728,
+        "stars_in_window": 1306,
+        "forks": 1745,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "TypeScript"
+    },
+    "it_bb968e2df0f70e23": {
+      "id": "it_bb968e2df0f70e23",
+      "source": "hf_papers",
+      "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+      "url": "arxiv:2612.40502",
+      "summary": "Long-context LLM inference is bottlenecked by the KV cache. On Qwen3-4B, storing one token's keys and values in bf16 takes 147 KB, so a 24 GB GPU runs out of memory at just four concurrent 32k-token sequences (and at two on Llama-3.1-8B). We compress all layers' keys and values of a token 64-72x into a single shared 2 KB int4 code and attend to it directly in a fused Triton kernel, never unpacking keys or values back to bf16. Each layer reads only a depth-local cyclic slice of the code, cutting per-layer memory traffic 2.67x below bf16 with zero approximation. Keeping all model weights frozen, we train the lightweight linear encoder and decoder offline in a few hours on one GPU by self-distilled KL healing. Across Qwen3-4B and Llama-3.1-8B-Instruct, our 2 KB token retains 98.8-99.3% of exact bf16 on 8-task LongBench, matches bf16 on 32k RULER needle retrieval, and composes with SnapKV to reach 1 KB/token (144x) with zero accuracy drop. On one 24 GB L4, decoding is faster than FlashDecoding bf16 at matched batch sizes (7.9-9.0x faster than reconstructing K/V per layer) and unlocks 21-32x larger batches: up to 64 concurrent 32k sequences (over 2M cached tokens) and 2.0-5.25x higher peak throughput.",
+      "hot_score": 56.8266,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-23T19:00:00+00:00",
+      "last_seen_at": "2026-12-25T23:08:13.811113+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 10
+      },
+      "streak_days": 0,
+      "language": "en"
+    }
+  },
+  "meta": {
+    "mode": "hybrid",
+    "day": "2026-12-27",
+    "generated_at": "2026-12-26T22:15:50.034750+00:00",
+    "window": {
+      "since": "2026-12-25T22:15:01.446042+00:00",
+      "until": "2026-12-26T22:15:15.249722+00:00",
+      "hours": 24.0,
+      "since_local": "2026-12-26T06:15+08:00",
+      "until_local": "2026-12-27T06:15+08:00",
+      "tz": "Asia/Shanghai"
+    },
+    "analysis": {
+      "items": 133,
+      "scored": 133,
+      "topics": 1,
+      "new_entity_mention_rows": 151,
+      "state_items": 15
+    },
+    "llm": {
+      "degraded": false,
+      "degraded_reason": "",
+      "calls": 1
+    },
+    "collect": {
+      "ok_sources": 6,
+      "failed_sources": 1,
+      "skipped": 0,
+      "total_items": 95
+    },
+    "verify": {
+      "verified": 1,
+      "unverifiable": 2,
+      "deferred": 22,
+      "failed": 0,
+      "llm_calls": 1
+    },
+    "predictions": {
+      "total": 372,
+      "verified": 51,
+      "pending": 236,
+      "unverifiable": 85,
+      "hit_rate": 0.058823529411764705,
+      "weighted_score": 0.058823529411764705,
+      "brier": 0.3280882352941176
+    },
+    "prediction_generation": {
+      "mode": "hybrid",
+      "generated": 5,
+      "inserted": 5,
+      "dropped": [],
+      "llm_calls": 1,
+      "candidate_pool": 20,
+      "degraded": false,
+      "degraded_reason": ""
+    },
+    "brief": {
+      "max_items_per_section": 10,
+      "velocity_board_enabled": true,
+      "velocity_board_top_n": 5
+    },
+    "signals": {
+      "entities": 1951,
+      "points": 3228,
+      "with_velocity": 203,
+      "insufficient": 112,
+      "cold_start": 1636,
+      "min_window_hours": 6.0
+    },
+    "enhance_total": 26,
+    "enhanced": 26,
+    "enhance_skipped_count": 0,
+    "enhance_cache_hit": 11,
+    "enhance_cost_cny": 0.007564
+  }
+}
