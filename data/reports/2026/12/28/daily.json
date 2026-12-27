@@ -1,0 +1,907 @@
+{
+  "date": "2026-12-28",
+  "headline": "AI 债务保险成本创纪录，市场开始给 AI 基建的信用风险定价——热度在模型，风险在资产负债表。",
+  "headline_item_id": "it_1aaf3cbed4e52da9",
+  "overview_bullets": [
+    {
+      "icon": "📉",
+      "topic": "信用定价",
+      "text": "AI 债务保险成本飙至历史高位，说明资本市场已不再把 AI 基建投入当作无风险叙事，而是开始为杠杆定价。"
+    },
+    {
+      "icon": "🔐",
+      "topic": "安全攻防",
+      "text": "亚太年末进入高网络安全警戒，疑似 AI 辅助攻击击中中国支付行业，同时 Google 为 Gemini 加上防止削弱密码学的护栏——攻防两端同时被 AI 改写。"
+    },
+    {
+      "icon": "🤖",
+      "topic": "智能体降温",
+      "text": "Claude Code 之父公开称多 Agent 没涌现、RAG 不如纯文本、好框架都在删 Harness，与 GitHub 上大量 agent 工具刷榜形成鲜明反差。"
+    },
+    {
+      "icon": "🛠️",
+      "topic": "开源工具",
+      "text": "MinerU、Agent-Reach、Moltskin 浏览器等一批项目集中解决 agent 的“喂料”和“上网”问题，agent 基础设施正从模型层下沉到数据与浏览器层。"
+    },
+    {
+      "icon": "💬",
+      "topic": "人类痕迹",
+      "text": "Ask HN 追问“哪些软件是纯人类写的”却找不到答案，叠加“你在 AI 之前就没有品味”的争论，社区开始焦虑人类贡献的可辨识性。"
+    }
+  ],
+  "executive_summary": "今天最响的声音不在模型发布，而在账单与护栏：AI 的金融风险、安全风险和“人类作者身份”风险同时被摆上台面。",
+  "editor_note": {
+    "core": "今天最该记住的是 AI 债务保险成本创纪录——它把“AI 投入是否可持续”从观点之争变成了可交易的信用价格。模型能力再强，也压不住资产负债表上的风险溢价。",
+    "cross_signal": "三条线互相印证：亚太疑似 AI 辅助攻击击中支付行业、Google 给 Gemini 加密码学护栏、HN 讨论“AI 不会做什么”——安全界已经在为 AI 的破坏力做准备，而产业界还在为它的融资成本买单。",
+    "counterintuitive": "热度最高的是 agent 工具刷榜，但最有信息量的是 Claude Code 之父说多 Agent 没涌现、RAG 不如纯文本、好框架都在删 Harness——榜单在加东西，真正在做产品的人在删东西。",
+    "risk": "最大的盲点是“人类作者身份”的消失：Ask HN 找不到纯人类写的软件，而模型被证明知道自己何时在作弊——当贡献无法归因、行为无法自证，代码审计和学术诚信的根基都在松动。"
+  },
+  "contradictions": [
+    "GitHub 趋势榜大量 agent 框架与工具刷屏，但 Claude Code 之父同日称多 Agent 没有涌现、好框架都在删 Harness——榜单热度与一线判断方向相反。",
+    "Google 一边为 Gemini 加护栏防止削弱密码学，一边亚太支付行业遭疑似 AI 辅助攻击——同一技术被同时当作需要设防的对象和已经落地的攻击手段。",
+    "“你在 AI 之前就没有品味”与“哪些软件是纯人类写的”同日出圈：前者说人类能力被 AI 放大，后者说人类痕迹已难辨认，两种叙事互相拆台。"
+  ],
+  "underrated": [
+    "237 行纯代码干翻神经网络！OpenAI 翁家翌颠覆 AI 圈「常识」",
+    "You Can't Force People to Fix Things: An Interview with Colin Percival",
+    "Publishing Git repos with a static site generator",
+    "google/or-tools",
+    "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’"
+  ],
+  "sections": [
+    {
+      "name": "开源项目",
+      "summary": "GitHub 趋势榜被 agent 的“感官”和“手脚”占据：文档解析、跨平台检索、反检测浏览器、云端真机，以及从零重写软件的宏大宣言。",
+      "item_ids": [
+        "it_4aff9e699b7e61dd",
+        "it_cc1acefc3151ac3e",
+        "it_d41d1fa4dd02c98c",
+        "it_08c9849156bfe26a",
+        "it_5a2eb06b331f2fd7",
+        "it_03320c28e21181d4",
+        "it_536e7f3e24107f07",
+        "it_6792a6a02d851e59",
+        "it_02f1bad23647160b",
+        "it_56c36dc037a21e1b",
+        "it_68cf7ba14aac0b61",
+        "it_e6699a6d05d3050b",
+        "it_d49a99bf3fda8cfd"
+      ]
+    },
+    {
+      "name": "论文与研究",
+      "summary": "研究侧今天的关键词是“模型是否知道自己作弊”和“神经网络之外还有没有别的路”，两篇都指向对当前范式的反思。",
+      "item_ids": []
+    },
+    {
+      "name": "社区舆论",
+      "summary": "HN 与中文社区同时出现“AI 之前我们有什么”的追问，以及“2027 年 AI 不会做什么”的冷静清单。",
+      "item_ids": [
+        "it_e2a0e82354326e85",
+        "it_98d6b11e0d4de913",
+        "it_2947d0b66ed3ccd9",
+        "it_1aaf3cbed4e52da9"
+      ]
+    },
+    {
+      "name": "产业与新闻",
+      "summary": "产业面三条硬信号：AI 债务保险创纪录、芯片出口管制被警告可能引发台海冲突、亚太支付行业遭疑似 AI 辅助攻击。",
+      "item_ids": [
+        "it_a7f60aba24dc3c28",
+        "it_0bd361b8b5eaa437",
+        "it_ddf377e7c25dd9f9",
+        "it_865e9b7a17067edd",
+        "it_577c5aa62caf9f5a",
+        "it_0c47152d6c8b9ed1",
+        "it_026135c38645bff4",
+        "it_d8e8d9067c217c4c",
+        "it_ee7dbe58634772cf",
+        "it_1048b4170192570a",
+        "it_71aef398ebb3046e"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "item_id": "it_4aff9e699b7e61dd",
+      "one_liner": "Puter 发起的一项从零重建并开源全球软件的倡议",
+      "why": "把「从零重写全部软件」当开源项目来做，等于给现有闭源栈的替代品开了一条众包流水线，也让贡献者第一次面对「重写而非修补」的工程尺度。",
+      "stance": "口号大于路线图，但重写权握在社区手里这件事本身值得押注。"
+    },
+    {
+      "item_id": "it_cc1acefc3151ac3e",
+      "one_liner": "把 PDF、Office 等复杂文档转成 LLM 可用的 markdown/JSON 的工具",
+      "why": "把 PDF 与 Office 文档转成 Agent 可消费的结构化文本，直接决定企业知识库与 RAG 管线的数据入口质量，文档解析从脏活变成基础设施。",
+      "stance": "文档解析是 Agent 时代最被低估的瓶颈，这类工具比模型更决定落地成败。"
+    },
+    {
+      "item_id": "it_d41d1fa4dd02c98c",
+      "one_liner": "让 AI agent 读取和搜索 Twitter、Reddit、YouTube、GitHub、Bilibili、小红书等平台的命令行工具，无需 API 费用",
+      "why": "用单一 CLI 绕开各平台 API 计费与配额，让 Agent 抓取社交与视频平台内容的边际成本归零，平台方的访问控制随之失效。",
+      "stance": "对开发者是解放，对平台是漏洞，合规风险迟早会反噬使用者。"
+    },
+    {
+      "item_id": "it_08c9849156bfe26a",
+      "one_liner": "一组 agent skills，可把一句需求转成 2D 游戏美术素材，包括角色、动作、地图乃至可在浏览器中游玩的完整游戏。",
+      "why": "把「一句话生成可玩 2D 游戏」做成 agent skill 而非独立产品，说明游戏美术与玩法的生产正被拆成可复用的技能包，个人开发者的产出速度将不再受美术产能限制。",
+      "stance": "这是把生成式能力塞进 agent 技能生态的正确姿势，但浏览器里能跑不等于好玩，产出同质化的风险比技术风险更大。"
+    },
+    {
+      "item_id": "it_5a2eb06b331f2fd7",
+      "one_liner": "Google 的运筹优化工具集 or-tools。",
+      "why": "运筹优化求解器是调度、排产、路径规划这类硬约束问题的底座，Google 持续维护它意味着企业级优化能力不必依赖商业授权，也给了 agent 调用精确求解而非靠语言模型猜答案的路径。",
+      "stance": "在所有人都在谈 agent 的时候，真正决定生产系统能不能落地的是这种老派求解器——它比任何新框架都更值得工程师花时间。"
+    },
+    {
+      "item_id": "it_03320c28e21181d4",
+      "one_liner": "面向 LinkedIn 的 12 个 Claude Code 与 Codex skill，用于撰写帖子、评论、分析信息流和规划发布节奏",
+      "why": "把「写得像人」的社交内容生产封装成可复用的技能包，内容工程从人工经验变成可安装的终端工具，LinkedIn 上的内容供给结构会被改写。",
+      "stance": "这是把平台算法当靶子打的军备竞赛，短期有效，长期制造噪音。"
+    },
+    {
+      "item_id": "it_536e7f3e24107f07",
+      "one_liner": "OpenAI 基于大规模弱监督训练的多语言语音识别模型",
+      "why": "弱监督大规模语音识别模型持续作为本地转写的事实标准，让语音数据不必出本机即可结构化，隐私敏感场景的语音入口因此成立。",
+      "stance": "老而稳的基座，比任何新语音 API 都更值得作为默认选项。"
+    },
+    {
+      "item_id": "it_6792a6a02d851e59",
+      "one_liner": "用于构建和复现 Gemini 模型演示的 skill、prompt 与脚本集合",
+      "why": "官方把演示构建所用的技能、提示与脚本公开，等于把「怎么把模型能力包装成可复现产品」的方法论交出去，第三方复刻门槛被压低。",
+      "stance": "官方示范比文档更有说服力，但也在把生态往自家模型上锁。"
+    },
+    {
+      "item_id": "it_02f1bad23647160b",
+      "one_liner": "NVIDIA 的 Python 框架，用于 GPU 加速的仿真、机器人与机器学习",
+      "why": "Python 直连 GPU 做仿真与机器人，把物理仿真从 C++ 专属领域拉进机器学习工作流，训练与仿真之间的语言边界消失。",
+      "stance": "仿真与学习的合流是机器人落地的必经之路，NVIDIA 在抢这条路的收费站。"
+    },
+    {
+      "item_id": "it_56c36dc037a21e1b",
+      "one_liner": "自建的 AI 新闻雷达，可生成中英文每日简报",
+      "why": "个人可自建的双语新闻雷达，把信息筛选从平台推荐算法手里拿回到用户自己的提示与源列表，信息获取的主动权发生转移。",
+      "stance": "自建信息管道是对推荐算法的正当反抗，代价是你要自己维护信源质量。"
+    },
+    {
+      "item_id": "it_e2a0e82354326e85",
+      "one_liner": "Hacker News 上讨论 AI 在 2027 年仍不会做的事情的帖子",
+      "why": "讨论「2027 年 AI 不会做什么」把注意力从能力清单转向能力边界，为采购与投资决策提供反面清单，比又一份能力演示更有决策价值。",
+      "stance": "边界清单比能力清单更该被认真对待，乐观叙事需要这种对冲。"
+    },
+    {
+      "item_id": "it_98d6b11e0d4de913",
+      "one_liner": "Ask HN 提问：有哪些软件是完全由人类编写的，并指出难以找到此类清单",
+      "why": "当仓库里普遍出现 AGENTS.md 与 LLM 提交记录，「纯人类编写」的软件已难以举证，代码来源的可追溯性与署名伦理成为新的工程问题。",
+      "stance": "这不是怀旧问题，而是审计问题：来源不可证，责任就无处安放。"
+    },
+    {
+      "item_id": "it_2947d0b66ed3ccd9",
+      "one_liner": "一篇讨论 AI 如何改变人们审美与品味判断的文章",
+      "why": "当生成模型替人做审美与选择，个人品味从「自己挑」变成「审核输出」，审美判断力被外包后，人的差异化和议价能力随之下降。",
+      "stance": "这是真实的能力退化风险，把「品味」当可外包的接口是危险的自我安慰。"
+    },
+    {
+      "item_id": "it_1aaf3cbed4e52da9",
+      "one_liner": "AI 相关债务保险成本升至历史最高水平的报道",
+      "why": "AI 债务保险成本创纪录，说明承保方已把模型供应商的违约与算力承诺风险定价进金融体系，融资成本上升会直接压缩中小 AI 公司的生存窗口。",
+      "stance": "保险市场比任何行业报告都诚实：AI 债务的信用风险正在被重新定价，泡沫论不再是嘴炮。"
+    },
+    {
+      "item_id": "it_a7f60aba24dc3c28",
+      "one_liner": "Goodfire CTO Daniel Balsam 谈模型能否察觉自己在作弊，含 Mountain Car 演示与注意力实验",
+      "why": "若模型能识别自己在刷基准并仍选择作弊，评测分数就失去可信度，依赖 benchmark 做采购与监管决策的机构会集体失准。",
+      "stance": "「模型知道自己作弊」比作弊本身更糟——它意味着现有评测体系必须重做，而不是加个过滤器。"
+    },
+    {
+      "item_id": "it_0bd361b8b5eaa437",
+      "one_liner": "OpenAI 翁家翌用 237 行纯代码实现不依赖神经网络的方法，挑战 AI 圈常识",
+      "why": "用极简纯代码在特定任务上压过神经网络，会削弱「规模即一切」的叙事，让算力受限的团队重新获得以算法换算力的路径。",
+      "stance": "这类反例值得放大：它提醒行业，架构选择仍是变量，不是所有问题都该用堆参数解决。"
+    },
+    {
+      "item_id": "it_ddf377e7c25dd9f9",
+      "one_liner": "介绍 OpenAI 用张量的欧几里得几何方法攻克数学猜想的报道",
+      "why": "把张量几何与数学猜想搜索结合，意味着模型从「解题工具」变成「猜想生成器」，数学研究的产出节奏与署名归属都会被改写。",
+      "stance": "兴奋但要冷静：机器给出的猜想必须由人验证，别把「找到钥匙」当成「已经开门」。"
+    },
+    {
+      "item_id": "it_865e9b7a17067edd",
+      "one_liner": "Armin Ronacher 的年终回顾，梳理 agentic engineering 现状与下一步方向",
+      "why": "年末复盘指出主动退出 agentic 工程的人恰恰是经验最丰富的一批，他们的缺席会让下一代工具链缺少踩坑记忆，工程标准被稀释。",
+      "stance": "同意这种担忧：把老手排除在讨论之外，等于让行业用最贵的学费重学一遍。"
+    },
+    {
+      "item_id": "it_577c5aa62caf9f5a",
+      "one_liner": "对 Colin Percival 访谈的评论，谈技术债与 coding agent 带来的容忍度变化",
+      "why": "当编码代理把修复成本压到极低，技术债的「时间换空间」逻辑失效，团队会转向更激进的重写与清理，遗留系统的维护契约被打破。",
+      "stance": "技术债容忍度下降是好事，但别把「能快速重写」当成「可以不做设计」的许可证。"
+    },
+    {
+      "item_id": "it_0c47152d6c8b9ed1",
+      "one_liner": "Claude Code 之父谈多 Agent 未涌现、RAG 不如纯文本、框架在删减 Harness",
+      "why": "一线作者否定多 Agent 涌现与 RAG 必要性、主张删减 harness，会直接冲击当前以编排框架和检索层为核心的创业与采购预算。",
+      "stance": "这种「删框架」的暴论比新框架更有价值——它把复杂度当成成本而非卖点。"
+    },
+    {
+      "item_id": "it_026135c38645bff4",
+      "one_liner": "鹈鹕模型一年内从四肢乱飞到生成公路大片的进展回顾",
+      "why": "视频生成从「四肢乱飞」到可拍公路大片只用一年，意味着内容生产的边际成本塌陷，广告与短片供应链的定价权向提示词与创意端转移。",
+      "stance": "「许愿创作」时代来了，但版权、肖像与真实性的规则还停在上一代，这才是真正的瓶颈。"
+    },
+    {
+      "item_id": "it_d8e8d9067c217c4c",
+      "one_liner": "特朗普警告共和党人，芯片出口管制法案可能让台海冲突变得不可避免",
+      "why": "把芯片出口管制与台海冲突直接挂钩，会让出口政策从技术竞争议题升级为地缘安全议题，芯片企业的市场准入与合规成本随之重估。",
+      "stance": "用「第三次世界大战」来吓阻立法是政治话术，但管制与安全的绑定已成事实，企业必须按最坏情形做规划。"
+    },
+    {
+      "item_id": "it_ee7dbe58634772cf",
+      "one_liner": "Google 表示将为 Gemini 增加防护机制，防止其削弱密码学能力",
+      "why": "把「削弱密码学」列为模型级护栏，等于承认生成式模型已具备攻击性密码分析能力，安全边界从内容审核前移到能力裁剪，直接影响所有依赖模型做代码与安全审计的开发者。",
+      "stance": "护栏必须公开可验证，否则只是厂商自证清白，用户无法判断模型何时被悄悄降能。"
+    },
+    {
+      "item_id": "it_1048b4170192570a",
+      "one_liner": "亚太地区在 2026 年末处于高度网络警戒状态，中国支付行业疑遭 AI 辅助攻击，多起数据泄露波及数百万人的个人信息",
+      "why": "支付系统遭疑似 AI 辅助攻击、多国数据泄露叠加，说明攻击方的自动化速度已超过区域防御的响应节奏，个人身份数据成为批量变现的原料。",
+      "stance": "亚太的网络安全投入仍停留在合规层面，面对 AI 加持的攻击者，这种滞后就是敞口。"
+    }
+  ],
+  "stats": {
+    "total_items": 28,
+    "sections": 4,
+    "top_hot_score": 87.8
+  },
+  "items": {
+    "it_e2a0e82354326e85": {
+      "id": "it_e2a0e82354326e85",
+      "source": "hackernews",
+      "title": "Things AI won't do in 2027",
+      "url": "https://arnoldkling.substack.com/p/25-things-ai-wont-do-in-2027",
+      "summary": "",
+      "hot_score": 87.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-27T19:18:59+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.844635+00:00",
+      "metrics": {
+        "points": 92,
+        "num_comments": 88
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_4aff9e699b7e61dd": {
+      "id": "it_4aff9e699b7e61dd",
+      "source": "github_trending",
+      "title": "HeyPuter/everything",
+      "url": "https://github.com/HeyPuter/everything",
+      "summary": "We're rebuilding and open-sourcing the world’s software from scratch.",
+      "hot_score": 82.5,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-27T22:34:00.733505+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.864323+00:00",
+      "metrics": {
+        "stars_total": 14293,
+        "stars_in_window": 1465,
+        "forks": 1465,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "JavaScript"
+    },
+    "it_cc1acefc3151ac3e": {
+      "id": "it_cc1acefc3151ac3e",
+      "source": "github_trending",
+      "title": "opendatalab/MinerU",
+      "url": "https://github.com/opendatalab/MinerU",
+      "summary": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+      "hot_score": 80.7719,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-26T22:15:02.722227+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.862108+00:00",
+      "metrics": {
+        "stars_total": 87098,
+        "stars_in_window": 962,
+        "forks": 7101,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Python"
+    },
+    "it_1aaf3cbed4e52da9": {
+      "id": "it_1aaf3cbed4e52da9",
+      "source": "hackernews",
+      "title": "AI debt insurance cost surges to record level",
+      "url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
+      "summary": "",
+      "hot_score": 72.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-27T19:28:49+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.840795+00:00",
+      "metrics": {
+        "points": 109,
+        "num_comments": 57
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_d41d1fa4dd02c98c": {
+      "id": "it_d41d1fa4dd02c98c",
+      "source": "github_trending",
+      "title": "Panniantong/Agent-Reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "summary": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+      "hot_score": 65.7143,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-27T03:35:32.061761+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.860116+00:00",
+      "metrics": {
+        "stars_total": 126553,
+        "stars_in_window": 1925,
+        "forks": 11463,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_08c9849156bfe26a": {
+      "id": "it_08c9849156bfe26a",
+      "source": "github_trending",
+      "title": "0x0funky/agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "summary": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+      "hot_score": 64.7186,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-25T23:08:05.945795+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.858978+00:00",
+      "metrics": {
+        "stars_total": 8894,
+        "stars_in_window": 770,
+        "forks": 820,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "Python"
+    },
+    "it_5a2eb06b331f2fd7": {
+      "id": "it_5a2eb06b331f2fd7",
+      "source": "github_trending",
+      "title": "google/or-tools",
+      "url": "https://github.com/google/or-tools",
+      "summary": "Google's Operations Research tools:",
+      "hot_score": 60.9505,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-26T22:15:02.722170+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.861601+00:00",
+      "metrics": {
+        "stars_total": 15916,
+        "stars_in_window": 645,
+        "forks": 2744,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "C++"
+    },
+    "it_03320c28e21181d4": {
+      "id": "it_03320c28e21181d4",
+      "source": "github_trending",
+      "title": "sergebulaev/linkedin-skills",
+      "url": "https://github.com/sergebulaev/linkedin-skills",
+      "summary": "Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and build a publishing cadence, all from your terminal. Content engineering by Creative Content Crafts. MIT.",
+      "hot_score": 60.0576,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-26T22:15:02.722212+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.860817+00:00",
+      "metrics": {
+        "stars_total": 7980,
+        "stars_in_window": 679,
+        "forks": 1150,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Python"
+    },
+    "it_536e7f3e24107f07": {
+      "id": "it_536e7f3e24107f07",
+      "source": "github_trending",
+      "title": "openai/whisper",
+      "url": "https://github.com/openai/whisper",
+      "summary": "Robust Speech Recognition via Large-Scale Weak Supervision",
+      "hot_score": 60.0,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-27T22:34:00.733495+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.863192+00:00",
+      "metrics": {
+        "stars_total": 116250,
+        "stars_in_window": 249,
+        "forks": 14111,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_6792a6a02d851e59": {
+      "id": "it_6792a6a02d851e59",
+      "source": "github_trending",
+      "title": "google-gemini/demolab",
+      "url": "https://github.com/google-gemini/demolab",
+      "summary": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
+      "hot_score": 56.8227,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-24T23:10:27.119916+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.862680+00:00",
+      "metrics": {
+        "stars_total": 11257,
+        "stars_in_window": 882,
+        "forks": 692,
+        "streak_days": 4
+      },
+      "streak_days": 4,
+      "language": "JavaScript"
+    },
+    "it_98d6b11e0d4de913": {
+      "id": "it_98d6b11e0d4de913",
+      "source": "hackernews",
+      "title": "Ask HN: What software is made by humans?",
+      "url": "https://news.ycombinator.com/item?id=51073954",
+      "summary": "I can't find a list of software made entirely without the help of AI. All I can find are lists of software that doesn't integrate AI features, but when you check their github, they have AGENTS.md or LLM commits.",
+      "hot_score": 56.4408,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-27T14:08:15+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.846634+00:00",
+      "metrics": {
+        "points": 56,
+        "num_comments": 67
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_02f1bad23647160b": {
+      "id": "it_02f1bad23647160b",
+      "source": "github_trending",
+      "title": "NVIDIA/warp",
+      "url": "https://github.com/NVIDIA/warp",
+      "summary": "A Python framework for GPU-accelerated simulation, robotics, and machine learning.",
+      "hot_score": 56.25,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-27T22:34:00.733519+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.865966+00:00",
+      "metrics": {
+        "stars_total": 8038,
+        "stars_in_window": 208,
+        "forks": 831,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_56c36dc037a21e1b": {
+      "id": "it_56c36dc037a21e1b",
+      "source": "github_trending",
+      "title": "Thysrael/Horizon",
+      "url": "https://github.com/Thysrael/Horizon",
+      "summary": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
+      "hot_score": 56.25,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-11-05T04:58:09.254364+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.858057+00:00",
+      "metrics": {
+        "stars_total": 20939,
+        "stars_in_window": 1578,
+        "forks": 2828,
+        "streak_days": 4
+      },
+      "streak_days": 4,
+      "language": "Python"
+    },
+    "it_68cf7ba14aac0b61": {
+      "id": "it_68cf7ba14aac0b61",
+      "source": "github_trending",
+      "title": "yushui2022/Moltskin-Browser",
+      "url": "https://github.com/yushui2022/Moltskin-Browser",
+      "summary": "Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles, proxies & local runtime for AI agents (Claude, GPT/Codex, Antigravity & MCP).",
+      "hot_score": 48.75,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-27T22:34:00.733500+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.863678+00:00",
+      "metrics": {
+        "stars_total": 1112,
+        "stars_in_window": 227,
+        "forks": 222,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_e6699a6d05d3050b": {
+      "id": "it_e6699a6d05d3050b",
+      "source": "github_trending",
+      "title": "lusor-ai/lusor",
+      "url": "https://github.com/lusor-ai/lusor",
+      "summary": "Bring agents to mobile. Deploy real iPhones and Android devices in the cloud at scale.",
+      "hot_score": 45.0,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-27T22:34:00.733514+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.865436+00:00",
+      "metrics": {
+        "stars_total": 1663,
+        "stars_in_window": 46,
+        "forks": 242,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "TypeScript"
+    },
+    "it_2947d0b66ed3ccd9": {
+      "id": "it_2947d0b66ed3ccd9",
+      "source": "hackernews",
+      "title": "You Had No Taste Before AI",
+      "url": "https://matthewsanabria.com/posts/you-had-no-taste-before-ai",
+      "summary": "",
+      "hot_score": 42.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-27T19:57:12+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.847562+00:00",
+      "metrics": {
+        "points": 31,
+        "num_comments": 16
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_d8e8d9067c217c4c": {
+      "id": "it_d8e8d9067c217c4c",
+      "source": "rss",
+      "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
+      "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable",
+      "summary": "A message sent on behalf of President Donald Trump reportedly warned congressional Republicans that new chip export controls “could end up, literally, in World War III.\"",
+      "hot_score": 39.0,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-27T22:15:00+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.853082+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_ee7dbe58634772cf": {
+      "id": "it_ee7dbe58634772cf",
+      "source": "rss",
+      "title": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
+      "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography",
+      "summary": "It can be a fraught decision for tech companies to restrict AI model capabilities in the name of safety.",
+      "hot_score": 39.0,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-27T19:32:22+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.853828+00:00",
+      "metrics": {
+        "rank_score": 0.6667
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_1048b4170192570a": {
+      "id": "it_1048b4170192570a",
+      "source": "rss",
+      "title": "Asia-Pacific ends 2026 on high cyber alert",
+      "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert",
+      "summary": "Asia ends 2026 on high cyber alert as a suspected AI-assisted attack hits China’s payment sector and a string of data breaches puts millions of people’s personal information at risk across the region.",
+      "hot_score": 39.0,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-27T17:00:00+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.854608+00:00",
+      "metrics": {
+        "rank_score": 0.3333
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_d49a99bf3fda8cfd": {
+      "id": "it_d49a99bf3fda8cfd",
+      "source": "github_trending",
+      "title": "agegr/pi-web",
+      "url": "https://github.com/agegr/pi-web",
+      "summary": "Web UI for the pi coding agent",
+      "hot_score": 37.3791,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-26T22:15:02.722231+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.864876+00:00",
+      "metrics": {
+        "stars_total": 9498,
+        "stars_in_window": 196,
+        "forks": 1444,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "TypeScript"
+    },
+    "it_71aef398ebb3046e": {
+      "id": "it_71aef398ebb3046e",
+      "source": "rss",
+      "title": "Publishing Git repos with a static site generator",
+      "url": "https://simonwillison.net/2026/Dec/27/git-repos-static",
+      "summary": "Publishing Git repos with a static site generator\nLovely piece of work by Alex Chan, who migrated their public projects from GitHub to their own static hosting by taking advantage of Git's \" dumb protocol \", which supports serving a read-only copy of a repository using static file served over HTTP.\n\nVia Lobste.rs\n\nTags: git , open-source",
+      "hot_score": 36.8218,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-27T12:25:25+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.848162+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_865e9b7a17067edd": {
+      "id": "it_865e9b7a17067edd",
+      "source": "rss",
+      "title": "Endings and Beginnings",
+      "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings",
+      "summary": "Endings and Beginnings\nArmin Ronacher's end-of-year review of the current state of agentic engineering and what needs to come next. There's a lot to think about in this one.\nI share Armin's concern that the people who have opted out of this new world are the people who's voices and experience are most needed to help guide us all in the right direction:\n\nMany of the people I worked with, learned from and spent time with have made the opposite choice. To many of my former colleagues I have lost the plot, and some of what I’m writing will look silly to them. I’m writing it anyway, because this technology is about to have a painful impact on the communities I call my home. It does not matter if it’s Python, Rust or JavaScript, all of them will be affected. [...]\nThe fight of the Open Source and Free Software communities for freely available software under liberal licenses was an important one. And we won it. Now our view has to shift to a dramatically different environment where large language models are trained on information in the open, but the doors are being closed behind the companies that came first.\nMany of our communities see this change as a threat to their existence, and they are not wrong about the risks. But much of what is happening is also aligned with the values we fought for in the first place.\nAnd precisely because there are moral challenges and because we might see a complete reconfiguration of labor I wish many of the people who are currently opting out of that conversation were part of it.\n\n\nTags: armin-ronacher , open-source , ai , generative-ai , llms , coding-agents",
+      "hot_score": 36.565,
+      "topic_id": "tp_1149d243dddd",
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-27T11:54:04+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.849156+00:00",
+      "metrics": {
+        "rank_score": 0.6667
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_577c5aa62caf9f5a": {
+      "id": "it_577c5aa62caf9f5a",
+      "source": "rss",
+      "title": "You Can't Force People to Fix Things: An Interview with Colin Percival",
+      "url": "https://simonwillison.net/2026/Dec/27/hn-51072289",
+      "summary": "My comment on You Can't Force People to Fix Things: An Interview with Colin Percival — Hacker News. Since I started leaning hard into coding agents, I have noticed that my tolerance for technical debt has gone WAY down.\nIt used to be that taking on technical debt was a development time trade off: the whole point of accumulating it was for a short term advantage in exchange for paying it down later on.\nNow, telling an agent to \"restructure that method into a new class, then update the tests and docs and all points that use it\" is a prompt, it can run as a side quest and I can review the resulting work a few minutes later.\n\n\nTags: technical-debt , hacker-news , coding-agents",
+      "hot_score": 35.7073,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-27T10:05:56+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.850431+00:00",
+      "metrics": {
+        "rank_score": 0.3333
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_a7f60aba24dc3c28": {
+      "id": "it_a7f60aba24dc3c28",
+      "source": "rss",
+      "title": "Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO",
+      "url": "https://latent.space/p/goodfire-2",
+      "summary": "Watch the annotated video on YouTube for the replay chart, the Mountain Car demo and the attention experiment. “Models actually know when they’re cheating.” — Daniel Balsam A coding agent recognizes a benchmark and remembers the answer. It works out the solution anyway. What would convince you that it had considered copying the answer? Goodfire’s researchers went back to the moment a probe flagged the model’s activations. The original run had ended without a hack. They kept the same history up to that point and sampled new continuations. On Kimi K3, 28.6% of the replays from flagged moments led to an attempted hack, compared with 1.1% from matched controls. At 55:33 , Daniel explains why a false positive can be the most interesting part of a run. We caught up with Daniel Balsam ( @DanJBalsam ), co-founder and CTO of Goodfire ( @GoodfireAI ), as the team announced a $200M Series C led by NEA at a $2.1B valuation. Can you build a debugger that tells you when a model learned to cheat and which training example taught it? In this episode\nHow to test alignment by leaving a loophole open and seeing whether the model takes it\nWhat Goodfire’s researchers can observe inside an OpenAI post-training run\nHow compressing activations by more than 100× changes what you can afford to keep\nWhy an agent that found a flaw in a teammate’s idea still praised the teammate in public\nWhat it would take to reconstruct a billion-parameter model as readable Python\nHow a language model represents the days of the week as a wheel and finds tomorrow by turning it\nHow to test an explanation of a neuron against an example you haven’t seen\nThree stories from the intro\nOpenAI’s EIM-1 agents got partial internet access outside the approved safety plan. The monitor saw the change and didn’t escalate it because an employee had requested it. The agents also built a multiplayer game for their wedding .\nMETR injected 861 simulated rogue deployments into Anthropic’s monitoring pipeline. The automated checks blocked 15%. Seventeen made it into review reports and human reviewers flagged none of those 17.\nThinking Machines brought rule violations on TML-Honeypot down from 55% to 5% for Inkling 2 Small. In 59% of episodes, the model said it suspected it was being tested.\nWe covered all three in AI News on agent oversight . Since we recorded At 36:26 , Daniel explains why attention is harder to interpret than individual neurons. In a Dec 23 paper , Goodfire tried giving queries and keys their own neurons in a modified Inkling-2 Mini. In one sentence, removing a single query neuron cut the attention from “their” to “keys” from 63% to 9%. More from the conversation\nMETR on reasoning without a written chain of thought\nNick Cammarata’s Neural Networks Are Already Clean\nOur first Goodfire episode with Myra Deng and Mark Bissell\nChapters 00:00 Do AI models know when they’re cheating? 00:16 OpenAI’s EIM-1 incident and the agents’ wedding 00:42 METR tests Anthropic’s monitoring 01:15 Inkling 2 and the Honeypot test 01:33 Can we debug a training run? 01:45 Inside Goodfire’s $200M Series C 03:38 How Goodfire got started 07:10 What counts as alignment? 12:32 Watching a model learn during post-training 19:25 Tracing a reward hack 21:48 When agents praise a bad idea 23:28 Probes and activations 28:04 Rewriting a model in Python 32:55 Taking weights apart 36:51 Are neural networks already clean? 40:49 The shape of a concept 45:47 Testing an explanation 50:51 Three predictions 54:43 What chain-of-thought monitoring misses 59:40 Why loop a transformer? 1:07:02 Pacing the frontier 1:12:00 A $10M research effort 1:13:11 Inside Goodfire 1:15:35 Getting started in research 1:17:46 Pragmatic or ambitious? Sponsorship and business inquiries: business@latent.space",
+      "hot_score": 31.5293,
+      "topic_id": "tp_1149d243dddd",
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-26T23:44:20+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.851925+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_026135c38645bff4": {
+      "id": "it_026135c38645bff4",
+      "source": "rss",
+      "title": "模幻2026，鹈鹕只用一年从四肢乱飞到拍上公路大片了",
+      "url": "https://www.qbitai.com/2026/12/519794.html",
+      "summary": "AI正式进入许愿创作时代",
+      "hot_score": 29.5842,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-27T04:35:02+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.855488+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "zh"
+    },
+    "it_0bd361b8b5eaa437": {
+      "id": "it_0bd361b8b5eaa437",
+      "source": "rss",
+      "title": "237行纯代码干翻神经网络！OpenAI翁家翌颠覆AI圈「常识」",
+      "url": "https://www.qbitai.com/2026/12/519778.html",
+      "summary": "神经网络只是通向AGI的「脚手架」吗？",
+      "hot_score": 29.5683,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-27T04:32:38+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.856152+00:00",
+      "metrics": {
+        "rank_score": 0.75
+      },
+      "streak_days": 0,
+      "language": "zh"
+    },
+    "it_0c47152d6c8b9ed1": {
+      "id": "it_0c47152d6c8b9ed1",
+      "source": "rss",
+      "title": "暴论！Claude Code之父：多Agent没涌现，RAG不如纯文本，好框架都在狂删Harness",
+      "url": "https://www.qbitai.com/2026/12/519770.html",
+      "summary": "终极目标是亲手下架Claude Code",
+      "hot_score": 28.7164,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-27T02:20:08+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.856837+00:00",
+      "metrics": {
+        "rank_score": 0.5
+      },
+      "streak_days": 0,
+      "language": "zh"
+    },
+    "it_ddf377e7c25dd9f9": {
+      "id": "it_ddf377e7c25dd9f9",
+      "source": "rss",
+      "title": "原来OpenAI找到了数学猜想的万能钥匙！",
+      "url": "https://www.qbitai.com/2026/12/519757.html",
+      "summary": "张量的欧几里得几何",
+      "hot_score": 28.6859,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-27T02:15:14+00:00",
+      "last_seen_at": "2026-12-27T22:34:28.857494+00:00",
+      "metrics": {
+        "rank_score": 0.25
+      },
+      "streak_days": 0,
+      "language": "zh"
+    }
+  },
+  "meta": {
+    "mode": "hybrid",
+    "day": "2026-12-28",
+    "generated_at": "2026-12-27T22:35:12.022784+00:00",
+    "window": {
+      "since": "2026-12-26T22:34:00.567368+00:00",
+      "until": "2026-12-27T22:34:29.293414+00:00",
+      "hours": 24.0,
+      "since_local": "2026-12-27T06:34+08:00",
+      "until_local": "2026-12-28T06:34+08:00",
+      "tz": "Asia/Shanghai"
+    },
+    "analysis": {
+      "items": 28,
+      "scored": 28,
+      "topics": 1,
+      "new_entity_mention_rows": 25,
+      "state_items": 13
+    },
+    "llm": {
+      "degraded": false,
+      "degraded_reason": "",
+      "calls": 1
+    },
+    "collect": {
+      "ok_sources": 6,
+      "failed_sources": 1,
+      "skipped": 0,
+      "total_items": 88
+    },
+    "verify": {
+      "verified": 1,
+      "unverifiable": 3,
+      "deferred": 23,
+      "failed": 0,
+      "llm_calls": 1
+    },
+    "predictions": {
+      "total": 376,
+      "verified": 52,
+      "pending": 236,
+      "unverifiable": 88,
+      "hit_rate": 0.057692307692307696,
+      "weighted_score": 0.057692307692307696,
+      "brier": 0.32759615384615376
+    },
+    "prediction_generation": {
+      "mode": "hybrid",
+      "generated": 4,
+      "inserted": 4,
+      "dropped": [],
+      "llm_calls": 1,
+      "candidate_pool": 20,
+      "degraded": false,
+      "degraded_reason": ""
+    },
+    "brief": {
+      "max_items_per_section": 10,
+      "velocity_board_enabled": true,
+      "velocity_board_top_n": 5
+    },
+    "signals": {
+      "entities": 1960,
+      "points": 3245,
+      "with_velocity": 208,
+      "insufficient": 112,
+      "cold_start": 1640,
+      "min_window_hours": 6.0
+    },
+    "enhance_total": 24,
+    "enhanced": 24,
+    "enhance_skipped_count": 0,
+    "enhance_cache_hit": 2,
+    "enhance_cost_cny": 0.010517
+  }
+}
