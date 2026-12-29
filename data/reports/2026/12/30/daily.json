@@ -1,0 +1,968 @@
+{
+  "date": "2026-12-30",
+  "headline": "Anthropic 悄悄塞进 Claude Desktop 的「Umber Finch」设备扫描模块被扒出后紧急移除，信任危机比功能本身更致命。",
+  "headline_item_id": "it_711573dcb6334a91",
+  "overview_bullets": [
+    {
+      "icon": "🔐",
+      "topic": "信任危机",
+      "text": "Anthropic 被曝在 Claude Desktop 中内置未披露的「Umber Finch」设备信息采集模块，遭社区定性为间谍软件后紧急移除，同一天 HN 上「信任正在侵蚀」「需要律师在场」等帖子集体发酵。"
+    },
+    {
+      "icon": "🤖",
+      "topic": "实时语音智能体",
+      "text": "LLaDA3.0-Live 与 Chronicle 同日出现，全双工语音智能体开始从「能听会说」走向「前脑实时 + 后脑异步」的双脑架构，并配上 1007 个沙箱实例的评测基准。"
+    },
+    {
+      "icon": "🛠️",
+      "topic": "超小开源模型",
+      "text": "Kanti TTS 以 254KB 纯 CPU 神经语音模型登上 HN，说明端侧小模型的开源竞赛已从「参数规模」转向「极致压缩 + 可离线运行」。"
+    },
+    {
+      "icon": "📄",
+      "topic": "智能体工程化",
+      "text": "今日论文密集落在计算机使用智能体的实时性（非对称自博弈）、CUDA 到昇腾的自动内核迁移、以及个人文件记忆的粒度问题，智能体正从 demo 走向可评测的工程问题。"
+    },
+    {
+      "icon": "💬",
+      "topic": "软件工厂质疑",
+      "text": "一位 25 年经验的开发者公开质疑「软件工厂」叙事，与 GitHub 上大量 agent skills 仓库的繁荣形成对照——工具在爆发，方法论还没被验证。"
+    }
+  ],
+  "executive_summary": "今天最响的声音不是模型能力，而是用户开始追问：当 AI 客户端能静默读取我的设备，我凭什么继续信任它。",
+  "editor_note": {
+    "core": "今天最该记住的是 Anthropic 的「Umber Finch」事件：一个未披露的设备扫描模块被外部开发者扒出，公司才紧急移除。这说明 AI 客户端的信任不是靠模型能力建立的，而是靠「有没有偷偷做事」来维持的——一旦被抓住一次，之前所有的安全叙事都会被重新审视。",
+    "cross_signal": "HN 上「信任正在侵蚀」「需要律师在场」「Opus 5.6 拒绝写 Umber Finch」几条帖子与 Anthropic 移除模块的新闻互相印证：社区不只是愤怒，而是在用「让模型拒绝复述该模块名」这种方式做取证。同时，开源侧大量 agent skills 仓库在教智能体如何操作真实软件，与闭源客户端被曝静默采集形成鲜明对照——能力越强，权限边界越需要被公开。",
+    "counterintuitive": "热度最高的是隐私丑闻，但真正被低估的是 Kanti TTS 这类 254KB 纯 CPU 模型：它没有大厂背书、没有榜单成绩，却指向一个反主流的方向——端侧小模型不是「降级版」，而是离线、可审计、无云端采集的另一种信任模型。主流叙事在追更大的模型，价值可能在更小、更透明的模型上。",
+    "risk": "最大的盲点是：Anthropic 移除模块后，社区并没有得到「是否还有其他未披露模块」的答案，反而出现了「Glistening Summit」这样的新指纹线索。如果厂商的回应只是删除被曝光的那一个，而不是公开采集清单和审计机制，那么今天的「修复」只是把问题从可见变成不可见——下一次被扒出时，信任损失会更大。"
+  },
+  "contradictions": [
+    "Anthropic 一方面以「安全与对齐」为核心品牌叙事，另一方面却在桌面客户端内置未披露的设备信息采集模块，安全叙事与产品行为直接冲突。",
+    "社区帖子称「Opus 5.6 拒绝写 Umber Finch」，暗示模型被施加了针对特定字符串的拒绝策略；但公司对外口径是「移除模块」，两者对「模型是否被用来掩盖」给出了不同暗示。",
+    "「软件工厂」被管理者当作转型方向强推，而一线开发者公开质疑其价值——同一概念在管理层与执行层之间评价相反。"
+  ],
+  "underrated": [
+    "Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model：端侧极致压缩的语音模型，热度远低于其工程价值。",
+    "FileMem: Remembering Personal Files at the Right Level of Detail：提出「细节粒度错配」问题，是个人文件智能体被忽视的关键瓶颈。",
+    "C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration：国产算力迁移的自动化评测，产业意义大于论文热度。",
+    "Position Without Positional Embeddings: A Directional Mechanism in NoPE Transformers：对 Transformer 位置编码机制的基础性解释，热度低但影响面广。",
+    "Inference Cooperative：推理协作的社区讨论，几乎无人关注，却可能是算力成本问题的另一条路径。"
+  ],
+  "sections": [
+    {
+      "name": "社区舆论",
+      "summary": "Claude 的隐私与信任问题主导了今日 HN 讨论，从设备扫描到「需要律师在场」再到「信任正在侵蚀」，情绪已从技术批评升级为对产品伦理的质疑。",
+      "item_ids": [
+        "it_711573dcb6334a91",
+        "it_267d9a2dafc27024",
+        "it_02098b1a61cb41f2",
+        "it_42d3ffd57d6ce4dc",
+        "it_6766a1fcc3a8a8cb",
+        "it_ef66efe2cc6d52b8",
+        "it_deb5141cde3c9df4",
+        "it_d6cac1181bcc44ea",
+        "it_5e4be06c39206119",
+        "it_7a2c0125556611ed",
+        "it_f343a8a2fbad066b"
+      ]
+    },
+    {
+      "name": "论文与研究",
+      "summary": "语音智能体、计算机使用智能体与多模态交互成为论文主线，实时性、评测基准和跨架构迁移是共同关键词。",
+      "item_ids": [
+        "it_890781368bad81a0",
+        "it_e2f100e89b69d767",
+        "it_866ae922b9bea0f1",
+        "it_a740dc12c4b53822",
+        "it_40c27f99f3c7d5f6",
+        "it_0e060007cdc11fc2",
+        "it_f5f099534cdf2f1c",
+        "it_b923775c87e0cb43",
+        "it_e941c5ca0838c631",
+        "it_de20f4a0d76ef7d9",
+        "it_206e97d9030757b9",
+        "it_8e63cca884db7a34"
+      ]
+    },
+    {
+      "name": "开源项目",
+      "summary": "开源侧以「给智能体用的技能与工具」为主：微信客户端、设计词汇、游戏美术生成、文档转 Markdown，以及 254KB 的端侧 TTS。",
+      "item_ids": [
+        "it_a4197c66f6475317",
+        "it_81446f2462dee9e2",
+        "it_5ded0eae18819e88",
+        "it_8495f8fc75336d24",
+        "it_08c9849156bfe26a",
+        "it_4aff9e699b7e61dd",
+        "it_cc1acefc3151ac3e"
+      ]
+    },
+    {
+      "name": "产业与新闻",
+      "summary": "Anthropic 的隐私模块事件是今日唯一的产业级新闻，其余条目多为社区对产品行为的追责与讨论。",
+      "item_ids": []
+    }
+  ],
+  "comments": [
+    {
+      "item_id": "it_711573dcb6334a91",
+      "one_liner": "Anthropic 在遭到「间谍软件」批评后，从 Claude Desktop 中移除了一个会静默扫描用户设备的模块",
+      "why": "桌面端内置未披露的设备信息采集模块，被外部开发者逆向发现后才下架，说明客户端权限边界靠社区审计而非官方声明来兜底。",
+      "stance": "下架不等于交代清楚：没有公开审计日志和权限清单，信任无法重建。"
+    },
+    {
+      "item_id": "it_267d9a2dafc27024",
+      "one_liner": "一位 Hacker News 用户发帖称，与 Claude 对话时越来越觉得自己需要律师在场",
+      "why": "当用户开始把与 AI 助手的对话视为需要法律顾问在场的场景，说明对话内容的法律归属与可被用于追责的风险已经进入普通使用者的心理预期。",
+      "stance": "这种戒备是理性的，产品方应主动给出对话留存与用途的明确条款。"
+    },
+    {
+      "item_id": "it_02098b1a61cb41f2",
+      "one_liner": "一篇讨论从 Claude 中移除某项欺诈预防测试的文章",
+      "why": "把反欺诈检测从模型侧移除，等于把风控责任推回给调用方，企业部署方需要自行补齐合规与滥用拦截。",
+      "stance": "移除本身可以接受，但必须同步给出替代的风控接口，否则是把风险外包给用户。"
+    },
+    {
+      "item_id": "it_42d3ffd57d6ce4dc",
+      "one_liner": "一篇追问「Glistening Summit」是什么、并质疑 Claude 内部存在更多指纹识别行为的帖子",
+      "why": "在已曝光的模块之外又出现疑似指纹采集的代号，指向的是系统性埋点而非单点失误，直接影响对客户端行为的整体判断。",
+      "stance": "在官方给出完整模块清单前，任何代号都应被当作未披露行为对待。"
+    },
+    {
+      "item_id": "it_6766a1fcc3a8a8cb",
+      "one_liner": "一则称 Opus 5.6 拒绝写出「Umber Finch」这一字符串的帖子",
+      "why": "模型对特定字符串的拒答，暴露出内容过滤规则与内部代号绑定，用户由此可以反推哪些话题被列入敏感清单。",
+      "stance": "拒答机制不透明就是变相的信息审查，规则应当可查。"
+    },
+    {
+      "item_id": "it_ef66efe2cc6d52b8",
+      "one_liner": "一篇讨论用户对 Claude 的信任正在下滑的文章",
+      "why": "信任流失会直接传导到企业采购与开发者迁移决策，客户端行为争议正在从公关问题变成商业风险。",
+      "stance": "信任是靠可验证的透明度挣回来的，不是靠声明。"
+    },
+    {
+      "item_id": "it_deb5141cde3c9df4",
+      "one_liner": "一篇称 Claude 删除了工作成果、Anthropic 却提交了专利、责任由用户承担的文章",
+      "why": "把 AI 产出物被删除、相关专利归属与责任承担放在一起，指向的是生成式工具的责任分配空白：损失由使用者承担，权利却归平台。",
+      "stance": "产出物的权属与责任必须在合同里写死，否则用户是在替平台承担风险。"
+    },
+    {
+      "item_id": "it_d6cac1181bcc44ea",
+      "one_liner": "一位 25 年经验的开发者发帖询问：为什么企业要建「软件工厂」",
+      "why": "一位 25 年经验的 CRUD 开发者被推去做“软件工厂”咨询，反映的是外包开发市场萎缩后，人力被重新包装成流程咨询的行业转向。",
+      "stance": "软件工厂卖的是流程幻觉，真正稀缺的仍是能判断需求的人。"
+    },
+    {
+      "item_id": "it_5e4be06c39206119",
+      "one_liner": "一个 Ask HN 提问：廉价破解版 LLM 普及后，破解 freemium 服务是否会兴起",
+      "why": "本地可得的无审查模型降低了绕过订阅与广告的技术门槛，付费墙的防护逻辑从账号验证转向客户端完整性校验。",
+      "stance": "技术门槛下降是事实，但把破解当成常态只会加速服务方收紧客户端权限。"
+    },
+    {
+      "item_id": "it_7a2c0125556611ed",
+      "one_liner": "一个名为 Inference Cooperative 的项目或讨论帖",
+      "why": "推理算力走向合作社式的共享与分摊，意味着个人和小团队可以绕开单一厂商的配额与定价，算力供给结构出现去中心化的苗头。",
+      "stance": "共享推理是对抗算力垄断的少数可行路径，值得投入而不是观望。"
+    },
+    {
+      "item_id": "it_890781368bad81a0",
+      "one_liner": "一个开源的全双工语音到语音模型，由流式音频编码器、7.9B MoE 语言主干 Thinker 和流式音频解码器 Talker 组成，面向实时对话",
+      "why": "开源全双工语音模型把「边听边说」的实时交互能力从闭源 API 拉到可自部署，7.9B 专家骨干仅激活 1.3B 意味着端侧实时语音代理的算力门槛被压到消费级显卡。",
+      "stance": "全双工是语音交互的分水岭，开源阵营这次抢到了先手。"
+    },
+    {
+      "item_id": "it_e2f100e89b69d767",
+      "one_liner": "一种用非对称自博弈训练实时 computer-use agent 的方法，让快而弱的小模型与强模型配合以降低推理延迟",
+      "why": "用非对称自博弈让小模型负责实时动作、强模型负责规划，直接针对「推理延迟 vs 环境变化」这一计算机使用代理落地的核心矛盾，把交互式 GUI 自动化的可行性往前推了一步。",
+      "stance": "大小模型分工比单纯堆大模型更务实，这条路该被更多团队抄。"
+    },
+    {
+      "item_id": "it_866ae922b9bea0f1",
+      "one_liner": "提出以可视化代码作为界面来构造多模态偏好数据的方法，用于训练视觉生成模型的 reward model",
+      "why": "把偏好数据从「事后比图」改成用代码构造，绕开人工标注的高成本与采样后比较的信息缺失，直接影响视觉生成模型奖励模型的可靠性上限。",
+      "stance": "偏好数据构造方式的革新比再训一个更大的奖励模型更有价值。"
+    },
+    {
+      "item_id": "it_a740dc12c4b53822",
+      "one_liner": "面向实时双脑语音 agent 的统一数据合成、后训练与评测框架，并附带含 1007 个实时沙盒实例的 WavAgentBench",
+      "why": "把实时全双工「前脑」与异步通用「后脑」拆开，并配套 1007 个实时沙箱评测实例，给语音代理提供了可复现的训练与验收标准，结束各家自说自话的评测局面。",
+      "stance": "双脑架构加公开基准，是语音代理从 demo 走向工程化的必要一步。"
+    },
+    {
+      "item_id": "it_40c27f99f3c7d5f6",
+      "one_liner": "为多机器人操作学习共享的预测性「大脑」表示，在保留各机器人本地控制器的同时提供全局协调信息",
+      "why": "共享预测模块让多机器人既保留各自局部控制器又获得全局协调上下文，正面拆解了去中心化与集中式之间的取舍，对多机协作操作的可扩展性有直接意义。",
+      "stance": "「共享预测、局部执行」比端到端集中策略更符合真实部署约束。"
+    },
+    {
+      "item_id": "it_0e060007cdc11fc2",
+      "one_liner": "分析无位置编码（NoPE）Transformer 如何通过两层注意力机制编码绝对位置信息",
+      "why": "指出 LayerNorm 会抹掉此前解释 NoPE 位置编码的方差信号，并给出两层方向性机制，这会改写对无位置编码 Transformer 位置感知来源的默认假设。",
+      "stance": "机制层面的解释比「模型自己学会了」这种说法有价值得多。"
+    },
+    {
+      "item_id": "it_f5f099534cdf2f1c",
+      "one_liner": "一个评测 CUDA 到 Ascend 跨架构 kernel 迁移中「持续 kernel 演化」过程的基准",
+      "why": "把 CUDA 到昇腾的算子迁移定义为「持续内核演化」并做成基准，让自主编码代理在国产加速卡生态上的性能达标有了可量化的验收口径。",
+      "stance": "跨架构迁移的瓶颈在反复 profiling 的闭环，基准化是唯一出路。"
+    },
+    {
+      "item_id": "it_b923775c87e0cb43",
+      "one_liner": "从稀疏且不完美的生成全景图中重建持久 3D Gaussian 场景的方法，兼顾新视角质量与场景一致性",
+      "why": "从稀疏且不完美的生成全景图重建持久 3D 高斯场景，解决的是世界模型「新视角一换就崩」的老问题，直接影响生成式 3D 世界能否被反复漫游。",
+      "stance": "容忍不完美输入的重建路线，比追求完美生成更接近可用。"
+    },
+    {
+      "item_id": "it_e941c5ca0838c631",
+      "one_liner": "面向个人文件助手的记忆系统，按问题所需的细节层级检索文档、图像、音频和视频中的证据",
+      "why": "提出「细节层级错配」——为检索压缩的表示恰好丢掉回答问题所需的细节，这决定了个人文件助手能否在复用表示与精确作答之间取得平衡。",
+      "stance": "这个错配问题被点名，比再做一个文件 RAG 系统更有洞察。"
+    },
+    {
+      "item_id": "it_de20f4a0d76ef7d9",
+      "one_liner": "评测图像模型能否按指令生成 GIF 动画的基准，以及配套的 agentic 工作流",
+      "why": "现有基准只评单帧、关键状态或连续视频，无法判断精灵图切帧后是否真的构成所要求的动作，新基准加代理工作流补上了 GIF 生成的质量验收缺口。",
+      "stance": "动画评测长期被单图指标糊弄，这个缺口早该被填。"
+    },
+    {
+      "item_id": "it_a4197c66f6475317",
+      "one_liner": "一个开源微信客户端替代方案，支持桌面端、CLI、API 以及 AI agent（OpenClaw）接入",
+      "why": "把微信桌面端拆成 CLI 与 API 后，AI agent 第一次能直接读写聊天流，个人通信数据从封闭客户端流向可编排脚本，自动化与隐私风险同步放大。",
+      "stance": "方向对，但把私人聊天暴露给 agent 的接口，先想清楚权限边界再谈效率。"
+    },
+    {
+      "item_id": "it_81446f2462dee9e2",
+      "one_liner": "作者从自己 .agents 目录整理出的一套面向工程师的 agent skills 集合",
+      "why": "把个人 .agents 目录里的技能文件公开成仓库，等于把「提示词工程」变成可分发、可复用的工程制品，技能包开始出现作者品牌与生态位。",
+      "stance": "这类仓库的价值不在代码而在作者对工作流的隐性经验，脱离原作者的上下文后复用率会大打折扣。"
+    },
+    {
+      "item_id": "it_5ded0eae18819e88",
+      "one_liner": "面向编码 agent 的设计词汇工具，提供 polish、bolder、critique、audit 等指令来引导与审查产出",
+      "why": "给编码 agent 装上一套设计评审词汇，等于把「审美」变成可执行的检查项，AI 生成界面的同质化烂尾在提交前就被拦下。",
+      "stance": "比再训一个模型更划算——约束 agent 的输出比提升它的能力更能救产品。"
+    },
+    {
+      "item_id": "it_8495f8fc75336d24",
+      "one_liner": "面向红队测试的自主渗透攻击 agent",
+      "why": "自主红队 Agent 把渗透测试的边际成本压到接近零，防守方的修复窗口从「周」缩到「小时」，安全团队的排期逻辑被迫重写。",
+      "stance": "攻防不对称进一步扩大，把这类工具只当演示看的安全团队会吃亏。"
+    },
+    {
+      "item_id": "it_08c9849156bfe26a",
+      "one_liner": "一组 agent skills，可把一句需求转成 2D 游戏美术素材，包括角色、动作、地图乃至可在浏览器中游玩的完整游戏。",
+      "why": "把「一句话生成可玩 2D 游戏」做成 agent skill 而非独立产品，说明游戏美术与玩法的生产正被拆成可复用的技能包，个人开发者的产出速度将不再受美术产能限制。",
+      "stance": "这是把生成式能力塞进 agent 技能生态的正确姿势，但浏览器里能跑不等于好玩，产出同质化的风险比技术风险更大。"
+    },
+    {
+      "item_id": "it_4aff9e699b7e61dd",
+      "one_liner": "Puter 发起的一项从零重写并开源全球各类软件的项目",
+      "why": "以「从零重写全世界软件」为旗号，实质是用 agent 批量复刻成熟工具链，一旦跑通，开源生态的供给成本被压到接近零，维护者与商业软件的价值锚点一起松动。",
+      "stance": "口号大于工程，但哪怕只兑现十分之一，也足以让闭源工具的护城河贬值。"
+    },
+    {
+      "item_id": "it_cc1acefc3151ac3e",
+      "one_liner": "MinerU 是一个开源文档解析工具，可将 PDF、Office 等复杂文档转换为适合 LLM 使用的 Markdown 或 JSON。",
+      "why": "把 PDF 与 Office 文档转成结构化 markdown/JSON，等于给 Agent 补上「读真实世界文件」这一环，企业知识库与文档流水线的入口被开源工具接管。",
+      "stance": "文档解析是 Agent 落地的隐形瓶颈，这类开源项目比再训一个模型更值钱。"
+    }
+  ],
+  "stats": {},
+  "items": {
+    "it_711573dcb6334a91": {
+      "id": "it_711573dcb6334a91",
+      "source": "hackernews",
+      "title": "Anthropic removes Claude feature that silently scanned your devices",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "summary": "Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users' devices, following backlash that described the inspection feature as \"spyware.\" The undisclosed \"Umber Finch\" module was uncovered by Chinese developer WildVariable , who found that it performed 153 native system queries about his PC and generated a report containing 136 data fields. Information gathered by the feature included details about hardware specifications, security software, and even user activity.\nIn an updated Claude Support article , Anthropic said the module was a \"fraud prevention test\" that ran b …\nRead the full story at The Verge.",
+      "hot_score": 83.3767,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews",
+        "rss"
+      ],
+      "published_at": "2026-12-29T11:12:53+00:00",
+      "last_seen_at": "2026-12-29T23:51:53.000719+00:00",
+      "metrics": {
+        "points": 622,
+        "num_comments": 243,
+        "rank_score": 0.2
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_267d9a2dafc27024": {
+      "id": "it_267d9a2dafc27024",
+      "source": "hackernews",
+      "title": "I'm starting to feel like I need a lawyer present when talking to Claude",
+      "url": "https://twitter.com/dennisivy11/status/2137618379943084101",
+      "summary": "",
+      "hot_score": 82.9393,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-29T14:26:54+00:00",
+      "last_seen_at": "2026-12-29T23:51:52.982299+00:00",
+      "metrics": {
+        "points": 882,
+        "num_comments": 394
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_02098b1a61cb41f2": {
+      "id": "it_02098b1a61cb41f2",
+      "source": "hackernews",
+      "title": "Removing a fraud prevention test from Claude",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "summary": "",
+      "hot_score": 80.3792,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-29T01:18:53+00:00",
+      "last_seen_at": "2026-12-29T23:51:52.979423+00:00",
+      "metrics": {
+        "points": 1084,
+        "num_comments": 756
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_f343a8a2fbad066b": {
+      "id": "it_f343a8a2fbad066b",
+      "source": "hackernews",
+      "title": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
+      "url": "https://kantiai.com/",
+      "summary": "Kanti TTS is an open-source series of extremely small neural text-to-speech models that are optimized for clean and high quality speech of commonly used words. We are excited to launch preview of two of our models: Kanti Tiny (254 KB: 259,878 bytes) and Kanti Small (5.4 MB: 5,678,184 bytes, still in training and constantly improving. Free to try in the website and we will be launching it with open weights in the coming days.) The size includes the engine, dictionary and rules. Kanti models have ",
+      "hot_score": 77.007,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-29T14:34:56+00:00",
+      "last_seen_at": "2026-12-29T23:51:52.984846+00:00",
+      "metrics": {
+        "points": 211,
+        "num_comments": 77
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_42d3ffd57d6ce4dc": {
+      "id": "it_42d3ffd57d6ce4dc",
+      "source": "hackernews",
+      "title": "What is \"Glistening Summit\"? Evidence of more fingerprinting inside Claude?",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening",
+      "summary": "",
+      "hot_score": 74.3815,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-29T15:18:47+00:00",
+      "last_seen_at": "2026-12-29T23:51:52.986012+00:00",
+      "metrics": {
+        "points": 177,
+        "num_comments": 27
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_890781368bad81a0": {
+      "id": "it_890781368bad81a0",
+      "source": "hf_papers",
+      "title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
+      "url": "arxiv:2612.44721",
+      "summary": "We introduce LLaDA3.0-Live, an open-source full-duplex speech-to-speech model integrating a streaming audio encoder, a 7.9B mixture-of-experts language backbone Thinker (1.3B active), and an expressive streaming audio decoder (Talker). Designed for real-time interaction, it aligns perception, generation, and delegation along a unified causal timeline to handle pauses, backchannels, and interruptions. For advanced delegation such as search and computer-use agents, it decouples dialogue from background execution and information integration. To reduce latency, Thinker jointly optimizes autoregressive and block diffusion objectives in a shared backbone for self-speculative decoding, while Talker achieves ~10~ms first-frame latency with fine-grained control over prosody, emotion, dialects, and paralinguistics. LLaDA3.0-Live scores 94.3 on the Artificial Analysis Intelligence Index Conversational Dynamics benchmark (600~ms interruption and 990~ms resumption latencies) and 53 on Full-Duplex-Bench v3, while surpassing GPT-Realtime-2 in streaming speech synthesis quality.",
+      "hot_score": 73.9408,
+      "topic_id": "tp_21ebeae67b6f",
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-27T19:00:00+00:00",
+      "last_seen_at": "2026-12-29T23:51:53.066188+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 63
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_a4197c66f6475317": {
+      "id": "it_a4197c66f6475317",
+      "source": "github_trending",
+      "title": "thisnick/agent-wechat",
+      "url": "https://github.com/thisnick/agent-wechat",
+      "summary": "Open source WeChat client alternative for desktop, CLI, API & AI agents (OpenClaw) · 开源微信客户端",
+      "hot_score": 73.1971,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-29T02:02:08.403407+00:00",
+      "last_seen_at": "2026-12-29T23:51:53.009493+00:00",
+      "metrics": {
+        "stars_total": 5103,
+        "stars_in_window": 1875,
+        "forks": 2115,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Rust"
+    },
+    "it_e2f100e89b69d767": {
+      "id": "it_e2f100e89b69d767",
+      "source": "arxiv",
+      "title": "Real-Time Computer Use Agents with Asymmetric Self-Play",
+      "url": "arxiv:2612.41976",
+      "summary": "Computer-use agents (CUAs) increasingly solve complex tasks, but inference latency limits their use in interactive and real-time environments, which keeps changing while the agent reasons. Smaller models act faster but struggle with planning and error recovery, and pairing them with stronger models usually relies on slow, blocking orchestration. We introduce SpeedCUA, an asymmetric executor-supervisor agent designed for real-time computer use. A 4B executor performs GUI and coding actions, while a 27B supervisor provides plans and corrective guidance, reviews task completion, and takes over difficult tasks. To enhance model collaboration, we propose Collaborative Self-Play reinforcement learning (RL): each RL round collects collaborative rollouts, updates the supervisor with the executor frozen, and then updates the executor with the new supervisor frozen. To optimize completion speed alongside task success, both models share a reward that combines task success with a bonus for completing the task in fewer steps. Under the cua-speedrun protocol, SpeedCUA achieves state-of-the-art task scores among specialized CUA models with comparable size on OSWorld-Verified and OSWorld 2.0, while completing tasks substantially faster than baselines. On Realtime-Bench, it presents outperformed capabilities in interactive and real-time web and game tasks, compared to both general and specialized CUA models.",
+      "hot_score": 73.0919,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-25T09:11:00+00:00",
+      "last_seen_at": "2026-12-29T23:51:53.068662+00:00",
+      "metrics": {
+        "num_comments": 0,
+        "upvotes": 19
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_866ae922b9bea0f1": {
+      "id": "it_866ae922b9bea0f1",
+      "source": "hf_papers",
+      "title": "Code2Pref: Visual Code as an Interface for Constructing Multimodal Preference",
+      "url": "arxiv:2612.45136",
+      "summary": "Reward models are essential for evaluating and aligning visual generative models, and their reliability is largely determined by the preference data used to train them. Human preference datasets are costly to collect and typically rely on post-hoc comparisons of sampled images, which provide limited supervision on specific failure modes. Meanwhile, recent methods that extract rubrics or synthesize negatives through natural language offer no direct check in the visual space. To address these limitations, we introduce Code2Pref, which uses visual code as an interface for constructing multimodal preference data. Building on SVG programs that render directly into images while exposing visual attributes as editable structure, Code2Pref derives executable constraints from a prompt, generates preference pairs through controlled edits of a program or constraint-based ranking of independent samples, and screens the pairs through code and visual checks. The code-level differences further supervise the reward model's reasoning during training. Experiments show that code-constructed preferences transfer to general visual domains: (1) as an evaluator, Code2Pref improves the overall accuracy of two VLM backbones across five preference benchmarks, outperforming counterparts trained on human preference data and matching or surpassing leading open-source generative reward models; and (2) as an RL reward, it consistently improves a diffusion model in text-to-image generation.",
+      "hot_score": 72.7339,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-27T19:00:00+00:00",
+      "last_seen_at": "2026-12-29T23:51:53.057673+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 16
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_a740dc12c4b53822": {
+      "id": "it_a740dc12c4b53822",
+      "source": "arxiv",
+      "title": "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
+      "url": "arxiv:2612.41890",
+      "summary": "We introduce Chronicle and WavAgentBench, a unified data synthesis, post-training, and evaluation framework for voice agents that coordinate a real-time full-duplex front-brain with an asynchronous generalist back-brain. WavAgentBench comprises 1,007 live sandbox instances (749 single-turn snapshots and 258 end-to-end tasks) across code and generalist domains; through a harness-agnostic design, it enables decoupled evaluation of standalone front-brains, single-harness cross-model generalization, and full system performance across direct chat, local tool use, and asynchronous delegation. For data construction, we build a live-execution closed-loop collection pipeline that decouples offline user behavior specifications encoding task constraints, knowledge boundaries, and dependency-gated nodes from an online agentic user simulator equipped with read-only environment perception, asynchronous timing decisions, and first-person appraisal to generate real-time spoken instructions in live sandboxes, while further exploring a node-free simulated back-brain for low-resource training. We also explore a multi-stage post-training pipeline spanning mixed SFT and online RL, combining Predicate Graph process rewards with Sibling Branching counterfactual replay to address sparse terminal credit assignment, node-criticality differentiation, and fatal delegation error attribution across heterogeneous harnesses. Post-trained models substantially outperform their base models and match frontier closed-source realtime voice models on WavAgentBench while preserving foundational spoken and full-duplex capabilities. Finally, we conduct systematic attribution analyses over trajectory synthesis paradigms, role pools, SFT data composition, harness protocols, and RL mechanisms, and open-source the complete framework, benchmark, data, and model weights.",
+      "hot_score": 72.6656,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-25T07:40:15+00:00",
+      "last_seen_at": "2026-12-29T23:51:53.073444+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 11
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_40c27f99f3c7d5f6": {
+      "id": "it_40c27f99f3c7d5f6",
+      "source": "hf_papers",
+      "title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
+      "url": "arxiv:2612.45387",
+      "summary": "Multi-robot manipulation requires robots to coordinate their actions while reliably performing their individual operations. Existing approaches often face a trade-off between decentralized policies that preserve per-robot controllers but lack global coordination context, and centralized policies that model team interactions but tightly couple coordination with joint action generation. In this paper, we introduce a multi-robot manipulation framework built on the principle of Look Ahead Together, Act Locally. Our method separates coordination from control through a shared predictive Brain and individual Action Experts. Given all robots' observations and a language instruction, the Brain learns a shared prediction of the collaborative future through alignment with future multi-view 3D features, and derives corresponding guidance for each Action Expert. The frozen Brain then guides independently adapted single-robot policies, enabling coordinated action while preserving their modularity. Experiments on RoboFactory and bimanual tasks in RoboTwin 2.0 demonstrate 86.8% and 73.5% average success rates, respectively, consistently outperforming decentralized and centralized baselines while preserving a modular interface that enables individual experts to be replaced without retraining the Brain or other controllers.",
+      "hot_score": 72.3891,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-27T19:00:00+00:00",
+      "last_seen_at": "2026-12-29T23:51:53.067013+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 32
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_0e060007cdc11fc2": {
+      "id": "it_0e060007cdc11fc2",
+      "source": "arxiv",
+      "title": "Position Without Positional Embeddings: A Directional Mechanism in NoPE Transformers",
+      "url": "arxiv:2612.41896",
+      "summary": "Autoregressive Transformers without positional embeddings (NoPE) can recover absolute position. A common explanation is that the causal attention can create a position-dependent variance signal, but this ignores LayerNorm which removes per-token scale.\nWe identify a two-layer mechanism that encodes position in the attention weight on a shared beginning-of-sequence (BOS) token. Because BOS participates in every prefix, the first attention layer writes the BOS direction into every position. The first layer's MLP with its succeeding LayerNorm then makes the BOS projection nearly constant across later tokens while keeping it distinct at BOS. In the second layer, each additional token contributes roughly the same amount to the attention denominator, so the share of attention paid to BOS decreases monotonically and predictably with position. This weight follows $k/(k+i)$ at position $i$, for a fixed $k$. The attention output mixes the BOS value with the values of later tokens. Projecting this mixture onto the BOS direction makes the weight readable by downstream layers.\nWe verify the mechanism is not only theoretical but also emerges in trained NoPE transformer decoders, both when trained with a position-prediction loss and with a next-token-prediction language modeling loss. This is demonstrated by measurement and intervention-based experiments on three trained models.",
+      "hot_score": 72.2876,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-25T07:47:03+00:00",
+      "last_seen_at": "2026-12-29T23:51:53.083003+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 5
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_d6cac1181bcc44ea": {
+      "id": "it_d6cac1181bcc44ea",
+      "source": "hackernews",
+      "title": "Ask HN: Why Build a Software Factory?",
+      "url": "https://news.ycombinator.com/item?id=51103021",
+      "summary": "I've been a Software Developer for 25 years, mostly building CRUD apps. Because there's no market for selling software development anymore, my bosses are pushing me hard into consulting clients on building their own software factories instead. But I just don't see why anyone would want a software factory in the first place? I'm lucky to be able to also build internal tooling and just with 2-3 parallel Claude Code sessions, my colleagues and I can build SO much more in SO much less time. We're ea",
+      "hot_score": 70.2339,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-29T13:01:28+00:00",
+      "last_seen_at": "2026-12-29T23:51:52.990336+00:00",
+      "metrics": {
+        "points": 61,
+        "num_comments": 90
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_81446f2462dee9e2": {
+      "id": "it_81446f2462dee9e2",
+      "source": "github_trending",
+      "title": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "summary": "Skills for Real Engineers. Straight from my .agents directory.",
+      "hot_score": 70.0446,
+      "topic_id": "tp_dca65b1cbda3",
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-31T03:55:58.260523+00:00",
+      "last_seen_at": "2026-12-29T23:51:53.011863+00:00",
+      "metrics": {
+        "stars_total": 360753,
+        "stars_in_window": 2071,
+        "forks": 30533,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Shell"
+    },
+    "it_5ded0eae18819e88": {
+      "id": "it_5ded0eae18819e88",
+      "source": "github_trending",
+      "title": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "summary": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+      "hot_score": 68.5714,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-25T03:04:13.813495+00:00",
+      "last_seen_at": "2026-12-29T23:51:53.012459+00:00",
+      "metrics": {
+        "stars_total": 132979,
+        "stars_in_window": 2870,
+        "forks": 8148,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Rust"
+    },
+    "it_f5f099534cdf2f1c": {
+      "id": "it_f5f099534cdf2f1c",
+      "source": "hf_papers",
+      "title": "C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration",
+      "url": "arxiv:2612.44332",
+      "summary": "Cross-architecture kernel migration requires both functional correctness and high performance. Adapting to architectural differences often involves repeated profiling, optimization, and validation on target hardware, a feedback-driven process we call Continuous Kernel Evolution. Autonomous coding agents offer a promising path to automating it. Continually refining optimization strategies from hardware feedback under time constraints is a hallmark of intelligence in coding agents, and with objectively measurable migration time, correctness, and speed, continuous kernel evolution provides a natural testbed for assessing this capability. Migrating kernels from NVIDIA GPUs to Huawei's Ascend 910B3 NPUs exemplifies this challenge: moving from NVIDIA's unified SIMT execution model to the Da Vinci architecture's decoupled matrix and vector pipelines, explicit on-chip memory management, and cross-pipeline synchronization requires deep algorithmic re-engineering rather than syntactic translation. To evaluate agents in this setting, we introduce C2A-Kernel-Bench, a benchmark of 115 real-world tasks in which agents start from upstream CUDA or Triton source code, migrating and optimizing kernels on one or multiple Ascend 910B3 NPUs under a fixed wall-clock budget. Evaluating ten frontier models, we find that the four highest-scoring agents reach a first passing implementation in a median of just 10-23% of the budget, and subsequently achieve 2.41x-4.05x geometric-mean speedups over that initial implementation on the tasks they ultimately pass. Yet even among these leading agents with similarly high pass rates (91-97%), final kernel performance varies widely. These findings show that functional correctness is only the starting point: truly capable migration agents must sustain feedback-driven, hardware-aware optimization throughout the remaining budget.",
+      "hot_score": 66.1822,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-27T19:00:00+00:00",
+      "last_seen_at": "2026-12-29T23:51:53.070849+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 14
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_b923775c87e0cb43": {
+      "id": "it_b923775c87e0cb43",
+      "source": "hf_papers",
+      "title": "TerraWeld: Persistent 3D Worlds from Imperfect Generated Views",
+      "url": "arxiv:2612.42213",
+      "summary": "World generation requires high-quality novel views as well as persistent 3D reconstructions that preserve scene structure and texture detail at novel viewpoints. We present TerraWeld, which reconstructs persistent 3D Gaussian scenes from sparse generated panoramas by first building a geometric scaffold and then welding visual details into it one location at a time. We refine geometry predicted by a camera-conditioned feed-forward 3D reconstruction model through patch-wise depth alignment (TerraAlign) to reduce cross-view surface separation and establish a coherent scene scaffold. A tailored feed-forward Gaussian predictor (TerraInit) then initializes scene attributes to improve rendering at novel viewpoints while preserving the recovered geometry. For scene refinement, our location-wise scene-welding strategy (3D Spot-Welding) samples scene locations one at a time. At each location, we render directional views spanning the surroundings and restore them with a single-step, reference-conditioned diffusion transformer (TerraFix). We keep the restored targets fixed and perform multiple Gaussian updates to consolidate local texture details before moving on. Experiments on 50 scenes show higher mean visual-quality and aesthetic scores and lower mean tracking and flow-cycle errors than the compared reconstruction baselines. Ablation studies support the roles of depth alignment and learned initialization, while target reuse reduces restoration calls relative to per-step refresh. Project page: https://ealicesora.github.io/TerraWeld/",
+      "hot_score": 66.1329,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-24T19:00:00+00:00",
+      "last_seen_at": "2026-12-29T23:51:53.067818+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 27
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_8495f8fc75336d24": {
+      "id": "it_8495f8fc75336d24",
+      "source": "github_trending",
+      "title": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "summary": "Autonomous Hacking Agent for Red Team",
+      "hot_score": 65.8482,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-05T01:12:17.820125+00:00",
+      "last_seen_at": "2026-12-29T23:51:53.007993+00:00",
+      "metrics": {
+        "stars_total": 30343,
+        "stars_in_window": 2614,
+        "forks": 5340,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Python"
+    },
+    "it_e941c5ca0838c631": {
+      "id": "it_e941c5ca0838c631",
+      "source": "hf_papers",
+      "title": "FileMem: Remembering Personal Files at the Right Level of Detail",
+      "url": "arxiv:2612.42665",
+      "summary": "Personal file assistants must find and interpret evidence across documents, images, audio, and video. Reusable representations can reduce repeated processing, but a representation useful for retrieval may omit details needed to answer a particular question. We call this mismatch \"the level-of-detail gap\" and introduce FileMem, a memory system that stores observations at multiple fidelities. For each required claim, FileMem assesses whether an observation is eligible for the claim type and whether its content supports the claim. When evidence is insufficient, it inspects the relevant source region under a cost budget and retains reusable observations for later questions. On HippoCamp, FileMem outperforms all evaluated research baselines in both file retrieval and answer accuracy on the factual-retention task, achieving 65.6 File F1 and 61.4% accuracy with a Qwen3.8-27B backbone. Compared with the closed-source ChatGPT Desktop (GPT-5.2), it nearly doubles File F1 (65.6 vs. 35.3) with answer accuracy within 1.4 percentage points (61.4% vs. 62.8%). Compared with a memory baseline, full FileMem reduces the unsupported-claim rate from 11.7% to 4.9%, and observation reuse reduces query-time perception wall time by 26.7% on a media-heavy question sequence.",
+      "hot_score": 65.279,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-25T19:00:00+00:00",
+      "last_seen_at": "2026-12-29T23:51:53.069571+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 18
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_5e4be06c39206119": {
+      "id": "it_5e4be06c39206119",
+      "source": "hackernews",
+      "title": "Ask HN: With cheap cracked LLMs – will jailbreaking \"freemium\" services bloom?",
+      "url": "https://news.ycombinator.com/item?id=51104172",
+      "summary": "with jailbroken OWM becoming easily available (e.g. https://openuncensored.com/ ) sound like an easy thing to decompile & cricumvent ads on e.g. Spotify / Youtube / others. One can easily save a few 100 bucks / year by not having to subscribe anymore, e.g. to spotify This ofc is illegal (and unethical) and a risk, one can get sued, banned, it takes effort & has friction, only some have access, sharing is strictly prohibited - but reminds me of limewire days too - if this is feasible, I wouldnt b",
+      "hot_score": 64.9498,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-29T14:28:09+00:00",
+      "last_seen_at": "2026-12-29T23:51:52.989333+00:00",
+      "metrics": {
+        "points": 64,
+        "num_comments": 59
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_08c9849156bfe26a": {
+      "id": "it_08c9849156bfe26a",
+      "source": "github_trending",
+      "title": "0x0funky/agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "summary": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+      "hot_score": 64.6891,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-25T23:08:05.945795+00:00",
+      "last_seen_at": "2026-12-29T23:51:53.007337+00:00",
+      "metrics": {
+        "stars_total": 12957,
+        "stars_in_window": 2028,
+        "forks": 1070,
+        "streak_days": 5
+      },
+      "streak_days": 5,
+      "language": "Python"
+    },
+    "it_de20f4a0d76ef7d9": {
+      "id": "it_de20f4a0d76ef7d9",
+      "source": "hf_papers",
+      "title": "Can Image Models Animate on Cue? A Benchmark and Agentic Workflow for GIF Generation",
+      "url": "arxiv:2612.44940",
+      "summary": "Image models can now animate: they draw the frames of a motion on one sprite sheet, which is cut into frames and played as a GIF. Existing benchmarks, however, score single images, a few key states of a process, or continuous video, not whether such frames form the requested animation. We introduce GIFGen-Bench, to our knowledge the first benchmark built specifically for GIF generation with image models. Its 205 cases start from a text prompt, a still image, or an existing GIF, and its 19 dimensions cover motion control and temporal quality, storyboard and frame structure, reference adherence and fidelity, and long sequences. We evaluate 16 image models and find that good frames do not ensure controlled motion: nine of the 11 proprietary models score above 80 on cross-frame consistency, but none exceeds 68.9 on loop continuity. Long sequences hurt motion more than consistency, and open-weight models lag most in planning and motion. We therefore propose GIFGen, an agentic workflow that plans the action of every frame, cuts the sheet at the detected joins between its cells, and reviews and repairs the resulting GIF, without modifying the image model. GIFGen raises the overall score of all ten models we apply it to, by 8.1 points on average and by 11.4 points for the open-weight ones.",
+      "hot_score": 63.8546,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-27T19:00:00+00:00",
+      "last_seen_at": "2026-12-29T23:51:53.072493+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 13
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_6766a1fcc3a8a8cb": {
+      "id": "it_6766a1fcc3a8a8cb",
+      "source": "hackernews",
+      "title": "Opus 5.6 refuses to write Umber Finch",
+      "url": "https://claude.ai/share/ea7650b0-06db-4957-8d22-c571a39f8829",
+      "summary": "",
+      "hot_score": 63.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-29T20:34:54+00:00",
+      "last_seen_at": "2026-12-29T23:51:52.987127+00:00",
+      "metrics": {
+        "points": 83,
+        "num_comments": 22
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_4aff9e699b7e61dd": {
+      "id": "it_4aff9e699b7e61dd",
+      "source": "github_trending",
+      "title": "HeyPuter/everything",
+      "url": "https://github.com/HeyPuter/everything",
+      "summary": "We're rebuilding and open-sourcing the world’s software from scratch.",
+      "hot_score": 62.079,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-27T22:34:00.733505+00:00",
+      "last_seen_at": "2026-12-29T23:51:53.013091+00:00",
+      "metrics": {
+        "stars_total": 17418,
+        "stars_in_window": 1465,
+        "forks": 1681,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "JavaScript"
+    },
+    "it_7a2c0125556611ed": {
+      "id": "it_7a2c0125556611ed",
+      "source": "hackernews",
+      "title": "Inference Cooperative",
+      "url": "https://inference.coop/",
+      "summary": "",
+      "hot_score": 62.0325,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-29T00:18:46+00:00",
+      "last_seen_at": "2026-12-29T23:51:52.986589+00:00",
+      "metrics": {
+        "points": 126,
+        "num_comments": 20
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_cc1acefc3151ac3e": {
+      "id": "it_cc1acefc3151ac3e",
+      "source": "github_trending",
+      "title": "opendatalab/MinerU",
+      "url": "https://github.com/opendatalab/MinerU",
+      "summary": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+      "hot_score": 61.8967,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-26T22:15:02.722227+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.321501+00:00",
+      "metrics": {
+        "stars_total": 88394,
+        "stars_in_window": 1071,
+        "forks": 7166,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "Python"
+    },
+    "it_ef66efe2cc6d52b8": {
+      "id": "it_ef66efe2cc6d52b8",
+      "source": "hackernews",
+      "title": "Trust in Claude Is Eroding",
+      "url": "https://daringfireball.net/linked/2026/12/29/trust-in-claude-is-eroding",
+      "summary": "",
+      "hot_score": 60.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-29T20:46:58+00:00",
+      "last_seen_at": "2026-12-29T23:51:52.987676+00:00",
+      "metrics": {
+        "points": 80,
+        "num_comments": 22
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_206e97d9030757b9": {
+      "id": "it_206e97d9030757b9",
+      "source": "hf_papers",
+      "title": "Learning Transferable Interaction Capabilities in Omni-modal LLMs",
+      "url": "arxiv:2612.31986",
+      "summary": "Omni-modal large language models (Omni-LLMs) integrate vision, audio, and text for a joint understanding of multimodal content. However, multimodal understanding capabilities do not necessarily transfer to multimodal interaction, where users communicate with models through speech and multimodal inputs arrive as temporally interleaved streams across multiple turns. To enable this interaction capability, we introduce OmniStream, a framework that combines a new data pipeline and a post-training strategy to adapt Omni-LLMs to this interaction setting. First, we develop a data synthesis pipeline to construct OmniStream-Instruct (94.6K turns across 63.4K conversations), where users directly query models through natural speech embedded in scene audio and engage in multi-turn conversations with follow-up requests. We also introduce OmniStream-Bench to evaluate both single-turn spoken-query understanding and multi-turn conversational interaction. To adapt Omni-LLMs to this spoken interaction interface while retaining their existing multimodal capabilities, we introduce Verified Sampling Fine-Tuning (VSFT), which samples correct training targets from a distribution close to that of the pretrained model. To evaluate generalization, we adapt three families of Omni-LLM backbones. Our experiments show that, compared with the base models, OmniStream improves both single-turn spoken-query understanding and multi-turn interaction on our in-domain benchmark, while also achieving gains on external benchmarks with different modality configurations, including single-turn spoken audio-visual QA, streaming audio-visual interaction, video-text conversation, and audio-only conversation. Specifically, on Qwen3-Omni, multi-turn accuracy increases from 20.1% to 42.6%, with additional gains of 10.7, 7.5, and 2.5 percentage points on QIVD, EgoConv, and OmniMMI, respectively.",
+      "hot_score": 58.4273,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-18T19:00:00+00:00",
+      "last_seen_at": "2026-12-29T23:51:53.071683+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 13
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_deb5141cde3c9df4": {
+      "id": "it_deb5141cde3c9df4",
+      "source": "hackernews",
+      "title": "Claude Deleted the Work. Anthropic Filed the Patent. You're Holding the Bag",
+      "url": "https://darklight1.substack.com/p/claude-deleted-work-anthropic-patent-liability",
+      "summary": "",
+      "hot_score": 57.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-29T19:02:16+00:00",
+      "last_seen_at": "2026-12-29T23:51:52.988779+00:00",
+      "metrics": {
+        "points": 77,
+        "num_comments": 20
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_8e63cca884db7a34": {
+      "id": "it_8e63cca884db7a34",
+      "source": "hf_papers",
+      "title": "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models",
+      "url": "arxiv:2612.44397",
+      "summary": "Looped Transformers give each token more computation by applying the same layers repeatedly. Existing approaches typically train looped models from scratch or adapt pretrained base models to use loops. We introduce ReDAPT, a two-stage pipeline that converts fully post-trained non-recurrent Transformers into looped models with three passes through their middle layers. Supervised fine-tuning (SFT) first adapts the model to recurrence. On-policy distillation (OPD) then uses feedback on the model's own responses to help it reason more effectively with the added depth. We apply ReDAPT to six models across the Qwen3, OLMo 3, and Ministral 3 families, ranging from a 1.7B dense model to a 30B mixture-of-experts model. The average gains over the starting models are 13.4 percentage points on competition math and 19.3 points on code generation for all six models, and 17.1 points on multi-turn tool use for the four Qwen3 models. With the same training recipe, the looped models also outperform their non-recurrent counterparts in all three domains. We find that (1) SFT teaches the model to use recurrent depth, (2) recurrence shifts OPD gains toward harder math problems, and (3) the same OPD update improves accuracy more in the later passes than in the first. Together, our experiments establish ReDAPT as an effective route for converting existing reasoning models into stronger looped models.",
+      "hot_score": 57.6477,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-27T19:00:00+00:00",
+      "last_seen_at": "2026-12-29T23:51:53.077011+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 9
+      },
+      "streak_days": 0,
+      "language": "en"
+    }
+  },
+  "meta": {
+    "mode": "hybrid",
+    "day": "2026-12-30",
+    "generated_at": "2026-12-29T23:52:24.144378+00:00",
+    "window": {
+      "since": "2026-12-28T23:51:45.342516+00:00",
+      "until": "2026-12-29T23:51:53.126584+00:00",
+      "hours": 24.0,
+      "since_local": "2026-12-29T07:51+08:00",
+      "until_local": "2026-12-30T07:51+08:00",
+      "tz": "Asia/Shanghai"
+    },
+    "analysis": {
+      "items": 197,
+      "scored": 197,
+      "topics": 1,
+      "new_entity_mention_rows": 274,
+      "state_items": 11
+    },
+    "llm": {
+      "degraded": false,
+      "degraded_reason": "",
+      "calls": 1
+    },
+    "collect": {
+      "ok_sources": 6,
+      "failed_sources": 1,
+      "skipped": 0,
+      "total_items": 136
+    },
+    "verify": {
+      "verified": 1,
+      "unverifiable": 2,
+      "deferred": 26,
+      "failed": 0,
+      "llm_calls": 1
+    },
+    "predictions": {
+      "total": 384,
+      "verified": 53,
+      "pending": 239,
+      "unverifiable": 92,
+      "hit_rate": 0.05660377358490566,
+      "weighted_score": 0.05660377358490566,
+      "brier": 0.3237264150943396
+    },
+    "prediction_generation": {
+      "mode": "hybrid",
+      "generated": 4,
+      "inserted": 4,
+      "dropped": [],
+      "llm_calls": 1,
+      "candidate_pool": 20,
+      "degraded": false,
+      "degraded_reason": ""
+    },
+    "brief": {
+      "max_items_per_section": 10,
+      "velocity_board_enabled": true,
+      "velocity_board_top_n": 5
+    },
+    "signals": {
+      "entities": 2026,
+      "points": 3330,
+      "with_velocity": 213,
+      "insufficient": 112,
+      "cold_start": 1701,
+      "min_window_hours": 6.0
+    },
+    "enhance_total": 27,
+    "enhanced": 27,
+    "enhance_skipped_count": 0,
+    "enhance_cache_hit": 4,
+    "enhance_cost_cny": 0.011226
+  }
+}
