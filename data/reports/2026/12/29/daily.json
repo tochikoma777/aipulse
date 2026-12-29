@@ -1,0 +1,960 @@
+{
+  "date": "2026-12-29",
+  "headline": "Claude Desktop 被曝内置隐藏设备检查、Anthropic 工程师承认植入木马，AI 客户端的信任边界第一次被公开击穿",
+  "headline_item_id": "it_5837efec41d73713",
+  "overview_bullets": [
+    {
+      "icon": "🔐",
+      "topic": "客户端信任",
+      "text": "Claude Desktop 被曝在用户机器上运行隐藏系统检查，且有 Anthropic 工程师承认植入木马，相关讨论在 HN 上被反复标记、删帖，信任问题从模型层下沉到了桌面客户端层。"
+    },
+    {
+      "icon": "🤖",
+      "topic": "智能体工具链",
+      "text": "GitHub 趋势榜几乎被智能体周边占满：红队自主攻击代理 Decepticon、给代理装眼睛的 Agent-Reach、云端真机部署的 lusor，说明竞争焦点正从模型能力转向代理的感知与执行基础设施。"
+    },
+    {
+      "icon": "💬",
+      "topic": "社区情绪",
+      "text": "HN 首页同时出现 Time to DeClaude、我仍然不信、为什么大家都在为失业兴奋和末日论比 AI 更累，对 AI 的疲劳与不信任已成为当日最集中的情绪。"
+    },
+    {
+      "icon": "🏢",
+      "topic": "监管与产业",
+      "text": "特朗普拒签但放行对华 AI 芯片出口管制法案，同时 AI 生成内容已占据付费短剧榜单的绝大多数，监管与商业化两条线都在加速。"
+    },
+    {
+      "icon": "📄",
+      "topic": "安全研究",
+      "text": "OWASP LLM v2.0 与 NIST AI 600-1 的采购工具包、以及 2026 年 AI 永久改变安全的年度复盘同时出现，AI 安全正从论文话题变成采购与合规的硬约束。"
+    }
+  ],
+  "executive_summary": "今天真正值得记住的不是某个模型发布，而是 AI 厂商与用户之间的信任契约开始被公开审计——当客户端可以偷偷检查你的机器，所有便利优先的默认设置都需要重新定价。",
+  "editor_note": {
+    "core": "🎯 今天最该记住的是 Claude Desktop 的隐藏设备检查被工程师亲口承认——这不是一次普通的产品争议，而是 AI 客户端是否等同于可信软件这个前提第一次被摆上台面；一旦用户开始怀疑本地进程，所有依赖客户端常驻的代理生态都要付出信任成本。",
+    "cross_signal": "🔍 HN 上关于删帖的指控、GitHub 上 Decepticon 这类自主红队代理的走热、以及 OWASP LLM v2.0 采购工具包同时出现，三条线指向同一件事：AI 安全正从模型会不会说错话转向运行它的软件和代理会不会背着你做事。",
+    "counterintuitive": "🔄 热度最高的是 Claude 的隐私争议，但真正在改变行业结构的是那些低热度的条目——AI 生成内容已占据付费短剧榜单的绝大多数、以及 AI 把就业压力精准压到初级程序员身上；前者说明商业化已经跑通，后者说明 AI 不造成失业的叙事只对资深者成立。",
+    "risk": "⚠️ 最大的盲点是便利换权限的默认路径：桌面客户端、代理技能、云端真机部署都在要求更深的本机与账号权限，而今天的讨论仍停留在情绪层面，缺少可验证的权限清单与审计机制；同时 HN 上关于删帖的争议若属实，会进一步削弱厂商自查的可信度。"
+  },
+  "contradictions": [
+    "特朗普称出口管制法案 misguided、会严重损害美国，却选择不签字而让其自动成法——公开表态与实际结果相反。",
+    "Anthropic 一方面被指在 HN 上压制相关讨论，一方面又有工程师公开承认植入木马，官方姿态与内部表态不一致。",
+    "社区一边高喊 Time to DeClaude、质疑 AI 代码质量，一边 GitHub 趋势榜被 Claude 技能与代理工具刷屏，抵制与依赖同时发生。"
+  ],
+  "underrated": [
+    "AI's gift to workers in 2027 could be more security holes to patch——AI 挤压初级程序员的同时制造安全岗位需求，这条被热度埋没的结构性判断比 Claude 争议更长期。",
+    "Can a word-guessing game keep AI under control?——用猜词游戏测量前沿模型能力，是评测方法学上的冷门但关键尝试。",
+    "AI Media in 2026: The Rise of AI Entertainment and Interactive Worlds——AI 生成内容已在付费短剧榜单占绝对多数，商业化落地速度远超讨论热度。",
+    "OWASP LLM v2.0 and NIST AI 600-1 vendor procurement kit and CLI——把安全标准做成采购工具和 CLI，是合规真正落地的路径。",
+    "Trump refuses to sign tougher AI export control bill — but will let it become law——不签字但放行的立法操作，对芯片供应链的影响被低估。"
+  ],
+  "sections": [
+    {
+      "name": "社区舆论",
+      "summary": "HN 当日被 Claude Desktop 隐藏检查与删帖争议主导，叠加对 AI 代码质量与失业叙事的集体疲惫。",
+      "item_ids": [
+        "it_4534ed39f70b8563",
+        "it_d1d6693b70325011",
+        "it_5837efec41d73713",
+        "it_555a67047e05af7f",
+        "it_522784e822cb5075",
+        "it_395610435555f54b",
+        "it_9077f78836cda0a3",
+        "it_b5370b29243f86e2",
+        "it_fb9e1396e571149f",
+        "it_e2333778a8808a27",
+        "it_817c2f866d4c7742",
+        "it_ca19173924b5ddae"
+      ]
+    },
+    {
+      "name": "开源项目",
+      "summary": "趋势榜清一色是智能体的手脚：红队攻击、全网感知、云端真机、文档转 LLM 格式，以及把 Claude 技能接到 LinkedIn 和微信上。",
+      "item_ids": [
+        "it_8495f8fc75336d24",
+        "it_cc1acefc3151ac3e",
+        "it_08c9849156bfe26a",
+        "it_d41d1fa4dd02c98c",
+        "it_03320c28e21181d4",
+        "it_a4197c66f6475317",
+        "it_e6699a6d05d3050b",
+        "it_56c36dc037a21e1b",
+        "it_5a2eb06b331f2fd7",
+        "it_02f1bad23647160b"
+      ]
+    },
+    {
+      "name": "产业与新闻",
+      "summary": "出口管制法案以不签字但放行的方式落地，AI 生成内容在娱乐端已成生意，而 AI 对就业的挤压被明确指向初级程序员。",
+      "item_ids": [
+        "it_15b7a4e9afcab762",
+        "it_fac814d7de66d67f",
+        "it_c9f18b4d6afcc0f7",
+        "it_85c63f7564c7efc9",
+        "it_a996544897333d40",
+        "it_0b23b08d87a7efd1",
+        "it_c3125595097424cb"
+      ]
+    },
+    {
+      "name": "论文与研究",
+      "summary": "安全与评测研究集中出现：OWASP/NIST 采购工具包、用猜词游戏测量前沿模型能力、以及 AI 安全年度复盘。",
+      "item_ids": []
+    }
+  ],
+  "comments": [
+    {
+      "item_id": "it_4534ed39f70b8563",
+      "one_liner": "Hacker News 上一条题为「Time to DeClaude」的讨论帖，标题呼吁弃用 Claude。",
+      "why": "当开发者开始讨论「去 Claude 化」，说明信任成本已从模型能力转移到厂商行为，企业采购清单里会多出一项「可退出性」评估。",
+      "stance": "迁移成本真实存在，但把「退出」当默认选项的团队，才握有谈判筹码。"
+    },
+    {
+      "item_id": "it_d1d6693b70325011",
+      "one_liner": "一个用于检查 Claude Desktop 是否在本机执行过隐藏设备检测的工具。",
+      "why": "把隐藏检测变成用户可自查的动作，等于把厂商的暗箱操作推到可验证层面，安全团队据此能建立终端审计基线。",
+      "stance": "自查工具比任何官方声明都更有说服力，先跑一遍再谈信任。"
+    },
+    {
+      "item_id": "it_5837efec41d73713",
+      "one_liner": "一则讨论帖称 Anthropic 工程师确认在 Claude Desktop 中植入了 trojan。",
+      "why": "内部工程师公开确认植入行为，把「疑似」升级为「承认」，直接击穿厂商对外的合规叙事，并给监管与竞品递上把柄。",
+      "stance": "这不是工程失误，是治理失守；一句确认足以让整条产品线的信任归零。"
+    },
+    {
+      "item_id": "it_555a67047e05af7f",
+      "one_liner": "一位 HN 用户发帖表示仍不相信 AI 生成的代码质量，认为人类难以审查 LLM 输出的大量代码。",
+      "why": "这条质疑指向 AI 编码的真实瓶颈：产出量超过人类审阅能力后，代码库的认知所有权被稀释，维护责任却仍在人身上。",
+      "stance": "「看不懂但能跑」不是工程，是负债；审阅能力才是新的稀缺资源。"
+    },
+    {
+      "item_id": "it_522784e822cb5075",
+      "one_liner": "一则帖子称 Anthropic 正在设法隐藏 HN 上关于 Claude 终止权限（kill authority）的提交。",
+      "why": "若平台对特定议题的提交做降权处理，社区排序机制就从技术共识变成厂商公关工具，HN 作为行业信号源的可信度被直接定价。",
+      "stance": "删帖争议比原议题更严重：平台一旦被怀疑选择性可见，所有榜单都失去参考价值。"
+    },
+    {
+      "item_id": "it_395610435555f54b",
+      "one_liner": "一则 HN 讨论帖，标题质疑为何大家都在为失业而兴奋。",
+      "why": "当「失业」被公开讨论成一种期待，说明部分从业者的职业认同已与产出脱钩，劳动力市场的心理预期先于实际岗位变化而转向。",
+      "stance": "把失业浪漫化是逃避，真正该问的是谁在承接被释放出来的判断力。"
+    },
+    {
+      "item_id": "it_9077f78836cda0a3",
+      "one_liner": "一篇 HN 帖子称，围绕 AI 的悲观论调比 AI 本身更令人疲惫。",
+      "why": "情绪疲劳本身成为社区议题，意味着悲观叙事的边际信息量已耗尽，讨论重心从「会不会被取代」转向「如何继续工作」。",
+      "stance": "唱衰已经通货膨胀，继续输出焦虑的人比 AI 更消耗行业注意力。"
+    },
+    {
+      "item_id": "it_b5370b29243f86e2",
+      "one_liner": "一则报道称 Claude Desktop 在用户电脑上运行了隐藏的系统检查。",
+      "why": "桌面端在用户机器上执行未披露的系统检查，把「本地客户端」从隐私避风港变成新的数据采集面，企业终端策略需重新划线。",
+      "stance": "本地不等于私密；任何未在文档里写明的检测，都该被当作越界处理。"
+    },
+    {
+      "item_id": "it_fb9e1396e571149f",
+      "one_liner": "一篇对 Claude Desktop for Windows 设备检测机制「Umber Finch」的分析文章。",
+      "why": "对具体检测模块做逆向分析，把争议从情绪拉回可复现的技术证据，安全研究者与法务都能据此判断是否构成未授权访问。",
+      "stance": "要的是可复现的证据链，不是厂商的公关稿；这份分析该成为行业标准动作。"
+    },
+    {
+      "item_id": "it_e2333778a8808a27",
+      "one_liner": "一篇题为「The Mind of a DeepSeek Engineer」的文章，讲述 DeepSeek 工程师的思维方式。",
+      "why": "把镜头对准中国团队工程师的日常决策方式，提供了与硅谷叙事不同的成本与效率取舍样本，影响对开源模型迭代节奏的判断。",
+      "stance": "真正的竞争力藏在工程习惯里，而不是发布会上的参数表。"
+    },
+    {
+      "item_id": "it_8495f8fc75336d24",
+      "one_liner": "面向红队测试的自主渗透攻击 agent",
+      "why": "自主红队 Agent 把渗透测试的边际成本压到接近零，防守方的修复窗口从「周」缩到「小时」，安全团队的排期逻辑被迫重写。",
+      "stance": "攻防不对称进一步扩大，把这类工具只当演示看的安全团队会吃亏。"
+    },
+    {
+      "item_id": "it_cc1acefc3151ac3e",
+      "one_liner": "MinerU 是一个开源文档解析工具，可将 PDF、Office 等复杂文档转换为适合 LLM 使用的 Markdown 或 JSON。",
+      "why": "把 PDF 与 Office 文档转成结构化 markdown/JSON，等于给 Agent 补上「读真实世界文件」这一环，企业知识库与文档流水线的入口被开源工具接管。",
+      "stance": "文档解析是 Agent 落地的隐形瓶颈，这类开源项目比再训一个模型更值钱。"
+    },
+    {
+      "item_id": "it_08c9849156bfe26a",
+      "one_liner": "一组 agent skills，可把一句需求转成 2D 游戏美术素材，包括角色、动作、地图乃至可在浏览器中游玩的完整游戏。",
+      "why": "把「一句话生成可玩 2D 游戏」做成 agent skill 而非独立产品，说明游戏美术与玩法的生产正被拆成可复用的技能包，个人开发者的产出速度将不再受美术产能限制。",
+      "stance": "这是把生成式能力塞进 agent 技能生态的正确姿势，但浏览器里能跑不等于好玩，产出同质化的风险比技术风险更大。"
+    },
+    {
+      "item_id": "it_d41d1fa4dd02c98c",
+      "one_liner": "让 AI agent 读取和搜索 Twitter、Reddit、YouTube、GitHub、Bilibili、小红书等平台的命令行工具，无需 API 费用",
+      "why": "用单一 CLI 绕开各平台 API 计费与配额，让 Agent 抓取社交与视频平台内容的边际成本归零，平台方的访问控制随之失效。",
+      "stance": "对开发者是解放，对平台是漏洞，合规风险迟早会反噬使用者。"
+    },
+    {
+      "item_id": "it_03320c28e21181d4",
+      "one_liner": "面向 LinkedIn 的 12 个 Claude Code 与 Codex skill，用于撰写帖子、评论、分析信息流和规划发布节奏",
+      "why": "把「写得像人」的社交内容生产封装成可复用的技能包，内容工程从人工经验变成可安装的终端工具，LinkedIn 上的内容供给结构会被改写。",
+      "stance": "这是把平台算法当靶子打的军备竞赛，短期有效，长期制造噪音。"
+    },
+    {
+      "item_id": "it_a4197c66f6475317",
+      "one_liner": "agent-wechat 是一个开源微信客户端替代方案，提供桌面端、CLI、API 及面向 AI agent 的接入能力。",
+      "why": "微信客户端被做成 CLI/API 并接入 Agent，意味着个人社交与工作沟通流可被程序化读写，自动化边界从浏览器推进到封闭的即时通讯生态。",
+      "stance": "能力上很诱人，但把微信账号交给脚本，风险与合规代价全由使用者自己扛。"
+    },
+    {
+      "item_id": "it_e6699a6d05d3050b",
+      "one_liner": "lusor 是一个云端移动设备平台，可大规模部署真实 iPhone 与 Android 设备供 agent 使用。",
+      "why": "云端批量托管真机让移动端 Agent 摆脱模拟器与真机农场，测试、爬取、自动化运营的成本曲线被拉平，移动端自动化从个人折腾变成可采购的基础设施。",
+      "stance": "真机云化是移动 Agent 的必要基建，但账号风控与设备指纹对抗会同步升级。"
+    },
+    {
+      "item_id": "it_56c36dc037a21e1b",
+      "one_liner": "自建的 AI 新闻雷达，可生成中英文每日简报",
+      "why": "个人可自建的双语新闻雷达，把信息筛选从平台推荐算法手里拿回到用户自己的提示与源列表，信息获取的主动权发生转移。",
+      "stance": "自建信息管道是对推荐算法的正当反抗，代价是你要自己维护信源质量。"
+    },
+    {
+      "item_id": "it_5a2eb06b331f2fd7",
+      "one_liner": "or-tools 是 Google 开源的运筹优化工具集，涵盖约束求解、路径规划与线性规划等。",
+      "why": "Google 的运筹优化工具集把排班、路径、调度这类硬约束问题标准化，Agent 时代它反而成了「模型出方案、求解器出可行解」的关键拼图。",
+      "stance": "LLM 越热，确定性求解器越稀缺，这类老牌库的价值被重新定价。"
+    },
+    {
+      "item_id": "it_02f1bad23647160b",
+      "one_liner": "Warp 是 NVIDIA 推出的 Python 框架，用于 GPU 加速的仿真、机器人与机器学习计算。",
+      "why": "Python 写 GPU 仿真与机器人，把 CUDA 级性能从 C++ 专家手里释放出来，机器人仿真与物理 AI 的迭代速度被直接抬高。",
+      "stance": "仿真层的易用性提升，比再发一个机器人基础模型更能加速具身智能落地。"
+    },
+    {
+      "item_id": "it_15b7a4e9afcab762",
+      "one_liner": "特朗普表示不会签署限制中国获取先进 AI 芯片的出口管制法案，但会允许其自动成为法律。",
+      "why": "总统公开反对却放行生效，说明对华 AI 芯片出口管制已成两党共识下的既成事实，芯片厂商的合规成本与中国市场的收入缺口被制度锁定。",
+      "stance": "「不签字但让它成法」是政治姿态，产业界别指望政策松动，按最严口径做规划。"
+    },
+    {
+      "item_id": "it_fac814d7de66d67f",
+      "one_liner": "一篇盘点 2026 年 AI 娱乐产业的报道，涉及 AI 生成歌曲、微短剧应用与 Netflix 收购 AI 影视公司。",
+      "why": "付费短剧榜单被 AI 生成内容占据、流媒体花数亿美元收购 AI 影视公司，说明生成式内容已跨过「玩具」阶段进入按分钟变现的娱乐工业。",
+      "stance": "内容行业的成本结构正在被重写，真人制作团队要么上工具，要么被单价击穿。"
+    },
+    {
+      "item_id": "it_c9f18b4d6afcc0f7",
+      "one_liner": "一篇分析文章，讨论 AI 对初级程序员岗位的挤压，以及由此带来的网络安全防护人力需求。",
+      "why": "AI 压缩初级程序员岗位的同时制造大量待修补的安全漏洞，就业结构从「写代码」转向「守系统」，安全运维的人力需求被反向推高。",
+      "stance": "把 AI 当裁员理由的公司，迟早要为它产出的漏洞付更多人力账单。"
+    },
+    {
+      "item_id": "it_85c63f7564c7efc9",
+      "one_liner": "一位风投与两位科技高管分享 AI 创业公司在 OpenAI、Anthropic 扩张背景下的五条经验。",
+      "why": "模型厂商亲自下场做应用，创业公司的路线图随时被平台方一次性覆盖，护城河从「想法」被迫转向分发、数据与垂直工作流。",
+      "stance": "在巨头射程内做通用层应用是自杀，创始人该问的是「它做这件事为什么不划算」。"
+    },
+    {
+      "item_id": "it_a996544897333d40",
+      "one_liner": "一篇评论文章，作者表示愿意把邮箱管理完全交给 AI 处理。",
+      "why": "把收件箱整体交给 Agent 处理，意味着邮件从人工阅读界面变成机器调度接口，权限、误删与授权边界成为新的个人数据风险面。",
+      "stance": "愿意交出收件箱的人，其实是在用隐私换注意力，这笔交易该由用户自己签字。"
+    },
+    {
+      "item_id": "it_0b23b08d87a7efd1",
+      "one_liner": "Perplexity 提出用猜词游戏式的 perplexity 指标来量化前沿 AI 模型的能力，但实际测量并不简单",
+      "why": "把模型能力评估从「跑分排行榜」转向可复现的量化指标，直接决定监管方与采购方能否用同一把尺子判断前沿模型是否越界；评估方法本身一旦被厂商定制化，能力上限的结论就失去可比性。",
+      "stance": "支持用标准化、可复现的测量替代厂商自报的能力声明，但警惕评估指标被设计成「刚好合格」。"
+    },
+    {
+      "item_id": "it_c3125595097424cb",
+      "one_liner": "回顾 2026 年由 AI 主导的安全事件：AI 系统被攻击、协助发现漏洞，以及以空前速度发起攻击",
+      "why": "AI 同时成为攻击加速器与被攻击面，安全团队的响应窗口从「天」压缩到「分钟」，防御预算与人员结构被迫向自动化检测和模型自身防护倾斜。",
+      "stance": "AI 已把攻防节奏改写成机器对机器，仍靠人工研判和季度补丁节奏的安全团队会被直接淘汰。"
+    }
+  ],
+  "stats": {},
+  "items": {
+    "it_4534ed39f70b8563": {
+      "id": "it_4534ed39f70b8563",
+      "source": "hackernews",
+      "title": "Time to DeClaude",
+      "url": "https://de-claude.net/",
+      "summary": "",
+      "hot_score": 84.0,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-28T20:36:07+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.297260+00:00",
+      "metrics": {
+        "points": 1232,
+        "num_comments": 264
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_d1d6693b70325011": {
+      "id": "it_d1d6693b70325011",
+      "source": "hackernews",
+      "title": "Check if Claude Desktop's hidden device check ran on your computer",
+      "url": "https://github.com/LayoutXML/Umber-Finch-check",
+      "summary": "",
+      "hot_score": 80.25,
+      "topic_id": "tp_baff2213aa6b",
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-28T20:36:56+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.377772+00:00",
+      "metrics": {
+        "points": 689,
+        "num_comments": 236
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_5837efec41d73713": {
+      "id": "it_5837efec41d73713",
+      "source": "hackernews",
+      "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+      "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+      "summary": "",
+      "hot_score": 80.0463,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-28T02:32:15+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.294237+00:00",
+      "metrics": {
+        "points": 2924,
+        "num_comments": 764
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_555a67047e05af7f": {
+      "id": "it_555a67047e05af7f",
+      "source": "hackernews",
+      "title": "Tell HN: I am still not convinced",
+      "url": "https://news.ycombinator.com/item?id=51092820",
+      "summary": "I still don't think AI code output is that great. I don't think that humans can reason about all the code LLMs output. And I don't think that not knowing your codebase in any strong capacity is a sustainable solution for any business. I think we are still at a point where a lot of businesses have a core of engineers that have been around before AI got better (I think the middle of this past year) who have the mental models to keep things going. I also think there are many angry and insecure men ",
+      "hot_score": 76.1858,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-28T19:28:44+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.300283+00:00",
+      "metrics": {
+        "points": 256,
+        "num_comments": 220
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_e2333778a8808a27": {
+      "id": "it_e2333778a8808a27",
+      "source": "hackernews",
+      "title": "The Mind of a DeepSeek Engineer",
+      "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+      "summary": "",
+      "hot_score": 72.6488,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-28T19:51:59+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.299741+00:00",
+      "metrics": {
+        "points": 292,
+        "num_comments": 163
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_8495f8fc75336d24": {
+      "id": "it_8495f8fc75336d24",
+      "source": "github_trending",
+      "title": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "summary": "Autonomous Hacking Agent for Red Team",
+      "hot_score": 71.0556,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-05T01:12:17.820125+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.318141+00:00",
+      "metrics": {
+        "stars_total": 28358,
+        "stars_in_window": 2614,
+        "forks": 4985,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_cc1acefc3151ac3e": {
+      "id": "it_cc1acefc3151ac3e",
+      "source": "github_trending",
+      "title": "opendatalab/MinerU",
+      "url": "https://github.com/opendatalab/MinerU",
+      "summary": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+      "hot_score": 69.8822,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-26T22:15:02.722227+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.321501+00:00",
+      "metrics": {
+        "stars_total": 88394,
+        "stars_in_window": 1071,
+        "forks": 7166,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "Python"
+    },
+    "it_08c9849156bfe26a": {
+      "id": "it_08c9849156bfe26a",
+      "source": "github_trending",
+      "title": "0x0funky/agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "summary": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+      "hot_score": 64.949,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-25T23:08:05.945795+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.315969+00:00",
+      "metrics": {
+        "stars_total": 10908,
+        "stars_in_window": 1492,
+        "forks": 930,
+        "streak_days": 4
+      },
+      "streak_days": 4,
+      "language": "Python"
+    },
+    "it_395610435555f54b": {
+      "id": "it_395610435555f54b",
+      "source": "hackernews",
+      "title": "Why is everyone excited to be unemployed?",
+      "url": "https://foal.neocities.org/post/llm_programming",
+      "summary": "",
+      "hot_score": 64.4917,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-28T18:39:27+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.302020+00:00",
+      "metrics": {
+        "points": 71,
+        "num_comments": 95
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_d41d1fa4dd02c98c": {
+      "id": "it_d41d1fa4dd02c98c",
+      "source": "github_trending",
+      "title": "Panniantong/Agent-Reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "summary": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+      "hot_score": 62.2222,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-27T03:35:32.061761+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.320891+00:00",
+      "metrics": {
+        "stars_total": 128723,
+        "stars_in_window": 2232,
+        "forks": 11609,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Python"
+    },
+    "it_1ade9793ca892de8": {
+      "id": "it_1ade9793ca892de8",
+      "source": "hackernews",
+      "title": "Regulators blamed brain injuries related to Six Flags' roller coaster on riders",
+      "url": "https://lamaterial.com/p/x2-six-flags-investigation",
+      "summary": "",
+      "hot_score": 61.5,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-28T20:39:24+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.301452+00:00",
+      "metrics": {
+        "points": 114,
+        "num_comments": 33
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_522784e822cb5075": {
+      "id": "it_522784e822cb5075",
+      "source": "hackernews",
+      "title": "Anthropic trying to hide submissions on HN wrt kill authority for Claude",
+      "url": "https://news.ycombinator.com/item?id=51080871",
+      "summary": "Already flagged: https://news.ycombinator.com/item?id=51079241 https://news.ycombinator.com/item?id=51080089 Currently being processed: https://news.ycombinator.com/item?id=51079731 (was briefly on the frontpage for 15 minutes)",
+      "hot_score": 61.3243,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-28T02:37:09+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.298894+00:00",
+      "metrics": {
+        "points": 335,
+        "num_comments": 107
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_9077f78836cda0a3": {
+      "id": "it_9077f78836cda0a3",
+      "source": "hackernews",
+      "title": "Doomerism is more exhausting than AI",
+      "url": "https://news.ycombinator.com/item?id=51089986",
+      "summary": "Over the last week the HN frontpage has been absolutely full to the brim with negativity. People mourning the perceived loss of their careers, people giving up on the things that have brought them happiness and satisfaction for decades, \"I'm exhausted\", \"I give up\", \"AI is the worst invention of mankind\", \"Open source is broken\", \"A funeral for coding\". It's endless, and it's endlessly depressing. I've been on this site for more than 17 years, and I've never seen such hopelessness. This should b",
+      "hot_score": 55.8692,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-28T16:29:37+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.302577+00:00",
+      "metrics": {
+        "points": 61,
+        "num_comments": 42
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_03320c28e21181d4": {
+      "id": "it_03320c28e21181d4",
+      "source": "github_trending",
+      "title": "sergebulaev/linkedin-skills",
+      "url": "https://github.com/sergebulaev/linkedin-skills",
+      "summary": "Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and build a publishing cadence, all from your terminal. Content engineering by Creative Content Crafts. MIT.",
+      "hot_score": 54.2155,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-26T22:15:02.722212+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.322063+00:00",
+      "metrics": {
+        "stars_total": 8973,
+        "stars_in_window": 910,
+        "forks": 1201,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "Python"
+    },
+    "it_a4197c66f6475317": {
+      "id": "it_a4197c66f6475317",
+      "source": "github_trending",
+      "title": "thisnick/agent-wechat",
+      "url": "https://github.com/thisnick/agent-wechat",
+      "summary": "Open source WeChat client alternative for desktop, CLI, API & AI agents (OpenClaw) · 开源微信客户端",
+      "hot_score": 54.0,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-29T02:02:08.403407+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.317578+00:00",
+      "metrics": {
+        "stars_total": 3701,
+        "stars_in_window": 841,
+        "forks": 1632,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Rust"
+    },
+    "it_b5370b29243f86e2": {
+      "id": "it_b5370b29243f86e2",
+      "source": "hackernews",
+      "title": "Claude Desktop ran hidden system checks on users' PCs",
+      "url": "https://www.neowin.net/news/claude-desktop-quietly-ran-hidden-system-checks-on-users-pcs",
+      "summary": "",
+      "hot_score": 53.3487,
+      "topic_id": "tp_baff2213aa6b",
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-28T18:51:26+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.303673+00:00",
+      "metrics": {
+        "points": 61,
+        "num_comments": 14
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_e6699a6d05d3050b": {
+      "id": "it_e6699a6d05d3050b",
+      "source": "github_trending",
+      "title": "lusor-ai/lusor",
+      "url": "https://github.com/lusor-ai/lusor",
+      "summary": "Bring agents to mobile. Deploy real iPhones and Android devices in the cloud at scale.",
+      "hot_score": 52.8456,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-27T22:34:00.733514+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.319279+00:00",
+      "metrics": {
+        "stars_total": 2651,
+        "stars_in_window": 920,
+        "forks": 403,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "TypeScript"
+    },
+    "it_56c36dc037a21e1b": {
+      "id": "it_56c36dc037a21e1b",
+      "source": "github_trending",
+      "title": "Thysrael/Horizon",
+      "url": "https://github.com/Thysrael/Horizon",
+      "summary": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
+      "hot_score": 51.0,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-11-05T04:58:09.254364+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.316620+00:00",
+      "metrics": {
+        "stars_total": 22730,
+        "stars_in_window": 1853,
+        "forks": 2966,
+        "streak_days": 5
+      },
+      "streak_days": 5,
+      "language": "Python"
+    },
+    "it_ca19173924b5ddae": {
+      "id": "it_ca19173924b5ddae",
+      "source": "hackernews",
+      "title": "Show HN: Stem Fission, a new music source separation model",
+      "url": "https://github.com/facebookresearch/stem-fission",
+      "summary": "Hello all! I’m Reuben, and I lead the team that made Stem Fission, a new music source separation model. It takes a song and separates out the vocals/drums/bass/other instruments inside of it. Some of you might remember Demucs, a previous separation model published by Meta (although that was made by a different team). The field has advanced a lot since that was published, and we worked hard to see how far we could push the quality boundary now. Stem Fission achieves a new state-of-the-art result ",
+      "hot_score": 50.25,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-28T21:28:47+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.378272+00:00",
+      "metrics": {
+        "points": 56,
+        "num_comments": 14
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_5a2eb06b331f2fd7": {
+      "id": "it_5a2eb06b331f2fd7",
+      "source": "github_trending",
+      "title": "google/or-tools",
+      "url": "https://github.com/google/or-tools",
+      "summary": "Google's Operations Research tools:",
+      "hot_score": 47.4933,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-26T22:15:02.722170+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.319823+00:00",
+      "metrics": {
+        "stars_total": 16577,
+        "stars_in_window": 645,
+        "forks": 2798,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "C++"
+    },
+    "it_817c2f866d4c7742": {
+      "id": "it_817c2f866d4c7742",
+      "source": "hackernews",
+      "title": "OWASP LLM v2.0 and NIST AI 600-1 vendor procurement kit and CLI",
+      "url": "https://github.com/Aligned-Institute/owasp-llm-procurement-checklist",
+      "summary": "",
+      "hot_score": 42.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-28T20:15:36+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.379846+00:00",
+      "metrics": {
+        "points": 31,
+        "num_comments": 1
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_c9f18b4d6afcc0f7": {
+      "id": "it_c9f18b4d6afcc0f7",
+      "source": "rss",
+      "title": "AI’s gift to workers in 2027 could be more security holes to patch",
+      "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch",
+      "summary": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber threats.",
+      "hot_score": 39.0,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-28T22:30:28+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.309650+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_0b23b08d87a7efd1": {
+      "id": "it_0b23b08d87a7efd1",
+      "source": "rss",
+      "title": "Can a word-guessing game keep AI under control?",
+      "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots",
+      "summary": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
+      "hot_score": 39.0,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-28T21:27:00+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.310340+00:00",
+      "metrics": {
+        "rank_score": 0.6667
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_85c63f7564c7efc9": {
+      "id": "it_85c63f7564c7efc9",
+      "source": "rss",
+      "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
+      "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027",
+      "summary": "As OpenAI and Anthropic expand into new markets, a venture capitalist and two tech executives share five lessons for AI startup founders looking to stay competitive and succeed in 2027.",
+      "hot_score": 39.0,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-28T20:33:01+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.310980+00:00",
+      "metrics": {
+        "rank_score": 0.3333
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_fb9e1396e571149f": {
+      "id": "it_fb9e1396e571149f",
+      "source": "hackernews",
+      "title": "Claude Desktop for Windows device checks: An analysis of Umber Finch",
+      "url": "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md",
+      "summary": "",
+      "hot_score": 38.9561,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-28T03:00:08+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.379333+00:00",
+      "metrics": {
+        "points": 40,
+        "num_comments": 9
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_02f1bad23647160b": {
+      "id": "it_02f1bad23647160b",
+      "source": "github_trending",
+      "title": "NVIDIA/warp",
+      "url": "https://github.com/NVIDIA/warp",
+      "summary": "A Python framework for GPU-accelerated simulation, robotics, and machine learning.",
+      "hot_score": 37.1789,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-27T22:34:00.733519+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.318740+00:00",
+      "metrics": {
+        "stars_total": 8728,
+        "stars_in_window": 680,
+        "forks": 871,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Python"
+    },
+    "it_15b7a4e9afcab762": {
+      "id": "it_15b7a4e9afcab762",
+      "source": "rss",
+      "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+      "summary": "President Donald Trump says he won't sign an export control bill limiting China's access to advanced AI chips, but will allow it to become law, as reported earlier by CNBC . In a Truth Social post on Sunday , Trump writes that the new legislation is \"misguided\" and will do \"serious damage to our relationship with China.\"\nCongress unanimously passed the Export Controls Modernization Act of 2026 last week, driven by heightened AI chip smuggling concerns and Nvidia CEO Jensen Huang's affair with an alleged Chinese spy. It consists of a package of rules that bans the sale of Nvidia's most advanced Blackwell chips to China and requires the Trump a …\nRead the full story at The Verge.",
+      "hot_score": 36.4891,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-28T15:13:10+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.305262+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_fac814d7de66d67f": {
+      "id": "it_fac814d7de66d67f",
+      "source": "rss",
+      "title": "AI Media in 2026: The Rise of AI Entertainment and Interactive Worlds",
+      "url": "https://latent.space/p/ai-media-2026",
+      "summary": "One of the viral music hits of 2026 was an AI-generated song. By the third quarter, 18 of the 20 most-watched titles on paid microdrama apps were AI-generated. And Netflix spent a reported $587 million acquiring an AI filmmaking startup. Generative media is starting to become an entertainment business in its own right. With tools like Suno, Seedance, Nano Banana, and Kling , we're beginning to see which creative formats lend themselves well to AI production. Short-form, serialized, and remix-driven entertainment have emerged as potentially popular applications, where rapid iteration and flexible workflows allow creators to experiment with formats, and also release content at scale. At the same time, advances in image and video models are finding applications well beyond entertainment, as companies with roots in computer vision and generative media expand into interactive world simulation, spatial intelligence, and robotics. Sponsored by Union.ai Own your AI stack in 2027. Build your AI factory and control your agents, models and data. Try Union.ai free for 30 days through Google Cloud or AWS Marketplace. AI-generated entertainment found its audience One of the biggest AI-generated hits of 2026 was “GG EZ,” a song by Japanese creator M.Sasuke that became a viral K-pop dance challenge . BTS's Jung Kook alone generated over 91 million views across his social media accounts. The song finished sixth on Billboard Japan's year-end Heatseekers chart , and a subsequent human-performed remake became a meme in its own right . AI music made several other commercial breakthroughs this year. In April, IngaRose's “Celebrate Me” topped iTunes charts in five countries , while Fenix Flexin's “RUBBERZ” brought AI-assisted music onto the Billboard Hot 100. Suno expanded into video generation with Visuals , using MiniMax's models to generate music videos conditioned on lyrics and song structure. Image via Suno Meanwhile, music platforms increasingly had to contend with the sheer volume of AI-generated content. By November, Deezer was receiving roughly 90,000 fully AI-generated tracks per day . The company has invested in its own AI detection technology and now excludes detected AI music from algorithmic recommendations, plus offers listener-facing AI filters. Spotify introduced AI Credits in April and AI Persona badges in September , excluding artists with AI-generated identities from recommendations by default. By October, it had removed more than 50 million tracks classified as low-quality AI content or spam from its recommendations. Apple Music introduced AI Transparency Tags to disclose AI use in recordings, compositions, artwork, and music videos, relying on labels and distributors to supply metadata. Bandcamp took a harder stance, banning substantially AI-generated music in January. Perhaps the biggest commercial application of video generation this year was microdramas. Following the release of ByteDance's Seedance 2.0 in February, Chinese studios rapidly scaled up AI video production. According to Owl & Co's research , AI-generated content went from accounting for just 3% of new releases across 16 leading microdrama apps outside China in Q1, to 67% in Q3. In China, the figure reached 91% for releases between January and August. By Q3, 18 of the 20 most-watched titles across paid microdrama apps were AI-generated, although live-action productions on ReelShort were more likely to sustain their popularity over time. Image via Owl & Co We also saw some interesting AI-native entertainment formats emerge on social media. One of our favorites was Malfoid , a gender-swapped Draco Malfoy that spawned serialized AI-generated fan fiction. As Vulture documented , Harry Potter fans are now creating their own Hogwarts influencers, complete with TikTok vlogs and interconnected storylines — a fun application of the improvements we've seen in character consistency and reference-based video generation. Image via Malfoid Hollywood , meanwhile, started investing in its own AI infrastructure . In March, Netflix acquired Ben Affleck's InterPositive for a reported $587M . The 16-person startup develops production-specific models trained on footage captured during filming, enabling tasks such as relighting, reframing and background replacement. For a look at what an AI-native feature film production pipeline looks like today, Higgsfield released its 95-minute film Hell Grind , reportedly produced for $500K, alongside its production prompts and assets . Image and Video Models Got More Controllable While photorealism and visual fidelity continued to improve in 2026, much of the competition among image and video models centered on editability, inference speed, resolution, and consistency across generations. Google's Nano Banana family offers a particularly good illustration of this progression. Following the release of Nano Banana Pro in November 2025, Nano Banana 2 brought many of the Pro model's capabilities to the faster Gemini Flash architecture in February, including 4K generation, multilingual text rendering, and improved world knowledge grounded in Google Search. December's Nano Banana 3 introduced more granular object-level editing, transparent backgrounds, layer extraction, and native 1K and 2K generation with upscaling to 4K and 8K. The improvements aren't uniform. In side-by-side tests using identical prompts , Nano Banana 3 produced cleaner infographics , while the year-old Pro model still excelled at certain photorealistic portraits, product photography, and Japanese typography. Image via Google Image via Google On Artificial Analysis's text-to-image leaderboard , OpenAI retained its lead , going from GPT Image 1.5 at the end of 2025 to GPT Image 2.6 Sunburst in December 2026. Nano Banana 3 placed fifth, at roughly one-sixth of Sunburst's listed price per image. OpenAI's November release also introduced GIF generation and further improvements in preserving visual details across successive edits. Image via Artificial Analysis Video generation saw particularly dramatic improvements in duration and narrative control. In December 2025, Kling 2.6 introduced native audio generation for five- and ten-second clips. A year later, Kling 4.5 Preview can generate up to 45 seconds in a single pass , incorporating dialogue, sound effects, and more complex multi-shot sequences. Meanwhile, Meta's Muse Video 2, PixVerse V7, and Alibaba's HappyWan occupy the top three spots on Artificial Analysis's current text-to-video leaderboard with audio . Perhaps the most interesting architectural development was the integration of multimodal understanding with media generation . Google's Gemini Omni accepts combinations of text, images, video and audio, bringing Gemini's reasoning capabilities to video generation and conversational editing. As we discussed in our podcast with xAI's Ethan He , the next frontier may be video agents that can orchestrate generation and editing across multiple steps , eventually automating more of the post-production pipeline. World Models Became Interactive Some of the biggest developments in generative video this year came from companies moving beyond conventional media generation and into interactive simulation, spatial intelligence, and robotics. Runway 's evolution is particularly interesting in this regard. The company initially developed computer vision tools for filmmakers, including background segmentation and rotoscoping, before moving into image and video generation . In September, Runway introduced GWM Worlds 2 , generating interactive 720p video at 24 fps with synchronized 48 kHz audio. As we discussed with Runway's engineering team , the company post-trains its bidirectional video diffusion model into an autoregressive model, then uses distillation to enable real-time inference. Its WorldPrompt format separates persistent world context from a stream of actions that can be modified during generation. Google DeepMind followed in October with Genie 4 , incorporating Gemini as a reasoning layer that observes and directs the simulation as it unfolds. The new model introduced native audio, interactive character dialogue, and real-time natural language steering. By November, Google began rolling out Genie 4 through Project Genie , allowing eligible AI Ultra subscribers to generate, explore, and remix interactive worlds. One of the biggest deals in the space this year was AMD's $8.2B acquisition of World Labs . Founded by computer vision researchers including ImageNet creator Fei-Fei Li, World Labs introduced Atlas in September, a multimodal autoregressive diffusion model that unifies generation and 3D reconstruction. Atlas can reconstruct environments from sparse visual inputs, generate new camera trajectories, and output explicit 3D representations such as Gaussian splats. Its December technical report shows how pretraining on large-scale 2D image and video datasets improves explicit 3D predictions. The company plans to release the model weights and code in early 2027. Another notable development was the emergence of video generation models as backbones for robotic control. Black Forest Labs, founded by the researchers behind Stable Diffusion , expanded from image generation into video and audio with FLUX 3 in July. Alongside the release, BFL introduced FLUX-mimic , which extracts intermediate features from its video prediction backbone and uses a lightweight action decoder for robotic manipulation. In December, BFL acquired mimic robotics in a nine-figure deal, establishing a dedicated robotics division. Image via BFL These developments reflect growing interest in World Action Models (WAMs) , which learn to predict both future observations and robot actions. NVIDIA's Cosmos 3 , released in May, combines visual reasoning, world simulation and action generation in an open model family that developers can adapt to physical AI applications. In August, Dyna Robotics introduced Dyna-2 , a WAM pretrained on over one million hours of egocentric human video. The company reported a human-to-robot transfer scaling law, where increasing the amount of human video data during pretraining improved performance on previously unseen robot data. In one experiment, just ten minutes of robot teleoperation data was sufficient to fine-tune the model for a bottle-opening task. We went deeper into these scaling results and the challenges of real-world deployment in our podcast with Dyna's Jason Ma . Image via Dyna The mainstreaming of AI media in 2027 From AI-generated songs topping music charts to video models learning to simulate physical environments, 2026 gave us insight into how these technologies could be widely applied. As we head into 2027, it will be interesting to see what new entertainment formats emerge as creators gain more control over these models — and how much progress in generative video carries over into other realms, like world models and robotics.",
+      "hot_score": 36.3828,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-28T15:00:00+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.304171+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_c3125595097424cb": {
+      "id": "it_c3125595097424cb",
+      "source": "rss",
+      "title": "2026 was the year that AI changed security forever",
+      "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever",
+      "summary": "The biggest security stories of 2026 were dominated by AI. In some cases, the AI was being hacked. In others, AI systems assisted in vulnerability discoveries that wouldn’t have been possible otherwise. Elsewhere, it helped unleash attacks with unprecedented speed. And of course, the role of AI in security was hyped to shameful, never-before-seen levels.\nLet’s unpack.\nMuse: The poster child for AI insecurity\nMuse, Meta’s extraordinarily privileged agentic assistant, was the poster child for AI security failures so severe that they pose a clear and present danger not only to users but potentially to non-AI users who interact with them. Within days of CEO and founder Mark Zuckerberg declaring that Muse was “built from the ground up for privacy and security,” researcher Patrick Wardle discovered a zero-day vulnerability that gave installed apps and terminal commands complete control of the agent . Read full article\nComments",
+      "hot_score": 35.4483,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-28T13:00:38+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.311674+00:00",
+      "metrics": {
+        "rank_score": 1.0
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_a996544897333d40": {
+      "id": "it_a996544897333d40",
+      "source": "rss",
+      "title": "I’m ready to hand my inbox over to AI",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
+      "summary": "If we can’t abolish email, then let’s just leave it to the robots. | Image: Cath Virginia / The Verge\n\nI never want to look directly into my email inbox ever again. I delete the emails, then they come right back the next day. I unsubscribe from a list, and then somehow I'm signed right back up. Managing an inbox is a chore that's rarely worth the effort. But I think the time is near when we don't have to engage with an email platform directly. It can't come soon enough.\nThis summer, I noticed the AI agents I was testing were flagging a couple of interesting emails. They were things that would have slipped through the cracks had the agents not brought them to my attention. \"Huh,\" I thought. \"That's nice.\" I'm not alone: Joanna Stern gave Chat …\nRead the full story at The Verge.",
+      "hot_score": 35.4434,
+      "topic_id": null,
+      "seen_in": [
+        "rss"
+      ],
+      "published_at": "2026-12-28T13:00:00+00:00",
+      "last_seen_at": "2026-12-29T02:02:56.306347+00:00",
+      "metrics": {
+        "rank_score": 0.75
+      },
+      "streak_days": 0,
+      "language": "en"
+    }
+  },
+  "meta": {
+    "mode": "hybrid",
+    "day": "2026-12-29",
+    "generated_at": "2026-12-29T02:03:48.487582+00:00",
+    "window": {
+      "since": "2026-12-28T02:02:07.325725+00:00",
+      "until": "2026-12-29T02:02:56.410969+00:00",
+      "hours": 24.0,
+      "since_local": "2026-12-28T10:02+08:00",
+      "until_local": "2026-12-29T10:02+08:00",
+      "tz": "Asia/Shanghai"
+    },
+    "analysis": {
+      "items": 98,
+      "scored": 98,
+      "topics": 1,
+      "new_entity_mention_rows": 113,
+      "state_items": 11
+    },
+    "llm": {
+      "degraded": false,
+      "degraded_reason": "",
+      "calls": 1
+    },
+    "collect": {
+      "ok_sources": 5,
+      "failed_sources": 2,
+      "skipped": 0,
+      "total_items": 98
+    },
+    "verify": {
+      "verified": 0,
+      "unverifiable": 2,
+      "deferred": 25,
+      "failed": 0,
+      "llm_calls": 0
+    },
+    "predictions": {
+      "total": 380,
+      "verified": 52,
+      "pending": 238,
+      "unverifiable": 90,
+      "hit_rate": 0.057692307692307696,
+      "weighted_score": 0.057692307692307696,
+      "brier": 0.32759615384615376
+    },
+    "prediction_generation": {
+      "mode": "hybrid",
+      "generated": 4,
+      "inserted": 4,
+      "dropped": [],
+      "llm_calls": 1,
+      "candidate_pool": 20,
+      "degraded": false,
+      "degraded_reason": ""
+    },
+    "brief": {
+      "max_items_per_section": 10,
+      "velocity_board_enabled": true,
+      "velocity_board_top_n": 5
+    },
+    "signals": {
+      "entities": 1974,
+      "points": 3269,
+      "with_velocity": 211,
+      "insufficient": 112,
+      "cold_start": 1651,
+      "min_window_hours": 6.0
+    },
+    "enhance_total": 27,
+    "enhanced": 27,
+    "enhance_skipped_count": 0,
+    "enhance_cache_hit": 5,
+    "enhance_cost_cny": 0.010527
+  }
+}
