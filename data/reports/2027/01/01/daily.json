@@ -1,0 +1,940 @@
+{
+  "date": "2027-01-01",
+  "headline": "2.66T 参数开源权重模型 River-1-Base 登顶 HN，但机器人控制基准显示开源模型零样本成功率仅 2.6–18.5%，开源与闭源的差距正从「参数规模」转移到「可用性」。",
+  "headline_item_id": "it_90f724a692a382dd",
+  "overview_bullets": [
+    {
+      "icon": "🛠️",
+      "topic": "开源大模型",
+      "text": "River-1-Base 以 2.66T 参数开源权重登上 HN 榜首，同时「Mac 本地推理够用就好」也拿到 82.6 分，开源侧在规模与可及性上同时发力。"
+    },
+    {
+      "icon": "🤖",
+      "topic": "智能体落地",
+      "text": "SkyCUA、Youtu-VL-GUI、HyperCLOVA X OMNI 等一批工作把计算机使用智能体从「先推理再点击」推向实时、紧凑、可部署，速度而非能力成为新战场。"
+    },
+    {
+      "icon": "📄",
+      "topic": "评测与自改进",
+      "text": "Omni Agents' Last Exam 与 Ruler-SI 同时指出：真实专业工作流和评估噪声是智能体自改进的两道坎，基准正在从问答转向端到端任务。"
+    },
+    {
+      "icon": "🔐",
+      "topic": "安全与隐私",
+      "text": "Claude Desktop 隐私集体诉讼、Claude 数据导出请求与「别把 LLM 生成的代码装进 GNU 包」同日出现，AI 产品的数据与供应链风险集中暴露。"
+    },
+    {
+      "icon": "📉",
+      "topic": "能力落差",
+      "text": "WoRV-0 引用的 RoboMME 数据显示闭源 GPT-6 Astra 零样本 92.1%、三个开源机器人 VLM 仅 2.6–18.5%，开源机器人控制仍是明显短板。"
+    }
+  ],
+  "executive_summary": "今天的主线不是模型又大了多少，而是「能跑起来、能被信任」正在取代「参数多大」成为 AI 竞争的新分水岭。",
+  "editor_note": {
+    "core": "今天最该记住的是 River-1-Base 的 2.66T 开源权重：它把「开源能否追上闭源」的争论从参数规模拉回到可用性层面，因为同一批数据里开源机器人 VLM 的零样本成功率只有 2.6–18.5%，而闭源模型是 92.1%。规模已经不再是唯一变量，部署与任务完成度才是。",
+    "cross_signal": "HN 上「Mac 本地推理够用就好」与 GitHub 上大量智能体技能框架同时走热，说明开发者正在把智能体从云端 API 拉回本地和工程化工作流；论文侧 SkyCUA、Youtu-VL-GUI 强调实时与紧凑，与这一趋势互相印证。",
+    "counterintuitive": "热度最高的是 2.66T 参数模型，但真正稀缺的是「小而能干活」的模型：Youtu-VL-GUI 用紧凑模型做 GUI 操作、SkyCUA 用双速框架省掉每次点击前的推理，这些低热度工作比参数竞赛更接近落地。",
+    "risk": "Claude Desktop 隐私集体诉讼、数据导出请求和「别把 LLM 生成代码装进 GNU 包」同日出现，提示 AI 产品的数据合规与代码供应链风险正在从讨论变成实际纠纷，开源社区对 LLM 生成代码的信任裂痕值得警惕。"
+  },
+  "contradictions": [
+    "开源侧一边以 2.66T 参数模型和本地推理热度宣示开源追赶，另一边 WoRV-0 引用的 RoboMME 数据显示开源机器人 VLM 零样本成功率仅 2.6–18.5%，与闭源 92.1% 差距悬殊，开源「规模领先」与「可用性落后」并存。",
+    "「When Agents Can Rewrite Model Weights」指出此前报道的 MATH-500 提升大部分来自修复重复 bug，而非真正的权重编辑能力，与智能体自我改进的乐观叙事相矛盾。"
+  ],
+  "underrated": [
+    "When Agents Can Rewrite Model Weights：直接质疑智能体改权重提升推理能力的既有结论，热度仅 68.7。",
+    "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement：评估噪声是自改进智能体的隐形瓶颈，讨论度远低于模型发布。",
+    "Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use：紧凑模型做跨平台 GUI 操作，比大参数模型更贴近实际部署。",
+    "Learning the dynamics of clinical trajectories during hospitalization：医疗时序建模的扎实工作，在智能体热潮中被淹没。"
+  ],
+  "sections": [
+    {
+      "name": "开源项目",
+      "summary": "开源权重模型与本地推理热度居高，GitHub 上智能体技能框架和 GPU 解锁工具成为开发者关注焦点。",
+      "item_ids": [
+        "it_87f923085a112fd4",
+        "it_81446f2462dee9e2",
+        "it_5ded0eae18819e88",
+        "it_8495f8fc75336d24",
+        "it_08c9849156bfe26a",
+        "it_f859b2d15e1457f4"
+      ]
+    },
+    {
+      "name": "论文与研究",
+      "summary": "智能体评测、实时计算机使用、世界模型与多模态生成构成今日论文主线，评估噪声与开源机器人控制差距被反复提及。",
+      "item_ids": [
+        "it_4726852480747e3e",
+        "it_295f3805bcdaec80",
+        "it_e59a9ac988a21578",
+        "it_bbaf26a0c22026ab",
+        "it_5d140d4a5c5c68b8",
+        "it_d8617732d4e70f3d",
+        "it_a8d63299f87033fb",
+        "it_78853a626ebffee3",
+        "it_3ce61dbc3aace086",
+        "it_5d37fe1672a9efa0",
+        "it_55497710ae54f1d7",
+        "it_d3cc5b2672ebd3f7",
+        "it_017050649031d531",
+        "it_f6421ddf3ef8df97",
+        "it_25f0078f2272d574",
+        "it_fbc0012725f89780",
+        "it_900650d522fa2daf"
+      ]
+    },
+    {
+      "name": "社区舆论",
+      "summary": "HN 讨论集中在 Claude 隐私诉讼、数据导出与 LLM 生成代码进入 GNU 包的风险，社区对 AI 产品的信任问题明显升温。",
+      "item_ids": [
+        "it_90f724a692a382dd",
+        "it_fd82ef929fc634e3",
+        "it_a2f8bca61d6c52e8",
+        "it_390e8a7e6904dd87",
+        "it_489bf7d77d5f21e7",
+        "it_d1da8a168b514199",
+        "it_9850b68c763e4e92"
+      ]
+    },
+    {
+      "name": "产业与新闻",
+      "summary": "Anthropic 相关隐私诉讼与数据导出请求构成今日产业侧最具体的合规信号。",
+      "item_ids": []
+    }
+  ],
+  "comments": [
+    {
+      "item_id": "it_87f923085a112fd4",
+      "one_liner": "用 Rust 写的 UEFI 驱动前 NVIDIA GPU 解锁工具，可开启 SS、ReBAR、GPC/TPC 等，适用于 Windows、Linux、Hackintosh 等所有 EFI 启动系统",
+      "why": "把 UEFI 预驱动阶段的 GPU 解锁做成通用 Rust 工具，等于把原本锁在厂商固件里的算力/功耗上限变成可脚本化的开关，覆盖 RTX 20/30/40 与 GTX 16 的存量卡。",
+      "stance": "这是对厂商固件锁的公开拆解，硬件所有权被重新定义，但保修与合规风险由使用者独担。"
+    },
+    {
+      "item_id": "it_81446f2462dee9e2",
+      "one_liner": "作者从自己 .agents 目录整理出的一套面向工程师的 agent skills 集合",
+      "why": "把个人 .agents 目录里的技能文件公开成仓库，等于把「提示词工程」变成可分发、可复用的工程制品，技能包开始出现作者品牌与生态位。",
+      "stance": "这类仓库的价值不在代码而在作者对工作流的隐性经验，脱离原作者的上下文后复用率会大打折扣。"
+    },
+    {
+      "item_id": "it_5ded0eae18819e88",
+      "one_liner": "面向编码 agent 的设计词汇工具，提供 polish、bolder、critique、audit 等指令来引导与审查产出",
+      "why": "给编码 agent 装上一套设计评审词汇，等于把「审美」变成可执行的检查项，AI 生成界面的同质化烂尾在提交前就被拦下。",
+      "stance": "比再训一个模型更划算——约束 agent 的输出比提升它的能力更能救产品。"
+    },
+    {
+      "item_id": "it_8495f8fc75336d24",
+      "one_liner": "面向红队测试的自主渗透攻击 agent",
+      "why": "自主红队 Agent 把渗透测试的边际成本压到接近零，防守方的修复窗口从「周」缩到「小时」，安全团队的排期逻辑被迫重写。",
+      "stance": "攻防不对称进一步扩大，把这类工具只当演示看的安全团队会吃亏。"
+    },
+    {
+      "item_id": "it_08c9849156bfe26a",
+      "one_liner": "一组 agent skills，可把一句需求转成 2D 游戏美术素材，包括角色、动作、地图乃至可在浏览器中游玩的完整游戏。",
+      "why": "把「一句话生成可玩 2D 游戏」做成 agent skill 而非独立产品，说明游戏美术与玩法的生产正被拆成可复用的技能包，个人开发者的产出速度将不再受美术产能限制。",
+      "stance": "这是把生成式能力塞进 agent 技能生态的正确姿势，但浏览器里能跑不等于好玩，产出同质化的风险比技术风险更大。"
+    },
+    {
+      "item_id": "it_f859b2d15e1457f4",
+      "one_liner": "一套面向 agent 的技能框架与软件开发方法论。",
+      "why": "把开发方法论固化成可复用的技能包，等于给代理装上一套可移植的工作流，团队之间的差异从「谁的提示词好」变成「谁的技能库全」。",
+      "stance": "技能框架会像 dotfiles 一样成为个人资产，但缺乏版本治理的社区技能库很快会变成新的依赖地狱。"
+    },
+    {
+      "item_id": "it_4726852480747e3e",
+      "one_liner": "一个评测多模态智能体能否独立完成真实专业音视频工作流的基准",
+      "why": "现有音视频基准只考问答，这个评测把「独立跑完真实专业音视频工作流」设为及格线，直接暴露多模态智能体在长链路工具执行上的短板。",
+      "stance": "该基准的价值在于让「能看能听」与「能干活」之间的差距变得可量化，而不是又一个刷分榜。"
+    },
+    {
+      "item_id": "it_295f3805bcdaec80",
+      "one_liner": "WoRV-0：用仿真演示训练、带记忆与推理能力的原生机器人控制模型",
+      "why": "闭源前沿模型零样本 92.1% 对开源机器人控制模型 2.6–18.5% 的落差，说明记忆与推理能力正成为机器人控制的分水岭，开源阵营被甩开一个量级。",
+      "stance": "开源机器人控制模型若不补上记忆与推理，就只能在演示级任务里打转。"
+    },
+    {
+      "item_id": "it_e59a9ac988a21578",
+      "one_liner": "PreciseGen：提升统一多模态模型细粒度图像生成与编辑精度的方法",
+      "why": "统一多模态模型的瓶颈被定位为「理解塔有定位能力、生成塔用不上」的内部断层，针对该断层做对齐即可解锁多物体组合与精确空间编辑。",
+      "stance": "把问题归因到能力断层而非数据量，是这类工作里少见的有效诊断。"
+    },
+    {
+      "item_id": "it_bbaf26a0c22026ab",
+      "one_liner": "WorldBind：以 surfel 锚定记忆、支持视角变化下持久场景生成的视频世界模型",
+      "why": "用 surfel 锚定记忆替代噪声 3D 邻近匹配，解决视角变化下场景被错误分裂/合并与原地覆盖的问题，视频世界模型的持久性从「看起来连贯」变成「结构上可回溯」。",
+      "stance": "显式 3D 记忆路线优于纯检索式记忆，这是世界模型走向可交互环境的前提。"
+    },
+    {
+      "item_id": "it_5d140d4a5c5c68b8",
+      "one_liner": "PanoExchange：基于共享全景状态实现多智能体世界模型一致性的方法",
+      "why": "多智能体各自视角覆盖不足导致全局不一致，共享全景状态把「各自合理」升级为「彼此一致」，是多智能体世界模型从单机演示走向协同仿真的关键约束。",
+      "stance": "共享全景状态是正确方向，但同步开销会决定它能否走出实验室。"
+    },
+    {
+      "item_id": "it_d8617732d4e70f3d",
+      "one_liner": "学习住院期间临床轨迹动态、构建跨任务通用患者表示的研究",
+      "why": "住院期间临床数据时间密度高且采样不规则，能否整合成跨任务泛化的统一患者表征，直接决定院内预测模型是各科室各建一套还是共用底座。",
+      "stance": "不规则时序的临床表征是医疗 AI 最被低估的硬骨头，比再训一个诊断模型更有杠杆。"
+    },
+    {
+      "item_id": "it_a8d63299f87033fb",
+      "one_liner": "SkyCUA：双速框架，让计算机操作智能体直接预测动作、实现实时执行",
+      "why": "每次点击前先生成推理链是电脑操作智能体延迟的主因，双速框架在共享冻结主干上保留显式推理的同时做直接动作预测，把交互从「思考后动手」压到实时。",
+      "stance": "实时性是电脑操作智能体能否真正接管桌面的分界线，双速设计比堆参数更对症。"
+    },
+    {
+      "item_id": "it_78853a626ebffee3",
+      "one_liner": "Youtu-VL-GUI：仅靠截图与鼠标键盘操作 macOS、Windows、Ubuntu 的紧凑型 GUI 智能体",
+      "why": "紧凑模型仅靠截图加鼠标键盘跨 macOS/Windows/Ubuntu 操作，把电脑操作智能体的门槛从大模型算力降到可本地部署的体量。",
+      "stance": "开源、小体量、纯 GUI 的路线比闭源大模型更接近真正可交付的桌面代理。"
+    },
+    {
+      "item_id": "it_3ce61dbc3aace086",
+      "one_liner": "支持实时多信号控制的交互式数字人视频生成方法，可对 avatar 进行多样化操控",
+      "why": "交互式视频生成要连续响应控制信号并保持时序一致，实时可控数字人从演示走向可编排的生产工具，内容制作的人力环节被压缩。",
+      "stance": "实时可控是分水岭，但身份与肖像授权链条必须同步跟上。"
+    },
+    {
+      "item_id": "it_5d37fe1672a9efa0",
+      "one_liner": "结合像素级编程与视频生成的物理一致性视频生成方法",
+      "why": "把 3D 仿真与扩散渲染解耦会扭曲几何与材质，用像素级编程约束生成过程，让视频在物理上自洽而非只是看起来真实。",
+      "stance": "物理一致性是视频生成从「好看」跨到「可用」的门槛，绕不过去。"
+    },
+    {
+      "item_id": "it_90f724a692a382dd",
+      "one_liner": "River-1-Base：2.66 万亿参数的开源权重模型",
+      "why": "2.66T 参数以开放权重发布，把前沿规模模型的权重从少数实验室的私有资产变成可下载、可微调、可审计的公共品，直接压缩闭源厂商的规模护城河。",
+      "stance": "开放权重走到这个量级，闭源模型靠「参数规模」讲故事的窗口正在关闭。"
+    },
+    {
+      "item_id": "it_fd82ef929fc634e3",
+      "one_liner": "一篇讨论在 Mac 上做「够用就好」的本地推理的帖子",
+      "why": "本地推理的讨论重心从「能不能跑」转向「够不够用」，意味着消费级硬件上的模型选型开始以任务完成度而非参数规模定价，云端 API 的边际优势被压缩到长上下文与多模态。",
+      "stance": "「够用」是本地推理最诚实的卖点，也是云端厂商最不愿承认的定价天花板。"
+    },
+    {
+      "item_id": "it_a2f8bca61d6c52e8",
+      "one_liner": "一条关于 Claude Sift Beacon 证据的 X 帖子链接",
+      "why": "把模型行为与可追溯证据挂钩，等于把「模型是否被用于特定目的」从猜测变成可举证问题，直接影响厂商的合规叙事与用户信任成本。",
+      "stance": "证据链比声明有用，任何厂商对模型用途的否认都该被要求拿出同等强度的可验证材料。"
+    },
+    {
+      "item_id": "it_390e8a7e6904dd87",
+      "one_liner": "关于如何申请导出自己 Claude 数据的讨论帖",
+      "why": "数据导出入口从合规条款变成可操作动作，用户第一次能拿到自己与模型的完整交互记录，这既是隐私权的落地，也是后续诉讼与审计的取证基础。",
+      "stance": "导出按钮的价值不在便利，而在它把「你被记录了什么」从黑箱变成可核对的事实。"
+    },
+    {
+      "item_id": "it_489bf7d77d5f21e7",
+      "one_liner": "针对 Anthropic Claude Desktop 隐私问题的集体诉讼起诉书",
+      "why": "集体诉讼把桌面端的数据处理方式推上法庭，判决结果会重新划定「本地客户端」与「云端处理」之间的责任边界，并迫使同类产品重写隐私声明。",
+      "stance": "桌面端不等于本地端，把云端处理包装成客户端功能的产品该为这种模糊付出代价。"
+    },
+    {
+      "item_id": "it_d1da8a168b514199",
+      "one_liner": "一篇呼吁不要把 LLM 生成的代码装进 GNU 软件包的帖子",
+      "why": "GNU 这类以可审计性立身的项目一旦接受未经审查的生成代码，维护者责任与许可证合规同时失守，开源供应链的信任模型被迫增加「代码来源」这一新维度。",
+      "stance": "在无法追溯来源的代码面前，开源项目的审查传统不是保守，而是唯一的防线。"
+    },
+    {
+      "item_id": "it_9850b68c763e4e92",
+      "one_liner": "一位用户讲述从 lemmy.1095.me 上的垃圾机器人处骗走 960 美元的经历",
+      "why": "对垃圾机器人反向套利暴露了联邦网络的经济激励漏洞：注册成本低于收益时，反垃圾从技术问题变成定价问题，运营者需要重新设计准入成本。",
+      "stance": "把垃圾机器人的钱拿走比封号更有效，但这也说明联邦网络的准入门槛低到需要靠对手的贪婪来修补。"
+    }
+  ],
+  "stats": {},
+  "items": {
+    "it_90f724a692a382dd": {
+      "id": "it_90f724a692a382dd",
+      "source": "hackernews",
+      "title": "River-1-Base: 2.66T-parameter open-weight model",
+      "url": "https://river.ai/river-1-base",
+      "summary": "",
+      "hot_score": 87.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-31T18:35:42+00:00",
+      "last_seen_at": "2026-12-31T23:49:22.182667+00:00",
+      "metrics": {
+        "points": 454,
+        "num_comments": 104
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_fd82ef929fc634e3": {
+      "id": "it_fd82ef929fc634e3",
+      "source": "hackernews",
+      "title": "\"Good Enough\" Local Inference on Mac",
+      "url": "https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac",
+      "summary": "",
+      "hot_score": 82.5591,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-31T14:04:36+00:00",
+      "last_seen_at": "2026-12-31T23:49:22.188017+00:00",
+      "metrics": {
+        "points": 236,
+        "num_comments": 144
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_4726852480747e3e": {
+      "id": "it_4726852480747e3e",
+      "source": "hf_papers",
+      "title": "Omni Agents' Last Exam",
+      "url": "arxiv:2612.48994",
+      "summary": "While multimodal foundation models and autonomous agents advance rapidly in joint audio-visual perception and tool execution, their ability to independently complete real-world professional audio-visual workflows remains largely unexplored. Existing benchmarks focus mainly on audio-visual question answering, software tasks without joint audio-visual necessity, or isolated media edits, failing to capture the interdependent decisions and production standards required in practice. To bridge this gap, we introduce Omni Agents' Last Exam (OmniALE), a benchmark of 88 long-horizon professional audio-visual tasks across 8 domains, where both sound and vision are essential to delivering production-ready artifacts. All agents operate in a unified GPU environment with professional media software and 24 local specialist models. Host-side verifiers grade deliverables via integrity checks, project re-rendering, deterministic metrics, and multimodal judging. Across three rounds of 17 frontier model-harness configurations, top-ranked Claude Opus 5.6 averages only 62.34/100; 70.5% of zero scores stem from missing deliverables or failed verification gates, while perception and understanding remain the leading error source.",
+      "hot_score": 78.9472,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-29T19:00:00+00:00",
+      "last_seen_at": "2026-12-31T23:49:22.262357+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 93
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_295f3805bcdaec80": {
+      "id": "it_295f3805bcdaec80",
+      "source": "arxiv",
+      "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+      "url": "arxiv:2612.47164",
+      "summary": "Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reasoning. On RoboMME, zero-shot success reaches 92.1% for GPT-6 Astra but only 2.6-18.5% for the three open-weight robot control VLMs we evaluate. We introduce WoRV-0, a compact 9B VLM trained in simulation to remember, reason and act. It remembers evidence that is no longer visible, infers rules from the outcomes of its actions and controls the robot through Adaptive Keypose, a text-based action representation that specifies how to move and when to request feedback. Our data engine provides supervision for all three abilities by recording what an expert observes, remembers and decides throughout each demonstration. After just 401 H200 GPU-hours of supervised robot training on 26K simulated demonstrations, a single checkpoint achieves 93.1% success on RoboMME, scores 33.8 on the Mind2Act World Clean validation split and reaches 71.5% success on LIBERO-PRO. WoRV-0 uses about 1/82 of the robot training GPU-hours and 1/84 of the model time per LIBERO-PRO episode reported for PEAR. Our model weights, code, and data are available at https://worv-ai.github.io/worv-0",
+      "hot_score": 77.4262,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-29T18:51:40+00:00",
+      "last_seen_at": "2026-12-31T23:49:22.294340+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 107
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_e59a9ac988a21578": {
+      "id": "it_e59a9ac988a21578",
+      "source": "arxiv",
+      "title": "PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models",
+      "url": "arxiv:2612.47191",
+      "summary": "Existing unified multimodal models (UMMs) struggle with fine-grained image generation and editing, such as multi-object composition and precise spatial manipulation. This limitation mainly stems from an internal capability disconnect: although the understanding tower exhibits strong visual grounding and planning, UMMs lack an effective mechanism to transfer these priors to the generation tower for precise synthesis. To bridge this gap, we propose PreciseGen, a Plan-and-Execute framework where the understanding tower constructs an explicit object-level plan of bounding box coordinates and captions to guide visual token generation. Since the generation tower struggles to directly interpret and follow textual coordinates, we introduce two coarse-to-fine designs to faithfully execute this plan. First, Region-Aware Routing Attention routes each object caption solely to visual tokens within its planned box during joint attention, enabling token-level localization. Second, since visual tokens are downsampled patches, boundary tokens mix inside and outside pixels, leaving exact box edges ambiguous under token-level routing. Boundary-Aligned RoPE therefore shifts the RoPE position indices of these boundary tokens to the box edges when attending to their corresponding object caption, injecting precise boundary information for sub-token alignment. Notably, both designs require no additional trainable parameters or modules. Furthermore, we construct PreciseGen360K, a high-quality dataset providing bounding boxes and descriptions for individual objects in generation and target objects in editing. Extensive experiments demonstrate that PreciseGen significantly boosts fine-grained visual synthesis in UMMs, paving the way for highly controllable and interactive generation systems. Code and dataset are available on our project page: https://luo0207.github.io/PreciseGen/",
+      "hot_score": 77.038,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-29T18:59:57+00:00",
+      "last_seen_at": "2026-12-31T23:49:22.301123+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 37
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_a2f8bca61d6c52e8": {
+      "id": "it_a2f8bca61d6c52e8",
+      "source": "hackernews",
+      "title": "Claude Sift Beacon Evidence",
+      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+      "summary": "https://x.com/DavidRBellamy/status/2138458339247833340",
+      "hot_score": 76.9075,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-31T08:50:46+00:00",
+      "last_seen_at": "2026-12-31T23:49:22.352481+00:00",
+      "metrics": {
+        "points": 1334,
+        "num_comments": 2
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_bbaf26a0c22026ab": {
+      "id": "it_bbaf26a0c22026ab",
+      "source": "arxiv",
+      "title": "WorldBind: Surfel-Anchored Memory for Persistent World Generation",
+      "url": "arxiv:2612.47186",
+      "summary": "Generating persistent scenes across viewpoint changes in video world models requires memory that can reliably consolidate generated observations. Existing explicit 3D memories associate surfaces by noisy 3D proximity and suffer from false splits/merges and in-place overwriting, whereas retrieval-based memories lack consistent 3D surface alignment across novel views and accumulate drifted revisit observations that contaminate future rollouts. We present WorldBind, a video world model equipped with a hybrid surfel-anchored memory that couples explicit 3D surfel geometry with historical keyframe textures. Rather than relying on metric 3D alignment, our approach tracks surface correspondences in 2D space, updates 3D surfel geometry only when multi-view rays are consistent, and anchors appearance to trusted earlier keyframes, which are backward-warped through surfel depth to synthesize geometrically aligned conditioning views. Across controlled memory corruptions, multi-cycle revisits, and long-horizon roaming benchmarks, WorldBind suppresses closed-loop drift, maintains a compact memory footprint, and outperforms existing explicit 3D and retrieval-based systems.",
+      "hot_score": 76.6279,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-29T18:59:33+00:00",
+      "last_seen_at": "2026-12-31T23:49:22.308264+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 14
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_5d140d4a5c5c68b8": {
+      "id": "it_5d140d4a5c5c68b8",
+      "source": "arxiv",
+      "title": "PanoExchange: Consistent Multi-Agent World Modeling with a Shared Panoramic State",
+      "url": "arxiv:2612.47118",
+      "summary": "Multi-agent world models aim to generate consistent observations of a shared, evolving environment from different viewpoints. However, the limited coverage of individual perspective views makes it difficult to maintain global consistency across agents even when individual predictions are plausible. Our key insight is to reformulate multi-agent generation as joint prediction of an explicit shared scene state and the agents' observations. We use panoramic video since it provides context in all viewing directions while retaining the 2D frame structure used by pretrained video generators. Based on this insight, we present PanoExchange, a two-stage framework for joint panoramic and perspective video generation. We first use depth-guided scene alignment to project the initial observations into a sparse panorama and complete it to initialize the shared panoramic state. During joint generation, we propose PanoExchange Attention for bidirectional feature exchange based on geometry-guided token correspondences, allowing the perspective streams to contribute local evidence and retrieve evolving panoramic context. We further construct the PanoXAgent dataset through an agentic pipeline, pairing synchronized perspective and panoramic videos with camera poses, actions, and text annotations across three levels of camera motion. Quantitative and qualitative results demonstrate the effectiveness of PanoExchange in generating high-quality multi-agent videos with improved consistency in jointly visible regions.",
+      "hot_score": 76.137,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-29T18:26:53+00:00",
+      "last_seen_at": "2026-12-31T23:49:22.321636+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 6
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_87f923085a112fd4": {
+      "id": "it_87f923085a112fd4",
+      "source": "github_trending",
+      "title": "physicsdolphin/nv-uefi-unlocker",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+      "summary": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.",
+      "hot_score": 75.0087,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-30T23:53:06.178174+00:00",
+      "last_seen_at": "2026-12-31T23:49:22.217475+00:00",
+      "metrics": {
+        "stars_total": 7733,
+        "stars_in_window": 1777,
+        "forks": 552,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Rust"
+    },
+    "it_81446f2462dee9e2": {
+      "id": "it_81446f2462dee9e2",
+      "source": "github_trending",
+      "title": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "summary": "Skills for Real Engineers. Straight from my .agents directory.",
+      "hot_score": 72.8571,
+      "topic_id": "tp_dca65b1cbda3",
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-31T03:55:58.260523+00:00",
+      "last_seen_at": "2026-12-31T23:49:22.210128+00:00",
+      "metrics": {
+        "stars_total": 363576,
+        "stars_in_window": 2071,
+        "forks": 30739,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "Shell"
+    },
+    "it_d8617732d4e70f3d": {
+      "id": "it_d8617732d4e70f3d",
+      "source": "hf_papers",
+      "title": "Learning the dynamics of clinical trajectories during hospitalization",
+      "url": "arxiv:2612.47620",
+      "summary": "Modern healthcare generates vast amounts of heterogeneous clinical data, yet integrating these data into unified patient representations that generalize across clinical tasks remains a fundamental challenge. During hospitalization, this challenge is compounded by the high temporal density and irregular timing of diverse clinical observations and therapeutic interventions. Here we present LYNIC, a medical world model that learns the dynamics of inpatient clinical trajectories. We assembled a corpus of 506.4 million clinical events, and pretrained LYNIC on 2.09 million stays from 1.49 million patients. LYNIC learns a unified representation space encompassing over 53,000 standardized clinical concepts spanning diagnoses, medications, laboratory tests, examinations and procedures, alongside free-text clinical narratives. Through self-supervised learning, LYNIC predicts the timing of the next clinical event and its representation in this shared space. At inference, LYNIC combines observed and predicted event embeddings to form a unified patient representation. To assess the generalizability of these patient representations, we evaluated LYNIC on 606 prediction and retrieval tasks across 10 clinical task families involving 37,074 patients from two hospital cohorts. Frozen LYNIC representations supported a broad range of clinical applications, spanning patient phenotyping, clinical risk assessment and outcome prediction during and after hospitalization. Beyond clinical prediction, we demonstrate the potential of LYNIC as a clinical search engine for identifying patients with similar clinical trajectories and retrieving candidate cohorts based on free-text eligibility criteria. By learning transferable patient representations from longitudinal clinical records, LYNIC provides a foundation for advancing clinical prediction and data-driven medical research.",
+      "hot_score": 72.1228,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-29T19:00:00+00:00",
+      "last_seen_at": "2026-12-31T23:49:22.297458+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 65
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_390e8a7e6904dd87": {
+      "id": "it_390e8a7e6904dd87",
+      "source": "hackernews",
+      "title": "Request Your Claude Data",
+      "url": "https://declauding.org/",
+      "summary": "",
+      "hot_score": 71.87,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-31T04:22:03+00:00",
+      "last_seen_at": "2026-12-31T23:49:22.186005+00:00",
+      "metrics": {
+        "points": 283,
+        "num_comments": 44
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_a8d63299f87033fb": {
+      "id": "it_a8d63299f87033fb",
+      "source": "hf_papers",
+      "title": "SkyCUA: Towards Real-Time Computer-Use Agents",
+      "url": "arxiv:2612.48821",
+      "summary": "Computer-use agents rely on vision-language models to map screenshots to actions. Generating a reasoning trace before every click delays execution. We introduce SkyCUA, a dual-speed framework that learns direct action prediction while preserving explicit reasoning on a shared frozen backbone. First, learned thinking slots and structured heads let a fast policy predict clicks in one forward pass. Second, we distill a slow teacher's pre-action hidden state into the fast action slot so the fast policy can act without generating a rationale. Third, fast-slow collaboration routes difficult steps to the frozen model to act and leave a short plan for subsequent fast steps. SkyCUA reduces response times on reactive tasks and in real-time games. Across desktop, web, and mobile web tasks, it consistently reduces inference time and outperforms native reasoning on most multi-step benchmarks.",
+      "hot_score": 71.5147,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-29T19:00:00+00:00",
+      "last_seen_at": "2026-12-31T23:49:22.298597+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 48
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_5ded0eae18819e88": {
+      "id": "it_5ded0eae18819e88",
+      "source": "github_trending",
+      "title": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "summary": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+      "hot_score": 71.25,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-25T03:04:13.813495+00:00",
+      "last_seen_at": "2026-12-30T23:53:14.889679+00:00",
+      "metrics": {
+        "stars_total": 133972,
+        "stars_in_window": 2870,
+        "forks": 8202,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Rust"
+    },
+    "it_78853a626ebffee3": {
+      "id": "it_78853a626ebffee3",
+      "source": "hf_papers",
+      "title": "Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use",
+      "url": "arxiv:2612.48633",
+      "summary": "We present Youtu-VL-GUI, an open GUI-only computer-use agent that uses a compact model and controls macOS, Windows, and Ubuntu through screenshots, a mouse, and a keyboard alone. Large language models are increasingly asked not only to answer questions but to operate computers, and existing efforts follow two routes: CLI-oriented agents act through shells, scripts, and command-line tools, whereas GUI-oriented agents perceive the screen and act with a mouse and keyboard. We pursue the GUI route because it requires nothing beyond the interface software already offers to humans, while placing the agent on a shared screen that the user can watch, interrupt, and correct. Open models, however, still trail closed systems under GUI-only control, and their strongest published results often rely on shells or application APIs, which leaves open how far the screen alone can take an open model. We build tasks whose outcome a program can check, and apply supervised fine-tuning to selected turns of verified demonstrations, progressing from short to long contexts. We train on live desktops with reinforcement learning and use prefix trees to assign credit to individual turns. One harness drives data collection, training, and evaluation through the same interaction loop. Under GUI-only evaluation, Youtu-VL-GUI delivers competitive performance across all three desktop platforms while activating a small fraction of the parameters used by the strongest open-source agents. On macOS, it leads the open-source models in our comparison with scores of 75.0% on MacAgentBench and 89.6% on MacArena. On Ubuntu, it records the strongest GUI-only score in that comparison on the long-horizon workflows of OSWorld2.1 (56.1%), and on Windows it reaches 67.5% on Windows Agent Arena, remaining competitive with open-source models an order of magnitude larger.",
+      "hot_score": 70.2985,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-29T19:00:00+00:00",
+      "last_seen_at": "2026-12-31T23:49:22.299823+00:00",
+      "metrics": {
+        "num_comments": 3,
+        "upvotes": 42
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_3ce61dbc3aace086": {
+      "id": "it_3ce61dbc3aace086",
+      "source": "hf_papers",
+      "title": "YiMu: Direct Your Avatar in Real Time with Versatile Control",
+      "url": "arxiv:2612.45409",
+      "summary": "Interactive video generation requires models to respond to a sequence of control signals while maintaining temporal coherence. Recent advances in multimodal conditioning and real-time generation have enabled applications ranging from digital human assistants to interactive video editing and film production. We introduce YiMu, a family of models for interactive video generation. The first model in the series, YiMu v1, focuses on real-time audiovisual avatar generation. Given a reference image, a voice reference, and a stream of text instructions, YiMu v1 jointly generates synchronized speech and video. Users can select the avatar's timbre, direct its speech and body movements, specify how it interacts with objects, and edit the scene during generation. We adapt the bidirectional MiniMax-H3 backbone to causal autoregressive generation through two stages of teacher forcing, first on general videos and then on avatar videos with time-aligned annotations for speech, actions, and edits. We use causal ODE distillation for few-step generation and apply windowed distribution matching distillation over long rollouts to reduce error accumulation and narrow the gap between training and inference. Experiments on minute-long interactive scenarios demonstrate competitive visual quality, audiovisual synchronization, and instruction following. With parallel execution and low-precision inference, YiMu v1 streams 768p video at 24 fps with a TTFT of 900 ms. We plan to extend the YiMu family to camera- and action-controlled streaming video generation models.",
+      "hot_score": 69.3277,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-27T19:00:00+00:00",
+      "last_seen_at": "2026-12-30T23:53:14.989004+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 88
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_489bf7d77d5f21e7": {
+      "id": "it_489bf7d77d5f21e7",
+      "source": "hackernews",
+      "title": "Anthropic Claude Desktop Privacy Class Action Complaint",
+      "url": "https://www.hallattorneys.com/dockets/anthropic",
+      "summary": "",
+      "hot_score": 69.2677,
+      "topic_id": "tp_a735a25d3bfa",
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-31T05:56:02+00:00",
+      "last_seen_at": "2026-12-31T23:49:22.189672+00:00",
+      "metrics": {
+        "points": 204,
+        "num_comments": 48
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_5d37fe1672a9efa0": {
+      "id": "it_5d37fe1672a9efa0",
+      "source": "hf_papers",
+      "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
+      "url": "arxiv:2612.47147",
+      "summary": "Video generators produce visually realistic videos, yet still struggle with physical consistency. To better model physics, recent hybrid approaches decouple 3D simulation from diffusion rendering, but 3D scene construction can distort geometry or materials and downstream diffusion can still alter the prescribed motion. We observe that LLMs can write code not only to model a scene and its physical dynamics, but also to directly output the resulting RGB frames. Building on this observation, we introduce PixelWorld, a simple, training-free framework for pixel programming, in which an LLM writes and executes Python code to compute scene dynamics and output raw RGB frames directly, without external physics engines, 3D renderers, or diffusion models. Across 9 benchmarks covering physical video, embodied video, and image tasks, PixelWorld with GPT-6.3-Astra outperforms all compared diffusion and hybrid baselines on primary metrics. Evaluating 14 LLMs on the physical video tasks further shows that multiple LLM backbones broadly surpass existing video generators, while PixelWorld consistently outperforms both Blender and Blender-guided diffusion in controlled comparisons with GPT-6.2-Sol. Notably, PixelWorld can achieve lower generation costs than commercial video APIs, and with GPT-6.3-Astra still outperforms video diffusion baselines even without visual tokens. Our work establishes pixel programming as a simple, general paradigm for physical world modeling with LLMs directly in pixel space.",
+      "hot_score": 68.9994,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-28T19:00:00+00:00",
+      "last_seen_at": "2026-12-30T23:53:14.928241+00:00",
+      "metrics": {
+        "num_comments": 3,
+        "upvotes": 20
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_55497710ae54f1d7": {
+      "id": "it_55497710ae54f1d7",
+      "source": "hf_papers",
+      "title": "When Agents Can Rewrite Model Weights",
+      "url": "arxiv:2612.44245",
+      "summary": "Can an LLM agent improve a model's performance by directly editing its weights? Testing coding agents without gradients, we found improving reasoning difficult: fixing a repetition bug accounted for much of a previously reported gain on MATH-500. Agents had more success controlling reply format, repairing training faults and restructuring architectures. GPT-6.3 achieved 95.6% mean compliance across five output rules, and across twelve damaged RL runs recovered 78.2% of the lost score, compared with 23.5% for a fixed script. In an 800M model, editing about a thousand weights nearly eliminated post-answer restarts. This ability emerged only in recent months: an earlier frontier model (GPT-5.6) failed almost completely without gradients. Directly editing a model's weights could now offer a third way to steer training, alongside data engineering and algorithm design. The sheer number of weights changing at each step has long put this beyond human reach; agent teams could monitor behaviours, trace failures to specific weights and repair them as the model learns.",
+      "hot_score": 68.7196,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-27T19:00:00+00:00",
+      "last_seen_at": "2026-12-30T23:53:14.990192+00:00",
+      "metrics": {
+        "num_comments": 3,
+        "upvotes": 86
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_9850b68c763e4e92": {
+      "id": "it_9850b68c763e4e92",
+      "source": "hackernews",
+      "title": "I just stole $960 from the lemmy.1095.me spambots",
+      "url": "https://fedia.io/m/fediverse@lemmy.world/t/4716636",
+      "summary": "",
+      "hot_score": 68.3101,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-31T11:11:00+00:00",
+      "last_seen_at": "2026-12-31T23:49:22.188860+00:00",
+      "metrics": {
+        "points": 208,
+        "num_comments": 31
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_d3cc5b2672ebd3f7": {
+      "id": "it_d3cc5b2672ebd3f7",
+      "source": "hf_papers",
+      "title": "R-DiT: Recursive Diffusion Transformers",
+      "url": "arxiv:2612.48479",
+      "summary": "Diffusion models have primarily scaled along two axes: increasing the number of model estimations and increasing the capacity of the denoiser. The former exhibits diminishing returns as sampling depth grows, while the latter improves generation at the cost of increasingly large parameter and memory footprints. We introduce Recursive Diffusion Transformer (R-DiT), which introduces recursion depth as an additional compute-scaling axis. R-DiT repeatedly refines its hidden representation through shared Transformer blocks, increasing within-step computational depth without a proportional increase in the number of unique parameters. To make shared computation effective, we introduce recursion modulation, which conditions the denoiser jointly on diffusion time and recursion time. We further propose time-adaptive recursion, allocating different amounts of recursive computation across the denoising trajectory under a fixed compute budget. Remarkably, R-DiT achieves FIDs of 2.25 and 1.65 with only one and three Transformer blocks, respectively, on ImageNet 256times256. For text-to-image generation, scaling recursion within a single multimodal Transformer block improves GenEval from 13.46 to 81.12. Across image, language, and molecular diffusion, R-DiT consistently improves the quality-compute-parameter trade-off.",
+      "hot_score": 67.8661,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-29T19:00:00+00:00",
+      "last_seen_at": "2026-12-31T23:49:22.303635+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 23
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_8495f8fc75336d24": {
+      "id": "it_8495f8fc75336d24",
+      "source": "github_trending",
+      "title": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "summary": "Autonomous Hacking Agent for Red Team",
+      "hot_score": 67.6786,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-05T01:12:17.820125+00:00",
+      "last_seen_at": "2026-12-30T23:53:14.891320+00:00",
+      "metrics": {
+        "stars_total": 32042,
+        "stars_in_window": 2614,
+        "forks": 5636,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "Python"
+    },
+    "it_017050649031d531": {
+      "id": "it_017050649031d531",
+      "source": "hf_papers",
+      "title": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
+      "url": "arxiv:2612.43893",
+      "summary": "We present HyperCLOVA X OMNI, a multimodal model built to work as an agent on real-world services. It takes text, images, video, and audio, replies with text and tool calls, and is built to be useful, affordable, and controllable. On K-OnlineWebArena, our internal web agent benchmark of 692 tasks on 24 live Korean sites, it completes 88.3% in a vision-based mode, within 3.9 points of the best commercial API model we compare. Its efficient mixture-of-experts architecture and vision-based input keep one task at 0.46 US cents at the GPU rental price, the lowest of six measured models. Among open models of a similar class, it scores highest on 10 of 12 Korean and 6 of 10 tool-use benchmarks. We believe an agent on services that people share must keep to the line its operator sets. Our companion benchmark shows that a policy in the prompt is not enough for any of ten models, so we build this control into the running system and its harness: with the facts of a request stated first, HyperCLOVA X OMNI follows the policy in 47.2% of episodes, up from 34.4%. Our harness lets it head a team of workers for industry needs, from long-video summarization to multi-drone search. A compact edge model, HyperCLOVA X OMNI Edge, has the best average among small open models on spatial and embodied perception, and its variant HyperCLOVA X OMNI Edge Decisions returns a decision without writing text, several times faster. We report what scores do not show: (1) using in-context examples has to be trained; (2) long inputs are better searched than read; (3) once a model can ground, grounding scores stop predicting task completion. Our training optimizations are contributed to open-source projects, and twelve of the benchmarks are ours. HyperCLOVA X OMNI will be available in NAVER services and across the businesses of NAVER CLOUD. We hope these lessons help the field build agents that real services can rely on.",
+      "hot_score": 66.4318,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-28T19:00:00+00:00",
+      "last_seen_at": "2026-12-30T23:53:14.997728+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 32
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_08c9849156bfe26a": {
+      "id": "it_08c9849156bfe26a",
+      "source": "github_trending",
+      "title": "0x0funky/agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "summary": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+      "hot_score": 66.3174,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-25T23:08:05.945795+00:00",
+      "last_seen_at": "2026-12-31T23:49:22.209215+00:00",
+      "metrics": {
+        "stars_total": 15917,
+        "stars_in_window": 2252,
+        "forks": 1288,
+        "streak_days": 7
+      },
+      "streak_days": 7,
+      "language": "Python"
+    },
+    "it_f6421ddf3ef8df97": {
+      "id": "it_f6421ddf3ef8df97",
+      "source": "hf_papers",
+      "title": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
+      "url": "arxiv:2612.43788",
+      "summary": "Reliable evaluation is central to self-improving agents. However, evaluation noise makes it difficult to distinguish genuine improvements from random fluctuations. Existing validation strategies often rely on predefined acceptance criteria or fixed evaluation budgets. Yet evaluation noise varies widely across models and benchmarks. Even within the same setting, some candidates require far more evaluation tasks than others to reach a reliable decision. Motivated by these observations, we propose Ruler-SI, a plug-in validation framework that adaptively allocates evaluation budgets based on observed score differences and evaluation noise. Ruler-SI rejects unpromising candidates early and uses a learned gate to stop comparisons when further evaluation is unlikely to change the decision, reserving more budget for closer comparisons. Across four optimizers, four benchmarks, and two backbone models, Ruler-SI reduces evaluation tokens by 35% while achieving test-set gains comparable to those of native validation. At matched budgets, it retains more of the potential performance gains, outperforming fixed-budget evaluation by 21 percentage points and prior statistical tests by at least 31 percentage points. The project page is available at https://zmli6.github.io/project/ruler-si/.",
+      "hot_score": 66.1967,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-26T19:00:00+00:00",
+      "last_seen_at": "2026-12-30T23:53:14.991380+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 45
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_25f0078f2272d574": {
+      "id": "it_25f0078f2272d574",
+      "source": "hf_papers",
+      "title": "VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout",
+      "url": "arxiv:2612.46430",
+      "summary": "Multimodal assistants are evolving toward full-duplex, omni interaction--seeing, listening, and speaking concurrently. Yet large-scale open datasets that capture the continuous alignment between ongoing speech and evolving visual scenes remain scarce. To bridge this gap, we introduce VisualFD, a scalable framework for synthesizing audio-visual full-duplex dialogue from real-world videos. We curate videos suitable for sustained interaction from 1.7 million source videos and leverage 620K user personas to construct role-specific hierarchical visual contexts. Streaming Causal Vision-Speech Rollout then combines these contexts with synthesized speech timing to synchronize dialogue with the unfolding video, grounding each participant's decisions in what they have seen and heard so far. The resulting VisualFD-27k comprises 27.3K hours of full-duplex interaction across nearly 600K dialogues grounded in 300K real-world videos, with balanced coverage of Chinese and English. Beyond scale, VisualFD-27k captures how visual events reshape ongoing dialogue through interruptions and mid-utterance self-revisions. These behaviors occur in 80.8% of dialogues, with 95.5% of interruptions visually grounded. To evaluate this capability, we introduce VisualFD-Bench, a benchmark for visually grounded full-duplex interaction, and fine-tune MiniCPM-o 4.5 on VisualFD-27k. On our benchmark, the fine-tuned model better tracks evolving user intent (70% to 81%), alongside improved real-time self-revision capabilities, with gains in both success rate (8.16% to 15.31%) and revision quality (1.94 to 2.21). Beyond our benchmark, the model demonstrates strong cross-task generalization, improving accuracy across all four streaming video benchmarks (gains of 16.89% on OVO-Bench) and raising the overall score for speech-only full-duplex interaction on HumDial-FDBench by an average of 11.00 points across both languages.",
+      "hot_score": 65.8237,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-28T19:00:00+00:00",
+      "last_seen_at": "2026-12-31T23:49:22.302405+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 26
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_f859b2d15e1457f4": {
+      "id": "it_f859b2d15e1457f4",
+      "source": "github_trending",
+      "title": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "summary": "An agentic skills framework & software development methodology that works.",
+      "hot_score": 65.7143,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-15T14:47:23.502377+00:00",
+      "last_seen_at": "2026-12-30T23:53:14.900434+00:00",
+      "metrics": {
+        "stars_total": 346101,
+        "stars_in_window": 2028,
+        "forks": 30663,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Shell"
+    },
+    "it_fbc0012725f89780": {
+      "id": "it_fbc0012725f89780",
+      "source": "hf_papers",
+      "title": "HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors",
+      "url": "arxiv:2612.45443",
+      "summary": "Monocular 3D hand motion reconstruction remains challenging in hand-object interaction videos due to persistent occlusions and the resulting spatial ambiguity. We present HandCrafter, a generative multi-view framework that reconstructs 3D hand motion by synthesizing complementary viewpoints from a single monocular video. We first leverage an off-the-shelf geometry foundation model to warp the input video into novel viewpoints, producing incomplete but spatially aligned conditions that are subsequently completed by an adapted video diffusion model. Hand motion is then recovered from the resulting multi-view diffusion representations. Instead of relying on hand detection and cropping, our estimator uses sparse 2D joint anchors for spatial localization and decodes unified MANO parameters from cross-view diffusion representations, enabling crop-free 3D hand motion reconstruction. To mitigate the scarcity of multi-view HOI data, we further mix limited multi-view data with scalable monocular supervision, enabling cross-view and temporal modeling to benefit from a broader training distribution. Extensive experiments demonstrate superior performance under severe occlusions and strong generalization across diverse in-the-wild HOI scenarios.",
+      "hot_score": 65.6791,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-27T19:00:00+00:00",
+      "last_seen_at": "2026-12-30T23:53:14.994136+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 34
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_d1da8a168b514199": {
+      "id": "it_d1da8a168b514199",
+      "source": "hackernews",
+      "title": "Please Do Not Install Code Generated by LLMs into GNU Packages",
+      "url": "https://www.gnu.org/philosophy/tentative-no-llm-code.html",
+      "summary": "",
+      "hot_score": 65.6083,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-31T12:16:33+00:00",
+      "last_seen_at": "2026-12-31T23:49:22.191141+00:00",
+      "metrics": {
+        "points": 99,
+        "num_comments": 108
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_900650d522fa2daf": {
+      "id": "it_900650d522fa2daf",
+      "source": "hf_papers",
+      "title": "Learning Motion Correspondence for Generative Line-Art Inbetweening",
+      "url": "arxiv:2612.47616",
+      "summary": "Generating intermediate frames from keyframes can reduce the manual workload of hand-drawn animation, but it requires preserving clean lines during the transition to support downstream applications. Sparse line structures make reliable endpoint correspondence challenging, and even correctly matched endpoints leave the motion trajectories. We present SketchInbetween, a generative line-art inbetweening framework that uses the video synthesis objective to train its sparse point trajectory predictor, helping preserve fine strokes and contour continuity across intermediate frames. An endpoint-constrained trajectory predictor separates point matching from trajectory shape, using aligned shape supervision and a shared latent variable to produce multiple plausible motions. To reduce the cost of dense spatiotemporal attention while retaining interactions between corresponding regions across frames, we introduce motion sparse attention, which uses the same trajectories to prioritize motion-linked block pairs within a fixed attention budget. On our synthetic benchmark, SketchInbetween reduces Chamfer Distance by 61% relative to the next-best method and achieves the highest camera consistency. It also reduces attention calculation by 50% without lowering the quality on the ML240 benchmark.",
+      "hot_score": 65.4337,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-29T19:00:00+00:00",
+      "last_seen_at": "2026-12-31T23:49:22.305987+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 19
+      },
+      "streak_days": 0,
+      "language": "en"
+    }
+  },
+  "meta": {
+    "mode": "hybrid",
+    "day": "2027-01-01",
+    "generated_at": "2026-12-31T23:49:57.958245+00:00",
+    "window": {
+      "since": "2026-12-30T23:49:14.321302+00:00",
+      "until": "2026-12-31T23:49:22.408448+00:00",
+      "hours": 24.0,
+      "since_local": "2026-12-31T07:49+08:00",
+      "until_local": "2027-01-01T07:49+08:00",
+      "tz": "Asia/Shanghai"
+    },
+    "analysis": {
+      "items": 232,
+      "scored": 232,
+      "topics": 1,
+      "new_entity_mention_rows": 283,
+      "state_items": 11
+    },
+    "llm": {
+      "degraded": false,
+      "degraded_reason": "",
+      "calls": 1
+    },
+    "collect": {
+      "ok_sources": 6,
+      "failed_sources": 1,
+      "skipped": 0,
+      "total_items": 142
+    },
+    "verify": {
+      "verified": 0,
+      "unverifiable": 3,
+      "deferred": 26,
+      "failed": 0,
+      "llm_calls": 0
+    },
+    "predictions": {
+      "total": 392,
+      "verified": 53,
+      "pending": 241,
+      "unverifiable": 98,
+      "hit_rate": 0.05660377358490566,
+      "weighted_score": 0.05660377358490566,
+      "brier": 0.3237264150943396
+    },
+    "prediction_generation": {
+      "mode": "hybrid",
+      "generated": 4,
+      "inserted": 4,
+      "dropped": [],
+      "llm_calls": 1,
+      "candidate_pool": 20,
+      "degraded": false,
+      "degraded_reason": ""
+    },
+    "brief": {
+      "max_items_per_section": 10,
+      "velocity_board_enabled": true,
+      "velocity_board_top_n": 5
+    },
+    "signals": {
+      "entities": 2145,
+      "points": 3470,
+      "with_velocity": 218,
+      "insufficient": 112,
+      "cold_start": 1815,
+      "min_window_hours": 6.0
+    },
+    "enhance_total": 23,
+    "enhanced": 23,
+    "enhance_skipped_count": 0,
+    "enhance_cache_hit": 7,
+    "enhance_cost_cny": 0.007623
+  }
+}
