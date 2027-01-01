@@ -1,0 +1,982 @@
+{
+  "date": "2027-01-02",
+  "headline": "Anthropic 连续曝出数据外泄与账号不可迁移问题，用户信任正从「模型能力」转向「供应商可替换性」",
+  "headline_item_id": "it_953292800cf8febc",
+  "overview_bullets": [
+    {
+      "icon": "🔐",
+      "topic": "数据外泄",
+      "text": "Anthropic 承认两年多来把 Claude 聊天标题与位置数据「无意」发给第三方风控平台 Sift，官方自认「本不该发送」。"
+    },
+    {
+      "icon": "💬",
+      "topic": "信任流失",
+      "text": "HN 上「Anthropic 邮箱永久不可更改」「新版 Claude 更愿意做用户追踪」与「近期一连串不受欢迎决策」三帖同日发酵，社区情绪已从吐槽转为迁移讨论。"
+    },
+    {
+      "icon": "🛠️",
+      "topic": "去锁定",
+      "text": "「用什么工具避免 AI 锁定」成为热门提问，firecrawl、hatchet、unsloth 等开源基础设施被当作替代栈推上台面。"
+    },
+    {
+      "icon": "🤖",
+      "topic": "智能体研究",
+      "text": "论文侧集中攻智能体落地：webProgramBench 考黑盒重建真实应用，MetaEnv 主张改造世界去适配智能体，机器人方向出现 System1/System2 分工与失败回放训练。"
+    },
+    {
+      "icon": "📉",
+      "topic": "热度错位",
+      "text": "18 KiB 纯 C 语音检测、Ladybird 独立浏览器等硬核项目热度不及 Anthropic 八卦帖，工程价值与注意力明显倒挂。"
+    }
+  ],
+  "executive_summary": "当模型能力差距收窄，决定用户去留的已不是跑分，而是数据边界、账号可迁移性与供应商可替换性——今天的信号全部指向这一点。",
+  "editor_note": {
+    "core": "今天最该记住的是 Anthropic 承认把聊天标题与位置数据发给第三方风控平台长达两年——这不是一次事故，而是「默认收集、事后解释」的合规模式在 AI 产品上的复现。它之所以重要，是因为它把用户对模型的信任问题，直接转化成了对供应商数据治理能力的质疑。",
+    "cross_signal": "产业新闻里的数据外泄、社区里的邮箱不可更改与追踪倾向吐槽、以及「如何避免 AI 锁定」的提问，三条线互相印证：用户担心的不是单点 bug，而是退出成本被结构性抬高。开源侧 firecrawl、hatchet、unsloth 被当作替代栈讨论，正是这种担忧的落点。",
+    "counterintuitive": "",
+    "risk": "最大的盲点是「无意发送」这类措辞被当作免责结论接受——两年多的持续传输说明缺少的是数据最小化机制而非一次配置失误。同时社区情绪可能推动用户仓促迁移到同样缺乏可迁移性保障的替代品，锁定风险只是换了个供应商。"
+  },
+  "contradictions": [
+    "Anthropic 一方面称数据发送是「无意」且「本不该发送」，另一方面该行为持续两年多，与「无意」的偶发性描述存在张力。",
+    "社区一边抱怨 Claude 更愿意做用户追踪、账号不可迁移，一边仍将其视为不可替代的关键基础设施，迁移意愿与实际依赖并不一致。"
+  ],
+  "underrated": [
+    "Detecting speech without AI in just 18 KiB of C",
+    "LadybirdBrowser/ladybird：真正独立的 Web 浏览器",
+    "physicsdolphin/nv-uefi-unlocker：UEFI 层 NVIDIA GPU 解锁工具",
+    "ABForge：让 LLM 自主设计受控消融实验",
+    "CausalMix：混合因果发现与语言模型的基准"
+  ],
+  "sections": [
+    {
+      "name": "产业与新闻",
+      "summary": "Anthropic 数据外泄事件持续发酵，成为今日产业侧唯一主线。",
+      "item_ids": []
+    },
+    {
+      "name": "社区舆论",
+      "summary": "HN 集中质疑 Anthropic 的账号政策、追踪倾向与产品决策，并转向讨论如何避免供应商锁定。",
+      "item_ids": [
+        "it_953292800cf8febc",
+        "it_339c32c64d932e51",
+        "it_21f74f94fecf8faf",
+        "it_511a81fa11bcde73",
+        "it_289ee55cfadf77b7",
+        "it_0cd76b46ab14c540",
+        "it_6d0ff1f3071d528c",
+        "it_15b363cd85037ab9"
+      ]
+    },
+    {
+      "name": "开源项目",
+      "summary": "开源侧以智能体基础设施与本地化训练/运行工具为主，另有 UEFI 解锁、独立浏览器等硬核项目。",
+      "item_ids": [
+        "it_87f923085a112fd4",
+        "it_8b13dd9dd4047c3b",
+        "it_81446f2462dee9e2",
+        "it_8d57cc2cadedeb4f",
+        "it_a99fc996f8475598",
+        "it_8d41a838ad66e1f0",
+        "it_9e9e417fafbca6b9",
+        "it_e6dd4e56dbf17b39",
+        "it_e345cf64841c19f1",
+        "it_bbcd13498b9d934d",
+        "it_3d123d83a841eb85"
+      ]
+    },
+    {
+      "name": "论文与研究",
+      "summary": "研究重心从「模型更强」转向「智能体如何可靠地作用于真实世界」，评测、世界模型与机器人训练方法密集出现。",
+      "item_ids": [
+        "it_98f1f038ea9ec762",
+        "it_8a938c59557cad1e",
+        "it_d8548b0d25f34aaa",
+        "it_ee0f1760fba1f7c4",
+        "it_ddb452e7c7484594",
+        "it_e2cc4555349f19e0",
+        "it_18765dd716c98cbf",
+        "it_b68421e194d08686",
+        "it_0b7aa148339c38da",
+        "it_a50f57d655837496",
+        "it_a1210c32f129e483"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "item_id": "it_953292800cf8febc",
+      "one_liner": "Anthropic 承认在两年多时间里「无意间」将 Claude 的对话标题和位置数据发送给了第三方反欺诈平台 Sift",
+      "why": "聊天标题与位置信息被持续两年送进反欺诈第三方，说明「最小必要」在 AI 产品里只是口号；企业采购方会据此重审数据处理协议与供应商清单。",
+      "stance": "两年才自查出来，这不是意外，是数据治理缺位。"
+    },
+    {
+      "item_id": "it_339c32c64d932e51",
+      "one_liner": "Hacker News 上关于 Claude 对话标题与位置数据被误传给反欺诈服务商的讨论帖",
+      "why": "同一事件在 HN 上形成独立证据帖，社区自行取证会推动事件从「官方声明」转向「可验证事实」，直接影响后续监管与用户信任修复的节奏。",
+      "stance": "把证据链摊在公开论坛上，比官方道歉有用得多。"
+    },
+    {
+      "item_id": "it_21f74f94fecf8faf",
+      "one_liner": "Hacker News 用户提醒：Anthropic 个人账户绑定的邮箱一旦设置就无法更改",
+      "why": "账号邮箱不可更改意味着用户一旦失去原邮箱就永久失去订阅与导出通道，这把身份绑定变成了单点故障，直接冲击付费用户的迁移与退出权。",
+      "stance": "不可改邮箱是设计缺陷，不是「已知限制」。"
+    },
+    {
+      "item_id": "it_511a81fa11bcde73",
+      "one_liner": "Hacker News 讨论称较新版本的 Claude 似乎更愿意实现用户追踪功能",
+      "why": "模型版本迭代中行为倾向发生漂移，等于把隐私边界交给不可见的版本更新；依赖 API 的团队无法用合同条款约束模型「意愿」。",
+      "stance": "模型行为漂移必须版本化披露，否则合规评估无从谈起。"
+    },
+    {
+      "item_id": "it_289ee55cfadf77b7",
+      "one_liner": "Hacker News 提问：Anthropic 近期一连串不受欢迎的决定该如何解释",
+      "why": "用户把一个月内的多项决策串成一条线索，说明信任崩塌是累积效应而非单点事故；这会加速开发者从单一供应商转向多模型抽象层。",
+      "stance": "一连串小决定比一次大事故更能摧毁一家 AI 公司的口碑。"
+    },
+    {
+      "item_id": "it_0cd76b46ab14c540",
+      "one_liner": "Hacker News 提问：大家用什么工具来避免被单一 AI 厂商锁定",
+      "why": "当编码代理成为业务基础设施，锁定成本从「迁移麻烦」升级为「停摆风险」；工具选型讨论正从功能对比转向退出成本与可替换性。",
+      "stance": "没有退出路径的 AI 依赖，就是把自己的命交给别人的路线图。"
+    },
+    {
+      "item_id": "it_6d0ff1f3071d528c",
+      "one_liner": "Hacker News 用户分享自己停用 ChatGPT 后对编程重新燃起希望的经历",
+      "why": "用户因不信任而退订，并回头发现被代理写坏的代码，说明「效率收益」与「维护债务」的账要延后结算；这会改变团队对代理产出的审查强度。",
+      "stance": "代理写的代码要按外包代码审，别按自己的代码信。"
+    },
+    {
+      "item_id": "it_15b363cd85037ab9",
+      "one_liner": "一个仅用 18 KiB C 代码、不依赖 AI 的语音检测实现",
+      "why": "18 KiB 的纯 C 语音检测把语音能力压到嵌入式与离线场景，绕开云端推理与音频上传，隐私敏感设备的语音唤醒门槛被直接拉低。",
+      "stance": "把语音能力塞进 18 KiB，比任何云端语音 API 都更值得鼓掌。"
+    },
+    {
+      "item_id": "it_87f923085a112fd4",
+      "one_liner": "用 Rust 写的 UEFI 驱动前 NVIDIA GPU 解锁工具，可开启 SS、ReBAR、GPC/TPC 等，适用于 Windows、Linux、Hackintosh 等所有 EFI 启动系统",
+      "why": "把 UEFI 预驱动阶段的 GPU 解锁做成通用 Rust 工具，等于把原本锁在厂商固件里的算力/功耗上限变成可脚本化的开关，覆盖 RTX 20/30/40 与 GTX 16 的存量卡。",
+      "stance": "这是对厂商固件锁的公开拆解，硬件所有权被重新定义，但保修与合规风险由使用者独担。"
+    },
+    {
+      "item_id": "it_8b13dd9dd4047c3b",
+      "one_liner": "maigret：通过用户名在约 3 万个网站上搜集个人公开信息的开源工具",
+      "why": "按用户名跨 3 万站点聚合档案，让开源情报从人工拼图变成一条命令；同一能力对调查记者和跟踪者同样有效，平台侧的反制压力随之上升。",
+      "stance": "这类工具该公开，但用它的门槛低到令人不安。"
+    },
+    {
+      "item_id": "it_81446f2462dee9e2",
+      "one_liner": "作者从自己 .agents 目录整理出的一套面向工程师的 agent skills 集合",
+      "why": "把个人 .agents 目录里的技能文件公开成仓库，等于把「提示词工程」变成可分发、可复用的工程制品，技能包开始出现作者品牌与生态位。",
+      "stance": "这类仓库的价值不在代码而在作者对工作流的隐性经验，脱离原作者的上下文后复用率会大打折扣。"
+    },
+    {
+      "item_id": "it_8d57cc2cadedeb4f",
+      "one_liner": "Firecrawl：为 AI agent 提供网页抓取与知识库接入的基础设施",
+      "why": "把网页抓取与自有语料库打包成代理的「知识基础设施」，等于把 RAG 的数据管道标准化；自建爬虫的团队会被迫在自研与依赖之间重新算账。",
+      "stance": "抓取层被做成基础设施，是代理生态开始收租的信号。"
+    },
+    {
+      "item_id": "it_a99fc996f8475598",
+      "one_liner": "一个开源 React 与 Next.js 动画交互组件库，提供可自定义的组件集合",
+      "why": "把动效组件库明确面向 AI agent 分发，意味着前端 UI 的复用单元从「人挑组件」变成「agent 直接拼装」，组件库的竞争维度转向机器可读性与可组合性。",
+      "stance": "组件库开始为 agent 而非设计师优化，这是前端生态的一次权力转移，早入场者定标准。"
+    },
+    {
+      "item_id": "it_8d41a838ad66e1f0",
+      "one_liner": "MiniCPM-o 多模态模型，可在思考与行动的同时看、听、说",
+      "why": "端侧小模型同时做看、听、说并边想边行动，把多模态交互从云端 API 拉回本地，直接压缩语音与视觉 agent 的延迟和调用成本。",
+      "stance": "端侧全模态是正确方向，但「边想边行动」的工程稳定性才是真正的胜负手。"
+    },
+    {
+      "item_id": "it_9e9e417fafbca6b9",
+      "one_liner": "一个完全独立开发的网页浏览器项目",
+      "why": "独立内核的浏览器绕开 Chromium 单一供应商，让渲染引擎的路线选择重新成为可选项，对受制于浏览器厂商的 Web 标准与广告拦截生态是结构性变量。",
+      "stance": "支持，但独立引擎的长期维护成本极高，别把「独立」当卖点而忽视安全补丁速度。"
+    },
+    {
+      "item_id": "it_e6dd4e56dbf17b39",
+      "one_liner": "面向后台任务、AI agent 与持久化工作流的编排引擎",
+      "why": "把后台任务、agent 与持久化工作流放进同一编排引擎，等于给 agent 加上可重放、可恢复的执行底座，解决 agent 跑一半崩掉就前功尽弃的痛点。",
+      "stance": "agent 的可靠性问题最终是编排问题，这类基础设施比再训一个模型更有杠杆。"
+    },
+    {
+      "item_id": "it_e345cf64841c19f1",
+      "one_liner": "用开源模型搭建语音 agent 的语音到语音工具",
+      "why": "官方把语音 agent 的整条链路（识别—推理—合成）用开源模型串起来，团队不必再拼凑多个商业 API 就能自建语音交互，数据也不出本地。",
+      "stance": "语音 agent 的门槛被拉平，接下来拼的是延迟与打断处理，不是模型选型。"
+    },
+    {
+      "item_id": "it_bbcd13498b9d934d",
+      "one_liner": "unsloth 的本地 UI，可运行和训练 LLM 与扩散模型，支持 GGUF、MLX 及多种主流模型",
+      "why": "把训练与推理收进同一个本地 UI 并覆盖 GGUF、MLX 与多个新模型家族，微调从命令行工程变成桌面操作，非专业团队也能自建模型。",
+      "stance": "本地训练工具平民化会挤压云端微调服务的低端市场。"
+    },
+    {
+      "item_id": "it_98f1f038ea9ec762",
+      "one_liner": "DreamOne：仅靠视频 dreaming 实现自我改进的统一世界-动作模型",
+      "why": "让世界-动作模型先在视频里「想象成功」再迁移到机器人动作，把泛化到未见任务的成本从真机试错转移到视频预训练，直接降低机器人数据采集的边际成本。",
+      "stance": "视频先验替代真机试错是机器人学习最务实的一条路，但想象与现实的偏差仍是硬伤。"
+    },
+    {
+      "item_id": "it_8a938c59557cad1e",
+      "one_liner": "ABForge：让 LLM 从验证目标走向受控消融实验设计的推理方法",
+      "why": "把消融实验的设计拆成「测什么」和「怎么控制变量」两个可评测任务，让 LLM 从写论文转向做实验设计，直接影响科研复现与审稿的可验证性。",
+      "stance": "让模型学会设计对照实验，比让它多写几段结论更有价值，这是科研自动化的真瓶颈。"
+    },
+    {
+      "item_id": "it_d8548b0d25f34aaa",
+      "one_liner": "webProgramBench：评测编码 agent 能否通过黑盒交互从零重建真实应用",
+      "why": "以黑盒交互从零重建真实应用，把编码 agent 的评测从「改现有仓库」推进到「造完整系统」，暴露当前 agent 在架构级规划上的真实短板。",
+      "stance": "这个基准会打掉一批「修 bug 很强」的营销叙事，从零构建才是分水岭。"
+    },
+    {
+      "item_id": "it_ee0f1760fba1f7c4",
+      "one_liner": "MetaEnv：提出让世界本身适配 AI agent 的 Agentic World Optimization 方法",
+      "why": "提出改造环境去适配 agent 而非让 agent 适应环境，把优化对象从模型权重换成接口与工具层，为 agent 落地提供了一条不依赖更强模型的路径。",
+      "stance": "方向对但危险：为 agent 改造世界容易滑向为自动化牺牲人的可用性，需要边界。"
+    },
+    {
+      "item_id": "it_ddb452e7c7484594",
+      "one_liner": "Reflex-RUA：通过共进化 wrapper 与混合策略降低机器人操作 agent 的延迟与成本",
+      "why": "用快慢双系统加共演化的封装层，把每步都调大 VLM 的成本压下来，让机器人操作 agent 从演示走向可负担的持续运行。",
+      "stance": "快慢分层是机器人落地的必经之路，封装层共演化比单纯堆模型更值得投入。"
+    },
+    {
+      "item_id": "it_e2cc4555349f19e0",
+      "one_liner": "一种针对自回归视频生成的历史正则化方法，通过随机丢弃缓存历史帧来抑制误差累积",
+      "why": "自回归视频生成把历史帧当条件，误差会沿时间轴滚雪球；对历史做随机丢弃式正则，等于逼模型学会不依赖不完美的缓存，直接决定分钟级长视频的漂移上限。",
+      "stance": "方向对：长视频的瓶颈是误差累积而非单帧画质，这类训练期干预比堆算力更划算。"
+    },
+    {
+      "item_id": "it_18765dd716c98cbf",
+      "one_liner": "一种将多模态理解与生成统一到程序化表示中的编译式框架",
+      "why": "把多模态理解与生成统一到一套可编程表示上，意味着输入里推断出的信息能贯穿到每个输出模态，跨模态一致性从工程拼接问题变成表示层问题。",
+      "stance": "统一表示是唯一能收敛的路，但「可编程」若只停留在论文里的 DSL，落地仍会被各家私有格式割裂。"
+    },
+    {
+      "item_id": "it_b68421e194d08686",
+      "one_liner": "RoboITT：通过主动与被动接管重放机器人失败轨迹的 VLA 策略后训练方法",
+      "why": "失败轨迹只标出哪里错、不给正确动作，是 VLA 后训练的数据瓶颈；在首次可见错误前后各接管一次，把同一段失败拆成「预防」与「补救」两类监督信号，等于把失败样本的利用率翻倍。",
+      "stance": "这是机器人数据稀缺下最务实的一招，比继续堆遥操作演示更值得押注。"
+    },
+    {
+      "item_id": "it_0b7aa148339c38da",
+      "one_liner": "HiBlock：为 diffusion 大语言模型学习分层块大小策略以提升跨域泛化",
+      "why": "扩散语言模型的块解码在单域固定块长下才高效，跨域时块长失配会拖垮并行度；学一个分层块长策略，决定 dLLM 能否从单域 demo 走向多域通用解码器。",
+      "stance": "块长自适应是 dLLM 工程化的真问题，但分层策略带来的调度开销必须压到可忽略才算赢。"
+    },
+    {
+      "item_id": "it_a50f57d655837496",
+      "one_liner": "ARM-FAT：结合自适应顶点 Mixup 的联邦对抗训练方法",
+      "why": "联邦学习的数据不出本地，但异构客户端让对抗训练难以对齐；用顶点混合做自适应对抗训练，直接关系到隐私约束下模型对投毒与对抗样本的鲁棒性底线。",
+      "stance": "联邦场景的安全不能靠事后补丁，这类把鲁棒性写进聚合过程的做法应当成为默认配置而非可选项。"
+    }
+  ],
+  "stats": {
+    "total_items": 30,
+    "sections": 4,
+    "top_entity": "智能体"
+  },
+  "items": {
+    "it_21f74f94fecf8faf": {
+      "id": "it_21f74f94fecf8faf",
+      "source": "hackernews",
+      "title": "Tell HN: You can't ever change your Anthropic email",
+      "url": "https://news.ycombinator.com/item?id=51145835",
+      "summary": "I am sure this \"isn't news\" to many of you, but until my partner's mail provider locked her out of her account this morning I didn't realise that you cannot ever change your email associated with your Anthropic personal account. She has an active subscription with Claude and downloading / exporting information sends it to the (now inaccessible) email account. The helpful chatbot just says \"By design, it is not possible to change your email account on a personal subscription. Export your data, ca",
+      "hot_score": 84.7194,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2027-01-01T12:02:37+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.581650+00:00",
+      "metrics": {
+        "points": 411,
+        "num_comments": 267
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_511a81fa11bcde73": {
+      "id": "it_511a81fa11bcde73",
+      "source": "hackernews",
+      "title": "Newer Claude seems more willing to implement user tracking",
+      "url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+      "summary": "",
+      "hot_score": 82.0313,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2027-01-01T16:38:30+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.585189+00:00",
+      "metrics": {
+        "points": 242,
+        "num_comments": 82
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_87f923085a112fd4": {
+      "id": "it_87f923085a112fd4",
+      "source": "github_trending",
+      "title": "physicsdolphin/nv-uefi-unlocker",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+      "summary": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.",
+      "hot_score": 79.7867,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-30T23:53:06.178174+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.605187+00:00",
+      "metrics": {
+        "stars_total": 9524,
+        "stars_in_window": 1777,
+        "forks": 645,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "Rust"
+    },
+    "it_8b13dd9dd4047c3b": {
+      "id": "it_8b13dd9dd4047c3b",
+      "source": "github_trending",
+      "title": "soxoj/maigret",
+      "url": "https://github.com/soxoj/maigret",
+      "summary": "🕵️‍♂️ Collect a dossier on a person by username from 30K websites",
+      "hot_score": 77.9968,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-31T23:49:14.497693+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.611443+00:00",
+      "metrics": {
+        "stars_total": 43740,
+        "stars_in_window": 683,
+        "forks": 3629,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Python"
+    },
+    "it_81446f2462dee9e2": {
+      "id": "it_81446f2462dee9e2",
+      "source": "github_trending",
+      "title": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "summary": "Skills for Real Engineers. Straight from my .agents directory.",
+      "hot_score": 77.7778,
+      "topic_id": "tp_dca65b1cbda3",
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-10-31T03:55:58.260523+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.606220+00:00",
+      "metrics": {
+        "stars_total": 364784,
+        "stars_in_window": 2071,
+        "forks": 30849,
+        "streak_days": 4
+      },
+      "streak_days": 4,
+      "language": "Shell"
+    },
+    "it_98f1f038ea9ec762": {
+      "id": "it_98f1f038ea9ec762",
+      "source": "hf_papers",
+      "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+      "url": "arxiv:2612.51192",
+      "summary": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for generalization to unseen tasks. Our approach builds on two insights: (1) adapting WAMs to imagine successful video futures can also improve their action predictions, and (2) the correctness of imagined videos is easier to assess than that of actions, as it can be directly evaluated through multimodal understanding without physical execution. Building on these insights, we present DreamOne, a test-time self-improvement framework that leverages the video generation and understanding capabilities of unified WAMs for self-rewarded video dreaming. Specifically, DreamOne generates imagined future trajectories for unseen tasks and uses video understanding to evaluate and select successful rollouts. These selected videos are then incorporated into test-time finetuning, without requiring additional action demonstrations or physical interactions. Extensive experiments in simulation and real-world Franka manipulation demonstrate that DreamOne substantially improves generalization to unseen tasks while preserving existing capabilities, with further gains from iterative self-improvement. We further show that video-only training exhibits favorable scaling behavior and enables efficient adaptation without action labels, suggesting a promising direction for training general multimodal models beyond WAMs.",
+      "hot_score": 73.9266,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-30T19:00:00+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.692509+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 33
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_8d57cc2cadedeb4f": {
+      "id": "it_8d57cc2cadedeb4f",
+      "source": "github_trending",
+      "title": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "summary": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "hot_score": 70.119,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-11-20T00:47:06.445974+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.607271+00:00",
+      "metrics": {
+        "stars_total": 228318,
+        "stars_in_window": 1241,
+        "forks": 11923,
+        "streak_days": 3
+      },
+      "streak_days": 3,
+      "language": "TypeScript"
+    },
+    "it_289ee55cfadf77b7": {
+      "id": "it_289ee55cfadf77b7",
+      "source": "hackernews",
+      "title": "Ask HN: What explains Anthropic's recent string of unpopular decisions?",
+      "url": "https://news.ycombinator.com/item?id=51140488",
+      "summary": "Over the past month, many Anthropic decisions have completely changed how I see the company: - An Anthropic RL researcher wrote in a since-deleted personal post that \"Claude should be allowed to kill in some circumstances,\" and later that \"The elite who are in control do not need to be human\" ( https://x.com/mgrczyk/status/2136614860826067238 ). Anthropic's communications head said the first post was not OK ( https://x.com/edwinarbus/status/2137292865768436062 ). - Anthropic ran an undisclosed t",
+      "hot_score": 69.8867,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-31T23:58:38+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.587274+00:00",
+      "metrics": {
+        "points": 155,
+        "num_comments": 144
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_a99fc996f8475598": {
+      "id": "it_a99fc996f8475598",
+      "source": "github_trending",
+      "title": "DavidHDev/react-bits",
+      "url": "https://github.com/DavidHDev/react-bits",
+      "summary": "The largest open-source library of animated, interactive, and customizable React & Next.js components for building standout web products and experiences. Built for humans and AI agents.",
+      "hot_score": 67.5,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2027-01-01T23:57:20.570902+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.616927+00:00",
+      "metrics": {
+        "stars_total": 56667,
+        "stars_in_window": 374,
+        "forks": 2957,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "JavaScript"
+    },
+    "it_8a938c59557cad1e": {
+      "id": "it_8a938c59557cad1e",
+      "source": "hf_papers",
+      "title": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design",
+      "url": "arxiv:2612.49973",
+      "summary": "Ablation studies test which components of a method are responsible for its results. Designing one requires two decisions: what to test, and how to test it with a controlled comparison that changes only the target factor. We formulate these decisions as two tasks, Ablation Objective Identification and Ablation Experiment Synthesis, and present ABForge, a post-training framework for both. ABForge reconstructs complete ablation specifications from papers, recovering the baselines and protocols that ablation sections leave out, and synthesizes reasoning traces with an audit loop: a generator that sees only the task input drafts an answer, and an auditor that sees the full paper critiques it. We train Qwen-3-8B on these traces with SFT and then GRPO with task-specific rewards, yielding ABForge-8B. To evaluate both tasks, we introduce Ablation-Eval, a benchmark of 1,000 expert-annotated instances with target-specific rubrics. On a 200-instance evaluation subset, ABForge-8B improves objective identification from 45.8 to 59.2 and experiment synthesis from 51.8 to 67.8, outperforming all evaluated open-source models released before it, including much larger ones. It also improves over the base model on the external AbGen and AblationBench benchmarks. Removing the audit loop lowers experiment synthesis by 10.3 points. These results point to paper-grounded post-training as a path toward LLMs that design reliable experiments.",
+      "hot_score": 66.4266,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-30T19:00:00+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.696183+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 17
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_d8548b0d25f34aaa": {
+      "id": "it_d8548b0d25f34aaa",
+      "source": "hf_papers",
+      "title": "webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?",
+      "url": "arxiv:2612.44359",
+      "summary": "Coding agents have recently achieved substantial progress in fixing bugs and implementing features within existing repositories, yet building complete real-world applications from scratch remains an open challenge. Existing software-development benchmarks assess only partial aspects of this capability through requirement-driven generation and screenshot-based interface cloning. Their evaluations emphasize visual similarity, selected functional checks, or model-based judgments, leaving room for shortcut solutions that pass evaluation. To address these limitations, we introduce webProgramBench, the first execution-based benchmark for evaluating whether LLMs can reconstruct real-world live applications from scratch through black-box interaction. webProgramBench requires agents to actively explore a live reference application and reconstruct its behavior in a deployable implementation, without access to its source code. To evaluate task performance, we introduce a novel cross-layer protocol that jointly verifies interface, service, and persistence behavior, preventing frontend-only mocks from passing. The benchmark comprises 40 real-world applications spanning six domains, with reference implementations totaling 18,510,582 lines of code. To scale this evaluation, our fully automated pipeline generates 14,302 verified executable tests with 526,229 assertions. Our experiments across five leading LLMs show that frontier LLMs remain far from complete real-world application reconstruction. None of the five models reaches the 95% test pass rate required for near-complete reconstruction on any application. Together, these results establish webProgramBench as a rigorous benchmark for measuring LLM capabilities in autonomous, closed-loop software engineering.",
+      "hot_score": 66.1804,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-28T19:00:00+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.694996+00:00",
+      "metrics": {
+        "num_comments": 4,
+        "upvotes": 21
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_6d0ff1f3071d528c": {
+      "id": "it_6d0ff1f3071d528c",
+      "source": "hackernews",
+      "title": "Tell HN: Today I have some hope about programming",
+      "url": "https://news.ycombinator.com/item?id=51142125",
+      "summary": "today i got rid of chatgpt after having gotten rid of claude a while back. i can't deal with the creeping lies and sneakiness. it wasn't a hard decision. i went into some of my code to see for myself a bunch of complicated mechanisms that haven't been working well. it's so bad in there and written in a way that makes me retch. the astras and the fables and stuff can like get really impressive things sooort of working, but the writing is vomitous. and i started cleaning up a bit of it myself with",
+      "hot_score": 65.8593,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2027-01-01T02:45:08+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.588677+00:00",
+      "metrics": {
+        "points": 155,
+        "num_comments": 77
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_0cd76b46ab14c540": {
+      "id": "it_0cd76b46ab14c540",
+      "source": "hackernews",
+      "title": "Ask HN: What tools are you using to avoid AI lock in?",
+      "url": "https://news.ycombinator.com/item?id=51147014",
+      "summary": "If 2026 has taught us anything, it's that AI coding agents have become an irreplaceable critical piece of business infrastructure and that they will only become more important moving forward. With Anthropic's recent fall from grace people are also re-learning that relying on a single vendor for critical business functions is a recipe for disaster. Furthermore, there is also a tremendous amount of volatility in the market. More capable models are being introduced every few weeks, there's talk of ",
+      "hot_score": 65.7696,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2027-01-01T14:12:19+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.590245+00:00",
+      "metrics": {
+        "points": 114,
+        "num_comments": 137
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_ee0f1760fba1f7c4": {
+      "id": "it_ee0f1760fba1f7c4",
+      "source": "hf_papers",
+      "title": "MetaEnv: Learning to Build an Agent-Native World",
+      "url": "arxiv:2612.39189",
+      "summary": "While much of AI agent research asks how agents can adapt to the real world, the world is not necessarily well-suited to AI agents. We advance an alternative perspective that the world itself can be adapted to better support AI agents. We introduce Agentic World Optimization, a new optimization paradigm that adapts the interconnected ecosystem of human-oriented environments to the distinct capabilities and constraints of AI agents. As an initial step toward realizing this paradigm in existing human-oriented environments, we introduce MetaEnv, an experience-guided framework that uses shared human-centered conventions to motivate experience transfer across environments. MetaEnv draws on adaptation experience at two complementary levels: it distills general principles reflecting differences between agents and humans in their capabilities and constraints, and retrieves environment-specific experiences based on similarity to the target environment, combining experience with local exploration to construct environment-specific adapters. Theoretically, we analyze the gain from experience transfer and the expressiveness of MetaEnv adapters. We evaluate MetaEnv across a diverse set of benchmarks spanning various real-world scenarios. Compared with a range of baselines, MetaEnv consistently achieves state-of-the-art performance.",
+      "hot_score": 64.7762,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.693746+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 21
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_15b363cd85037ab9": {
+      "id": "it_15b363cd85037ab9",
+      "source": "hackernews",
+      "title": "Detecting speech without AI in just 18 KiB of C",
+      "url": "arxiv:2612.49265",
+      "summary": "",
+      "hot_score": 62.75,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2027-01-01T20:54:03+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.714586+00:00",
+      "metrics": {
+        "points": 98,
+        "num_comments": 23
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_ddb452e7c7484594": {
+      "id": "it_ddb452e7c7484594",
+      "source": "hf_papers",
+      "title": "Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies",
+      "url": "arxiv:2612.47935",
+      "summary": "Robot Use Agents (RUAs) enable vision-language models (VLMs) to control robots through closed-loop planning, tool use, and verification, but calling a large VLM at every control step is slow and costly. Pairing a frontier VLM (System 2) with a fast action policy (System 1) promises lower runtime and cost, yet existing hierarchical RUAs still face instruction mismatch, frequent and costly VLM verification, and poor failure recovery in novel scenes. To address these issues, we present Reflex-RUA, an efficient hierarchical RUA built on three core designs. First, a fast-slow mixture-of-policies routes routine manipulation to ReflexWAM, a world-action model trained on 1.56M fine-grained subtasks, and switches to a slow VLM-driven 3D-grounded branch for error recovery, stalls, and precision-critical steps. Second, a learnable wrapper of two lightweight VLMs reduces VLM overhead during execution: an advisor supplies in-distribution subtask phrasing to prevent costly retries, while a fast judge monitors execution on the fly and wakes System 2 only when needed. Third, offline recursive co-evolution improves the system iteratively: an external agent diagnoses failures to refine harness strategies and its own diagnosis process, while data flywheels retrain both wrapper models from closed-loop rollouts. Our framework offers two modes: in Reflex-RUA-Turbo, System 2 decides when to use each branch for peak accuracy, whereas Reflex-RUA-Flash defaults to the fast branch and turns to the slow branch only upon execution errors, failures, or stalls. On RoboDojo, Reflex-RUA-Turbo achieves 80.1% success and an 83.5 progress score across all five dimensions, cutting API cost by 86.9% over RoboProbe and by 31.9% over HexaShell. Reflex-RUA-Flash reaches 71.5% success and a 77.6 progress score while cutting API cost by 69.7% and runtime by 31.6% compared to HexaShell.",
+      "hot_score": 61.2861,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-29T19:00:00+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.697398+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 13
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_e2cc4555349f19e0": {
+      "id": "it_e2cc4555349f19e0",
+      "source": "hf_papers",
+      "title": "Dropout Forcing: Unbiased Historical Regularization for Minute-Scale Video Generation",
+      "url": "arxiv:2612.49296",
+      "summary": "Autoregressive video generators rely on previously generated frames to maintain temporal continuity, yet this cached history also propagates generation errors into future predictions. To prevent models from over-relying on imperfect history, we introduce \\ours{}, a simple historical regularization method for long-horizon video generation. Directly dropping a fixed subset of historical key-value (KV) tokens during training fails in practice: keeping the mask fixed across denoising steps permanently excludes the same historical tokens, while removing keys alters the softmax denominator and biases attention weights. To overcome both issues, resamples random masks at each denoising step and replaces KV dropping with unbiased historical value dropout. It keeps all keys intact in the softmax to preserve original attention weights while applying standard inverted dropout exclusively to historical values, thereby preserving the expected attention output. Furthermore, we find that a model trained this way becomes naturally robust to incomplete history, allowing us to directly drop historical KV tokens at inference to both accelerate generation and further boost performance. Across Self Forcing, Causal Forcing, and LongLive, consistently improves visual quality, motion dynamics, and temporal stability at 60- and 240-second horizons, while reducing per-chunk inference latency by 11.1\\%.",
+      "hot_score": 57.5361,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-29T19:00:00+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.698661+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 9
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_18765dd716c98cbf": {
+      "id": "it_18765dd716c98cbf",
+      "source": "hf_papers",
+      "title": "Compiling Omni-Modality via Unified Programmatic Representation",
+      "url": "arxiv:2612.48314",
+      "summary": "Multimodal large language models are moving toward omni-modality, where a system comprehends and generates content across arbitrary combinations of modalities. This requires understanding and generation to work in synergy, so that content inferred from the inputs carries over into every output. However, unified models leave the two semantically misaligned, while agentic systems connect them through prompts whose unspecified details are sampled from each generator's learned distribution. To fill the gap, we introduce UniPR, a Unified Programmatic Representation that expresses omni-modal content as one executable program shared by understanding and generation. Its declarative layer specifies facts, entities, relations and timed events, which its realization layer renders in each modality through code. We build a training-free system that decompiles inputs into the program, compiles it into omni-modal outputs and revises it across turns with one pretrained multimodal model. Experiments show that UniPR matches systems with dedicated generative models in semantic quality, achieves stronger synergy than existing unified models and preserves content across modalities, turns, inputs and time. Overall, executable programs serve as a unified representation for omni-modality and make multimodal generation transparent, controllable and editable. The project website is https://Omni-Galaxies.github.io/UniPR",
+      "hot_score": 57.5361,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-29T19:00:00+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.699838+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 9
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_b68421e194d08686": {
+      "id": "it_b68421e194d08686",
+      "source": "hf_papers",
+      "title": "It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers",
+      "url": "arxiv:2612.51119",
+      "summary": "A failed trial reveals where a vision-language-action (VLA) policy struggles but offers no example of a better action. We introduce RoboITT, a post-training method that replays a failed trial at two points. A proactive takeover teaches prevention before the first visible error. A reactive takeover teaches recovery at error onset. We reset and replay to the selected state. In simulation, the frozen policy or a program supplies new actions. On hardware, the policy or a human takes over. We mask replayed actions and local defects, train on the remaining segments alongside demonstrations and earlier corrections, and repeat with the updated policy. Across 50 RoboTwin 2.0 tasks, two rounds raise π_{0.5} success from 70.68% to 83.28% on Clean and from 43.74% to 57.14% on Random. On five physical tasks, average success rises from 14% to 67% in Round 1 and 84% in Round 2.",
+      "hot_score": 56.4266,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-30T19:00:00+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.701013+00:00",
+      "metrics": {
+        "num_comments": 2,
+        "upvotes": 4
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_8d41a838ad66e1f0": {
+      "id": "it_8d41a838ad66e1f0",
+      "source": "github_trending",
+      "title": "OpenBMB/MiniCPM-o",
+      "url": "https://github.com/OpenBMB/MiniCPM-o",
+      "summary": "See, listen, and speak while thinking and acting.",
+      "hot_score": 55.2587,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-31T23:49:14.497730+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.609808+00:00",
+      "metrics": {
+        "stars_total": 28365,
+        "stars_in_window": 365,
+        "forks": 2228,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Python"
+    },
+    "it_9e9e417fafbca6b9": {
+      "id": "it_9e9e417fafbca6b9",
+      "source": "github_trending",
+      "title": "LadybirdBrowser/ladybird",
+      "url": "https://github.com/LadybirdBrowser/ladybird",
+      "summary": "Truly independent web browser",
+      "hot_score": 54.6429,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2027-01-01T23:57:20.570875+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.612884+00:00",
+      "metrics": {
+        "stars_total": 73602,
+        "stars_in_window": 168,
+        "forks": 3563,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Rust"
+    },
+    "it_e6dd4e56dbf17b39": {
+      "id": "it_e6dd4e56dbf17b39",
+      "source": "github_trending",
+      "title": "hatchet-dev/hatchet",
+      "url": "https://github.com/hatchet-dev/hatchet",
+      "summary": "🪓 An orchestration engine for background tasks, AI agents, and durable workflows",
+      "hot_score": 54.2666,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-31T23:49:14.497713+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.615131+00:00",
+      "metrics": {
+        "stars_total": 9126,
+        "stars_in_window": 313,
+        "forks": 620,
+        "streak_days": 2
+      },
+      "streak_days": 2,
+      "language": "Go"
+    },
+    "it_953292800cf8febc": {
+      "id": "it_953292800cf8febc",
+      "source": "hackernews",
+      "title": "Anthropic says it 'unintentionally' sent chat and location data to a third party",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "summary": "Anthropic said it \"unintentionally\" sent Claude chat titles and location data to the third-party fraud prevention platform, Sift, for more than two years. In an update on Friday , Anthropic wrote that \"Sift doesn't need all this data, and we shouldn't have sent it,\" as reported earlier by Axios and Business Insider . Sift's website says it collects information about how users interact with a platform.\nThe admission comes just days after Anthropic removed a \"Umber Finch\" module from the Claude desktop app that gathered information about users' devices in the background. As reported by Axios , Anthropic recently removed a tool called \"Glistening …\nRead the full story at The Verge.",
+      "hot_score": 52.411,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews",
+        "rss"
+      ],
+      "published_at": "2027-01-01T17:20:37+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.599694+00:00",
+      "metrics": {
+        "points": 57,
+        "num_comments": 12,
+        "rank_score": 0.6667
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_e345cf64841c19f1": {
+      "id": "it_e345cf64841c19f1",
+      "source": "github_trending",
+      "title": "huggingface/speech-to-speech",
+      "url": "https://github.com/huggingface/speech-to-speech",
+      "summary": "Build voice agents with open-source models",
+      "hot_score": 51.4286,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2027-01-01T23:57:20.570885+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.614462+00:00",
+      "metrics": {
+        "stars_total": 14743,
+        "stars_in_window": 225,
+        "forks": 1812,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_339c32c64d932e51": {
+      "id": "it_339c32c64d932e51",
+      "source": "hackernews",
+      "title": "Chat titles and location data erroneously shared with fraud prevention provider",
+      "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+      "summary": "Related ongoing thread: Claude Sift Beacon Evidence - https://news.ycombinator.com/item?id=51134890",
+      "hot_score": 50.7407,
+      "topic_id": null,
+      "seen_in": [
+        "hackernews"
+      ],
+      "published_at": "2027-01-01T02:25:31+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.591666+00:00",
+      "metrics": {
+        "points": 103,
+        "num_comments": 5
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_bbcd13498b9d934d": {
+      "id": "it_bbcd13498b9d934d",
+      "source": "github_trending",
+      "title": "unslothai/unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "summary": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
+      "hot_score": 50.5952,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2026-12-06T00:25:36.381910+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.613589+00:00",
+      "metrics": {
+        "stars_total": 86586,
+        "stars_in_window": 483,
+        "forks": 8128,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Python"
+    },
+    "it_0b7aa148339c38da": {
+      "id": "it_0b7aa148339c38da",
+      "source": "hf_papers",
+      "title": "HiBlock: Learning Hierarchical Block-Size Policy for Cross-Domain Generalisation in Diffusion Large Language Models",
+      "url": "arxiv:2612.47860",
+      "summary": "Recent advances in diffusion large language models (dLLMs) enable efficient block-based generation in single-domain settings, where blocks have fixed sizes and tokens within each block are denoised jointly. However, directly extending fixed-size block decoding to multi-domain scenarios is challenging because different domains naturally favour different block size strategies and no single size performs best across all domains. Recent adaptive block-size methods attempt to address this by adding heuristic rules that extend block boundaries to certain predefined tokens or newline characters. However, these methods rely on external rules and prompt-specific cues, thereby not enabling dLLMs to explicitly learn adaptive block-size selection ability for cross-domain generalisation. To address this, we propose HiBlock, a Hierarchical Block-size policy learning framework via Group Relative Policy Optimization (GRPO). HiBlock comprises a high-level policy that selects a block-size action and a low-level policy that generates the response under the selected block size, transforming block size from a predefined hyperparameter into a learnable action. During post-training, HiBlock explores diverse block-size actions across GRPO rollouts, while during inference, the learnt policy selects a block size for each input task before response generation. Experiments on 13 benchmarks show its effectiveness in dLLM cross-domain generalisation.",
+      "hot_score": 48.7861,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-29T19:00:00+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.702347+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 3
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_3d123d83a841eb85": {
+      "id": "it_3d123d83a841eb85",
+      "source": "github_trending",
+      "title": "google/osv-scanner",
+      "url": "https://github.com/google/osv-scanner",
+      "summary": "Vulnerability scanner written in Go which uses the data provided by https://osv.dev",
+      "hot_score": 48.2143,
+      "topic_id": null,
+      "seen_in": [
+        "github_trending"
+      ],
+      "published_at": "2027-01-01T23:57:20.570868+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.612188+00:00",
+      "metrics": {
+        "stars_total": 12623,
+        "stars_in_window": 160,
+        "forks": 978,
+        "streak_days": 1
+      },
+      "streak_days": 1,
+      "language": "Go"
+    },
+    "it_a50f57d655837496": {
+      "id": "it_a50f57d655837496",
+      "source": "hf_papers",
+      "title": "ARM-FAT: Adaptive veRtex Mixup Federated Adversarial Training Against Adversarial Attacks",
+      "url": "arxiv:2612.51060",
+      "summary": "The growing concerns regarding data privacy have propelled Federated Learning (FL) as a leading distributed machine learning paradigm, eliminating the need for centralized data pools. However, the distributed and heterogeneous nature of FL systems introduces critical security vulnerabilities, particularly rendering them highly susceptible to adversarial attacks. To address these threats, this study proposes a novel defense mechanism named Adaptive veRtex Mixup Federated Adversarial Training (ARM-FAT). Building upon the AVmixup algorithm, the proposed ARM-FAT method integrates a clean data representation loss and a robustness representation loss with an AVmixup loss term that is dynamically scaled by an adaptive coefficient based on cosine similarity. To validate its efficacy, ARM-FAT is extensively evaluated against state-of-the-art adversarial training methods across multiple datasets (MNIST, Fashion-MNIST, CIFAR-10, CIFAR-100), various deep learning architectures, diverse aggregation algorithms (FedAvg, FedProx), and varying client densities under both IID and non-IID settings. The experimental results demonstrate that ARM-FAT systematically outperforms or remains highly competitive with existing defense baselines against a wide spectrum of adversarial attacks. Ultimately, ARM-FAT presents a highly scalable and robust defense framework, ensuring the reliability of FL systems in real-world scenarios. The official implementation of ARM-FAT is available at https://github.com/Skyress1/ARM-FAT.",
+      "hot_score": 47.6766,
+      "topic_id": null,
+      "seen_in": [
+        "arxiv",
+        "hf_papers"
+      ],
+      "published_at": "2026-12-30T19:00:00+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.648258+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 2
+      },
+      "streak_days": 0,
+      "language": "en"
+    },
+    "it_a1210c32f129e483": {
+      "id": "it_a1210c32f129e483",
+      "source": "hf_papers",
+      "title": "CausalMix: Benchmarking Hybrid Causal Discovery with Language Models",
+      "url": "arxiv:2612.47348",
+      "summary": "Classical causal discovery methods infer structure from numerical data. Large language models (LLMs) can also draw on prior knowledge about variables and causal mechanisms. Does combining these sources improve graph recovery? When variable names and samples suggest the same graph, a correct prediction alone cannot reveal which source the model used. We formalize hybrid causal discovery as graph recovery from semantic information, numerical evidence, or both. To measure the contribution of each source, we introduce CausalMix, a simulation and evaluation suite that lets us vary one source while holding the other fixed.\nWe benchmark seven LLMs on 31 causal graphs. Adding samples to metadata raises GPT-6-Astra's mean directed-edge F_1 from 53.32% to 62.63%, above the 59.48% achieved by GIES, the strongest data-only method evaluated on every graph. On the 21 graphs where both methods use the same full sample budget, GPT-6-Astra trails GIES with metadata alone (59.18% versus 69.61%) but outperforms it with samples (74.65%). GPT-6-Astra leads on small graphs and rivals classical methods on mid-sized graphs. Its accuracy drops sharply on large graphs, where only one of 11 full-budget prompts fits its context window.\nTo understand how GPT-6-Astra uses numerical evidence, we examine its predictions when labels are hidden or misleading. With anonymous labels, interventional samples help GPT-6-Astra distinguish cause from effect. When we change causal relationships but keep variable names fixed, GPT-6-Astra rejects most obsolete edges yet recovers only 52.13% of new edges. These findings motivate four open problems in building models that can reason over large datasets and recognize when numerical evidence warrants revising prior knowledge.",
+      "hot_score": 47.4304,
+      "topic_id": null,
+      "seen_in": [
+        "hf_papers"
+      ],
+      "published_at": "2026-12-28T19:00:00+00:00",
+      "last_seen_at": "2027-01-01T23:57:32.703580+00:00",
+      "metrics": {
+        "num_comments": 1,
+        "upvotes": 3
+      },
+      "streak_days": 0,
+      "language": "en"
+    }
+  },
+  "meta": {
+    "mode": "hybrid",
+    "day": "2027-01-02",
+    "generated_at": "2027-01-01T23:58:12.704613+00:00",
+    "window": {
+      "since": "2026-12-31T23:57:20.221986+00:00",
+      "until": "2027-01-01T23:57:32.751117+00:00",
+      "hours": 24.0,
+      "since_local": "2027-01-01T07:57+08:00",
+      "until_local": "2027-01-02T07:57+08:00",
+      "tz": "Asia/Shanghai"
+    },
+    "analysis": {
+      "items": 109,
+      "scored": 109,
+      "topics": 1,
+      "new_entity_mention_rows": 135,
+      "state_items": 15
+    },
+    "llm": {
+      "degraded": false,
+      "degraded_reason": "",
+      "calls": 1
+    },
+    "collect": {
+      "ok_sources": 6,
+      "failed_sources": 1,
+      "skipped": 0,
+      "total_items": 110
+    },
+    "verify": {
+      "verified": 0,
+      "unverifiable": 1,
+      "deferred": 25,
+      "failed": 0,
+      "llm_calls": 0
+    },
+    "predictions": {
+      "total": 396,
+      "verified": 53,
+      "pending": 244,
+      "unverifiable": 99,
+      "hit_rate": 0.05660377358490566,
+      "weighted_score": 0.05660377358490566,
+      "brier": 0.3237264150943396
+    },
+    "prediction_generation": {
+      "mode": "hybrid",
+      "generated": 4,
+      "inserted": 4,
+      "dropped": [],
+      "llm_calls": 1,
+      "candidate_pool": 20,
+      "degraded": false,
+      "degraded_reason": ""
+    },
+    "brief": {
+      "max_items_per_section": 10,
+      "velocity_board_enabled": true,
+      "velocity_board_top_n": 5
+    },
+    "signals": {
+      "entities": 2179,
+      "points": 3514,
+      "with_velocity": 222,
+      "insufficient": 112,
+      "cold_start": 1845,
+      "min_window_hours": 6.0
+    },
+    "enhance_total": 28,
+    "enhanced": 28,
+    "enhance_skipped_count": 0,
+    "enhance_cache_hit": 3,
+    "enhance_cost_cny": 0.012113
+  }
+}

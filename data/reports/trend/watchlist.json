@@ -143,6 +143,69 @@
       "status": "still_on",
       "resolved_on": "2026-12-02",
       "resolved_hot": 70.67
+    },
+    {
+      "issue": "2027-01-01",
+      "item_id": "it_0b300c489c091617",
+      "check_on": "2027-01-02",
+      "expectation": "新进榜四条（it_0b300c489c091617",
+      "status": "dropped",
+      "resolved_on": "2027-01-02",
+      "resolved_hot": null
+    },
+    {
+      "issue": "2027-01-01",
+      "item_id": "it_5d15ba3af1200e9f",
+      "check_on": "2027-01-02",
+      "expectation": "新进榜四条（it_0b300c489c091617、it_5d15ba3af1200e9f、it_ed2e5f0a212102ef、it_8732c0572849e58e）均为单日在榜，热度区间 72.75 至 82.07，下期若其中任一条",
+      "status": "dropped",
+      "resolved_on": "2027-01-02",
+      "resolved_hot": null
+    },
+    {
+      "issue": "2027-01-01",
+      "item_id": "it_81446f2462dee9e2",
+      "check_on": "2027-01-02",
+      "expectation": "it_81446f2462dee9e2 连续在榜 6 天",
+      "status": "still_on",
+      "resolved_on": "2027-01-02",
+      "resolved_hot": 77.78
+    },
+    {
+      "issue": "2027-01-01",
+      "item_id": "it_8732c0572849e58e",
+      "check_on": "2027-01-02",
+      "expectation": "it_8732c0572849e58e）均为单日在榜",
+      "status": "dropped",
+      "resolved_on": "2027-01-02",
+      "resolved_hot": null
+    },
+    {
+      "issue": "2027-01-01",
+      "item_id": "it_b28baddb35445566",
+      "check_on": "2027-01-02",
+      "expectation": "it_b28baddb35445566 同为 6 天",
+      "status": "dropped",
+      "resolved_on": "2027-01-02",
+      "resolved_hot": null
+    },
+    {
+      "issue": "2027-01-01",
+      "item_id": "it_ca9278d97063820c",
+      "check_on": "2027-01-02",
+      "expectation": "it_ca9278d97063820c 连续在榜 5 天",
+      "status": "dropped",
+      "resolved_on": "2027-01-02",
+      "resolved_hot": null
+    },
+    {
+      "issue": "2027-01-01",
+      "item_id": "it_ed2e5f0a212102ef",
+      "check_on": "2027-01-02",
+      "expectation": "新进榜四条（it_0b300c489c091617、it_5d15ba3af1200e9f、it_ed2e5f0a212102ef、it_8732c0572849e58e）均为单日在榜，热度区间 72.75 至 82.07，下期若其中任一条",
+      "status": "dropped",
+      "resolved_on": "2027-01-02",
+      "resolved_hot": null
     }
   ]
 }
