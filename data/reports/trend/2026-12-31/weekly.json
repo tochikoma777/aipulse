@@ -1,0 +1,279 @@
+{
+  "schema_version": 2,
+  "window": {
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": 30
+  },
+  "comparison": {
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": 30
+  },
+  "headlines": [
+    "社区舆论板块份额升至25.4%，斜率+0.42pp/天",
+    "连续在榜6天的条目跌出Top30，最长驻留仅6天",
+    "1-2天条目603条，≥5天仅9条，榜单以短脉冲为主"
+  ],
+  "judgements": [
+    {
+      "key": "rising_topics",
+      "title": "上升主题",
+      "claim": "社区舆论板块份额由21.2%升至25.4%，是本期唯一给出上升斜率的板块。",
+      "cited_item_ids": [
+        "it_0b300c489c091617",
+        "it_ed2e5f0a212102ef"
+      ]
+    },
+    {
+      "key": "falling_topics",
+      "title": "降温主题",
+      "claim": "降温只表现为连续在榜5至6天后跌出Top30，无板块份额下降方向。",
+      "cited_item_ids": [
+        "it_b28baddb35445566",
+        "it_4fa83e6a9f8f6ab0",
+        "it_cb5a2887ce5af8c2"
+      ]
+    },
+    {
+      "key": "emerging_topics",
+      "title": "新进榜",
+      "claim": "新进榜以社区舆论与论文条目为主，开源项目多为反复进出而非持续停留。",
+      "cited_item_ids": [
+        "it_81446f2462dee9e2",
+        "it_f859b2d15e1457f4"
+      ]
+    },
+    {
+      "key": "structural_changes",
+      "title": "结构变化",
+      "claim": "榜单以短周期脉冲为主：1-2天603条，≥5天仅9条，最长连续在榜6天。",
+      "cited_item_ids": [
+        "it_81446f2462dee9e2",
+        "it_b28baddb35445566"
+      ]
+    },
+    {
+      "key": "second_order_effects",
+      "title": "二阶影响",
+      "claim": "增量条目来自工程与讨论源，单条热度传导窗口很短，难以支撑持续发酵推断。",
+      "cited_item_ids": [
+        "it_0b300c489c091617",
+        "it_27d1d8a4f04e089d"
+      ]
+    },
+    {
+      "key": "prediction_review",
+      "title": "预言复盘",
+      "claim": "139条预言均未到期，最早到期日为12月31日，命中率与Brier分数尚不可估。",
+      "cited_item_ids": []
+    },
+    {
+      "key": "watchlist",
+      "title": "下期观察",
+      "claim": "两条并列最长连续在榜6天的条目若跌破4天，长榜条目具备持续热度的判断被证伪。",
+      "cited_item_ids": [
+        "it_81446f2462dee9e2",
+        "it_b28baddb35445566",
+        "it_ca9278d97063820c"
+      ]
+    }
+  ],
+  "caveats": [
+    "分析范围 2026-12-01 → 2026-12-31（应有 31 天），实际只有 30 天（2026-12-01 → 2026-12-31）；缺 1 天日报。跨度不足时「走平」与「慢趋势」更难区分，请按较低置信度阅读。",
+    "请求 31 天窗口，实际只有 30 天（2026-12-01 → 2026-12-31）；结构判定按 30 天进行，还需再攒 1 天日报才能覆盖完整 31 天。跨度不足时「走平」与「慢趋势」更难区分，请按较低置信度阅读。",
+    "对比区间 2026-12-01→2026-12-31（30 天，源集合同构；全窗口 30 天）",
+    "论文与研究：供给源 hf_papers 在 2026-12-05/2026-12-06/2026-12-07/2026-12-12/2026-12-13/2026-12-17/2026-12-20/2026-12-21/2026-12-22/2026-12-27/2026-12-28/2026-12-29 整源 0 条（份额 0.5847→0.5151，斜率 -0.49pp/天 仅供参考）",
+    "2026-12-01 reddit：failed，item_count=0",
+    "2026-12-02 reddit：failed，item_count=0",
+    "2026-12-04 reddit：failed，item_count=0",
+    "2026-12-05 hf_papers：failed，item_count=0",
+    "2026-12-05 reddit：failed，item_count=0",
+    "2026-12-06 hf_papers：failed，item_count=0",
+    "2026-12-06 reddit：failed，item_count=0",
+    "2026-12-07 hf_papers：failed，item_count=0",
+    "2026-12-07 reddit：failed，item_count=0",
+    "2026-12-08 reddit：failed，item_count=0",
+    "2026-12-09 reddit：failed，item_count=0",
+    "2026-12-10 reddit：failed，item_count=0",
+    "2026-12-11 reddit：failed，item_count=0",
+    "2026-12-12 hf_papers：degraded，item_count=0",
+    "2026-12-12 reddit：failed，item_count=0",
+    "2026-12-13 hf_papers：degraded，item_count=0",
+    "2026-12-13 reddit：failed，item_count=0",
+    "2026-12-14 reddit：failed，item_count=0",
+    "2026-12-15 reddit：failed，item_count=0",
+    "2026-12-16 reddit：failed，item_count=0",
+    "2026-12-17 hf_papers：failed，item_count=0",
+    "2026-12-17 reddit：failed，item_count=0",
+    "2026-12-18 reddit：failed，item_count=0",
+    "2026-12-19 reddit：failed，item_count=0",
+    "2026-12-20 hf_papers：degraded，item_count=0",
+    "2026-12-20 reddit：failed，item_count=0",
+    "2026-12-21 hf_papers：degraded，item_count=0",
+    "2026-12-21 reddit：failed，item_count=0",
+    "2026-12-22 hf_papers：failed，item_count=0",
+    "2026-12-22 reddit：failed，item_count=0",
+    "2026-12-23 reddit：failed，item_count=0",
+    "2026-12-24 reddit：failed，item_count=0",
+    "2026-12-25 reddit：failed，item_count=0",
+    "2026-12-26 reddit：failed，item_count=0",
+    "2026-12-27 hf_papers：degraded，item_count=0",
+    "2026-12-27 reddit：failed，item_count=0",
+    "2026-12-28 hf_papers：degraded，item_count=0",
+    "2026-12-28 reddit：failed，item_count=0",
+    "2026-12-29 hf_papers：failed，item_count=0",
+    "2026-12-29 reddit：failed，item_count=0",
+    "2026-12-30 reddit：failed，item_count=0",
+    "2026-12-31 reddit：failed，item_count=0"
+  ],
+  "segments": [
+    {
+      "key": "rising_topics",
+      "title": "上升主题",
+      "body": "社区舆论板块在 12-01→12-31 同构区间内份额 0.2121→0.2539，斜率 +0.42pp/天，是本期唯一给出上升斜率的板块；代表条目 it_0b300c489c091617 与 it_ed2e5f0a212102ef 同处该板块，但该板块来源 reddit 在窗口内多日整源 0 条，故只记录份额读数，不作结构判断。\n\n相邻两日热度上升中，it_5ded0eae18819e88 由 68.57 升至 72.31（+3.74），it_81446f2462dee9e2 由 70.04 升至 72.38（+2.34），两者均为单日跳升，未形成连续多日斜率。\n\n开源项目板块出现多组同步变化：it_27d1d8a4f04e089d 等 4 条在 3 天内 mean r=0.999（coherent=True，未做显著性检验），it_99fbe7d0e939a8a8 等 3 条在 3~4 天内 mean r=0.945（coherent=True，未做显著性检验），观察到同步变化；it_81446f2462dee9e2 所在 5 条组 coherent=False，组内出现分化，不作同向解读。\n\n论文与研究板块因 hf_papers 多日整源 0 条，本期不作趋势判断。",
+      "char_count": 496,
+      "cited_item_ids": [
+        "it_0b300c489c091617",
+        "it_27d1d8a4f04e089d",
+        "it_5ded0eae18819e88",
+        "it_81446f2462dee9e2",
+        "it_99fbe7d0e939a8a8",
+        "it_ed2e5f0a212102ef"
+      ],
+      "boilerplate_hits": [],
+      "violations": [],
+      "llm_calls": 1,
+      "prompt_tokens": 2861,
+      "completion_tokens": 340,
+      "skipped_reason": ""
+    },
+    {
+      "key": "falling_topics",
+      "title": "降温主题",
+      "body": "本期无板块份额下降方向可用（按斜率判定的方向为空），降温仅体现在连续在榜后跌出 Top30 的条目上。跌出前连续在榜 6 天的 it_b28baddb35445566 最后在榜 2026-12-24、当时热度 75.07；连续在榜 5 天的 it_4fa83e6a9f8f6ab0 同日最后在榜、热度 79.31，it_cb5a2887ce5af8c2 最后在榜 2026-12-27、热度 75.56，it_d5cf2c0bf978bec0 最后在榜 2026-12-17、热度 73.57，it_fbe951a608f44f02 与 it_99fbe7d0e939a8a8 均在 2026-12-09 最后在榜，热度分别为 60.39 与 57.3；连续在榜 4 天的 it_7250aa1785fb0905 最后在榜 2026-12-18、热度 84.98，it_f9cae49600d24cdd 最后在榜 2026-12-09、热度 82.91。上述条目均只写跌出 Top30，不代表其不再存在。相邻两日热度下降中，it_a4197c66f6475317 由 73.20 降至 61.07（-12.12），单日回落幅度明显大于同组 it_08c9849156bfe26a 的 -1.86 与 it_8495f8fc75336d24 的 -0.93，意味着该条目的热度回落集中在单日而非渐进走低。论文与研究板块因 hf_papers 在窗口内多次整源 0 条，本期不对其作结构性趋势判断。",
+      "char_count": 595,
+      "cited_item_ids": [
+        "it_08c9849156bfe26a",
+        "it_4fa83e6a9f8f6ab0",
+        "it_7250aa1785fb0905",
+        "it_8495f8fc75336d24",
+        "it_99fbe7d0e939a8a8",
+        "it_a4197c66f6475317",
+        "it_b28baddb35445566",
+        "it_cb5a2887ce5af8c2",
+        "it_d5cf2c0bf978bec0",
+        "it_f9cae49600d24cdd",
+        "it_fbe951a608f44f02"
+      ],
+      "boilerplate_hits": [],
+      "violations": [],
+      "llm_calls": 1,
+      "prompt_tokens": 2424,
+      "completion_tokens": 417,
+      "skipped_reason": ""
+    },
+    {
+      "key": "emerging_topics",
+      "title": "新进榜",
+      "body": "本期新进榜以社区舆论与论文研究为主，开源项目多为反复进出。12-31 单日新进 8 条，其中社区舆论 4 条、论文与研究 4 条，均只在榜 1 天，仅作观察，不构成趋势。回到榜与反复进出集中在开源项目：it_81446f2462dee9e2 在榜 10 天、最长连续 6 天，it_f859b2d15e1457f4 在榜 9 天、最长连续 4 天，二者在榜天数与最长连续天数的差值分别为 4 天和 5 天，说明其榜内位置多次中断后重新进入，而非持续停留；it_a7673049ff4dbf06 与 it_4aff9e699b7e61dd 在榜 2 天、最长连续 1 天，属单点回榜。推测本期新进榜的构成以短周期、可反复进入的开源项目为主，社区舆论与论文条目仍停留在单日观察层面。",
+      "char_count": 309,
+      "cited_item_ids": [
+        "it_4aff9e699b7e61dd",
+        "it_81446f2462dee9e2",
+        "it_a7673049ff4dbf06",
+        "it_f859b2d15e1457f4"
+      ],
+      "boilerplate_hits": [],
+      "violations": [],
+      "llm_calls": 1,
+      "prompt_tokens": 1813,
+      "completion_tokens": 237,
+      "skipped_reason": ""
+    },
+    {
+      "key": "structural_changes",
+      "title": "结构变化",
+      "body": "本期唯一可给出的结构判断（推测）：社区舆论板块份额在 30 天同构区间内由 0.2121 升至 0.2539，斜率 +0.42pp/天，方向以斜率而非首末差为准；该板块代表条目 it_0b300c489c091617、it_5d15ba3af1200e9f、it_ed2e5f0a212102ef 的份额抬升与 hackernews 热度份额 0.2121→0.2539 同向，推测舆论侧权重正向社区来源集中。下降侧按斜率判定为空，本期不给出反向板块判断。\n\n来源构成上，github_trending 条目 6→7、热度份额 0.2032→0.2311，hackernews 条目 6→7、热度份额 0.2121→0.2539；两者条目数同为 +1，但热度份额抬升幅度不同，意味着新增条目在 hackernews 侧获得的相对权重更高。hf_papers 在窗口内 12 天整源 0 条，论文与研究板块份额 0.5847→0.5151 仅作参照，不作趋势解读。\n\n持续性分布高度集中于短周期：1-2 天 603 条，3-4 天 37 条，≥5 天 9 条，窗口内最长连续在榜 6 天。推测（依据 603 条对 9 条的悬殊比例）本期榜单以短时脉冲为主，缺少长周期驻留条目。\n\n同步变化组均落在开源项目板块，n_days 为 3~4，未做显著性检验，仅观察到同步变化：it_27d1d8a4f04e089d 等 4 条 mean r=0.999，it_99fbe7d0e939a8a8 等 3 条 mean r=0.945，it_f9cae49600d24cdd 与 it_f200bc2c835a82f6 为 0.999，it_b28baddb35445566 与 it_6cc7c243e016a520 为 0.821；组内出现分化，不作同向解读。\n\n本期无可验证的替代/背离关系。",
+      "char_count": 722,
+      "cited_item_ids": [
+        "it_0b300c489c091617",
+        "it_27d1d8a4f04e089d",
+        "it_5d15ba3af1200e9f",
+        "it_6cc7c243e016a520",
+        "it_99fbe7d0e939a8a8",
+        "it_b28baddb35445566",
+        "it_ed2e5f0a212102ef",
+        "it_f200bc2c835a82f6",
+        "it_f9cae49600d24cdd"
+      ],
+      "boilerplate_hits": [],
+      "violations": [
+        "超出本节字数上限（722 > 600）"
+      ],
+      "llm_calls": 1,
+      "prompt_tokens": 2588,
+      "completion_tokens": 502,
+      "skipped_reason": ""
+    },
+    {
+      "key": "second_order_effects",
+      "title": "二阶影响",
+      "body": "推测：本期唯一可立的结构判断是社区舆论的份额斜率转正——it_0b300c489c091617 所在板块在 12-01→12-31 同构区间内份额 0.2121→0.2539、斜率 +0.42pp/天，这意味着讨论密度正向社区侧集中，而非向论文侧集中。承压方是论文与研究：hf_papers 在窗口内 12 天整源 0 条，该板块份额 0.5847→0.5151 只作幅度参照，不能读成趋势，因此对论文侧的任何承压结论本期不成立。受益侧只能落在来源层面：github_trending 条目 6→7、热度份额 0.2032→0.2311，hackernews 条目 6→7、热度份额 0.2121→0.2539，两者条目数同步 +3.33pp，意味着增量条目更多来自工程与讨论源，而非论文源；但这是来源构成变化，不是板块迁移。持续性上，1-2 天条目 603 条、≥5 天仅 9 条、窗口内最长连续在榜 6 天，意味着榜单以短周期轮换为主，二阶影响是单条热度的传导窗口很短，任何“某议题持续发酵”的推断都缺乏支撑。开源项目内四组同步变化（如 it_27d1d8a4f04e089d 等 4 条，mean r=0.999，n_days=3）仅观察到同步变化，未做显著性检验，不作同向解读。下一步看两点：hf_papers 采集恢复后论文侧份额是否回到 0.58 附近；社区舆论斜率能否在下一同构区间维持正值。",
+      "char_count": 568,
+      "cited_item_ids": [
+        "it_0b300c489c091617",
+        "it_27d1d8a4f04e089d"
+      ],
+      "boilerplate_hits": [],
+      "violations": [],
+      "llm_calls": 1,
+      "prompt_tokens": 2471,
+      "completion_tokens": 389,
+      "skipped_reason": ""
+    },
+    {
+      "key": "prediction_review",
+      "title": "预言复盘",
+      "body": "本期 139 条预言均未到期，最早到期日为 2026-12-31，尚无到期样本，命中率与 Brier 分数均不可估。",
+      "char_count": 53,
+      "cited_item_ids": [],
+      "boilerplate_hits": [],
+      "violations": [],
+      "llm_calls": 1,
+      "prompt_tokens": 877,
+      "completion_tokens": 36,
+      "skipped_reason": ""
+    },
+    {
+      "key": "watchlist",
+      "title": "下期观察",
+      "body": "下期观察聚焦三个在榜条目。it_81446f2462dee9e2 连续在榜 6 天，it_b28baddb35445566 同为 6 天，两者并列最长连续在榜，意味着下期若任一条目连续在榜天数跌破 4 天，则当前“长榜条目具备持续热度”的判断被证伪。it_ca9278d97063820c 连续在榜 5 天，与上述两条相差 1 天，若其在下期跌出 Top30 而另两条仍在榜，则说明长榜条目内部已出现分化，不作同向解读。新进榜四条（it_0b300c489c091617、it_5d15ba3af1200e9f、it_ed2e5f0a212102ef、it_8732c0572849e58e）均为单日在榜，热度区间 72.75 至 82.07，下期若其中任一条目连续在榜达到 3 天以上，则当前“新进榜条目均为单日脉冲”的判断被证伪。推测：长榜条目与新进榜条目在下期的在榜时长差距若收窄至 2 天以内，则榜单头部结构可能正在从“长尾积累”转向“高频轮换”，但本期仅观察到同步变化，不作相关性解读。",
+      "char_count": 426,
+      "cited_item_ids": [
+        "it_0b300c489c091617",
+        "it_5d15ba3af1200e9f",
+        "it_81446f2462dee9e2",
+        "it_8732c0572849e58e",
+        "it_b28baddb35445566",
+        "it_ca9278d97063820c",
+        "it_ed2e5f0a212102ef"
+      ],
+      "boilerplate_hits": [],
+      "violations": [],
+      "llm_calls": 1,
+      "prompt_tokens": 1161,
+      "completion_tokens": 304,
+      "skipped_reason": ""
+    }
+  ],
+  "llm": {
+    "calls": 8,
+    "attempts": 8,
+    "truncated_segments": [],
+    "prompt_tokens": 17624,
+    "completion_tokens": 2776,
+    "cost_cny": 0.0816,
+    "model_tier": "strong"
+  }
+}

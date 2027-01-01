@@ -1,0 +1,89 @@
+{
+  "topic": "开源项目：降温只表现为连续在榜5至6天后跌出Top30——真实迁移还是单日脉冲？",
+  "window_start": "2026-12-01",
+  "window_end": "2026-12-31",
+  "window_days": 30,
+  "evidence_count": 15,
+  "llm_calls": 9,
+  "attempts": 9,
+  "truncated": [],
+  "prompt_tokens": 21202,
+  "completion_tokens": 5364,
+  "cost_cny": 0.106264,
+  "failures": [],
+  "falsification_usable": 7,
+  "falsification_total": 7,
+  "statements": [
+    {
+      "persona": "optimist",
+      "invalid_reason": "",
+      "key_points": 3,
+      "cited_item_ids": 4,
+      "char_count": 317,
+      "falsification_violations": []
+    },
+    {
+      "persona": "skeptic",
+      "invalid_reason": "",
+      "key_points": 3,
+      "cited_item_ids": 3,
+      "char_count": 434,
+      "falsification_violations": []
+    },
+    {
+      "persona": "engineer",
+      "invalid_reason": "",
+      "key_points": 3,
+      "cited_item_ids": 3,
+      "char_count": 438,
+      "falsification_violations": []
+    },
+    {
+      "persona": "investor",
+      "invalid_reason": "",
+      "key_points": 3,
+      "cited_item_ids": 5,
+      "char_count": 373,
+      "falsification_violations": []
+    }
+  ],
+  "cross": [
+    {
+      "persona": "optimist",
+      "invalid_reason": "",
+      "challenges": 3,
+      "concessions": 1,
+      "cited_item_ids": 4
+    },
+    {
+      "persona": "skeptic",
+      "invalid_reason": "",
+      "challenges": 5,
+      "concessions": 2,
+      "cited_item_ids": 5
+    },
+    {
+      "persona": "engineer",
+      "invalid_reason": "",
+      "challenges": 3,
+      "concessions": 1,
+      "cited_item_ids": 4
+    },
+    {
+      "persona": "investor",
+      "invalid_reason": "",
+      "challenges": 3,
+      "concessions": 2,
+      "cited_item_ids": 3
+    }
+  ],
+  "moderator": {
+    "invalid_reason": "",
+    "consensus": 3,
+    "key_disagreements": 3,
+    "actionable_conclusions": 4,
+    "overall_confidence": 0.62,
+    "falsifications": 3,
+    "falsification_violations": []
+  }
+}
